@@ -7,7 +7,7 @@ tags:
   - Klimaschutz
   - Nachhaltigkeit
   - Open Data
-status: active
+status: past
 dates:
   - '2022-09-01'
 startTime: '10:00'

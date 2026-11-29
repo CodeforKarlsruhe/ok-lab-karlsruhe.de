@@ -9,7 +9,7 @@ tags:
   - RC3
 status: past
 dates:
-  - '2020-01-01'
+  - '2020-12-29'
 location: Online (RC3)
 image: /assets/images/events/haushalt/image.webp
 registrationOpen: false

@@ -4,7 +4,12 @@ vi.mock('astro:content', () => ({
   getCollection: vi.fn(),
 }));
 
-import { getBlogPostsForEntity, extractBodyEntityIds, buildBlogRssXml } from './blog';
+import {
+  getBlogPostsForEntity,
+  extractBodyEntityIds,
+  buildBlogRssXml,
+  getDiscussionLabels,
+} from './blog';
 
 describe('getBlogPostsForEntity', () => {
   const mockPosts = [
@@ -103,5 +108,22 @@ describe('buildBlogRssXml', () => {
     const olderIndex = xml.indexOf('older-post');
     expect(newerIndex).toBeGreaterThan(-1);
     expect(olderIndex).toBeGreaterThan(newerIndex);
+  });
+});
+
+describe('getDiscussionLabels', () => {
+  it('returns platform-specific labels for Instagram, X/Twitter, and Fediverse URLs', () => {
+    expect(getDiscussionLabels('https://www.instagram.com/codeforka/p/ABC/')).toEqual({
+      feedLabel: 'Auf Instagram ansehen',
+      ctaLabel: 'Beitrag auf Instagram ansehen',
+    });
+    expect(getDiscussionLabels('https://x.com/Code4Karlsruhe/status/123')).toEqual({
+      feedLabel: 'Auf X / Twitter ansehen',
+      ctaLabel: 'Beitrag auf X / Twitter ansehen',
+    });
+    expect(getDiscussionLabels('https://feddit.org/c/opendata_ka')).toEqual({
+      feedLabel: 'Im Fediverse diskutieren',
+      ctaLabel: 'Diskussion im Fediverse fortsetzen',
+    });
   });
 });

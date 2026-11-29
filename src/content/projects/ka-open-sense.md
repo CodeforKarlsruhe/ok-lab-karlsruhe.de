@@ -10,7 +10,8 @@ tags:
   - Sensoren
   - App
   - Umwelt
-projectUrl: https://twitter.com/Ari42
+projectUrl: https://play.google.com/store/apps/details?id=de.codefor.karlsruhe.opensense
+repoUrl: https://github.com/CodeforKarlsruhe/opensense
 personIds:
   - daniel-baelz
 organizationIds: []

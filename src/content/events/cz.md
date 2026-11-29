@@ -7,7 +7,7 @@ tags:
   - Critical Zones
   - ZKM
   - Umweltdaten
-status: active
+status: past
 dates:
   - '2020-10-24'
 location: ZKM

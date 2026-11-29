@@ -17,7 +17,7 @@ location: House of Living Labs, FZI, Haid-und-Neu Str 5a, 76131 Karlsruhe
 image: /assets/images/events/odd26/image.webp
 imageAlt: Open Data Day Karlsruhe Arbeitsgruppe (© OK Lab Karlsruhe)
 featured: true
-registrationOpen: true
+registrationOpen: false
 registrationTitle: Bereit zum Hacken?
 registrationText: Sichere dir deinen Platz für 2026. Die Plätze sind begrenzt.
 registrationButton: Am Hackathon teilnehmen

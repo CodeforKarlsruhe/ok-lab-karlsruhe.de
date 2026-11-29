@@ -7,7 +7,7 @@ tags:
   - Open Data
   - Workshop
   - Datenstories
-status: active
+status: past
 dates:
   - '2022-03-05'
 startTime: '14:00'

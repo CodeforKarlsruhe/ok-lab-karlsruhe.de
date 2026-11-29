@@ -9,7 +9,7 @@ tags:
   - GPN
   - Community
   - Code for Germany
-status: active
+status: past
 dates:
   - '2022-05-21'
 location: ZKM

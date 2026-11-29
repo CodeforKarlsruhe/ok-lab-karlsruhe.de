@@ -29,7 +29,7 @@ datasetIds:
   - ka-mobilitaet
 externalLinks:
   - name: App Store (iOS)
-    url: https://apps.apple.com/de/app/karlsruhe-app/id1571434978
+    url: https://apps.apple.com/de/app/karlsruhe-app/id1593121516
   - name: Google Play (Android)
     url: https://play.google.com/store/apps/details?id=de.karlsruhe.app
 ---

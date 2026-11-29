@@ -7,9 +7,13 @@ tags:
   - KI
   - Coding
   - Daten
-status: active
+status: past
 isRegularMeeting: false
-dates: []
+dates:
+  - '2023-08-23'
+  - '2023-10-28'
+  - '2023-11-25'
+  - '2024-03-16'
 location: ImpactHub Karlsruhe
 image: /assets/images/events/kai/image.webp
 featured: false
@@ -39,7 +43,7 @@ In einer lockeren Workshopreihe könnt Ihr Euch mit den wichtigsten Grundlagen u
 
 Samstag, 13:00-17:00 Uhr im ImpactHub Karlsruhe, [Kaiserstr. 97](https://www.openstreetmap.org/way/304550742)
 
-Am 1./2.3.24 waren die OpenData HackDays. Die Teams und neu Interessierte planen, wie es weiter geht. Coden erlaubt. Wer nicht dabei war: Infos zu den HackDays [hier](/projekte/odd24)
+Am 1./2.3.24 waren die OpenData HackDays. Die Teams und neu Interessierte planen, wie es weiter geht. Coden erlaubt. Wer nicht dabei war: Infos zu den HackDays [hier](/events/odd24)
 
 Bitte hier [anmelden](https://pretix.eu/digital-codes/codakai-20240316/)
 
@@ -129,7 +133,7 @@ LEDs blinken lasse, Sensoren schütteln oder CO2 Daten in eine IoT Cloud schicke
 Mit ein paar Vorkenntnisen könnt Ihr mit Python _(nicht so schwer)_ verschiedene Grundlagen nachvollziehen, z.B. wie man Bilder per Programm erzeugt.
 
 Nebenbei gibt es noch ein paar Infos zu Technik und Daten und was man so mit Sensoren machen kann. Dazu werden wir auf
-einige Inhalte aus unseren (Umweltsensoren-Workshops)[https://github.com/digital-codes/critical-workshops/wiki/tvocDe] zurückgreifen.
+einige Inhalte aus unseren [Umweltsensoren-Workshops](https://github.com/digital-codes/critical-workshops/wiki/tvocDe) zurückgreifen.
 
 Wir führen die Workshops im [ImpactHub Karlsruhe](https://karlsruhe.impacthub.net) durch. Wir haben Laptops für 2-er Gruppen vorätig. Du kannst auch gerne einen eigenen PC (Notebook, Laptop) mit WLAN und einigermaßen aktuellem Browser mitbringen. Wir stellen die restliche Ausrüstung zur Verfügung.
 
@@ -143,6 +147,6 @@ LEDs blinken lasse, Sensoren schütteln oder CO2 Daten in eine IoT Cloud schicke
 Mit ein paar Vorkenntnisen könnt Ihr mit Python _(nicht so schwer)_ verschiedene Grundlagen nachvollziehen, z.B. wie man Bilder per Programm erzeugt.
 
 Nebenbei gibt es noch ein paar Infos zu Technik und Daten und was man so mit Sensoren machen kann. Dazu werden wir auf
-einige Inhalte aus unseren (Umweltsensoren-Workshops)[https://github.com/digital-codes/critical-workshops/wiki/tvocDe] zurückgreifen.
+einige Inhalte aus unseren [Umweltsensoren-Workshops](https://github.com/digital-codes/critical-workshops/wiki/tvocDe) zurückgreifen.
 
 Wir führen die Workshops im [ImpactHub Karlsruhe](https://karlsruhe.impacthub.net) durch. Wir haben Laptops für 2-er Gruppen vorätig. Du kannst auch gerne einen eigenen PC (Notebook, Laptop) mit WLAN und einigermaßen aktuellem Browser mitbringen. Wir stellen die restliche Ausrüstung zur Verfügung.

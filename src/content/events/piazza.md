@@ -9,9 +9,10 @@ tags:
   - Haushalt
   - Konferenz
   - Open Data
-status: active
-dates: []
-location: TBA
+status: past
+dates:
+  - '2021-12-02'
+location: Online (Piazza Konferenz)
 image: /assets/images/events/piazza/image.webp
 registrationOpen: false
 personIds:
@@ -24,7 +25,7 @@ projectIds: []
 externalLinks:
   - name: Veranstaltungswebseite
     url: >-
-      https://piazza-konferenz.de/kommunale-haushaltsplaene-fuer-viele-zugaenglich-machen/
+      https://piazza-konferenz.de/die-workshops/2021_kommunale-haushaltsplaene/
 ---
 
 Kommunale Selbstbestimmung manifestiert sich u. a. durch die kommunale Haushaltsplanung. Viele Kommunen publizieren ihre Haushaltspläne im Internet als offene Daten – meist jedoch lediglich als pdf-Dateien. Wir haben einen Prototyp erstellt, der zeigt, wie Haushaltspläne flexibel – je nach Fragestellung- ausgewertet werden können, ohne erst programmieren lernen zu müssen. Die Verfügbarkeit von Haushaltsdaten in für „Normal-Bürger/innen“ auswertbarer Form wäre ein Impuls für die Open Data Szene. Mit dem „Self-Service Ansatz“ und der Einbindung von Haushaltsdaten in Partizipationsvorhaben könnten bestehende Beteiligungsformate weiterentwickelt werden. Denn Haushaltspläne enthalten als Spiegelbild der Erfüllung kommunaler Aufgaben neben den monetären Größen wesentliche Kennzahlen zur „Alltagswelt“ in der Kommune.

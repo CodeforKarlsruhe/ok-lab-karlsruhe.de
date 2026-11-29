@@ -16,7 +16,7 @@ startTime: '16:00'
 endTime: '18:00'
 location: Stadtbibliothek Karlsruhe, Lernstudio (1. OG) im Neuen Ständehaus
 image: /assets/images/events/workshop25sbib/image.webp
-registrationOpen: true
+registrationOpen: false
 registrationText: 'Anmeldung per E-Mail erforderlich:'
 registrationMail: event.stadtbibliothek@kultur.karlsruhe.de
 personIds:

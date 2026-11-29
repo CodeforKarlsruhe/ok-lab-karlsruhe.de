@@ -56,7 +56,7 @@ Im **Useum**-Bereich. Eintritt Freitags frei.
 
 ### Anmeldung
 
-**Um Anmeldung vorab wird gebeten (die Teilnahme ist kostenlos) https://pretix.eu/digital-codes/ki-nov25**
+**Um Anmeldung vorab wird gebeten (die Teilnahme ist kostenlos):** https://pretix.eu/digital-codes/ki-nov25
 
 ### Fragen zum Event?
 
@@ -66,4 +66,4 @@ Im **Useum**-Bereich. Eintritt Freitags frei.
 
 Wir planen für den 12.1.2026, 19:00-21:00Uhr im ImpactHub Karlsruhe ein Folgetreffen, um Ideen, die aus der Veranstaltung entstanden sind, zu besprechen und zu vertiefen. Eine Online-Teilnahme wird möglich sein.
 
-Weiter Details sind dann rechtzeitig auf unserer [Übersicht](/mitmachen/#schedule) zu finden. 12.01.2026 19:00: Folge-Workshop: Hat eigentlich jemand mal die Platanen gefragt (Teil 2)?, ImpactHub, 76131 Karlsruhe, Kaiserstr 97. 14.11.2025 14:00: Workshop: Hat eigentlich jemand mal die Platanen gefragt? — Wie man mit einem Umwelt-Chatbot über Politik sprechen kann. Ameldung, 76133 Karlsruhe, Ständehausstraße 2, Karte (ICS).
+Weitere Details sind dann rechtzeitig auf unserer [Übersicht](/events/open-lab) zu finden. 12.01.2026 19:00: Folge-Workshop: Hat eigentlich jemand mal die Platanen gefragt (Teil 2)?, ImpactHub, 76131 Karlsruhe, Kaiserstr 97. 14.11.2025 14:00: Workshop: Hat eigentlich jemand mal die Platanen gefragt? — Wie man mit einem Umwelt-Chatbot über Politik sprechen kann. Anmeldung, 76133 Karlsruhe, Ständehausstraße 2, Karte (ICS).

@@ -7,7 +7,7 @@ tags:
   - Sensoren
   - Umwelt
   - ZKM
-status: active
+status: past
 dates:
   - '2023-04-21'
 startTime: '15:00'

@@ -17,8 +17,8 @@ organizationIds: []
 datasetIds: []
 relatedProjectIds: []
 externalLinks:
-  - name: KA Haushalt Visualisierung (Max Liesegang)
-    url: https://maxliesegang.github.io/karlsruhe-haushalt
+  - name: KA Haushalt (GitHub, Max Liesegang)
+    url: https://github.com/maxliesegang/karlsruhe-haushalt
 press: []
 featured: false
 ---

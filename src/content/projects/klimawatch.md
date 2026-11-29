@@ -13,7 +13,7 @@ tags:
   - Open Data
   - CO2
   - Karlsruhe
-projectUrl: https://klimawatch.codefor.de/
+projectUrl: https://klimawatch.de/
 repoUrl: https://github.com/codeformuenster/klimawatch/
 personIds:
   - johannes-eickhold
@@ -35,7 +35,7 @@ Eine Plattform zur Visualisierung lokaler Klimadaten und CO2-Emissionen der Stad
 
 ### Ziele & Hintergrund
 
-Die _codefor_ Community strebt an, die Klimadaten möglichst vieler Städte auf einer übersichtlichen [Webseite](https://klimawatch.codefor.de/) zu veröffentlichen.
+Die _codefor_ Community strebt an, die Klimadaten möglichst vieler Städte auf einer übersichtlichen [Webseite](https://klimawatch.de/) zu veröffentlichen.
 
 Wir beteiligen uns an diesem Projekt mit den Daten aus Karlsruhe.
 

@@ -7,7 +7,7 @@ tags:
   - Hackathon
   - Open Data
   - Nachhaltigkeit
-status: active
+status: past
 dates:
   - '2024-03-01'
   - '2024-03-02'

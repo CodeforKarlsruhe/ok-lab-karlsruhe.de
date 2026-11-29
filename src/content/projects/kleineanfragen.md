@@ -8,7 +8,7 @@ teaser: >-
 image: /assets/images/projects/kleineanfragen/image.webp
 imageAlt: Kleine Anfragen Portal Live
 scope: external
-status: active
+status: completed
 category: Politik
 tags:
   - Parlament
@@ -17,7 +17,7 @@ tags:
   - Open Data
   - Open Government
 projectUrl: https://kleineanfragen.de/
-repoUrl: https://github.com/kleineanfragen
+repoUrl: https://github.com/robbi5/kleineanfragen
 personIds: []
 organizationIds:
   - okfn-de

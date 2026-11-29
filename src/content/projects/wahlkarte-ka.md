@@ -4,7 +4,7 @@ date: '2017-09-24'
 teaser: Visualisierung der Karlsruher Wahldaten zur Bundestagswahl 2017.
 image: /assets/images/projects/wahlkarte-ka/image.webp
 scope: internal
-status: active
+status: completed
 category: Politik
 tags:
   - Wahlen
