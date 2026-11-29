@@ -1,0 +1,2309 @@
+{
+  "generatedAt": "2026-11-29T12:52:10.419Z",
+  "counts": {
+    "newFiles": 296,
+    "oldDeFiles": 86,
+    "oldEnFiles": 42,
+    "uniqueExternalUrls": 369,
+    "brokenRefs": 0,
+    "missingAssets": 0
+  },
+  "collections": {
+    "blog": [
+      "2014-04-09-cfg",
+      "2015-03-02-street-names",
+      "2016-07-13-wo-ist-markt",
+      "2017-04-28-kommunale-haushalte",
+      "2020-03-07-odd20-bereit",
+      "2020-03-07-odd2020",
+      "2021-02-13-sensor-workshop",
+      "2023-11-24-andreas",
+      "2024-03-01-odd24-recap",
+      "2024-06-07-bunte-nacht",
+      "2024-07-03-aufbau-umweltsensors",
+      "2024-07-das-fest",
+      "2025-02-01",
+      "2025-02-11-farmshops",
+      "2025-02-11-mitmachen",
+      "2025-02-11-okf",
+      "2025-02-13-airrohr",
+      "2025-02-13-baumkataster",
+      "2025-02-16-anmeldung-odd",
+      "2025-03-14-day1-recap",
+      "2025-03-16-follow-up-einladung",
+      "2025-04-28",
+      "2025-05-19-effekte-rueckblick",
+      "2025-07-24-dasfest-invite",
+      "2026-02-13-anmeldung-odd25",
+      "2026-02-14-anmeldung-video-odd",
+      "2026-03-09-anmeldung-video-odd",
+      "2026-04-01-odd-recap",
+      "2026-10-10-impuls-verwaltungstracker"
+    ],
+    "data-formats": [
+      "api",
+      "citygml",
+      "csv",
+      "embeddings",
+      "geojson",
+      "glb",
+      "gpkg",
+      "json",
+      "osm",
+      "pdf",
+      "shp",
+      "sonstige",
+      "sql",
+      "xlsx"
+    ],
+    "datasets": [
+      "digitalstrategie-karlsruhe",
+      "ideal-household-energy",
+      "inxr-reality",
+      "ka-3d-model",
+      "ka-barrierefreiheit",
+      "ka-baumkataster-data",
+      "ka-fahrradunfaelle",
+      "ka-klimadashboard-data",
+      "ka-mobilitaet",
+      "ka-nextbike",
+      "ka-ris",
+      "ka-stadtradeln",
+      "ka-stadtteilprofile",
+      "ka-umweltdaten",
+      "metadaten-tpka-govdata",
+      "readi-open-data",
+      "taf-bw-intersection",
+      "telraam-verkehr",
+      "zeozweifrei-publikationen",
+      "zkm-besucherpfade"
+    ],
+    "event-series": [
+      "bmuv",
+      "bunte-nacht",
+      "codeweek",
+      "cz",
+      "effekte",
+      "fest",
+      "gpn",
+      "haushalt",
+      "kai",
+      "odd",
+      "odd-followup",
+      "okl-hackt",
+      "open-lab",
+      "piazza",
+      "platane",
+      "sensor-workshop",
+      "stadtbib",
+      "transparenzcafe"
+    ],
+    "events": [
+      "bunte-nacht22",
+      "bunte-nacht24",
+      "cw26",
+      "cz",
+      "datencafe",
+      "effekte25",
+      "fest24",
+      "fest25",
+      "fest26",
+      "gpn",
+      "green-it",
+      "gruendungsversammlung-2026",
+      "haushalt",
+      "kai",
+      "odd20",
+      "odd21",
+      "odd22",
+      "odd23",
+      "odd24",
+      "odd25",
+      "odd25followup",
+      "odd26",
+      "odd26followup",
+      "okl-hackt",
+      "open-lab",
+      "piazza",
+      "platachat-workshop",
+      "sensors19",
+      "sensors21",
+      "sensors22-1",
+      "sensors22-2",
+      "sensors23-1",
+      "transparenzcafe",
+      "workshop25sbib"
+    ],
+    "icons": [
+      "bike",
+      "code",
+      "decisions",
+      "folder",
+      "github",
+      "guide",
+      "ical",
+      "keystatic",
+      "kiosk",
+      "landmark",
+      "leaf",
+      "lemmy",
+      "mail",
+      "mastodon",
+      "matrix",
+      "nextcloud",
+      "plenum",
+      "portale",
+      "rss"
+    ],
+    "organizations": [
+      "adfc-berlin",
+      "cyclesense-initiative",
+      "entropia",
+      "fzi",
+      "gartenbauamt-karlsruhe",
+      "geops",
+      "impact-hub-karlsruhe",
+      "ki-ideenwerkstatt",
+      "klima-aktion-karlsruhe",
+      "klimabuendnis-karlsruhe",
+      "kulturbuero-karlsruhe",
+      "lubw",
+      "mobidata-bw",
+      "ok-lab-karlsruhe",
+      "okfn-de",
+      "open-street-maps-karlsruhe-meetup",
+      "openbikesensor-ev",
+      "openstreetmap",
+      "polizeipraesidium-karlsruhe",
+      "project-insanity",
+      "sensor-community",
+      "sozialhelden",
+      "stadt-ettlingen",
+      "stadt-karlsruhe",
+      "stadt-karlsruhe-it",
+      "stadt-karlsruhe-liegenschaftsamt",
+      "stadt-karlsruhe-stadtentwicklung",
+      "stadt-karlsruhe-tiefbau",
+      "stadt-karlsruhe-umwelt",
+      "stadt-karlsruhe-wissenschaftsbuero",
+      "stadtwerke-karlsruhe",
+      "studio-blaupause",
+      "telraam",
+      "unesco-creative-cities-network",
+      "uni-freiburg",
+      "zeozweifrei",
+      "zkm"
+    ],
+    "pages": ["about", "home", "impressum", "satzung"],
+    "persons": [
+      "alexander-melde",
+      "andreas-kugel",
+      "benji",
+      "christian-bauer",
+      "corinna",
+      "daniel-baelz",
+      "daniel-schwarz",
+      "jaro-eiermann",
+      "jasmin-kunchiwala",
+      "joachim-olma",
+      "johannes-eickhold",
+      "josef-attmann",
+      "julia-federspiel",
+      "kai",
+      "katrin-zimmermann",
+      "lennart",
+      "lisa-hahn-woernle",
+      "luca",
+      "marco-schrumpf",
+      "marie-bruns",
+      "martin-weis",
+      "marvin-bauch",
+      "max-liesegang",
+      "michael-riedmueller",
+      "murphy",
+      "my-tien-nguyen",
+      "olf42",
+      "oliver-hermann",
+      "patrick-schultz",
+      "sebastian-richter",
+      "simon-haas",
+      "stefan-grotz",
+      "stefan-jergentz",
+      "stephan-srwi",
+      "sven-klenert",
+      "thomas-hauenstein",
+      "torf",
+      "wolfgang-radke"
+    ],
+    "portale": [
+      "auswertung-open-data-portale-ckan-schnittstellen",
+      "basemap-de",
+      "daten-bw-open-data-fuer-baden-wuerttemberg",
+      "digital-laend",
+      "geoportal-de",
+      "geoportal-karlsruhe",
+      "govdata-das-datenportal-fuer-deutschland",
+      "interaktiver-jahresabschluss",
+      "klikks-kea-bw",
+      "landesamt-fuer-umwelt-lubw",
+      "landeskunde-leo-bw",
+      "lgl-bw-open-data-angebot-des-landesvermessungsamts",
+      "mit-forschen",
+      "mobidata-bw",
+      "ok-lab-kiosk-live-dashboard",
+      "open-data-initiative-des-kvv",
+      "openstreetmap-deutschland",
+      "ratsinformationssystem-mit-sitzungsprotokollen-aus-dem-gemeinderat",
+      "re-di-opendataportal",
+      "regionalstatistik-deutschland",
+      "statistikatlas-karlsruhe",
+      "statistikportal-unfallatlas",
+      "statistisches-bundesamt-genesis-destatis",
+      "test-area-autonomous-driving-baden-wuerttemberg-dataset",
+      "transparenzportal-der-stadt-karlsruhe",
+      "umwelttechnik-bw-tools-fuer-ressourceneffizienz"
+    ],
+    "projects": [
+      "abfuhrtermine-ka",
+      "auenlaend",
+      "baum-alert-ka",
+      "baumkataster",
+      "bike-accident-map",
+      "bike-parking",
+      "cult-media-arts",
+      "cyclesense",
+      "direktvermarkter-karte",
+      "fragdenstaat",
+      "fragify-meinantrag",
+      "ka-accessmap",
+      "ka-kommunale-haushalte-bw",
+      "ka-laufweite",
+      "ka-mietmap",
+      "ka-open-sense",
+      "ka-strassennamen",
+      "ka-woistmarkt",
+      "karlsruhe-3d",
+      "karlsruhe-app",
+      "karlsruhe-btw2017-stadtteile",
+      "kikaefer",
+      "kleineanfragen",
+      "klimadashboard",
+      "klimakonzept",
+      "klimawatch",
+      "kultur-open-feed",
+      "nachbarschafts-sensor",
+      "odportals",
+      "oklab-kiosk",
+      "openbikesensor",
+      "opendata-karlsruhe",
+      "osm-live-edit",
+      "platachat",
+      "rad-qualitaetsindex",
+      "radweg-checker-ai",
+      "ris-ki",
+      "ris-transparency-bot",
+      "rogl",
+      "rollirad24",
+      "sensor-community",
+      "sensorcity",
+      "solar-3d-balkon",
+      "stadtplan-heisse-tage",
+      "travic",
+      "umweltsensor-das-fest-2024",
+      "verwaltungstracker",
+      "wahlkarte-ka",
+      "watering",
+      "wheelmap"
+    ],
+    "protocols": ["2026-10-15-plenum"],
+    "settings": ["footer"],
+    "tools": ["github", "keystatic", "kiosk", "nextcloud", "protocols"]
+  },
+  "allNewFiles": [
+    "src/content/blog/2014-04-09-cfg.md",
+    "src/content/blog/2015-03-02-street-names.md",
+    "src/content/blog/2016-07-13-wo-ist-markt.md",
+    "src/content/blog/2017-04-28-kommunale-haushalte.md",
+    "src/content/blog/2020-03-07-odd20-bereit.md",
+    "src/content/blog/2020-03-07-odd2020.md",
+    "src/content/blog/2021-02-13-sensor-workshop.md",
+    "src/content/blog/2023-11-24-andreas.md",
+    "src/content/blog/2024-03-01-odd24-recap.md",
+    "src/content/blog/2024-06-07-bunte-nacht.md",
+    "src/content/blog/2024-07-03-aufbau-umweltsensors.md",
+    "src/content/blog/2024-07-das-fest.md",
+    "src/content/blog/2025-02-01.md",
+    "src/content/blog/2025-02-11-farmshops.md",
+    "src/content/blog/2025-02-11-mitmachen.md",
+    "src/content/blog/2025-02-11-okf.md",
+    "src/content/blog/2025-02-13-airrohr.md",
+    "src/content/blog/2025-02-13-baumkataster.md",
+    "src/content/blog/2025-02-16-anmeldung-odd.md",
+    "src/content/blog/2025-03-14-day1-recap.md",
+    "src/content/blog/2025-03-16-follow-up-einladung.md",
+    "src/content/blog/2025-04-28.md",
+    "src/content/blog/2025-05-19-effekte-rueckblick.md",
+    "src/content/blog/2025-07-24-dasfest-invite.md",
+    "src/content/blog/2026-02-13-anmeldung-odd25.md",
+    "src/content/blog/2026-02-14-anmeldung-video-odd.md",
+    "src/content/blog/2026-03-09-anmeldung-video-odd.md",
+    "src/content/blog/2026-04-01-odd-recap.md",
+    "src/content/blog/2026-10-10-impuls-verwaltungstracker.md",
+    "src/content/data-formats/api.json",
+    "src/content/data-formats/citygml.json",
+    "src/content/data-formats/csv.json",
+    "src/content/data-formats/embeddings.json",
+    "src/content/data-formats/geojson.json",
+    "src/content/data-formats/glb.json",
+    "src/content/data-formats/gpkg.json",
+    "src/content/data-formats/json.json",
+    "src/content/data-formats/osm.json",
+    "src/content/data-formats/pdf.json",
+    "src/content/data-formats/shp.json",
+    "src/content/data-formats/sonstige.json",
+    "src/content/data-formats/sql.json",
+    "src/content/data-formats/xlsx.json",
+    "src/content/datasets/digitalstrategie-karlsruhe.json",
+    "src/content/datasets/ideal-household-energy.json",
+    "src/content/datasets/inxr-reality.json",
+    "src/content/datasets/ka-3d-model.json",
+    "src/content/datasets/ka-barrierefreiheit.json",
+    "src/content/datasets/ka-baumkataster-data.json",
+    "src/content/datasets/ka-fahrradunfaelle.json",
+    "src/content/datasets/ka-klimadashboard-data.json",
+    "src/content/datasets/ka-mobilitaet.json",
+    "src/content/datasets/ka-nextbike.json",
+    "src/content/datasets/ka-ris.json",
+    "src/content/datasets/ka-stadtradeln.json",
+    "src/content/datasets/ka-stadtteilprofile.json",
+    "src/content/datasets/ka-umweltdaten.json",
+    "src/content/datasets/metadaten-tpka-govdata.json",
+    "src/content/datasets/readi-open-data.json",
+    "src/content/datasets/taf-bw-intersection.json",
+    "src/content/datasets/telraam-verkehr.json",
+    "src/content/datasets/zeozweifrei-publikationen.json",
+    "src/content/datasets/zkm-besucherpfade.json",
+    "src/content/event-series/bmuv.json",
+    "src/content/event-series/bunte-nacht.json",
+    "src/content/event-series/codeweek.json",
+    "src/content/event-series/cz.json",
+    "src/content/event-series/effekte.json",
+    "src/content/event-series/fest.json",
+    "src/content/event-series/gpn.json",
+    "src/content/event-series/haushalt.json",
+    "src/content/event-series/kai.json",
+    "src/content/event-series/odd-followup.json",
+    "src/content/event-series/odd.json",
+    "src/content/event-series/okl-hackt.json",
+    "src/content/event-series/open-lab.json",
+    "src/content/event-series/piazza.json",
+    "src/content/event-series/platane.json",
+    "src/content/event-series/sensor-workshop.json",
+    "src/content/event-series/stadtbib.json",
+    "src/content/event-series/transparenzcafe.json",
+    "src/content/events/bunte-nacht22.md",
+    "src/content/events/bunte-nacht24.md",
+    "src/content/events/cw26.md",
+    "src/content/events/cz.md",
+    "src/content/events/datencafe.md",
+    "src/content/events/effekte25.md",
+    "src/content/events/fest24.md",
+    "src/content/events/fest25.md",
+    "src/content/events/fest26.md",
+    "src/content/events/gpn.md",
+    "src/content/events/green-it.md",
+    "src/content/events/gruendungsversammlung-2026.md",
+    "src/content/events/haushalt.md",
+    "src/content/events/kai.md",
+    "src/content/events/odd20.md",
+    "src/content/events/odd21.md",
+    "src/content/events/odd22.md",
+    "src/content/events/odd23.md",
+    "src/content/events/odd24.md",
+    "src/content/events/odd25.md",
+    "src/content/events/odd25followup.md",
+    "src/content/events/odd26.md",
+    "src/content/events/odd26followup.md",
+    "src/content/events/okl-hackt.md",
+    "src/content/events/open-lab.md",
+    "src/content/events/piazza.md",
+    "src/content/events/platachat-workshop.md",
+    "src/content/events/sensors19.md",
+    "src/content/events/sensors21.md",
+    "src/content/events/sensors22-1.md",
+    "src/content/events/sensors22-2.md",
+    "src/content/events/sensors23-1.md",
+    "src/content/events/transparenzcafe.md",
+    "src/content/events/workshop25sbib.md",
+    "src/content/icons/bike.json",
+    "src/content/icons/code.json",
+    "src/content/icons/decisions.json",
+    "src/content/icons/folder.json",
+    "src/content/icons/github.json",
+    "src/content/icons/guide.json",
+    "src/content/icons/ical.json",
+    "src/content/icons/keystatic.json",
+    "src/content/icons/kiosk.json",
+    "src/content/icons/landmark.json",
+    "src/content/icons/leaf.json",
+    "src/content/icons/lemmy.json",
+    "src/content/icons/mail.json",
+    "src/content/icons/mastodon.json",
+    "src/content/icons/matrix.json",
+    "src/content/icons/nextcloud.json",
+    "src/content/icons/plenum.json",
+    "src/content/icons/portale.json",
+    "src/content/icons/rss.json",
+    "src/content/organizations/adfc-berlin.json",
+    "src/content/organizations/cyclesense-initiative.json",
+    "src/content/organizations/entropia.json",
+    "src/content/organizations/fzi.json",
+    "src/content/organizations/gartenbauamt-karlsruhe.json",
+    "src/content/organizations/geops.json",
+    "src/content/organizations/impact-hub-karlsruhe.json",
+    "src/content/organizations/ki-ideenwerkstatt.json",
+    "src/content/organizations/klima-aktion-karlsruhe.json",
+    "src/content/organizations/klimabuendnis-karlsruhe.json",
+    "src/content/organizations/kulturbuero-karlsruhe.json",
+    "src/content/organizations/lubw.json",
+    "src/content/organizations/mobidata-bw.json",
+    "src/content/organizations/ok-lab-karlsruhe.json",
+    "src/content/organizations/okfn-de.json",
+    "src/content/organizations/open-street-maps-karlsruhe-meetup.json",
+    "src/content/organizations/openbikesensor-ev.json",
+    "src/content/organizations/openstreetmap.json",
+    "src/content/organizations/polizeipraesidium-karlsruhe.json",
+    "src/content/organizations/project-insanity.json",
+    "src/content/organizations/sensor-community.json",
+    "src/content/organizations/sozialhelden.json",
+    "src/content/organizations/stadt-ettlingen.json",
+    "src/content/organizations/stadt-karlsruhe-it.json",
+    "src/content/organizations/stadt-karlsruhe-liegenschaftsamt.json",
+    "src/content/organizations/stadt-karlsruhe-stadtentwicklung.json",
+    "src/content/organizations/stadt-karlsruhe-tiefbau.json",
+    "src/content/organizations/stadt-karlsruhe-umwelt.json",
+    "src/content/organizations/stadt-karlsruhe-wissenschaftsbuero.json",
+    "src/content/organizations/stadt-karlsruhe.json",
+    "src/content/organizations/stadtwerke-karlsruhe.json",
+    "src/content/organizations/studio-blaupause.json",
+    "src/content/organizations/telraam.json",
+    "src/content/organizations/unesco-creative-cities-network.json",
+    "src/content/organizations/uni-freiburg.json",
+    "src/content/organizations/zeozweifrei.json",
+    "src/content/organizations/zkm.json",
+    "src/content/pages/about.json",
+    "src/content/pages/home.json",
+    "src/content/pages/impressum.md",
+    "src/content/pages/satzung.md",
+    "src/content/persons/alexander-melde.json",
+    "src/content/persons/andreas-kugel.json",
+    "src/content/persons/benji.json",
+    "src/content/persons/christian-bauer.json",
+    "src/content/persons/corinna.json",
+    "src/content/persons/daniel-baelz.json",
+    "src/content/persons/daniel-schwarz.json",
+    "src/content/persons/jaro-eiermann.json",
+    "src/content/persons/jasmin-kunchiwala.json",
+    "src/content/persons/joachim-olma.json",
+    "src/content/persons/johannes-eickhold.json",
+    "src/content/persons/josef-attmann.json",
+    "src/content/persons/julia-federspiel.json",
+    "src/content/persons/kai.json",
+    "src/content/persons/katrin-zimmermann.json",
+    "src/content/persons/lennart.json",
+    "src/content/persons/lisa-hahn-woernle.json",
+    "src/content/persons/luca.json",
+    "src/content/persons/marco-schrumpf.json",
+    "src/content/persons/marie-bruns.json",
+    "src/content/persons/martin-weis.json",
+    "src/content/persons/marvin-bauch.json",
+    "src/content/persons/max-liesegang.json",
+    "src/content/persons/michael-riedmueller.json",
+    "src/content/persons/murphy.json",
+    "src/content/persons/my-tien-nguyen.json",
+    "src/content/persons/olf42.json",
+    "src/content/persons/oliver-hermann.json",
+    "src/content/persons/patrick-schultz.json",
+    "src/content/persons/sebastian-richter.json",
+    "src/content/persons/simon-haas.json",
+    "src/content/persons/stefan-grotz.json",
+    "src/content/persons/stefan-jergentz.json",
+    "src/content/persons/stephan-srwi.json",
+    "src/content/persons/sven-klenert.json",
+    "src/content/persons/thomas-hauenstein.json",
+    "src/content/persons/torf.json",
+    "src/content/persons/wolfgang-radke.json",
+    "src/content/portale/auswertung-open-data-portale-ckan-schnittstellen.json",
+    "src/content/portale/basemap-de.json",
+    "src/content/portale/daten-bw-open-data-fuer-baden-wuerttemberg.json",
+    "src/content/portale/digital-laend.json",
+    "src/content/portale/geoportal-de.json",
+    "src/content/portale/geoportal-karlsruhe.json",
+    "src/content/portale/govdata-das-datenportal-fuer-deutschland.json",
+    "src/content/portale/interaktiver-jahresabschluss.json",
+    "src/content/portale/klikks-kea-bw.json",
+    "src/content/portale/landesamt-fuer-umwelt-lubw.json",
+    "src/content/portale/landeskunde-leo-bw.json",
+    "src/content/portale/lgl-bw-open-data-angebot-des-landesvermessungsamts.json",
+    "src/content/portale/mit-forschen.json",
+    "src/content/portale/mobidata-bw.json",
+    "src/content/portale/ok-lab-kiosk-live-dashboard.json",
+    "src/content/portale/open-data-initiative-des-kvv.json",
+    "src/content/portale/openstreetmap-deutschland.json",
+    "src/content/portale/ratsinformationssystem-mit-sitzungsprotokollen-aus-dem-gemeinderat.json",
+    "src/content/portale/re-di-opendataportal.json",
+    "src/content/portale/regionalstatistik-deutschland.json",
+    "src/content/portale/statistikatlas-karlsruhe.json",
+    "src/content/portale/statistikportal-unfallatlas.json",
+    "src/content/portale/statistisches-bundesamt-genesis-destatis.json",
+    "src/content/portale/test-area-autonomous-driving-baden-wuerttemberg-dataset.json",
+    "src/content/portale/transparenzportal-der-stadt-karlsruhe.json",
+    "src/content/portale/umwelttechnik-bw-tools-fuer-ressourceneffizienz.json",
+    "src/content/projects/abfuhrtermine-ka.md",
+    "src/content/projects/auenlaend.md",
+    "src/content/projects/baum-alert-ka.md",
+    "src/content/projects/baumkataster.md",
+    "src/content/projects/bike-accident-map.md",
+    "src/content/projects/bike-parking.md",
+    "src/content/projects/cult-media-arts.md",
+    "src/content/projects/cyclesense.md",
+    "src/content/projects/direktvermarkter-karte.md",
+    "src/content/projects/fragdenstaat.md",
+    "src/content/projects/fragify-meinantrag.md",
+    "src/content/projects/ka-accessmap.md",
+    "src/content/projects/ka-kommunale-haushalte-bw.md",
+    "src/content/projects/ka-laufweite.md",
+    "src/content/projects/ka-mietmap.md",
+    "src/content/projects/ka-open-sense.md",
+    "src/content/projects/ka-strassennamen.md",
+    "src/content/projects/ka-woistmarkt.md",
+    "src/content/projects/karlsruhe-3d.md",
+    "src/content/projects/karlsruhe-app.md",
+    "src/content/projects/karlsruhe-btw2017-stadtteile.md",
+    "src/content/projects/kikaefer.md",
+    "src/content/projects/kleineanfragen.md",
+    "src/content/projects/klimadashboard.md",
+    "src/content/projects/klimakonzept.md",
+    "src/content/projects/klimawatch.md",
+    "src/content/projects/kultur-open-feed.md",
+    "src/content/projects/nachbarschafts-sensor.md",
+    "src/content/projects/odportals.md",
+    "src/content/projects/oklab-kiosk.md",
+    "src/content/projects/openbikesensor.md",
+    "src/content/projects/opendata-karlsruhe.md",
+    "src/content/projects/osm-live-edit.md",
+    "src/content/projects/platachat.md",
+    "src/content/projects/rad-qualitaetsindex.md",
+    "src/content/projects/radweg-checker-ai.md",
+    "src/content/projects/ris-ki.md",
+    "src/content/projects/ris-transparency-bot.md",
+    "src/content/projects/rogl.md",
+    "src/content/projects/rollirad24.md",
+    "src/content/projects/sensor-community.md",
+    "src/content/projects/sensorcity.md",
+    "src/content/projects/solar-3d-balkon.md",
+    "src/content/projects/stadtplan-heisse-tage.md",
+    "src/content/projects/travic.md",
+    "src/content/projects/umweltsensor-das-fest-2024.md",
+    "src/content/projects/verwaltungstracker.md",
+    "src/content/projects/wahlkarte-ka.md",
+    "src/content/projects/watering.md",
+    "src/content/projects/wheelmap.md",
+    "src/content/protocols/2026-10-15-plenum.md",
+    "src/content/settings/footer.json",
+    "src/content/tools/github.json",
+    "src/content/tools/keystatic.json",
+    "src/content/tools/kiosk.json",
+    "src/content/tools/nextcloud.json",
+    "src/content/tools/protocols.json"
+  ],
+  "allOldDeFiles": [
+    "../codeforka/content/de/actions/action.md",
+    "../codeforka/content/de/grundsaetze.md",
+    "../codeforka/content/de/impressum.md",
+    "../codeforka/content/de/mitmachen.md",
+    "../codeforka/content/de/news.md",
+    "../codeforka/content/de/odd24-abstracts/2024-03-00-Vorlage.md_",
+    "../codeforka/content/de/odd24-abstracts/2024-03-01-cyclesense.md",
+    "../codeforka/content/de/odd24-abstracts/2024-03-02-zukunft.md",
+    "../codeforka/content/de/odd24-abstracts/2024-03-03-quality.md",
+    "../codeforka/content/de/odd24-abstracts/2024-03-04-stadtteile.md",
+    "../codeforka/content/de/odd24-abstracts/2024-03-05-Datenlandschaft.md",
+    "../codeforka/content/de/odd24-abstracts/2024-03-06-Klimadaten.md",
+    "../codeforka/content/de/odd24-abstracts/2024-03-07-MiniCity.md",
+    "../codeforka/content/de/odd24-abstracts/2024-03-08-dataspaces.md",
+    "../codeforka/content/de/odd24-abstracts/_index.md",
+    "../codeforka/content/de/odd24-workshops/2024-03-01-open.md",
+    "../codeforka/content/de/odd24-workshops/2024-03-02-klima.md",
+    "../codeforka/content/de/odd24-workshops/2024-03-03-ki.md",
+    "../codeforka/content/de/odd24-workshops/2024-03-04-minicity.md",
+    "../codeforka/content/de/odd24-workshops/2024-03-05-sensoren.md",
+    "../codeforka/content/de/odd24-workshops/2024-03-06-spaces.md",
+    "../codeforka/content/de/odd24-workshops/2024-03-07-geo.md",
+    "../codeforka/content/de/odd24-workshops/_index.md",
+    "../codeforka/content/de/odd25-abstracts/2024-03-00-Vorlage.md_",
+    "../codeforka/content/de/odd25-abstracts/2025-03-01-Datenlandschaft.md",
+    "../codeforka/content/de/odd25-abstracts/2025-03-03-MiniCity.md",
+    "../codeforka/content/de/odd25-abstracts/_index.md",
+    "../codeforka/content/de/odd25-workshops/2024-03-01-open.md",
+    "../codeforka/content/de/odd25-workshops/2024-03-02-klima.md",
+    "../codeforka/content/de/odd25-workshops/2024-03-03-ki.md",
+    "../codeforka/content/de/odd25-workshops/2024-03-04-minicity.md",
+    "../codeforka/content/de/odd25-workshops/2024-03-05-sensoren.md",
+    "../codeforka/content/de/odd25-workshops/2024-03-06-spaces.md",
+    "../codeforka/content/de/odd25-workshops/2024-03-07-geo.md",
+    "../codeforka/content/de/odd25-workshops/_index.md",
+    "../codeforka/content/de/projekte/2015-02-20-ka-strassennamen.md",
+    "../codeforka/content/de/projekte/2015-02-23-ka-accessmap.md",
+    "../codeforka/content/de/projekte/2015-03-02-ka-woistmarkt.md",
+    "../codeforka/content/de/projekte/2015-12-15-ka-mietmap.md",
+    "../codeforka/content/de/projekte/2017-04-28-ka-kommunale-haushalte-bw.md",
+    "../codeforka/content/de/projekte/2017-09-24-wahlkarte-ka.md",
+    "../codeforka/content/de/projekte/2017-10-08-karlsruhe-btw2017-stadtteile.md",
+    "../codeforka/content/de/projekte/2017-10-09-ka-open-sense.md",
+    "../codeforka/content/de/projekte/2018-06-20-direktvermarkter-karte.md",
+    "../codeforka/content/de/projekte/2019-06-01-transparenzcafe.md",
+    "../codeforka/content/de/projekte/2019-07-01-sensors19.md",
+    "../codeforka/content/de/projekte/2019-10-01-baumkataster.md",
+    "../codeforka/content/de/projekte/2020-01-21-klimakonzept.md",
+    "../codeforka/content/de/projekte/2020-01-31-rogl.md",
+    "../codeforka/content/de/projekte/2020-02-19-klimawatch.md",
+    "../codeforka/content/de/projekte/2020-03-07-odd20.md",
+    "../codeforka/content/de/projekte/2020-10-24-cz.md",
+    "../codeforka/content/de/projekte/2021-02-03-haushalt.md",
+    "../codeforka/content/de/projekte/2021-03-06-odd21.md",
+    "../codeforka/content/de/projekte/2021-03-12-sensors21.md",
+    "../codeforka/content/de/projekte/2021-09-17-watering.md",
+    "../codeforka/content/de/projekte/2021-10-04-odportals.md",
+    "../codeforka/content/de/projekte/2021-12-02-piazza.md",
+    "../codeforka/content/de/projekte/2022-07-11-klimadashboard.md",
+    "../codeforka/content/de/projekte/2022-09-01-green-it.md",
+    "../codeforka/content/de/projekte/2023-05-19-datencafe.md",
+    "../codeforka/content/de/projekte/2024-08-01-rollirad24.md",
+    "../codeforka/content/de/projekte/2026-07-28-riski.md",
+    "../codeforka/content/de/projekte/2026-08-18-okl-hackt.md",
+    "../codeforka/content/de/projekte/_index.md",
+    "../codeforka/content/de/ueber.md",
+    "../codeforka/content/de/veranstaltungen/2022-01-14-sensors22-1.md",
+    "../codeforka/content/de/veranstaltungen/2022-03-05-odd22.md",
+    "../codeforka/content/de/veranstaltungen/2022-05-21-gpn.md",
+    "../codeforka/content/de/veranstaltungen/2022-07-01-bunte-nacht22.md",
+    "../codeforka/content/de/veranstaltungen/2022-09-23-sensors22-2.md",
+    "../codeforka/content/de/veranstaltungen/2023-03-04-odd23.md",
+    "../codeforka/content/de/veranstaltungen/2023-04-21-sensors23-1.md",
+    "../codeforka/content/de/veranstaltungen/2023-07-27-kai.md",
+    "../codeforka/content/de/veranstaltungen/2024-03-01-odd24.md",
+    "../codeforka/content/de/veranstaltungen/2024-06-07-bunte-nacht24.md",
+    "../codeforka/content/de/veranstaltungen/2024-07-21-fest24.md",
+    "../codeforka/content/de/veranstaltungen/2025-03-14-odd25.md",
+    "../codeforka/content/de/veranstaltungen/2025-05-18-effekte25.md",
+    "../codeforka/content/de/veranstaltungen/2025-10-22-workshop25sbib.md",
+    "../codeforka/content/de/veranstaltungen/2025-11-14-platachat.md",
+    "../codeforka/content/de/veranstaltungen/2026-03-14-odd26.md",
+    "../codeforka/content/de/veranstaltungen/2026-04-11-odd26followup.md",
+    "../codeforka/content/de/veranstaltungen/2026-05-03-fest26.md",
+    "../codeforka/content/de/veranstaltungen/2026-10-17-codeweek26.md",
+    "../codeforka/content/de/veranstaltungen/_index.md"
+  ],
+  "allOldEnFiles": [
+    "../codeforka/content/en/actions/action.md",
+    "../codeforka/content/en/grundsaetze.md",
+    "../codeforka/content/en/impressum.md",
+    "../codeforka/content/en/mitmachen.md",
+    "../codeforka/content/en/projekte/2015-02-20-ka-strassennamen.md",
+    "../codeforka/content/en/projekte/2015-02-23-ka-accessmap.md",
+    "../codeforka/content/en/projekte/2015-03-02-ka-woistmarkt.md",
+    "../codeforka/content/en/projekte/2015-12-15-ka-mietmap.md",
+    "../codeforka/content/en/projekte/2017-04-28-ka-kommunale-haushalte-bw.md",
+    "../codeforka/content/en/projekte/2017-09-24-wahlkarte-ka.md",
+    "../codeforka/content/en/projekte/2017-10-08-karlsruhe-btw2017-stadtteile.md",
+    "../codeforka/content/en/projekte/2017-10-09-ka-open-sense.md",
+    "../codeforka/content/en/projekte/2018-06-20-direktvermarkter-karte.md",
+    "../codeforka/content/en/projekte/2019-06-01-transparenzcafe.md",
+    "../codeforka/content/en/projekte/2019-07-01-sensors19.md",
+    "../codeforka/content/en/projekte/2019-10-01-baumkataster.md",
+    "../codeforka/content/en/projekte/2020-01-21-klimakonzept.md",
+    "../codeforka/content/en/projekte/2020-01-31-rogl.md",
+    "../codeforka/content/en/projekte/2020-02-19-klimawatch.md",
+    "../codeforka/content/en/projekte/2020-03-07-odd20.md",
+    "../codeforka/content/en/projekte/2020-10-24-cz.md",
+    "../codeforka/content/en/projekte/2021-02-03-haushalt.md",
+    "../codeforka/content/en/projekte/2021-03-06-odd21.md",
+    "../codeforka/content/en/projekte/2021-03-12-sensors21.md",
+    "../codeforka/content/en/projekte/2021-09-17-watering.md",
+    "../codeforka/content/en/projekte/2021-10-04-odportals.md",
+    "../codeforka/content/en/projekte/2021-12-02-piazza.md",
+    "../codeforka/content/en/projekte/2023-05-19-datencafe.md",
+    "../codeforka/content/en/projekte/_index.md",
+    "../codeforka/content/en/ueber.md",
+    "../codeforka/content/en/veranstaltungen/2022-01-14-sensors22-1.md",
+    "../codeforka/content/en/veranstaltungen/2022-03-05-odd22.md",
+    "../codeforka/content/en/veranstaltungen/2022-09-23-sensors22-2.md",
+    "../codeforka/content/en/veranstaltungen/2023-03-04-odd23.md",
+    "../codeforka/content/en/veranstaltungen/2023-04-21-sensors23-1.md",
+    "../codeforka/content/en/veranstaltungen/2023-07-27-kai.md",
+    "../codeforka/content/en/veranstaltungen/2024-03-01-odd24.md",
+    "../codeforka/content/en/veranstaltungen/2025-03-14-odd25.md",
+    "../codeforka/content/en/veranstaltungen/2025-05-18-effekte25.md",
+    "../codeforka/content/en/veranstaltungen/2026-05-03-fest26.md",
+    "../codeforka/content/en/veranstaltungen/2026-10-17-codeweek26.md",
+    "../codeforka/content/en/veranstaltungen/_index.md"
+  ],
+  "brokenRefs": [],
+  "missingAssets": [],
+  "externalUrls": [
+    {
+      "url": "http://co2runter.ok-lab-karlsruhe.de/",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "http://codeforkarlsruhe.github.io/mietmap",
+      "files": ["src/content/projects/ka-mietmap.md"]
+    },
+    {
+      "url": "https://accessmap.karlsruhe.codefor.de/",
+      "files": ["src/content/projects/ka-accessmap.md"]
+    },
+    {
+      "url": "https://adfc-berlin.de",
+      "files": ["src/content/organizations/adfc-berlin.json"]
+    },
+    {
+      "url": "https://api.nextbike.net/maps/nextbike-live.json?countries=de",
+      "files": ["src/content/datasets/ka-nextbike.json", "src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://apps.apple.com/de/app/karlsruhe-app/id1593121516",
+      "files": ["src/content/projects/karlsruhe-app.md"]
+    },
+    {
+      "url": "https://auenlaend.ok-lab-karlsruhe.de/",
+      "files": ["src/content/projects/auenlaend.md"]
+    },
+    {
+      "url": "https://basemap.de/",
+      "files": ["src/content/portale/basemap-de.json"]
+    },
+    {
+      "url": "https://basemap.de/viewer/",
+      "files": ["src/content/portale/basemap-de.json"]
+    },
+    {
+      "url": "https://beteiligung.karlsruhe.de/content/bbv/details/90/",
+      "files": ["src/content/projects/klimakonzept.md"]
+    },
+    {
+      "url": "https://blaupause.studio/",
+      "files": ["src/content/organizations/studio-blaupause.json"]
+    },
+    {
+      "url": "https://bnn.de/karlsruhe/karlsruhe-stadt/innenstadt/der-karlsruher-friedrichsplatz-soll-sich-mit-sensoren-und-steuerungsgeraeten-bald-selbst-bewaessern",
+      "files": ["src/content/projects/watering.md"]
+    },
+    {
+      "url": "https://bnn.de/lokales/karlsruhe/kirschblueten-locations-karlsruhe",
+      "files": ["src/content/events/odd20.md"]
+    },
+    {
+      "url": "https://bnn.de/lokales/karlsruhe/strassen-baeume-karlsruhe",
+      "files": ["src/content/events/odd20.md"]
+    },
+    {
+      "url": "https://bunte-nacht-der-digitalisierung.de/details",
+      "files": ["src/content/events/bunte-nacht22.md"]
+    },
+    {
+      "url": "https://bunte-nacht-der-digitalisierung.de/details/23",
+      "files": ["src/content/events/bunte-nacht24.md"]
+    },
+    {
+      "url": "https://business.safety.google/gdpr/",
+      "files": ["src/content/pages/impressum.md"]
+    },
+    {
+      "url": "https://bw.codeweek.de/",
+      "files": ["src/content/events/cw26.md"]
+    },
+    {
+      "url": "https://cfp.gulas.ch/gpn20/talk/review/BLLYFYGRVHNSVNJWNBAYMDVQSXM3TNKZ",
+      "files": ["src/content/events/gpn.md"]
+    },
+    {
+      "url": "https://cloud.ok-lab-karlsruhe.de",
+      "files": ["src/content/tools/nextcloud.json"]
+    },
+    {
+      "url": "https://cloud.ok-lab-karlsruhe.de/apps/calendar/p/xGEf5ogpZXaRnZso",
+      "files": ["src/content/events/open-lab.md"]
+    },
+    {
+      "url": "https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export",
+      "files": ["src/content/events/open-lab.md"]
+    },
+    {
+      "url": "https://cloud.ok-lab-karlsruhe.de/s/F4Hwd2pTMjFS7Ja",
+      "files": ["src/content/events/odd22.md"]
+    },
+    {
+      "url": "https://cloud.ok-lab-karlsruhe.de/s/jfnEaj9SJSMZtHt",
+      "files": ["src/content/projects/odportals.md"]
+    },
+    {
+      "url": "https://cloud.ok-lab-karlsruhe.de/s/pqLDwpMGPAW9eFi",
+      "files": ["src/content/events/odd22.md"]
+    },
+    {
+      "url": "https://co2app.karlsruhe.de",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://co2app.ok-lab-karlsruhe.de",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://co2app.ok-lab-karlsruhe.de/",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://co2dash.karlsruhe.de",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://co2dash.ok-lab-karlsruhe.de/",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://co2runter.karlsruhe.de",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://codeberg.org/digital-codes/riski",
+      "files": ["src/content/projects/ris-ki.md", "src/content/projects/ris-transparency-bot.md"]
+    },
+    {
+      "url": "https://codefor.de",
+      "files": ["src/content/settings/footer.json"]
+    },
+    {
+      "url": "https://codefor.de/grundsaetze/",
+      "files": ["src/content/pages/about.json"]
+    },
+    {
+      "url": "https://codefor.de/koeln/",
+      "files": ["src/content/events/gpn.md"]
+    },
+    {
+      "url": "https://codefor.de/leipzig/",
+      "files": ["src/content/events/gpn.md"]
+    },
+    {
+      "url": "https://codefor.de/okf/datenschutz_okfn_de_pub.asc",
+      "files": ["src/content/pages/impressum.md"]
+    },
+    {
+      "url": "https://codefor.de/projekte/accessmap/",
+      "files": ["src/content/projects/ka-accessmap.md"]
+    },
+    {
+      "url": "https://codeforkarlsruhe.github.io/baumkataster/",
+      "files": ["src/content/projects/baumkataster.md"]
+    },
+    {
+      "url": "https://codeforkarlsruhe.github.io/btw2017-stadtteile",
+      "files": ["src/content/projects/karlsruhe-btw2017-stadtteile.md"]
+    },
+    {
+      "url": "https://codeforkarlsruhe.github.io/streetnames",
+      "files": ["src/content/projects/ka-strassennamen.md"]
+    },
+    {
+      "url": "https://codeforkarlsruhe.github.io/wahlkarte",
+      "files": ["src/content/projects/wahlkarte-ka.md"]
+    },
+    {
+      "url": "https://codeformuenster.org/",
+      "files": ["src/content/events/gpn.md"]
+    },
+    {
+      "url": "https://critical-zones.zkm.de/",
+      "files": ["src/content/events/sensors21.md"]
+    },
+    {
+      "url": "https://cyclesense.de",
+      "files": ["src/content/organizations/cyclesense-initiative.json"]
+    },
+    {
+      "url": "https://cyclesense.de/",
+      "files": ["src/content/projects/cyclesense.md"]
+    },
+    {
+      "url": "https://dashboard.daten.city",
+      "files": ["src/content/datasets/ka-klimadashboard-data.json"]
+    },
+    {
+      "url": "https://dashboard.daten.city/",
+      "files": ["src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://daten.cafe",
+      "files": ["src/content/events/datencafe.md"]
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Fl%C3%BCchtige_organische_Verbindungen",
+      "files": [
+        "src/content/events/sensors21.md",
+        "src/content/events/sensors22-1.md",
+        "src/content/events/sensors22-2.md",
+        "src/content/events/sensors23-1.md"
+      ]
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Hack",
+      "files": ["src/content/events/odd24.md"]
+    },
+    {
+      "url": "https://digital-laend.de/",
+      "files": ["src/content/portale/digital-laend.json"]
+    },
+    {
+      "url": "https://effekte.karlsruhe.de/",
+      "files": ["src/content/events/effekte25.md"]
+    },
+    {
+      "url": "https://effekte.karlsruhe.de/kontakt/faq",
+      "files": ["src/content/blog/2025-04-28.md"]
+    },
+    {
+      "url": "https://en.unesco.org/creative-cities/",
+      "files": ["src/content/organizations/unesco-creative-cities-network.json"]
+    },
+    {
+      "url": "https://entropia.de",
+      "files": ["src/content/organizations/entropia.json"]
+    },
+    {
+      "url": "https://entropia.de/Anfahrt",
+      "files": ["src/content/events/okl-hackt.md"]
+    },
+    {
+      "url": "https://entropia.de/GPN20",
+      "files": ["src/content/events/gpn.md"]
+    },
+    {
+      "url": "https://fablab-karlsruhe.de/",
+      "files": ["src/content/projects/rollirad24.md"]
+    },
+    {
+      "url": "https://farmshops.eu/",
+      "files": ["src/content/projects/direktvermarkter-karte.md"]
+    },
+    {
+      "url": "https://fragdenstaat.de/",
+      "files": ["src/content/projects/fragdenstaat.md"]
+    },
+    {
+      "url": "https://fragify.project-insanity.org/",
+      "files": ["src/content/projects/fragify-meinantrag.md"]
+    },
+    {
+      "url": "https://gdz.bkg.bund.de/",
+      "files": ["src/content/portale/basemap-de.json"]
+    },
+    {
+      "url": "https://genesis.destatis.de/datenbank/online",
+      "files": ["src/content/portale/statistisches-bundesamt-genesis-destatis.json"]
+    },
+    {
+      "url": "https://geoportal.karlsruhe.de/3d/karlsruhe_3d/",
+      "files": ["src/content/projects/karlsruhe-3d.md"]
+    },
+    {
+      "url": "https://geoportal.karlsruhe.de/fachplaene?page=Baumkataster&views=LK-Gewerbe-Nacht-Legende_MOBILE%2CKarte-Schutzgebiete_MOBILE%2CGr%C3%BCnanlagen-und-Spielpl%C3%A4tze-Hintergrundkarten_DESKTOP%2CGr%C3%BCnanlagen-und-Spielpl%C3%A4tze-Karte_MOBILE%2CLK-Gewerbe-Tag-Karte_MOBILE%2CLK-Stra%C3%9Fenbahn-Tag-Legende_MOBILE%2CWasserschutzgebiete-Karte_MOBILE%2CStartseite_MOBILE%2CStartseite_DESKTOP%2CBaumkataster-Hintergrundkarten_DESKTOP%2CBaumkataster-Hintergrundkarten_MOBILE%2CMen%C3%BC-Rechtliche-Hinweise_MOBILE",
+      "files": ["src/content/datasets/ka-baumkataster-data.json"]
+    },
+    {
+      "url": "https://geoportal.karlsruhe.de/fachplaene/?page=Baumkataster",
+      "files": ["src/content/projects/baumkataster.md"]
+    },
+    {
+      "url": "https://geoportal.karlsruhe.de/fachplaene/?page=Hochwassergefahrenkarte",
+      "files": ["src/content/portale/geoportal-karlsruhe.json"]
+    },
+    {
+      "url": "https://geoportal.karlsruhe.de/karlsruhe_barrierefrei",
+      "files": ["src/content/projects/ka-accessmap.md"]
+    },
+    {
+      "url": "https://geoportal.karlsruhe.de/sensorcity/Dashboard/",
+      "files": ["src/content/projects/sensorcity.md"]
+    },
+    {
+      "url": "https://geoportal.karlsruhe.de/stadtplan_heisse_tage_ps04/?page=Karte",
+      "files": ["src/content/projects/stadtplan-heisse-tage.md"]
+    },
+    {
+      "url": "https://geoportal.karlsruhe.de/stadtplan/#data_s=id%3AdataSource_3-18fe2f0f1a4-layer-9-18fe2f0f1e3-layer-12%3A16817&widget_376=active_datasource_id:dataSource_3,center:937814.1454890482%2C6276898.3933723895%2C102100,scale:282.124294,rotation:0",
+      "files": ["src/content/events/odd25.md", "src/content/events/odd26.md"]
+    },
+    {
+      "url": "https://geops.com",
+      "files": ["src/content/organizations/geops.json"]
+    },
+    {
+      "url": "https://github.com/AlexanderMelde/oklab-kiosk",
+      "files": ["src/content/projects/oklab-kiosk.md"]
+    },
+    {
+      "url": "https://github.com/AlexanderMelde/opendata-karlsruhe",
+      "files": ["src/content/projects/opendata-karlsruhe.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe",
+      "files": [
+        "src/content/projects/baum-alert-ka.md",
+        "src/content/projects/kultur-open-feed.md",
+        "src/content/projects/radweg-checker-ai.md",
+        "src/content/projects/solar-3d-balkon.md",
+        "src/content/settings/footer.json",
+        "src/content/tools/github.json"
+      ]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/access_map_ka",
+      "files": ["src/content/projects/ka-accessmap.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/auenlaend",
+      "files": ["src/content/projects/auenlaend.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/baumkataster",
+      "files": ["src/content/projects/baumkataster.md"]
+    },
+    {
+      "url": "https://github.com/codeforkarlsruhe/btw2017-stadtteile",
+      "files": ["src/content/projects/karlsruhe-btw2017-stadtteile.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/co2app",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/co2dash",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/farmshops.eu",
+      "files": ["src/content/projects/direktvermarkter-karte.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/kikaefer",
+      "files": ["src/content/projects/kikaefer.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/kommunale-haushalte-bw",
+      "files": ["src/content/projects/ka-kommunale-haushalte-bw.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/mietmap",
+      "files": ["src/content/projects/ka-mietmap.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/ok-lab-karlsruhe.de",
+      "files": ["src/content/settings/footer.json"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/open_data_portals",
+      "files": ["src/content/events/odd23.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/opensense",
+      "files": ["src/content/projects/ka-open-sense.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/streetnames",
+      "files": ["src/content/projects/ka-strassennamen.md"]
+    },
+    {
+      "url": "https://github.com/CodeforKarlsruhe/wahlkarte",
+      "files": ["src/content/projects/wahlkarte-ka.md"]
+    },
+    {
+      "url": "https://github.com/codeformuenster/klimawatch/",
+      "files": ["src/content/projects/klimawatch.md"]
+    },
+    {
+      "url": "https://github.com/digital-codes/critical-workshops/wiki/tvocDe",
+      "files": ["src/content/events/kai.md"]
+    },
+    {
+      "url": "https://github.com/digital-codes/critical-workshops/wiki/Willkommen",
+      "files": [
+        "src/content/events/sensors21.md",
+        "src/content/events/sensors22-1.md",
+        "src/content/events/sensors22-2.md",
+        "src/content/events/sensors23-1.md"
+      ]
+    },
+    {
+      "url": "https://github.com/digital-codes/datencafe",
+      "files": ["src/content/events/datencafe.md"]
+    },
+    {
+      "url": "https://github.com/digital-codes/klimaDashboard",
+      "files": ["src/content/datasets/ka-klimadashboard-data.json"]
+    },
+    {
+      "url": "https://github.com/fzi-forschungszentrum-informatik/test-area-autonomous-driving-dataset",
+      "files": [
+        "src/content/events/odd25.md",
+        "src/content/portale/test-area-autonomous-driving-baden-wuerttemberg-dataset.json"
+      ]
+    },
+    {
+      "url": "https://github.com/maxliesegang/bike-parking-karlsruhe",
+      "files": ["src/content/projects/bike-parking.md"]
+    },
+    {
+      "url": "https://github.com/maxliesegang/ka-laufweite",
+      "files": ["src/content/projects/ka-laufweite.md"]
+    },
+    {
+      "url": "https://github.com/maxliesegang/ka-sensorcity-explorer",
+      "files": ["src/content/projects/sensorcity.md"]
+    },
+    {
+      "url": "https://github.com/maxliesegang/karlsruhe-haushalt",
+      "files": ["src/content/projects/ka-kommunale-haushalte-bw.md"]
+    },
+    {
+      "url": "https://github.com/maxliesegang/ppka-bike-accident-map",
+      "files": ["src/content/projects/bike-accident-map.md"]
+    },
+    {
+      "url": "https://github.com/okfde/fragdenstaat_de",
+      "files": ["src/content/projects/fragdenstaat.md"]
+    },
+    {
+      "url": "https://github.com/openbikesensor",
+      "files": ["src/content/projects/openbikesensor.md"]
+    },
+    {
+      "url": "https://github.com/opendata-stuttgart",
+      "files": ["src/content/projects/sensor-community.md"]
+    },
+    {
+      "url": "https://github.com/opendata-stuttgart/sensor.community",
+      "files": ["src/content/projects/sensor-community.md"]
+    },
+    {
+      "url": "https://github.com/osmlab/show-me-the-way",
+      "files": ["src/content/projects/osm-live-edit.md"]
+    },
+    {
+      "url": "https://github.com/robbi5/kleineanfragen",
+      "files": ["src/content/projects/kleineanfragen.md"]
+    },
+    {
+      "url": "https://github.com/sozialhelden/wheelmap-frontend",
+      "files": ["src/content/projects/wheelmap.md"]
+    },
+    {
+      "url": "https://github.com/srwi/Abfuhrtermine-KA",
+      "files": ["src/content/projects/abfuhrtermine-ka.md"]
+    },
+    {
+      "url": "https://github.com/wo-ist-markt/wo-ist-markt.github.io",
+      "files": ["src/content/projects/ka-woistmarkt.md"]
+    },
+    {
+      "url": "https://kacloud.karlsruhe.de/index.php/s/ApeExYHY9EdsB4C/download/Open_data_day_Klimaschutz_Monitoring.pdf",
+      "files": ["src/content/events/odd23.md"]
+    },
+    {
+      "url": "https://kalender.karlsruhe.de/db/termine/literatur/code_week_workshop_daten_coding_visualisierung",
+      "files": ["src/content/events/workshop25sbib.md"]
+    },
+    {
+      "url": "https://kanzlei-hubrig.de/",
+      "files": ["src/content/pages/impressum.md"]
+    },
+    {
+      "url": "https://karlsruhe.de",
+      "files": [
+        "src/content/organizations/gartenbauamt-karlsruhe.json",
+        "src/content/organizations/stadt-karlsruhe.json"
+      ]
+    },
+    {
+      "url": "https://karlsruhe.de/kultur",
+      "files": ["src/content/organizations/kulturbuero-karlsruhe.json"]
+    },
+    {
+      "url": "https://karlsruhe.impacthub.net",
+      "files": ["src/content/events/kai.md", "src/content/organizations/impact-hub-karlsruhe.json"]
+    },
+    {
+      "url": "https://kleineanfragen.de/",
+      "files": ["src/content/projects/kleineanfragen.md"]
+    },
+    {
+      "url": "https://kleineanfragen.de/baden-wuerttemberg",
+      "files": ["src/content/projects/kleineanfragen.md"]
+    },
+    {
+      "url": "https://klikks-bw.de/",
+      "files": ["src/content/portale/klikks-kea-bw.json"]
+    },
+    {
+      "url": "https://klima-aktion-ka.de",
+      "files": ["src/content/organizations/klima-aktion-karlsruhe.json"]
+    },
+    {
+      "url": "https://klima-aktion-ka.de/",
+      "files": ["src/content/events/platachat-workshop.md"]
+    },
+    {
+      "url": "https://klima.karlsruhe.de/blog/energie-und-klimafestival-karlsruhe-fuer-15c/",
+      "files": ["src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://klimaschutzland.baden-wuerttemberg.de/",
+      "files": ["src/content/portale/klikks-kea-bw.json"]
+    },
+    {
+      "url": "https://klimawatch.de",
+      "files": ["src/content/events/green-it.md"]
+    },
+    {
+      "url": "https://klimawatch.de/",
+      "files": ["src/content/projects/klimawatch.md"]
+    },
+    {
+      "url": "https://llama.ok-lab-karlsruhe.de/platane/",
+      "files": ["src/content/projects/platachat.md"]
+    },
+    {
+      "url": "https://llama.ok-lab-karlsruhe.de/ragdemo/",
+      "files": ["src/content/projects/platachat.md"]
+    },
+    {
+      "url": "https://luftdaten.info/",
+      "files": ["src/content/events/sensors19.md"]
+    },
+    {
+      "url": "https://maps.sensor.community/",
+      "files": ["src/content/projects/sensor-community.md"]
+    },
+    {
+      "url": "https://maxliesegang.github.io/bike-parking-karlsruhe/",
+      "files": ["src/content/projects/bike-parking.md"]
+    },
+    {
+      "url": "https://maxliesegang.github.io/ka-laufweite/",
+      "files": ["src/content/projects/ka-laufweite.md"]
+    },
+    {
+      "url": "https://maxliesegang.github.io/ka-sensorcity-explorer/",
+      "files": ["src/content/projects/sensorcity.md"]
+    },
+    {
+      "url": "https://maxliesegang.github.io/karlsruhe-oparl-viewer/",
+      "files": ["src/content/projects/ris-ki.md"]
+    },
+    {
+      "url": "https://maxliesegang.github.io/ppka-bike-accident-map/",
+      "files": ["src/content/projects/bike-accident-map.md"]
+    },
+    {
+      "url": "https://media.ccc.de/v/gpn20-79-code-for-germany-open-data-digitales-ehrenamt",
+      "files": ["src/content/events/gpn.md"]
+    },
+    {
+      "url": "https://media.ccc.de/v/rc3-2020-157-offene-daten-fr-viele-nutzbar-machen",
+      "files": ["src/content/events/haushalt.md"]
+    },
+    {
+      "url": "https://medium.com/@digital_codes/daten-cafe-no-code-for-data-literacy-c08201b7f181",
+      "files": ["src/content/events/datencafe.md"]
+    },
+    {
+      "url": "https://meinantrag.project-insanity.org/",
+      "files": ["src/content/projects/fragify-meinantrag.md"]
+    },
+    {
+      "url": "https://meinka.de/vernetzen-fuer-die-unesco-city-of-media-arts-beim-kulturfruehstueck/",
+      "files": ["src/content/projects/cult-media-arts.md"]
+    },
+    {
+      "url": "https://mobidata-bw.de/dataset",
+      "files": ["src/content/portale/mobidata-bw.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/#$/oklab-shared/readi",
+      "files": ["src/content/datasets/readi-open-data.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/#$/oklab-shared/telraam",
+      "files": ["src/content/datasets/telraam-verkehr.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/lnk/dMhK7cNFy",
+      "files": ["src/content/events/odd26.md"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/10.0hxq4we#$/barrierefrei",
+      "files": ["src/content/datasets/ka-barrierefreiheit.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/10.0hxq4we#$/DatenPortale",
+      "files": ["src/content/datasets/metadaten-tpka-govdata.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/10.0hxq4we#$/ka-3d",
+      "files": ["src/content/datasets/ka-3d-model.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/10.0hxq4we#$/ka-ris",
+      "files": ["src/content/datasets/ka-ris.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/10.0hxq4we#$/Mobilit%C3%A4t",
+      "files": ["src/content/datasets/ka-mobilitaet.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/10.0hxq4we#$/UmweltDaten",
+      "files": ["src/content/datasets/ka-umweltdaten.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/7tham.o1ma#$/",
+      "files": ["src/content/datasets/ka-fahrradunfaelle.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/7tham.o1ma#$/blaupause",
+      "files": ["src/content/datasets/inxr-reality.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/7tham.o1ma#$/fzi",
+      "files": ["src/content/datasets/ideal-household-energy.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/7tham.o1ma#$/fzi/taf_data",
+      "files": ["src/content/datasets/taf-bw-intersection.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/7tham.o1ma#$/Stadtradeln_2023-2024",
+      "files": ["src/content/datasets/ka-stadtradeln.json"]
+    },
+    {
+      "url": "https://my.hidrive.com/share/7tham.o1ma#$/zkm/odd25",
+      "files": ["src/content/datasets/zkm-besucherpfade.json"]
+    },
+    {
+      "url": "https://neposoft2.de/oklab/sensor/heatmap",
+      "files": ["src/content/projects/ka-open-sense.md", "src/content/projects/klimadashboard.md"]
+    },
+    {
+      "url": "https://ok-lab-demo.lovable.app/",
+      "files": ["src/content/projects/nachbarschafts-sensor.md"]
+    },
+    {
+      "url": "https://ok-lab-karlsruhe.de",
+      "files": ["src/content/organizations/ok-lab-karlsruhe.json", "src/content/pages/impressum.md"]
+    },
+    {
+      "url": "https://ok-lab-karlsruhe.de/",
+      "files": ["src/content/events/gpn.md"]
+    },
+    {
+      "url": "https://ok-lab-karlsruhe.de/daten",
+      "files": ["src/content/projects/opendata-karlsruhe.md"]
+    },
+    {
+      "url": "https://ok-lab-karlsruhe.de/projects/karlsruhe/odd2024/data/Stadtteilprofile.zip",
+      "files": ["src/content/datasets/ka-stadtteilprofile.json"]
+    },
+    {
+      "url": "https://ok-lab-karlsruhe.de/projekte/baumkataster/",
+      "files": ["src/content/datasets/ka-baumkataster-data.json"]
+    },
+    {
+      "url": "https://ok-lab-karlsruhe.de/projekte/odd/#programm",
+      "files": ["src/content/blog/2020-03-07-odd2020.md"]
+    },
+    {
+      "url": "https://ok-lab-karlsruhe.de/projekte/odportals/",
+      "files": ["src/content/portale/auswertung-open-data-portale-ckan-schnittstellen.json"]
+    },
+    {
+      "url": "https://okfn.de",
+      "files": ["src/content/organizations/okfn-de.json", "src/content/settings/footer.json"]
+    },
+    {
+      "url": "https://okfn.de/",
+      "files": ["src/content/pages/impressum.md", "src/content/projects/fragdenstaat.md"]
+    },
+    {
+      "url": "https://oklab-ka.netlify.app/keystatic",
+      "files": ["src/content/tools/keystatic.json"]
+    },
+    {
+      "url": "https://oklabkiosk.melde.net/",
+      "files": [
+        "src/content/portale/ok-lab-kiosk-live-dashboard.json",
+        "src/content/projects/oklab-kiosk.md"
+      ]
+    },
+    {
+      "url": "https://oknrw.de/veranstaltungen/offene-kommunen-nrw-2021-opendataday/",
+      "files": ["src/content/events/odd21.md"]
+    },
+    {
+      "url": "https://oknrw.de/veranstaltungen/offene-kommunen-nrw-2021-opendataday/programmablauf/",
+      "files": ["src/content/events/odd21.md"]
+    },
+    {
+      "url": "https://opendata.readi.de",
+      "files": ["src/content/portale/re-di-opendataportal.json"]
+    },
+    {
+      "url": "https://opendata.readi.de/",
+      "files": ["src/content/datasets/readi-open-data.json", "src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://opendataday.org",
+      "files": [
+        "src/content/events/odd20.md",
+        "src/content/events/odd21.md",
+        "src/content/events/odd23.md",
+        "src/content/events/odd24.md",
+        "src/content/events/odd25.md",
+        "src/content/events/odd26.md"
+      ]
+    },
+    {
+      "url": "https://opendataday.org/de/",
+      "files": ["src/content/events/odd22.md"]
+    },
+    {
+      "url": "https://opengeodata.lgl-bw.de",
+      "files": ["src/content/portale/lgl-bw-open-data-angebot-des-landesvermessungsamts.json"]
+    },
+    {
+      "url": "https://opensensemap.org",
+      "files": ["src/content/projects/ka-open-sense.md"]
+    },
+    {
+      "url": "https://openstreetmap.de/",
+      "files": ["src/content/portale/openstreetmap-deutschland.json"]
+    },
+    {
+      "url": "https://osmlab.github.io/show-me-the-way/",
+      "files": ["src/content/projects/osm-live-edit.md"]
+    },
+    {
+      "url": "https://pad.gwdg.de/p/H1rjqXcIP#/",
+      "files": ["src/content/events/cz.md"]
+    },
+    {
+      "url": "https://piazza-konferenz.de/die-workshops/2021_kommunale-haushaltsplaene/",
+      "files": ["src/content/events/piazza.md"]
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=de.codefor.karlsruhe.opensense",
+      "files": ["src/content/projects/ka-open-sense.md"]
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=de.karlsruhe.app",
+      "files": ["src/content/projects/karlsruhe-app.md"]
+    },
+    {
+      "url": "https://policies.google.com/?hl=de",
+      "files": ["src/content/pages/impressum.md"]
+    },
+    {
+      "url": "https://ppkarlsruhe.polizei-bw.de/",
+      "files": ["src/content/organizations/polizeipraesidium-karlsruhe.json"]
+    },
+    {
+      "url": "https://presse.karlsruhe.de/db/stadtzeitung/jahr2019/woche30/klimaschutzkonzept_2030_gehandelt_wird_bereits_jetzt.html",
+      "files": ["src/content/projects/klimakonzept.md"]
+    },
+    {
+      "url": "https://pretix.eu/digital-codes/chaos-hack/",
+      "files": ["src/content/events/okl-hackt.md"]
+    },
+    {
+      "url": "https://pretix.eu/digital-codes/codakai-20240316/",
+      "files": ["src/content/events/kai.md"]
+    },
+    {
+      "url": "https://pretix.eu/digital-codes/datencafe-useum/",
+      "files": ["src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://pretix.eu/digital-codes/ki-nov25",
+      "files": ["src/content/events/platachat-workshop.md"]
+    },
+    {
+      "url": "https://pretix.eu/digital-codes/oddka24/",
+      "files": ["src/content/events/odd24.md"]
+    },
+    {
+      "url": "https://pretix.eu/digital-codes/oddka25/",
+      "files": ["src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://pretix.eu/digital-codes/oddka26/",
+      "files": ["src/content/events/odd26.md"]
+    },
+    {
+      "url": "https://pretix.eu/digital-codes/okl-cw26",
+      "files": ["src/content/events/cw26.md"]
+    },
+    {
+      "url": "https://primary.axians-ikvs.de/sj/Produkthaushalt.xhtml?jahr=2020&kid=185b19qf18jl18cg18jl185b185b185b185b185b185b185b185b185b185b18jh18ce18jh19pz185b&typ=19x419xk19x219xi&dswid=516",
+      "files": ["src/content/portale/interaktiver-jahresabschluss.json"]
+    },
+    {
+      "url": "https://project-insanity.org",
+      "files": ["src/content/organizations/project-insanity.json"]
+    },
+    {
+      "url": "https://projekte.kvv-efa.de/GTFS/google_transit.zip",
+      "files": ["src/content/portale/open-data-initiative-des-kvv.json"]
+    },
+    {
+      "url": "https://public.tableau.com/app/profile/michael.riedm.ller/viz/bersichtV2OpenDataPortale/Dashboard1#1",
+      "files": ["src/content/portale/auswertung-open-data-portale-ckan-schnittstellen.json"]
+    },
+    {
+      "url": "https://r.algorithmwatch.org/nl3/XM2ne4RZ4YJjAemM0NB0ow",
+      "files": ["src/content/events/workshop25sbib.md"]
+    },
+    {
+      "url": "https://ronewa.com/exhibitions/51/works/artworks-1620-pierre-le-riche-the-worshipping-2025/",
+      "files": ["src/content/events/cw26.md", "src/content/events/workshop25sbib.md"]
+    },
+    {
+      "url": "https://sensor.community",
+      "files": ["src/content/organizations/sensor-community.json"]
+    },
+    {
+      "url": "https://sensor.community/",
+      "files": ["src/content/projects/sensor-community.md"]
+    },
+    {
+      "url": "https://sitzungskalender.karlsruhe.de/db/ratsinformation/start",
+      "files": [
+        "src/content/events/odd25.md",
+        "src/content/portale/ratsinformationssystem-mit-sitzungsprotokollen-aus-dem-gemeinderat.json"
+      ]
+    },
+    {
+      "url": "https://sozialhelden.de",
+      "files": ["src/content/organizations/sozialhelden.json"]
+    },
+    {
+      "url": "https://sozialhelden.de/",
+      "files": ["src/content/projects/wheelmap.md"]
+    },
+    {
+      "url": "https://srwi.github.io/Abfuhrtermine-KA/",
+      "files": ["src/content/projects/abfuhrtermine-ka.md"]
+    },
+    {
+      "url": "https://t.co/FN0sZrq5eL",
+      "files": ["src/content/blog/2020-03-07-odd2020.md"]
+    },
+    {
+      "url": "https://t.co/ym9l5OG11W",
+      "files": ["src/content/blog/2020-03-07-odd2020.md"]
+    },
+    {
+      "url": "https://telraam.net",
+      "files": ["src/content/organizations/telraam.json"]
+    },
+    {
+      "url": "https://terminplaner4.dfn.de/feinstaubsensor-ws-soma",
+      "files": ["src/content/events/transparenzcafe.md"]
+    },
+    {
+      "url": "https://transparenz.cafe",
+      "files": ["src/content/events/transparenzcafe.md"]
+    },
+    {
+      "url": "https://transparenz.karlsruhe.de",
+      "files": ["src/content/events/bunte-nacht22.md"]
+    },
+    {
+      "url": "https://transparenz.karlsruhe.de/",
+      "files": [
+        "src/content/portale/transparenzportal-der-stadt-karlsruhe.json",
+        "src/content/projects/rad-qualitaetsindex.md"
+      ]
+    },
+    {
+      "url": "https://transparenz.karlsruhe.de/dataset/",
+      "files": ["src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://transparenz.karlsruhe.de/showcase",
+      "files": ["src/content/portale/transparenzportal-der-stadt-karlsruhe.json"]
+    },
+    {
+      "url": "https://travic.app",
+      "files": ["src/content/projects/travic.md"]
+    },
+    {
+      "url": "https://twitter.com/CodeForDa",
+      "files": ["src/content/events/gpn.md"]
+    },
+    {
+      "url": "https://twitter.com/hashtag/ka2020opendata",
+      "files": [
+        "src/content/events/bunte-nacht24.md",
+        "src/content/events/gpn.md",
+        "src/content/events/odd20.md",
+        "src/content/events/odd22.md"
+      ]
+    },
+    {
+      "url": "https://udo.lubw.baden-wuerttemberg.de",
+      "files": ["src/content/portale/landesamt-fuer-umwelt-lubw.json"]
+    },
+    {
+      "url": "https://umweltportal.baden-wuerttemberg.de/umweltdaten",
+      "files": ["src/content/portale/landesamt-fuer-umwelt-lubw.json"]
+    },
+    {
+      "url": "https://unfallatlas.statistikportal.de",
+      "files": ["src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://unfallatlas.statistikportal.de/",
+      "files": ["src/content/portale/statistikportal-unfallatlas.json"]
+    },
+    {
+      "url": "https://uni-freiburg.de",
+      "files": ["src/content/organizations/uni-freiburg.json"]
+    },
+    {
+      "url": "https://verwaltungstracker.de/",
+      "files": [
+        "src/content/blog/2026-10-10-impuls-verwaltungstracker.md",
+        "src/content/projects/verwaltungstracker.md"
+      ]
+    },
+    {
+      "url": "https://viz.ok-lab-karlsruhe.de",
+      "files": ["src/content/projects/umweltsensor-das-fest-2024.md"]
+    },
+    {
+      "url": "https://viz.ok-lab-karlsruhe.de/",
+      "files": ["src/content/events/fest24.md"]
+    },
+    {
+      "url": "https://weact.campact.de/petitions/spd-stoppt-den-frontalangriff-auf-die-informationsfreiheit",
+      "files": ["src/content/projects/fragdenstaat.md"]
+    },
+    {
+      "url": "https://web1.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00635290.pdf",
+      "files": [
+        "src/content/datasets/digitalstrategie-karlsruhe.json",
+        "src/content/events/odd23.md"
+      ]
+    },
+    {
+      "url": "https://web1.karlsruhe.de/transparenz/index.html",
+      "files": ["src/content/portale/transparenzportal-der-stadt-karlsruhe.json"]
+    },
+    {
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/atlas/",
+      "files": ["src/content/events/odd25.md", "src/content/portale/statistikatlas-karlsruhe.json"]
+    },
+    {
+      "url": "https://wheelmap.org/",
+      "files": ["src/content/projects/wheelmap.md"]
+    },
+    {
+      "url": "https://wiki.openstreetmap.org/wiki/Karlsruhe",
+      "files": ["src/content/organizations/open-street-maps-karlsruhe-meetup.json"]
+    },
+    {
+      "url": "https://wo-ist-markt.de",
+      "files": ["src/content/blog/2016-07-13-wo-ist-markt.md"]
+    },
+    {
+      "url": "https://www.bmi.bund.de/SharedDocs/pressemitteilungen/DE/2019/09/open-government-labore.html",
+      "files": ["src/content/projects/rogl.md"]
+    },
+    {
+      "url": "https://www.bmuv.de/download/fuenf-punkte-programm-kuenstliche-intelligenz-fuer-umwelt-und-klima",
+      "files": ["src/content/events/kai.md"]
+    },
+    {
+      "url": "https://www.bmuv.de/meldung/bmuv-community-convention-gemeinsam-zu-gruenen-loesungen",
+      "files": ["src/content/events/green-it.md"]
+    },
+    {
+      "url": "https://www.dasfest.de/explore/klima-akademie",
+      "files": [
+        "src/content/events/fest24.md",
+        "src/content/events/fest25.md",
+        "src/content/events/fest26.md"
+      ]
+    },
+    {
+      "url": "https://www.daten-bw.de/",
+      "files": [
+        "src/content/events/odd25.md",
+        "src/content/portale/daten-bw-open-data-fuer-baden-wuerttemberg.json"
+      ]
+    },
+    {
+      "url": "https://www.destatis.de/DE/Home/_inhalt.html",
+      "files": ["src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://www.ettlingen.de/",
+      "files": ["src/content/organizations/stadt-ettlingen.json"]
+    },
+    {
+      "url": "https://www.fzi.de",
+      "files": ["src/content/organizations/fzi.json"]
+    },
+    {
+      "url": "https://www.fzi.de/erleben/house-of-living-labs/",
+      "files": ["src/content/events/odd25.md", "src/content/events/odd26.md"]
+    },
+    {
+      "url": "https://www.geoportal-bw.de/",
+      "files": ["src/content/portale/lgl-bw-open-data-angebot-des-landesvermessungsamts.json"]
+    },
+    {
+      "url": "https://www.geoportal.de/",
+      "files": ["src/content/portale/geoportal-de.json"]
+    },
+    {
+      "url": "https://www.google.com/intl/de/gmail/about/",
+      "files": ["src/content/pages/impressum.md"]
+    },
+    {
+      "url": "https://www.govdata.de/",
+      "files": [
+        "src/content/events/odd25.md",
+        "src/content/portale/govdata-das-datenportal-fuer-deutschland.json"
+      ]
+    },
+    {
+      "url": "https://www.govdata.de/open-government",
+      "files": ["src/content/portale/govdata-das-datenportal-fuer-deutschland.json"]
+    },
+    {
+      "url": "https://www.govdata.de/suche?tags=hvd",
+      "files": [
+        "src/content/events/odd25.md",
+        "src/content/portale/govdata-das-datenportal-fuer-deutschland.json"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DF6cTYTC-6I/",
+      "files": ["src/content/blog/2025-02-11-mitmachen.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DF6dgTVCaDt/",
+      "files": ["src/content/blog/2016-07-13-wo-ist-markt.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DF6ftfZC07N/",
+      "files": ["src/content/blog/2025-02-11-okf.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DF6h9bvibNP/",
+      "files": ["src/content/blog/2017-04-28-kommunale-haushalte.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DF6jfcUCwxG/",
+      "files": ["src/content/blog/2014-04-09-cfg.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DF6kNCmiK1e/",
+      "files": ["src/content/blog/2025-02-11-farmshops.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DF6ZJu4CPjN/",
+      "files": ["src/content/blog/2015-03-02-street-names.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DGB1qxeuhrJ/",
+      "files": ["src/content/blog/2021-02-13-sensor-workshop.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DGByqzrOQUa/",
+      "files": ["src/content/blog/2025-02-13-airrohr.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DGBzrqhOkil/",
+      "files": ["src/content/blog/2025-02-13-baumkataster.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DMeA2_jtpY1/",
+      "files": ["src/content/blog/2025-07-24-dasfest-invite.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/p/DUtYSvxjmol/",
+      "files": ["src/content/blog/2026-02-13-anmeldung-odd25.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DGB-jiDtQPd/",
+      "files": [
+        "src/content/blog/2024-07-das-fest.md",
+        "src/content/events/fest24.md",
+        "src/content/projects/umweltsensor-das-fest-2024.md"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DGB51B9thmW/",
+      "files": ["src/content/blog/2024-03-01-odd24-recap.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DGB7vcHt4pk/",
+      "files": ["src/content/blog/2024-06-07-bunte-nacht.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DGCAAhAN_QH/",
+      "files": ["src/content/blog/2025-02-01.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DGCEfAmN5o-/",
+      "files": ["src/content/blog/2023-11-24-andreas.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DGCHRLjCJ4O/",
+      "files": [
+        "src/content/blog/2024-07-03-aufbau-umweltsensors.md",
+        "src/content/events/fest24.md",
+        "src/content/projects/umweltsensor-das-fest-2024.md"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DGMGHxBua-Z/",
+      "files": ["src/content/blog/2025-02-16-anmeldung-odd.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DHMewhXu49s/",
+      "files": ["src/content/blog/2025-03-14-day1-recap.md", "src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DUt3En4jPfr/",
+      "files": ["src/content/blog/2026-02-14-anmeldung-video-odd.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DVrdiE2jceB/",
+      "files": ["src/content/blog/2026-03-09-anmeldung-video-odd.md"]
+    },
+    {
+      "url": "https://www.instagram.com/codeforka/reel/DWmoNgGDaW_/",
+      "files": ["src/content/blog/2026-04-01-odd-recap.md"]
+    },
+    {
+      "url": "https://www.instagram.com/csdkarlsruhe/",
+      "files": ["src/content/blog/2025-02-01.md"]
+    },
+    {
+      "url": "https://www.instagram.com/dasfestkarlsruhe/",
+      "files": ["src/content/blog/2024-07-03-aufbau-umweltsensors.md"]
+    },
+    {
+      "url": "https://www.instagram.com/explore/tags/opendataday/",
+      "files": ["src/content/blog/2025-03-16-follow-up-einladung.md"]
+    },
+    {
+      "url": "https://www.instagram.com/explore/tags/opendatahackdays/",
+      "files": ["src/content/blog/2025-02-16-anmeldung-odd.md"]
+    },
+    {
+      "url": "https://www.instagram.com/fragdenstaat/",
+      "files": ["src/content/blog/2025-02-11-okf.md"]
+    },
+    {
+      "url": "https://www.instagram.com/impacthubkarlsruhe/reel/C0BY0kqPZL-/",
+      "files": ["src/content/blog/2023-11-24-andreas.md"]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DUtbRMzjoAC/",
+      "files": ["src/content/events/odd26.md"]
+    },
+    {
+      "url": "https://www.instagram.com/stories/highlights/17874007554388101/",
+      "files": ["src/content/blog/2025-04-28.md"]
+    },
+    {
+      "url": "https://www.instagram.com/visitkarlsruhe/reel/DJwY-TiM5Mw/",
+      "files": ["src/content/events/effekte25.md"]
+    },
+    {
+      "url": "https://www.instagram.com/zkmkarlsruhe/",
+      "files": ["src/content/blog/2025-02-01.md"]
+    },
+    {
+      "url": "https://www.instagram.com/zkmkarlsruhe/p/DHQJ0uQqwh4/",
+      "files": ["src/content/blog/2025-03-16-follow-up-einladung.md"]
+    },
+    {
+      "url": "https://www.ka-news.de/region/karlsruhe/smarte-baeume-auf-dem-friedrichsplatz-diese-sensoren-sollen-helfen-karlsruhes-pflanzen-besser-zu-verstehen-art-2702354",
+      "files": ["src/content/projects/watering.md"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/mobilitaet-stadtbild/bauen-und-immobilien/geoportal-karlsruhe",
+      "files": ["src/content/portale/geoportal-karlsruhe.json"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/stadt-rathaus/aktuelles/meldungen/cult-modena-x-karlsruhe-discovering-media-arts",
+      "files": ["src/content/projects/cult-media-arts.md"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/stadt-rathaus/aktuelles/meldungen/trendsetter-bei-digitalem-wandel-transparenzportal-open-data-karlsruhe",
+      "files": ["src/content/events/transparenzcafe.md", "src/content/projects/odportals.md"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/stadt-rathaus/so-ist-karlsruhe/digital-smart/karlsruheapp",
+      "files": ["src/content/projects/karlsruhe-app.md"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/206-amt-fuer-informationstechnik-und-digitalisierung",
+      "files": ["src/content/organizations/stadt-karlsruhe-it.json"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/40-liegenschaftsamt",
+      "files": ["src/content/organizations/stadt-karlsruhe-liegenschaftsamt.json"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/43-tiefbauamt",
+      "files": ["src/content/organizations/stadt-karlsruhe-tiefbau.json"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/50-amt-fuer-stadtentwicklung",
+      "files": ["src/content/organizations/stadt-karlsruhe-stadtentwicklung.json"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/64-umwelt-und-arbeitsschutz",
+      "files": ["src/content/organizations/stadt-karlsruhe-umwelt.json"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/wirtschaft-wissenschaft/wissenschaftsstadt/digitale-initiativen-und-projekte",
+      "files": ["src/content/projects/odportals.md"]
+    },
+    {
+      "url": "https://www.karlsruhe.de/wissenschaftsbuero",
+      "files": ["src/content/organizations/stadt-karlsruhe-wissenschaftsbuero.json"]
+    },
+    {
+      "url": "https://www.kea-bw.de/foerderdatenbank",
+      "files": ["src/content/portale/klikks-kea-bw.json"]
+    },
+    {
+      "url": "https://www.ki-ideenwerkstatt.de",
+      "files": ["src/content/organizations/ki-ideenwerkstatt.json"]
+    },
+    {
+      "url": "https://www.ki-ideenwerkstatt.de/veranstaltungen/von-ki-neuronalen-netzen-und-klassifikationen-von-insekten/",
+      "files": ["src/content/events/kai.md"]
+    },
+    {
+      "url": "https://www.ki-ideenwerkstatt.de/veranstaltungen/workshop-hat-jemand-mal-die-platanen-gefragt/",
+      "files": ["src/content/events/platachat-workshop.md", "src/content/projects/platachat.md"]
+    },
+    {
+      "url": "https://www.klimabuendnis-karlsruhe.de",
+      "files": ["src/content/organizations/klimabuendnis-karlsruhe.json"]
+    },
+    {
+      "url": "https://www.klimabuendnis-karlsruhe.de/",
+      "files": ["src/content/events/platachat-workshop.md"]
+    },
+    {
+      "url": "https://www.kvv.de/fahrplan/fahrplaene/open-data.html",
+      "files": ["src/content/portale/open-data-initiative-des-kvv.json"]
+    },
+    {
+      "url": "https://www.leo-bw.de/",
+      "files": ["src/content/portale/landeskunde-leo-bw.json"]
+    },
+    {
+      "url": "https://www.lgl-bw.de/Produkte/Open-Data/",
+      "files": ["src/content/portale/lgl-bw-open-data-angebot-des-landesvermessungsamts.json"]
+    },
+    {
+      "url": "https://www.lubw.baden-wuerttemberg.de",
+      "files": ["src/content/organizations/lubw.json"]
+    },
+    {
+      "url": "https://www.lubw.baden-wuerttemberg.de/",
+      "files": ["src/content/portale/landesamt-fuer-umwelt-lubw.json"]
+    },
+    {
+      "url": "https://www.lubw.baden-wuerttemberg.de/aktuelle-messwerte",
+      "files": ["src/content/portale/landesamt-fuer-umwelt-lubw.json"]
+    },
+    {
+      "url": "https://www.mitforschen.org/projekte",
+      "files": ["src/content/portale/mit-forschen.json"]
+    },
+    {
+      "url": "https://www.mobidata-bw.de/",
+      "files": ["src/content/organizations/mobidata-bw.json"]
+    },
+    {
+      "url": "https://www.openbikesensor.org",
+      "files": ["src/content/organizations/openbikesensor-ev.json"]
+    },
+    {
+      "url": "https://www.openbikesensor.org/",
+      "files": ["src/content/projects/openbikesensor.md"]
+    },
+    {
+      "url": "https://www.openstreetmap.de",
+      "files": ["src/content/organizations/openstreetmap.json"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/?mlat=49.0065&mlon=8.40717&zoom=15#map=18/49.006897/8.406687&layers=T",
+      "files": ["src/content/events/okl-hackt.md"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/?mlat=49.00781&mlon=8.40108#map=19/49.007810/8.401080&layers=T",
+      "files": ["src/content/events/transparenzcafe.md"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/1616497276",
+      "files": ["src/content/events/fest24.md", "src/content/events/fest25.md"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/1616497277#map=19/49.001542/8.371047",
+      "files": ["src/content/events/fest26.md"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/524555510",
+      "files": ["src/content/events/odd26followup.md"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/224089408",
+      "files": ["src/content/events/cw26.md"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/224089410",
+      "files": ["src/content/events/odd20.md", "src/content/events/odd23.md"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/304550742",
+      "files": ["src/content/events/kai.md"]
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/304550742#map=19/49.00926/8.40815",
+      "files": [
+        "src/content/events/gruendungsversammlung-2026.md",
+        "src/content/events/open-lab.md"
+      ]
+    },
+    {
+      "url": "https://www.osm-verkehrswende.org/cqi/map/",
+      "files": ["src/content/projects/rad-qualitaetsindex.md"]
+    },
+    {
+      "url": "https://www.reddit.com/r/karlsruhe/comments/1u3rham/ich_habe_eine_interaktive_karte_mit_m%C3%BCllabfuhr/",
+      "files": ["src/content/projects/abfuhrtermine-ka.md"]
+    },
+    {
+      "url": "https://www.regionalstatistik.de/genesis/online/",
+      "files": [
+        "src/content/events/odd25.md",
+        "src/content/portale/regionalstatistik-deutschland.json"
+      ]
+    },
+    {
+      "url": "https://www.stadtradeln.de/home",
+      "files": ["src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://www.stadtwerke-karlsruhe.de",
+      "files": ["src/content/organizations/stadtwerke-karlsruhe.json"]
+    },
+    {
+      "url": "https://www.statistikportal.de",
+      "files": ["src/content/portale/statistikportal-unfallatlas.json"]
+    },
+    {
+      "url": "https://www.strato.de/",
+      "files": ["src/content/pages/impressum.md"]
+    },
+    {
+      "url": "https://www.triangel.space/",
+      "files": ["src/content/events/odd24.md"]
+    },
+    {
+      "url": "https://www.umwelttechnik-bw.de/de/inhalte/tools",
+      "files": ["src/content/portale/umwelttechnik-bw-tools-fuer-ressourceneffizienz.json"]
+    },
+    {
+      "url": "https://www.wo-ist-markt.de/",
+      "files": ["src/content/projects/ka-woistmarkt.md"]
+    },
+    {
+      "url": "https://www.wo-ist-markt.de/#karlsruhe",
+      "files": ["src/content/projects/ka-woistmarkt.md"]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jw0WmJZ2Jao",
+      "files": ["src/content/events/odd26followup.md"]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nlldj7bKl5A",
+      "files": ["src/content/events/fest25.md", "src/content/events/fest26.md"]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=POSm8ydnI84",
+      "files": ["src/content/events/fest25.md", "src/content/events/fest26.md"]
+    },
+    {
+      "url": "https://x.com/Code4Karlsruhe/status/1236217373532831745",
+      "files": ["src/content/blog/2020-03-07-odd2020.md"]
+    },
+    {
+      "url": "https://x.com/Code4Karlsruhe/status/1236256100678283264",
+      "files": ["src/content/blog/2020-03-07-odd20-bereit.md"]
+    },
+    {
+      "url": "https://x.com/hashtag/KA2020OPENDATA?src=hashtag_click",
+      "files": ["src/content/blog/2020-03-07-odd20-bereit.md"]
+    },
+    {
+      "url": "https://x.com/hashtag/ODD2020?src=hashtag_click",
+      "files": ["src/content/blog/2020-03-07-odd2020.md"]
+    },
+    {
+      "url": "https://youtu.be/1tEjQ0NAu6I",
+      "files": ["src/content/events/odd26.md"]
+    },
+    {
+      "url": "https://youtu.be/289RJwps2Sk",
+      "files": ["src/content/events/odd24.md"]
+    },
+    {
+      "url": "https://youtu.be/lFcIXbp3C3Y",
+      "files": ["src/content/events/odd24.md", "src/content/events/odd26.md"]
+    },
+    {
+      "url": "https://zeozweifrei.de",
+      "files": ["src/content/organizations/zeozweifrei.json"]
+    },
+    {
+      "url": "https://zeozweifrei.de/publikationen/",
+      "files": ["src/content/datasets/zeozweifrei-publikationen.json"]
+    },
+    {
+      "url": "https://zkm.de",
+      "files": ["src/content/events/sensors21.md", "src/content/organizations/zkm.json"]
+    },
+    {
+      "url": "https://zkm.de/de/2025/04/datencafe-useum",
+      "files": ["src/content/events/datencafe.md", "src/content/events/odd25.md"]
+    },
+    {
+      "url": "https://zkm.de/de/2025/05/datencafe-useum",
+      "files": ["src/content/events/odd25.md", "src/content/events/odd25followup.md"]
+    },
+    {
+      "url": "https://zkm.de/de/2025/05/datencafe-useum-0",
+      "files": ["src/content/events/odd25.md", "src/content/events/odd25followup.md"]
+    },
+    {
+      "url": "https://zkm.de/de/2025/11/hat-eigentlich-jemand-mal-die-platanen-gefragt",
+      "files": ["src/content/events/platachat-workshop.md", "src/content/projects/platachat.md"]
+    },
+    {
+      "url": "https://zkm.de/de/2026/10/code-week-bw-daten-und-code",
+      "files": ["src/content/events/cw26.md"]
+    },
+    {
+      "url": "https://zkm.de/de/ausstellung/2020/05/critical-zones",
+      "files": ["src/content/events/cz.md"]
+    },
+    {
+      "url": "https://zkm.de/de/ausstellung/2021/12/biomedien",
+      "files": ["src/content/events/sensors22-1.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2020/10/fuehrung-durch-kritische-zonen-offene-daten",
+      "files": ["src/content/events/cz.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2021/03/total-gaia-0",
+      "files": ["src/content/events/sensors21.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2021/04/total-gaia-digital-2",
+      "files": ["src/content/events/sensors21.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2021/05/total-gaia",
+      "files": ["src/content/events/sensors21.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2022/01/sensoren-workshop",
+      "files": ["src/content/events/sensors22-1.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2022/02/sensoren-workshop",
+      "files": ["src/content/events/sensors22-1.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2022/03/sensoren-workshop",
+      "files": ["src/content/events/sensors22-1.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2022/09/programmieren-mit-umweltsensoren",
+      "files": ["src/content/events/sensors22-2.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2022/10/programmieren-mit-umweltsensoren-0",
+      "files": ["src/content/events/sensors22-2.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2022/11/programmieren-mit-umweltsensoren",
+      "files": ["src/content/events/sensors22-2.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2023/04/programmieren-mit-umweltsensoren",
+      "files": ["src/content/events/sensors23-1.md"]
+    },
+    {
+      "url": "https://zkm.de/de/fuehrung-workshop/2023/05/programmieren-mit-umweltsensoren",
+      "files": ["src/content/events/sensors23-1.md"]
+    },
+    {
+      "url": "https://zkm.de/de/media/videos/tangana-makers-brunch-sarah-jansen-fablab-karlsruhe",
+      "files": ["src/content/projects/rollirad24.md"]
+    },
+    {
+      "url": "https://zkm.de/de/search/site?search=programmieren&f%5B0%5D=node%253Afield_event_list_category%3Aworkshop",
+      "files": ["src/content/events/sensors22-2.md", "src/content/events/sensors23-1.md"]
+    },
+    {
+      "url": "https://zkm.de/de/veranstaltung/2019/08/datenlabor-workshop",
+      "files": ["src/content/events/transparenzcafe.md"]
+    },
+    {
+      "url": "https://zkm.de/de/veranstaltung/2019/08/datenspiel-stadtideen-0",
+      "files": ["src/content/events/transparenzcafe.md"]
+    },
+    {
+      "url": "https://zkm.de/de/veranstaltung/2020/03/open-data-day",
+      "files": ["src/content/blog/2020-03-07-odd2020.md", "src/content/events/odd20.md"]
+    },
+    {
+      "url": "https://zkm.de/de/veranstaltung/2023/03/open-data-day",
+      "files": ["src/content/events/odd23.md"]
+    }
+  ]
+}

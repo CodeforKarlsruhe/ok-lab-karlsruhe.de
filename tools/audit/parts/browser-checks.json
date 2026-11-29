@@ -1,0 +1,200 @@
+{
+  "part": "browser-checks",
+  "auditedAt": "2026-11-29",
+  "coveredNewFiles": [],
+  "coveredOldFiles": [],
+  "unchangedOrCleanNotes": [
+    {
+      "entity": "Live Browser Vergleich ok-lab-karlsruhe.de vs beta.ok-lab-karlsruhe.de",
+      "newFile": "http://beta.ok-lab-karlsruhe.de",
+      "oldFile": "https://ok-lab-karlsruhe.de",
+      "note": "Startseite, Über uns, Projekte, Events, Impressum, Daten, Blog, Protokolle, Tooling und Satzung visuell im Browser verglichen."
+    }
+  ],
+  "items": [
+    {
+      "id": "browser-svg-path-01",
+      "entityType": "page",
+      "entitySlug": "svg-icon-error",
+      "entityTitle": "Kaputter SVG-Pfad auf der Beta-Startseite",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "Finde und repariere das abgeschnittene SVG `<path d=\"...5 14.52 12 13 12\">` im Icon/Component-Quellcode.",
+      "summary": "Browser-Konsole meldet abgeschnittenes SVG `<path d>`-Attribut auf der Beta-Startseite.",
+      "newFile": "src/content/icons/",
+      "oldFile": null,
+      "field": "svg",
+      "oldVersion": null,
+      "newVersion": "Console error: Error: <path> attribute d: Unexpected end of attribute. Expected number, \"…5 14.52 12 13 12\".",
+      "context": "Im Live-Browser-Check auf http://beta.ok-lab-karlsruhe.de trat ein SVG-Parsing-Fehler in einem `<path d>`-Attribut auf (Zeile 115 des gerenderten HTML).",
+      "sources": [
+        { "label": "Live Beta Website (Browser-Check)", "url": "http://beta.ok-lab-karlsruhe.de/" }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Eindeutiger Rendering-/SVG-Bug, sollte direkt im Icon/Component behoben werden."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/icons/",
+        "field": "svg"
+      }
+    },
+    {
+      "id": "browser-preview-banner-02",
+      "entityType": "page",
+      "entitySlug": "preview-banner",
+      "entityTitle": "Preview-Banner: Fehlende Leerzeichen um Link",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "Leerzeichen vor und nach dem Link in `src/components/layout/PreviewBanner.astro` korrigieren.",
+      "summary": "Im Beta-Preview-Banner fehlen Leerzeichen vor und nach `ok-lab-karlsruhe.de`.",
+      "newFile": "src/components/layout/PreviewBanner.astro",
+      "oldFile": null,
+      "field": "template",
+      "oldVersion": null,
+      "newVersion": "Bitte besucheok-lab-karlsruhe.de 🡵für unsere aktuelle Homepage.",
+      "context": "Visueller Check auf http://beta.ok-lab-karlsruhe.de zeigt zusammengeschobenen Text um den Link im Preview-Banner auf jeder Seite.",
+      "sources": [
+        { "label": "Live Beta Website (Browser-Check)", "url": "http://beta.ok-lab-karlsruhe.de/" }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Kleiner, offensichtlicher Typografie-Bug auf jeder Beta-Seite."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/components/layout/PreviewBanner.astro"
+      }
+    },
+    {
+      "id": "browser-blog-fediverse-label-03",
+      "entityType": "page",
+      "entitySlug": "blog-fediverse-links",
+      "entityTitle": "Blog: Mastodon-Button zeigt auf Feddit (Lemmy) & Instagram-Links heißen 'Im Fediverse diskutieren'",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In `src/pages/blog/index.astro` / `BlogPostCard.astro` / `BlogTimeline.astro` prüfen: Linktext für `feddit.org` und `instagram.com` korrekt benennen (z. B. Feddit/Lemmy statt Mastodon, Instagram statt Fediverse) oder echte Mastodon-URL verwenden.",
+      "summary": "Auf `/blog` verlinkt der Button 'Mastodon-Account' auf Feddit (Lemmy) und ~11 Instagram-Links sind als 'Im Fediverse diskutieren' beschriftet.",
+      "newFile": "src/pages/blog/index.astro",
+      "oldFile": null,
+      "field": "template",
+      "oldVersion": null,
+      "newVersion": "Button 'Mastodon-Account 🡵' -> https://feddit.org/u/codeforka; ~11 Posts: 'Im Fediverse diskutieren 🡵' -> instagram.com/...",
+      "context": "Im Browser-Check auf http://beta.ok-lab-karlsruhe.de/blog zeigte der Mastodon-Button auf ein Lemmy-Profil (feddit.org) und das Feld `fediverseUrl` enthält in vielen Blogposts Instagram-Links, die fälschlich als 'Im Fediverse diskutieren' gerendert werden.",
+      "sources": [{ "label": "Beta Blog Seite", "url": "http://beta.ok-lab-karlsruhe.de/blog" }],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Instagram ist nicht Teil des Fediverse und feddit.org ist Lemmy (nicht Mastodon). Die Beschriftung sollte je nach Ziel-Domain korrekt angepasst werden."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/pages/blog/index.astro"
+      }
+    },
+    {
+      "id": "browser-legacy-redirects-04",
+      "entityType": "structure",
+      "entitySlug": "legacy-url-redirects",
+      "entityTitle": "Fehlende Weiterleitungen für alte URLs (/ueber, /mitmachen, /veranstaltungen, /en)",
+      "category": "Struktur- & Entitätsänderung",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Alte Haupt-URLs (`/ueber/`, `/mitmachen/`, `/veranstaltungen/`, `/en/`) liefern auf der Beta-Seite 404 statt Weiterleitungen.",
+      "newFile": "netlify.toml",
+      "oldFile": "../codeforka/config.yaml",
+      "field": "redirects",
+      "oldVersion": "Alte URLs: /ueber/, /mitmachen/, /veranstaltungen/, /grundsaetze/, /en/",
+      "newVersion": "Neue URLs: /about, /about#mitmachen, /events, /about#coc; alte Pfade liefern HTTP 404.",
+      "context": "Externe Links, Suchmaschinen-Einträge und QR-Codes/Flyer auf alte URLs laufen beim Go-Live ins Leere, wenn keine HTTP-301-Redirects (z.B. via Astro redirects oder netlify.toml) eingerichtet werden.",
+      "sources": [
+        { "label": "Alte Website", "url": "https://ok-lab-karlsruhe.de/" },
+        { "label": "Beta Website", "url": "http://beta.ok-lab-karlsruhe.de/" }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Vor dem Go-Live unbedingt 301-Redirects für alle alten Hauptrouten (/ueber -> /about, /mitmachen -> /about#mitmachen, /veranstaltungen -> /events, /grundsaetze -> /about#coc) anlegen."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "astro.config.mjs"
+      }
+    },
+    {
+      "id": "browser-cult-black-thumbnail-05",
+      "entityType": "project",
+      "entitySlug": "cult-media-arts",
+      "entityTitle": "CULT: Schwarze/leere Thumbnail-Kachel auf /projekte",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Die Projektkarte 'CULT: UNESCO City of Media Arts' zeigt auf `/projekte` eine komplett schwarze Kachel ohne sichtbares Bild.",
+      "newFile": "src/content/projects/cult-media-arts.md",
+      "oldFile": null,
+      "field": "frontmatter.image",
+      "oldVersion": null,
+      "newVersion": "Leere schwarze Fläche im Dark-Theme (vermutlich dunkles/transparentes SVG auf dunklem Hintergrund).",
+      "context": "Beim visuellen Check von http://beta.ok-lab-karlsruhe.de/projekte fiel auf, dass die CULT-Kachel wie ein kaputtes/leeres schwarzes Rechteck wirkt.",
+      "sources": [
+        { "label": "Beta Projekte-Übersicht", "url": "http://beta.ok-lab-karlsruhe.de/projekte" }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "Bilddatei von cult-media-arts prüfen (ggf. heller Hintergrund oder kontrastreicheres Vorschaubild verwenden)."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/cult-media-arts.md",
+        "field": "image"
+      }
+    },
+    {
+      "id": "browser-a11y-landmarks-06",
+      "entityType": "page",
+      "entitySlug": "a11y-landmarks-h1",
+      "entityTitle": "Barrierefreiheit: Fehlendes <main> auf /about & doppelte leere <h1> auf /impressum und /satzung",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "`<main>` Landmark auf `src/pages/about/index.astro` ergänzen und das doppelte leere `<h1>` in `src/components/layout/LegalPage.astro` (oder `impressum`/`satzung`) entfernen.",
+      "summary": "Auf `/about` fehlt ein `<main>`-Landmark; `/impressum` und `/satzung` rendern ein zweites leeres `<h1>`-Element.",
+      "newFile": "src/pages/about/index.astro",
+      "oldFile": null,
+      "field": "template",
+      "oldVersion": null,
+      "newVersion": "/about ohne <main>; /impressum & /satzung mit zweitem leeren <h1>.",
+      "context": "Barrierefreiheits- und HTML-Strukturprüfung im Browser-Vergleich.",
+      "sources": [
+        {
+          "label": "Beta About / Impressum / Satzung",
+          "url": "http://beta.ok-lab-karlsruhe.de/about"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Klare Accessibility-Mängel, leicht im Layout behebbar."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/pages/about/index.astro"
+      }
+    }
+  ]
+}

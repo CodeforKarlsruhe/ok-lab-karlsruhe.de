@@ -1,0 +1,570 @@
+{
+  "part": "blog",
+  "auditedAt": "2026-11-29",
+  "coveredNewFiles": [
+    "src/content/blog/2014-04-09-cfg.md",
+    "src/content/blog/2015-03-02-street-names.md",
+    "src/content/blog/2016-07-13-wo-ist-markt.md",
+    "src/content/blog/2017-04-28-kommunale-haushalte.md",
+    "src/content/blog/2020-03-07-odd20-bereit.md",
+    "src/content/blog/2020-03-07-odd2020.md",
+    "src/content/blog/2021-02-13-sensor-workshop.md",
+    "src/content/blog/2023-11-24-andreas.md",
+    "src/content/blog/2024-03-01-odd24-recap.md",
+    "src/content/blog/2024-06-07-bunte-nacht.md",
+    "src/content/blog/2024-07-03-aufbau-umweltsensors.md",
+    "src/content/blog/2024-07-das-fest.md",
+    "src/content/blog/2025-02-01.md",
+    "src/content/blog/2025-02-11-farmshops.md",
+    "src/content/blog/2025-02-11-mitmachen.md",
+    "src/content/blog/2025-02-11-okf.md",
+    "src/content/blog/2025-02-13-airrohr.md",
+    "src/content/blog/2025-02-13-baumkataster.md",
+    "src/content/blog/2025-02-16-anmeldung-odd.md",
+    "src/content/blog/2025-03-14-day1-recap.md",
+    "src/content/blog/2025-03-16-follow-up-einladung.md",
+    "src/content/blog/2025-04-28.md",
+    "src/content/blog/2025-05-19-effekte-rueckblick.md",
+    "src/content/blog/2025-07-24-dasfest-invite.md",
+    "src/content/blog/2026-02-13-anmeldung-odd25.md",
+    "src/content/blog/2026-02-14-anmeldung-video-odd.md",
+    "src/content/blog/2026-03-09-anmeldung-video-odd.md",
+    "src/content/blog/2026-04-01-odd-recap.md",
+    "src/content/blog/2026-10-10-impuls-verwaltungstracker.md"
+  ],
+  "coveredOldFiles": [],
+  "unchangedOrCleanNotes": [
+    {
+      "entity": "2014-04-09-cfg.md",
+      "newFile": "src/content/blog/2014-04-09-cfg.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Post (DF6jfcUCwxG), auf Gründungsdatum 2014-04-09 rückdatiert. Alle 4 Bilder in public/assets/ vorhanden."
+    },
+    {
+      "entity": "2015-03-02-street-names.md",
+      "newFile": "src/content/blog/2015-03-02-street-names.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Post (DF6ZJu4CPjN), auf 2015-03-02 rückdatiert. projectIds: [ka-strassennamen] gültig, Bild vorhanden."
+    },
+    {
+      "entity": "2016-07-13-wo-ist-markt.md",
+      "newFile": "src/content/blog/2016-07-13-wo-ist-markt.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Post (DF6dgTVCaDt), auf 2016-07-13 rückdatiert. projectIds: [ka-woistmarkt] gültig, Link wo-ist-markt.de leitet auf www.wo-ist-markt.de weiter (HTTP 200)."
+    },
+    {
+      "entity": "2017-04-28-kommunale-haushalte.md",
+      "newFile": "src/content/blog/2017-04-28-kommunale-haushalte.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Post (DF6h9bvibNP), auf 2017-04-28 rückdatiert. projectIds: [ka-kommunale-haushalte-bw] gültig, Bild vorhanden."
+    },
+    {
+      "entity": "2020-03-07-odd20-bereit.md",
+      "newFile": "src/content/blog/2020-03-07-odd20-bereit.md",
+      "oldFile": null,
+      "note": "Authentischer Tweet von @Code4Karlsruhe (Status 1236256100678283264) zum ODD 2020. Leerer Titel ist im Blog-Schema für Microblog-Posts vorgesehen."
+    },
+    {
+      "entity": "2021-02-13-sensor-workshop.md",
+      "newFile": "src/content/blog/2021-02-13-sensor-workshop.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Post (DGB1qxeuhrJ), auf 2021-02-13 rückdatiert. Alle 4 eventIds (sensors21..23-1) und Bilder gültig."
+    },
+    {
+      "entity": "2023-11-24-andreas.md",
+      "newFile": "src/content/blog/2023-11-24-andreas.md",
+      "oldFile": null,
+      "note": "Authentisches Impact-Hub-Interview mit andreas-kugel (Instagram Reel DGCEfAmN5o- / C0BY0kqPZL-). Video und authorId gültig."
+    },
+    {
+      "entity": "2024-03-01-odd24-recap.md",
+      "newFile": "src/content/blog/2024-03-01-odd24-recap.md",
+      "oldFile": null,
+      "note": "Authentischer Recap der Open Data HackDays 2024 (Instagram Reel DGB51B9thmW). eventIds: [odd24], authorId: alexander-melde und Video gültig."
+    },
+    {
+      "entity": "2024-06-07-bunte-nacht.md",
+      "newFile": "src/content/blog/2024-06-07-bunte-nacht.md",
+      "oldFile": null,
+      "note": "Authentischer Rückblick zur Bunten Nacht der Digitalisierung 2024 (Instagram Reel DGB7vcHt4pk). eventIds: [bunte-nacht24], authorId: alexander-melde und Video gültig."
+    },
+    {
+      "entity": "2024-07-das-fest.md",
+      "newFile": "src/content/blog/2024-07-das-fest.md",
+      "oldFile": null,
+      "note": "Authentischer Rückblick zu DAS FEST 2024 (Instagram Reel DGB-jiDtQPd), date: 2024-07-30, eventIds: [fest24], Video vorhanden."
+    },
+    {
+      "entity": "2025-02-11-farmshops.md",
+      "newFile": "src/content/blog/2025-02-11-farmshops.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Post (DF6kNCmiK1e) zu farmshops.eu. projectIds: [direktvermarkter-karte] und Bild gültig."
+    },
+    {
+      "entity": "2025-02-13-airrohr.md",
+      "newFile": "src/content/blog/2025-02-13-airrohr.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Post (DGByqzrOQUa) zu DIY-Feinstaubsensoren. projectIds: [sensor-community], eventIds: [sensors19] und Bilder gültig."
+    },
+    {
+      "entity": "2025-03-14-day1-recap.md",
+      "newFile": "src/content/blog/2025-03-14-day1-recap.md",
+      "oldFile": null,
+      "note": "Authentischer Tag-1-Recap der Open Data Hackdays 2025 (Instagram Reel DHMewhXu49s). eventIds: [odd25], authorId und Video gültig."
+    },
+    {
+      "entity": "2025-03-16-follow-up-einladung.md",
+      "newFile": "src/content/blog/2025-03-16-follow-up-einladung.md",
+      "oldFile": null,
+      "note": "Authentischer @zkmkarlsruhe-Instagram-Post (DHQJ0uQqwh4) zur Einladung zum DatenCafé-Follow-up (5.4., 3.5., 25.5.2025). eventIds: [odd25followup, odd25] und Bild gültig."
+    },
+    {
+      "entity": "2025-07-24-dasfest-invite.md",
+      "newFile": "src/content/blog/2025-07-24-dasfest-invite.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Post (DMeA2_jtpY1) zu DAS FEST 2025 (inkl. Papperlapp, Cyclesense, Vortrag 14:45 Uhr). projectIds: [cyclesense], eventIds: [fest25] und Bild gültig."
+    },
+    {
+      "entity": "2026-03-09-anmeldung-video-odd.md",
+      "newFile": "src/content/blog/2026-03-09-anmeldung-video-odd.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Reel (DVrdiE2jceB) zu den Open Data Hackdays 2026. eventIds: [odd26] und Video hackdays26trailer.mp4 gültig."
+    },
+    {
+      "entity": "2026-04-01-odd-recap.md",
+      "newFile": "src/content/blog/2026-04-01-odd-recap.md",
+      "oldFile": null,
+      "note": "Authentischer @codeforka-Instagram-Reel (DWmoNgGDaW_) zum Recap der Open Data HackDays 2026 und Follow-Up am 11.04. eventIds: [odd26, odd26followup] und Video gültig."
+    }
+  ],
+  "items": [
+    {
+      "id": "blog-entity-introduced-1",
+      "entityType": "structure",
+      "entitySlug": "blog",
+      "entityTitle": "Neue Entität: Blog & Impulse (/blog)",
+      "category": "Struktur- & Entitätsänderung",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Die neue Website führt erstmals einen eigenen Blog-Bereich (29 Posts + RSS) ein und ersetzt die leere News-Seite der alten Website.",
+      "newFile": "src/pages/blog/index.astro",
+      "oldFile": "../codeforka/content/de/news.md",
+      "field": "collection.blog",
+      "oldVersion": "title: Neuigkeiten / # Leider gibt es keine akutellen Neuigkeiten {#newsletter}",
+      "newVersion": "29 Blogposts in src/content/blog/*.md, Timeline unter /blog, Detailseiten /blog/[slug] und /blog/rss.xml",
+      "context": "Die alte Website (../codeforka/content/de/news.md) hatte keinen Blog, sondern nur einen ungenutzten Newsletter-Platzhalter. Die neue Website führt eine eigene Astro-Collection 'blog' mit Verknüpfungen zu Personen, Projekten, Events, Datensätzen und Fediverse/Social-URLs ein. Fast alle 29 Posts basieren auf echten Instagram-Posts/@Code4Karlsruhe-Tweets; nur einzelne Einträge (2025-04-28, 2025-05-19-effekte-rueckblick, 2026-10-10-impuls-verwaltungstracker) sind ohne regulären Social-Post entstanden.",
+      "sources": [],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Sinnvolle strukturelle Erweiterung, die echte Social-Media-Beiträge des OK Lab Karlsruhe bündelt und mit Projekten/Events verknüpft."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/blog/"
+      }
+    },
+    {
+      "id": "blog-odd25-slug-mismatch-2",
+      "entityType": "blog",
+      "entitySlug": "2026-02-13-anmeldung-odd25",
+      "entityTitle": "Anmeldung jetzt möglich! (2026-02-13-anmeldung-odd25.md)",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Dateiname/Slug enthält 'odd25', obwohl Post-Datum (2026-02-13), Event-Verknüpfung (odd26) und Instagram-Post zu den Open Data Hackdays 2026 gehören.",
+      "newFile": "src/content/blog/2026-02-13-anmeldung-odd25.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "src/content/blog/2026-02-13-anmeldung-odd25.md (eventIds: [odd26], date: 2026-02-13)",
+      "context": "Offensichtlicher Copy-Paste-Fehler beim Dateinamen: Der Instagram-Post (https://www.instagram.com/codeforka/p/DUtYSvxjmol/) vom 13.02.2026 bewirbt die Open Data Hackdays 2026 (odd26). Sowohl eventIds ([odd26]) als auch date ('2026-02-13') stimmen für 2026, nur der Dateiname lautet fälschlich ...-odd25.md.",
+      "sources": [
+        {
+          "label": "Instagram-Post @codeforka vom 13.02.2026",
+          "url": "https://www.instagram.com/codeforka/p/DUtYSvxjmol/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Umbenennung in 2026-02-13-anmeldung-odd26.md (inkl. ggf. Asset-Ordner) empfohlen, aber nicht als Auto-Fix wegen URL-Änderung (/blog/2026-02-13-anmeldung-odd25)."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/blog/2026-02-13-anmeldung-odd25.md",
+        "oldValue": "2026-02-13-anmeldung-odd25.md",
+        "newValue": "2026-02-13-anmeldung-odd26.md"
+      }
+    },
+    {
+      "id": "blog-odd26-video-filename-3",
+      "entityType": "blog",
+      "entitySlug": "2026-02-14-anmeldung-video-odd",
+      "entityTitle": "Karlsruhe - Mach mit bei den Open Data Hackdays 2026!",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Die Videodatei heißt 'hackdays25trailer.mp4', obwohl der Post und die Caption für die Hackdays 2026 sind.",
+      "newFile": "src/content/blog/2026-02-14-anmeldung-video-odd.md",
+      "oldFile": null,
+      "field": "body",
+      "oldVersion": null,
+      "newVersion": "src=\"/assets/videos/blog/2026-02-14-anmeldung-video-odd/hackdays25trailer.mp4\" caption=\"Hackdays 2026 Trailer 1 - Video Alexander Melde für OK Lab Karlsruhe\"",
+      "context": "Der Instagram-Reel (DUt3En4jPfr) vom 14.02.2026 bewirbt die Open Data Hackdays 2026 (eventIds: [odd26]). Die Video-Datei in public/assets/videos/blog/2026-02-14-anmeldung-video-odd/ existiert unter dem Namen hackdays25trailer.mp4, ist also technisch funktional, trägt aber eine irreführende Jahreszahl im Dateinamen.",
+      "sources": [
+        {
+          "label": "Instagram-Reel @codeforka vom 14.02.2026",
+          "url": "https://www.instagram.com/codeforka/reel/DUt3En4jPfr/"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Technisch funktionierendes Asset; Umbenennung ist rein kosmetisch und nur bei Bedarf manuell nötig."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/blog/2026-02-14-anmeldung-video-odd.md"
+      }
+    },
+    {
+      "id": "blog-2025-04-28-minimal-story-4",
+      "entityType": "blog",
+      "entitySlug": "2025-04-28",
+      "entityTitle": "Blog-Beitrag vom 28.04.2025 (2025-04-28.md)",
+      "category": "Inhalt ergänzt",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Unvollständig wirkender Mini-Post ohne Titel und Text, der nur auf ein Instagram-Story-Highlight und eine Effekte-FAQ-URL verweist.",
+      "newFile": "src/content/blog/2025-04-28.md",
+      "oldFile": null,
+      "field": "body",
+      "oldVersion": null,
+      "newVersion": "title: '' | fediverseUrl: https://www.instagram.com/stories/highlights/17874007554388101/ | Body: ![planung-effekte](/assets/images/blog/2025-04-28/image.webp) + FAQ-Link",
+      "context": "Die Datei hat keinen sprechenden Slug (nur 2025-04-28.md), keinen Titel und keinen Begleittext, sondern nur einen Screenshot ('planung-effekte') sowie den nackten Link zu effekte.karlsruhe.de/kontakt/faq. Zudem zeigt fediverseUrl auf ein Instagram Story-Highlight statt auf einen regulären Beitrag. Verknüpfung zu effekte25 ist inhaltlich plausibel (Effekte Festival war 17.–25.05.2025).",
+      "sources": [
+        {
+          "label": "Effekte Festival Karlsruhe FAQ",
+          "url": "https://effekte.karlsruhe.de/kontakt/faq"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "Entweder mit kurzem Titel/Kontext versehen (z. B. Vorbereitung Effekte Festival 2025) oder entfernen, falls es nur ein temporärer Story-Export war."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/blog/2025-04-28.md"
+      }
+    },
+    {
+      "id": "blog-effekte-rueckblick-missing-image-5",
+      "entityType": "blog",
+      "entitySlug": "2025-05-19-effekte-rueckblick",
+      "entityTitle": "Rückblick: Voller Stand beim Effekte Festival",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Der Post hat eine imageAlt-Beschreibung, aber das zugehörige image-Feld und der Bildordner fehlen komplett; zudem fehlen fediverseUrl und authorId.",
+      "newFile": "src/content/blog/2025-05-19-effekte-rueckblick.md",
+      "oldFile": null,
+      "field": "frontmatter.image",
+      "oldVersion": null,
+      "newVersion": "imageAlt: 'Experimentierpark vor dem Schloss • © OK Lab Karlsruhe' (ohne image-Feld)",
+      "context": "Das Event 'effekte25' (Effekte Festival: Underständ the Länd am 18.05.2025 im Experimentierpark vor dem Schloss) ist per Web-Recherche belegt. Dieser Rückblick vom 19.05.2025 besitzt jedoch weder eine fediverseUrl noch eine authorId und hat mutmaßlich einen fehlenden Bildpfad: imageAlt verweist auf 'Experimentierpark vor dem Schloss', ein Ordner public/assets/images/blog/2025-05-19-effekte-rueckblick/ existiert aber nicht (Eventbild liegt unter /assets/images/events/effekte25/image.webp).",
+      "sources": [
+        {
+          "label": "Event-Eintrag effekte25",
+          "url": "https://ok-lab-karlsruhe.de/events/effekte25"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Entweder passendes Foto ergänzen (z. B. /assets/images/events/effekte25/image.webp) oder verwaistes imageAlt entfernen."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/blog/2025-05-19-effekte-rueckblick.md",
+        "field": "image"
+      }
+    },
+    {
+      "id": "blog-impuls-verwaltungstracker-6",
+      "entityType": "blog",
+      "entitySlug": "2026-10-10-impuls-verwaltungstracker",
+      "entityTitle": "Impuls: Verwaltungstracker (2026-10-10)",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Neuer Microblog-Impuls von alexander-melde ohne Titel und fediverseUrl, der das reale Karlsruher Projekt verwaltungstracker.de vorstellt.",
+      "newFile": "src/content/blog/2026-10-10-impuls-verwaltungstracker.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "title: '', authorId: alexander-melde, projectIds: [verwaltungstracker, ris-ki], Link auf https://verwaltungstracker.de/",
+      "context": "Kein Social-Media-Import, sondern ein originärer Kurzbeitrag ('Impuls') für die neue Website. Per Web-Recherche bestätigt: verwaltungstracker.de ist eine reale Plattform zur Verfolgung kommunaler Verwaltungsvorhaben am Beispiel der Stadt Karlsruhe. Sowohl projectIds ([verwaltungstracker, ris-ki]) als auch authorId (alexander-melde) sind gültig; leerer Titel ist im Template vorgesehen.",
+      "sources": [
+        {
+          "label": "VerwaltungsTracker Karlsruhe",
+          "url": "https://verwaltungstracker.de/"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Realer, inhaltlich passender Impuls-Beitrag mit gültigen Projekt- und Autorenreferenzen."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/blog/2026-10-10-impuls-verwaltungstracker.md"
+      }
+    },
+    {
+      "id": "blog-2024-07-03-anachronism-7",
+      "entityType": "blog",
+      "entitySlug": "2024-07-03-aufbau-umweltsensors",
+      "entityTitle": "Der Aufbau eines Umweltsensors",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Post ist auf 2024-07-03 datiert (vor DAS FEST 2024), der Text beginnt aber rückblickend mit 'Letztes Jahr waren wir ... auf dem @dasfestkarlsruhe'.",
+      "newFile": "src/content/blog/2024-07-03-aufbau-umweltsensors.md",
+      "oldFile": null,
+      "field": "body",
+      "oldVersion": null,
+      "newVersion": "date: '2024-07-03' vs Text: 'Letztes Jahr waren wir vom Open Knowledge Lab Karlsruhe auf dem @dasfestkarlsruhe...'",
+      "context": "Der Text wurde unverändert vom Instagram-Reel (DGCHRLjCJ4O) aus dem Februar 2025 übernommen, in dem auf DAS FEST 2024 ('Letztes Jahr') zurückgeblickt wird. Durch die Rückdatierung des Blog-Eintrags auf den 03.07.2024 entsteht ein zeitlicher Widerspruch (zumal DAS FEST 2024 erst Ende Juli 2024 stattfand).",
+      "sources": [
+        {
+          "label": "Instagram-Reel @codeforka",
+          "url": "https://www.instagram.com/codeforka/reel/DGCHRLjCJ4O/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Formulierung 'Letztes Jahr' an das Blog-Datum anpassen oder Post-Datum auf Juli/August 2024 bzw. Februar 2025 korrigieren."
+      },
+      "applySpec": {
+        "kind": "replace_text",
+        "file": "src/content/blog/2024-07-03-aufbau-umweltsensors.md",
+        "oldValue": "Letztes Jahr waren wir vom Open Knowledge Lab Karlsruhe",
+        "newValue": "Dieses Jahr waren wir vom Open Knowledge Lab Karlsruhe"
+      }
+    },
+    {
+      "id": "blog-2025-02-01-typo-autoplay-8",
+      "entityType": "blog",
+      "entitySlug": "2025-02-01",
+      "entityTitle": "Sensor-Workshops beim Tag der offenen Tür im ZKM!",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/blog/2025-02-01.md die fehlerhaften Gender-Sternchen-Italics ('Einsteiger*innen*' -> 'Einsteiger*innen', 'Besucher*innen*' -> 'Besucher*innen') sowie 'autoplay=true' -> 'autoplay=false' korrigieren.",
+      "summary": "Date-only Slug, autoplay=true beim Video (einziger Post) und fehlerhafte Markdown-Sternchen bei 'Einsteiger*innen*' / 'Besucher*innen*'.",
+      "newFile": "src/content/blog/2025-02-01.md",
+      "oldFile": null,
+      "field": "body",
+      "oldVersion": null,
+      "newVersion": "autoplay=true, 'Einsteiger*innen*!', 'Besucher*innen*'",
+      "context": "Authentischer Instagram-Reel (DGCAAhAN_QH) von Alexander Melde zum Tag der offenen Tür im ZKM. Beim Markdown-Export blieben überzählige schließende Sternchen bei 'Einsteiger*innen*' und 'Besucher*innen*' stehen. Außerdem ist autoplay=true gesetzt, während alle anderen Blog-Videos autoplay=false nutzen.",
+      "sources": [
+        {
+          "label": "Instagram-Reel @codeforka",
+          "url": "https://www.instagram.com/codeforka/reel/DGCAAhAN_QH/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Eindeutiger Formatierungs-/Tippfehler im Markdown sowie inkonsistentes Video-Autoplay."
+      },
+      "applySpec": {
+        "kind": "replace_text",
+        "file": "src/content/blog/2025-02-01.md",
+        "oldValue": "Einsteiger*innen*!",
+        "newValue": "Einsteiger*innen!"
+      }
+    },
+    {
+      "id": "blog-baumkataster-typo-9",
+      "entityType": "blog",
+      "entitySlug": "2025-02-13-baumkataster",
+      "entityTitle": "🌳 Entdecke Karlsruhe in Grün!",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/blog/2025-02-13-baumkataster.md 'Einwohlerzahlen' durch 'Einwohnerzahlen' ersetzen.",
+      "summary": "Tippfehler 'Einwohlerzahlen' statt 'Einwohnerzahlen' im Fließtext.",
+      "newFile": "src/content/blog/2025-02-13-baumkataster.md",
+      "oldFile": null,
+      "field": "body",
+      "oldVersion": null,
+      "newVersion": "Vergleiche Einwohlerzahlen und Grünflächen",
+      "context": "Authentischer @codeforka-Instagram-Post (DGBzrqhOkil) zum Projekt baumkataster. Im letzten Satz steht 'Einwohlerzahlen' statt 'Einwohnerzahlen' (im ersten Absatz des selben Posts steht korrekt 'Einwohnerzahlen').",
+      "sources": [
+        {
+          "label": "Instagram-Post @codeforka",
+          "url": "https://www.instagram.com/codeforka/p/DGBzrqhOkil/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Eindeutiger Tippfehler."
+      },
+      "applySpec": {
+        "kind": "replace_text",
+        "file": "src/content/blog/2025-02-13-baumkataster.md",
+        "oldValue": "Einwohlerzahlen",
+        "newValue": "Einwohnerzahlen"
+      }
+    },
+    {
+      "id": "blog-okf-imagealt-typo-10",
+      "entityType": "blog",
+      "entitySlug": "2025-02-11-okf",
+      "entityTitle": "🌍 Unsere Mission: Eine offene, faire und nachhaltige digitale Zukunft gestalten! 💡",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/blog/2025-02-11-okf.md dreimal 'Open Knowlege Foundation' zu 'Open Knowledge Foundation' korrigieren.",
+      "summary": "Tippfehler 'Open Knowlege Foundation' (fehlendes 'w') in drei Bild-Alt-Texten.",
+      "newFile": "src/content/blog/2025-02-11-okf.md",
+      "oldFile": null,
+      "field": "body",
+      "oldVersion": null,
+      "newVersion": "🖼️ Bildquelle: Open Knowlege Foundation, CC-BY-4.0",
+      "context": "Authentischer @codeforka-Instagram-Post (DF6ftfZC07N). In allen drei Bildunterschriften der Bildtabelle fehlt das 'w' in 'Knowledge'.",
+      "sources": [
+        {
+          "label": "Instagram-Post @codeforka",
+          "url": "https://www.instagram.com/codeforka/p/DF6ftfZC07N/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Eindeutiger Tippfehler im Organisationsnamen."
+      },
+      "applySpec": {
+        "kind": "replace_text",
+        "file": "src/content/blog/2025-02-11-okf.md",
+        "oldValue": "Open Knowlege Foundation",
+        "newValue": "Open Knowledge Foundation"
+      }
+    },
+    {
+      "id": "blog-mitmachen-markdown-typo-11",
+      "entityType": "blog",
+      "entitySlug": "2025-02-11-mitmachen",
+      "entityTitle": "🌟 Mach mit bei Code for Karlsruhe! 🌟",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/blog/2025-02-11-mitmachen.md die kaputten Kursiv-Sternchen ('genutzt werden.*', '*✅ ... möglich!*', '*✅ Als Politiker') entfernen.",
+      "summary": "Kaputte Markdown-Kursiv-Sternchen durch Gender-Sternchen in der Aufzählungsliste.",
+      "newFile": "src/content/blog/2025-02-11-mitmachen.md",
+      "oldFile": null,
+      "field": "body",
+      "oldVersion": null,
+      "newVersion": "genutzt werden.*\\n*✅ Als Entwickler*in/Designer*in: ... auch remote möglich!*\\n*✅ Als Politiker*in",
+      "context": "Authentischer @codeforka-Instagram-Post (DF6cTYTC-6I). Durch automatische Markdown-Formatierung wurden Zeilenenden/Anfänge fehlerhaft mit '*' umschlossen.",
+      "sources": [
+        {
+          "label": "Instagram-Post @codeforka",
+          "url": "https://www.instagram.com/codeforka/p/DF6cTYTC-6I/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Eindeutiger Markdown-Syntaxfehler."
+      },
+      "applySpec": {
+        "kind": "replace_text",
+        "file": "src/content/blog/2025-02-11-mitmachen.md",
+        "oldValue": "genutzt werden.*\\\r\n*✅ Als Entwickler*in/Designer*in: Nutze deine Skills, um deine Umgebung positiv zu beeinflussen – auch remote möglich!*\\\r\n*✅",
+        "newValue": "genutzt werden.\\\r\n✅ Als Entwickler*in/Designer*in: Nutze deine Skills, um deine Umgebung positiv zu beeinflussen – auch remote möglich!\\\r\n✅"
+      }
+    },
+    {
+      "id": "blog-odd25-date-mismatch-12",
+      "entityType": "blog",
+      "entitySlug": "2025-02-16-anmeldung-odd",
+      "entityTitle": "Anmeldung geöffnet!",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Dateiname beginnt mit '2025-02-16', das Frontmatter-Datum lautet jedoch '2025-02-17'.",
+      "newFile": "src/content/blog/2025-02-16-anmeldung-odd.md",
+      "oldFile": null,
+      "field": "frontmatter.date",
+      "oldVersion": null,
+      "newVersion": "date: '2025-02-17' (Dateiname: 2025-02-16-anmeldung-odd.md)",
+      "context": "Authentischer Instagram-Reel (DGMGHxBua-Z) zu den Open Data HackDays 2025 (odd25). Geringfügige 1-Tages-Abweichung zwischen Slug-Datum und Frontmatter-Datum.",
+      "sources": [
+        {
+          "label": "Instagram-Reel @codeforka",
+          "url": "https://www.instagram.com/codeforka/reel/DGMGHxBua-Z/"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Harmlose 1-Tages-Abweichung (z. B. Entwurfs- vs. Veröffentlichungsdatum); Slug sollte nicht unnötig geändert werden."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/blog/2025-02-16-anmeldung-odd.md"
+      }
+    },
+    {
+      "id": "blog-odd2020-tco-links-13",
+      "entityType": "blog",
+      "entitySlug": "2020-03-07-odd2020",
+      "entityTitle": "Blog-Beitrag vom 07.03.2020 (2020-03-07-odd2020.md)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Historischer Tweet-Import enthält t.co-Kurzlinks und einen alten Link auf ok-lab-karlsruhe.de/projekte/odd/#programm.",
+      "newFile": "src/content/blog/2020-03-07-odd2020.md",
+      "oldFile": null,
+      "field": "body",
+      "oldVersion": null,
+      "newVersion": "https://t.co/FN0sZrq5eL, https://t.co/ym9l5OG11W (leiten per HTTP 200 auf zkm.de bzw. ok-lab-karlsruhe.de/projekte/odd/ weiter)",
+      "context": "Authentischer Tweet von @Code4Karlsruhe vom 07.03.2020 (Status 1236217373532831745). Laut link-check.json lösen beide t.co-Links mit Status 200 auf (https://zkm.de/de/veranstaltung/2020/03/open-data-day und https://ok-lab-karlsruhe.de/projekte/odd/), nur der Anker #programm entfällt nach Redirect.",
+      "sources": [
+        {
+          "label": "Tweet @Code4Karlsruhe vom 07.03.2020",
+          "url": "https://x.com/Code4Karlsruhe/status/1236217373532831745"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Historisch authentischer Tweet-Import; alle Links lösen laut link-check.json aktuell mit HTTP 200 auf."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/blog/2020-03-07-odd2020.md"
+      }
+    }
+  ]
+}

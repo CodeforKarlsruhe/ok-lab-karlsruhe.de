@@ -1,0 +1,524 @@
+{
+  "part": "pages-and-meta",
+  "auditedAt": "2026-11-29",
+  "coveredNewFiles": [
+    "src/content/pages/home.json",
+    "src/content/pages/about.json",
+    "src/content/pages/impressum.md",
+    "src/content/pages/satzung.md",
+    "src/content/settings/footer.json",
+    "src/content/protocols/2026-10-15-plenum.md",
+    "src/content/tools/github.json",
+    "src/content/tools/keystatic.json",
+    "src/content/tools/kiosk.json",
+    "src/content/tools/nextcloud.json",
+    "src/content/tools/protocols.json",
+    "src/content/icons/bike.json",
+    "src/content/icons/code.json",
+    "src/content/icons/decisions.json",
+    "src/content/icons/folder.json",
+    "src/content/icons/github.json",
+    "src/content/icons/guide.json",
+    "src/content/icons/ical.json",
+    "src/content/icons/keystatic.json",
+    "src/content/icons/kiosk.json",
+    "src/content/icons/landmark.json",
+    "src/content/icons/leaf.json",
+    "src/content/icons/lemmy.json",
+    "src/content/icons/mail.json",
+    "src/content/icons/mastodon.json",
+    "src/content/icons/matrix.json",
+    "src/content/icons/nextcloud.json",
+    "src/content/icons/plenum.json",
+    "src/content/icons/portale.json",
+    "src/content/icons/rss.json"
+  ],
+  "coveredOldFiles": [
+    "../codeforka/config.yaml",
+    "../codeforka/content/de/ueber.md",
+    "../codeforka/content/de/mitmachen.md",
+    "../codeforka/content/de/grundsaetze.md",
+    "../codeforka/content/de/impressum.md",
+    "../codeforka/content/de/news.md",
+    "../codeforka/content/de/actions/action.md"
+  ],
+  "unchangedOrCleanNotes": [
+    {
+      "entity": "Tool: GitHub",
+      "newFile": "src/content/tools/github.json",
+      "oldFile": null,
+      "note": "Geprüft und sauber: verweist korrekt auf https://github.com/CodeforKarlsruhe."
+    },
+    {
+      "entity": "Tool: Keystatic CMS",
+      "newFile": "src/content/tools/keystatic.json",
+      "oldFile": null,
+      "note": "Geprüft und sauber: verweist auf das neue Redaktionssystem unter https://oklab-ka.netlify.app/keystatic."
+    },
+    {
+      "entity": "Tool: Kiosk",
+      "newFile": "src/content/tools/kiosk.json",
+      "oldFile": null,
+      "note": "Geprüft und sauber: verweist intern auf das existierende Projekt /projekte/oklab-kiosk."
+    },
+    {
+      "entity": "Tool: Nextcloud",
+      "newFile": "src/content/tools/nextcloud.json",
+      "oldFile": null,
+      "note": "Geprüft und sauber: verweist auf https://cloud.ok-lab-karlsruhe.de (auch im Alt-Repo für Kalender-Abo genutzt)."
+    },
+    {
+      "entity": "Tool: Protokolle",
+      "newFile": "src/content/tools/protocols.json",
+      "oldFile": null,
+      "note": "Geprüft und sauber: verweist intern auf /protokolle."
+    },
+    {
+      "entity": "Icon: bike",
+      "newFile": "src/content/icons/bike.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg) für Themenschwerpunkt Mobilität."
+    },
+    {
+      "entity": "Icon: code",
+      "newFile": "src/content/icons/code.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: decisions",
+      "newFile": "src/content/icons/decisions.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: folder",
+      "newFile": "src/content/icons/folder.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: github",
+      "newFile": "src/content/icons/github.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: guide",
+      "newFile": "src/content/icons/guide.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: ical",
+      "newFile": "src/content/icons/ical.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: keystatic",
+      "newFile": "src/content/icons/keystatic.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: kiosk",
+      "newFile": "src/content/icons/kiosk.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: landmark",
+      "newFile": "src/content/icons/landmark.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: leaf",
+      "newFile": "src/content/icons/leaf.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: lemmy",
+      "newFile": "src/content/icons/lemmy.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: mail",
+      "newFile": "src/content/icons/mail.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: mastodon",
+      "newFile": "src/content/icons/mastodon.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: matrix",
+      "newFile": "src/content/icons/matrix.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: nextcloud",
+      "newFile": "src/content/icons/nextcloud.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: plenum",
+      "newFile": "src/content/icons/plenum.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: portale",
+      "newFile": "src/content/icons/portale.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    },
+    {
+      "entity": "Icon: rss",
+      "newFile": "src/content/icons/rss.json",
+      "oldFile": null,
+      "note": "Valides SVG-Icon-Objekt (title + svg)."
+    }
+  ],
+  "items": [
+    {
+      "id": "pages-and-meta-impressum-01",
+      "entityType": "page",
+      "entitySlug": "impressum",
+      "entityTitle": "Impressum & Datenschutz",
+      "category": "Potentieller Platzhalter / Halluzination",
+      "severity": "critical",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "Ersetze den Platzhalter-Body in src/content/pages/impressum.md ('Siehe [ok-lab-karlsruhe.de](https://ok-lab-karlsruhe.de/)') durch das vollständige Impressum und die Datenschutzerklärung aus ../codeforka/content/de/impressum.md (Open Knowledge Foundation Deutschland e.V., Singerstr. 109, 10179 Berlin, VR 30468 B, DE278022128, Datenschutzbeauftragte Beata-Konstanze Hubrig).",
+      "summary": "Impressum und Datenschutzerklärung wurden durch einen 1-zeiligen Platzhalter-Link auf sich selbst ersetzt.",
+      "newFile": "src/content/pages/impressum.md",
+      "oldFile": "../codeforka/content/de/impressum.md",
+      "field": "body",
+      "oldVersion": "Vollständiges Impressum (Open Knowledge Foundation Deutschland e.V., Singerstr. 109, 10179 Berlin, VR 30468 B, DE278022128, Haftungsausschluss, CC BY 3.0 DE) und DSGVO-Datenschutzerklärung (Stand Mai 2023, 158 Zeilen).",
+      "newVersion": "Siehe [ok-lab-karlsruhe.de](https://ok-lab-karlsruhe.de/)",
+      "context": "Die neue Seite /impressum enthält keinerlei gesetzliche Pflichtangaben nach DDG/MStV/DSGVO, sondern lediglich einen selbstreferenziellen Verweis auf ok-lab-karlsruhe.de. Laut Web-Recherche und Alt-Repo ist die Open Knowledge Foundation Deutschland e.V. weiterhin der Trägerverein des OK Lab Karlsruhe.",
+      "sources": [
+        {
+          "label": "Altes Impressum & Datenschutz",
+          "url": "https://ok-lab-karlsruhe.de/impressum/"
+        },
+        {
+          "label": "Code for Germany Impressum/Träger",
+          "url": "https://codefor.de/"
+        }
+      ],
+      "recommendation": {
+        "action": "restore_old",
+        "confidence": "high",
+        "reason": "Rechtlich zwingend erforderliche Pflichtangaben (Impressum und Datenschutzerklärung des Trägervereins OKF Deutschland e.V.) müssen wiederhergestellt werden; der bestehende E-Mail-Provider/Hoster-Abschnitt sollte bei Gelegenheit zusätzlich an Netlify angepasst werden."
+      },
+      "applySpec": {
+        "kind": "replace_text",
+        "file": "src/content/pages/impressum.md",
+        "field": "body",
+        "oldValue": "Siehe [ok-lab-karlsruhe.de](https://ok-lab-karlsruhe.de/)",
+        "newValue": "Volltext aus ../codeforka/content/de/impressum.md (bereinigt um Tippfehler 'nnerhalb' -> 'Innerhalb')"
+      }
+    },
+    {
+      "id": "pages-and-meta-plenum-02",
+      "entityType": "protocol",
+      "entitySlug": "2026-10-15-plenum",
+      "entityTitle": "OK Lab Karlsruhe Plenum Oktober 2026",
+      "category": "Potentieller Platzhalter / Halluzination",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Einziges Plenumsprotokoll wirkt wie ein generisches Demo-/Musterprotokoll zum Website-Relaunch.",
+      "newFile": "src/content/protocols/2026-10-15-plenum.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "Protokoll vom 2026-10-15 mit 4 Teilnehmenden und Beschluss beschluss-2026-10-1: 'Einführung von Keystatic und Astro als Wissensgraph-Architektur' / 'Einstimmiger Beschluss zur Modernisierung des Webauftritts auf Astro-Basis mit Keystatic WYSIWYG-Integration.'",
+      "context": "Inhaltlich sehr knapp und generisch formuliert (keine konkreten Diskussionspunkte, kein Verweis auf externes Pad/Nextcloud). Das Thema (Beschluss zur Astro/Keystatic-Website) ist selbstreferenziell zum aktuellen Website-Prototyp. Die referenzierten Entitäten (andreas-kugel, alexander-melde, wolfgang-radke, katrin-zimmermann, open-lab, oklab-kiosk, ris-ki) existieren zwar als Dateien in src/content/, aber ein realer Nachweis dieses Protokolls existiert im Web oder Alt-Repo nicht.",
+      "sources": [
+        {
+          "label": "GitHub CodeforKarlsruhe",
+          "url": "https://github.com/CodeforKarlsruhe"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "Vor dem Livegang muss ein Lab Lead prüfen, ob das Plenum vom 15.10.2026 in dieser Form tatsächlich stattfand und veröffentlicht werden soll, oder ob die Datei als reines Demo-Protokoll entfernt werden muss."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/protocols/2026-10-15-plenum.md",
+        "field": "file",
+        "newValue": "Menschliche Prüfung/Freigabe oder Löschung"
+      }
+    },
+    {
+      "id": "pages-and-meta-about-coc-03",
+      "entityType": "page",
+      "entitySlug": "about",
+      "entityTitle": "Über uns — Code of Conduct Link",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "Ändere in src/content/pages/about.json das Feld coc.linkUrl von 'https://codefor.de/codeofconduct/' auf 'https://codefor.de/grundsaetze/'.",
+      "summary": "Der Link zum Code of Conduct von Code for Germany zeigt auf /codeofconduct/ statt auf /grundsaetze/.",
+      "newFile": "src/content/pages/about.json",
+      "oldFile": "../codeforka/content/de/grundsaetze.md",
+      "field": "coc.linkUrl",
+      "oldVersion": "Volltext des Code of Conduct unter /grundsaetze/ (auf codefor.de unter https://codefor.de/grundsaetze/)",
+      "newVersion": "https://codefor.de/codeofconduct/",
+      "context": "Laut Web-Recherche liegt der offizielle Code of Conduct / die Grundsätze von Code for Germany unter https://codefor.de/grundsaetze/ (und nicht unter /codeofconduct/).",
+      "sources": [
+        {
+          "label": "Code for Germany Grundsätze & Code of Conduct",
+          "url": "https://codefor.de/grundsaetze/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Die offizielle URL auf codefor.de lautet /grundsaetze/; eine Korrektur verhindert einen kaputten Verweis im Verhaltenskodex-Abschnitt."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/pages/about.json",
+        "field": "coc.linkUrl",
+        "oldValue": "https://codefor.de/codeofconduct/",
+        "newValue": "https://codefor.de/grundsaetze/"
+      }
+    },
+    {
+      "id": "pages-and-meta-about-content-04",
+      "entityType": "page",
+      "entitySlug": "about",
+      "entityTitle": "Über uns — Klimabündnis, Vorträge & Mitmachen-Zielgruppen",
+      "category": "Inhalt entfernt / Fehlt",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Auf der neuen Über-uns-Seite fehlen die Klimabündnis-Mitgliedschaft, frühere Vortrags-/Video-Links und die expliziten Mitmachen-Zielgruppen.",
+      "newFile": "src/content/pages/about.json",
+      "oldFile": "../codeforka/content/de/ueber.md",
+      "field": "body",
+      "oldVersion": "ueber.md nennt Mitgliedschaft im Klimabündnis Karlsruhe (mit Logo) sowie 7 Links zu Videos/Folien/Panels (ODD24, ODD23, BMUV 2022, GPN22, House of Switzerland 2021, OpenGovWeek 2021, HdM 2020). mitmachen.md gliedert in 4 Zielgruppen (Bürger*in, Entwickler*in/Designer*in, Politik/Verwaltung, Journalist*in/Blogger*in) und nennt Impact Hub Kaiserstr. 97 + Kalender-Abo.",
+      "newVersion": "about.json bündelt Über-uns, Prinzipien, Mitmachen (2 Wege: Mitwirkende im Lab inkl. Entropia & Impact Hub; Verwaltung/Initiativen/Medien) und Code of Conduct; Klimabündnis-Mitgliedschaft und Vortrags-Links fehlen.",
+      "context": "Die beiden alten Seiten ueber.md und mitmachen.md sowie grundsaetze.md wurden in about.json zusammengeführt. Während Treffen/Kalender über Events eingebunden werden, gingen der Hinweis auf die Mitgliedschaft im Klimabündnis Karlsruhe sowie die Video-/Vortrags-Referenzen verloren. Neu hinzugekommen ist die Erwähnung von Entropia bei den Workshops.",
+      "sources": [
+        {
+          "label": "Klimabündnis Karlsruhe",
+          "url": "https://www.klimabuendnis-karlsruhe.de/"
+        }
+      ],
+      "recommendation": {
+        "action": "merge",
+        "confidence": "medium",
+        "reason": "Die kompaktere Struktur von about.json ist sinnvoll, die Mitgliedschaft im Klimabündnis Karlsruhe und ggf. ausgewählte Video-/Vortragslinks sollten aber ergänzt werden."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/pages/about.json",
+        "field": "whoWeAre.text",
+        "newValue": "Hinweis auf Mitgliedschaft im Klimabündnis Karlsruhe ergänzen"
+      }
+    },
+    {
+      "id": "pages-and-meta-home-05",
+      "entityType": "page",
+      "entitySlug": "home",
+      "entityTitle": "Startseite (Home)",
+      "category": "Inhalt ausgetauscht",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Startseite wurde inhaltlich und strukturell komplett neu aufgesetzt (Fokus-Themen, Featured Projects, Event-Banner).",
+      "newFile": "src/content/pages/home.json",
+      "oldFile": "../codeforka/config.yaml",
+      "field": "file",
+      "oldVersion": "Hugo-Hero ('OK Lab Karlsruhe', 'Werde Stadtentwickler*in!' -> /mitmachen), 3 Engagement-Kacheln, Open-Source+Open-Data-Abschnitt, 'Wir nehmen offene Daten'-Sektion.",
+      "newVersion": "Astro-Hero ('Offene Daten für ein besseres Karlsruhe'), Meetup-Banner (odd26), featuredProjects (ris-ki, platachat, klimadashboard), 3 Themenschwerpunkte (Klimaschutz & Umwelt, Mobilität & Barrierefreiheit, Kommunale Transparenz) sowie CTA-Texte.",
+      "context": "Vollständige redaktionelle Überarbeitung der Startseite. Alle referenzierten IDs (odd26, ris-ki, platachat, klimadashboard) sowie das Hero-Bild (/assets/images/home/hero/image.webp) existieren im Repository.",
+      "sources": [],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Die neue Startseite bildet die aktuellen Schwerpunkte und Projekte des Labs deutlich präziser ab als die generische Hugo-Vorlage."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/pages/home.json",
+        "field": "file",
+        "newValue": "Beibehalten"
+      }
+    },
+    {
+      "id": "pages-and-meta-satzung-06",
+      "entityType": "page",
+      "entitySlug": "satzung",
+      "entityTitle": "Satzung / Vereinsgründung",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Neue Seite /satzung verweist auf die laufende Vereinsgründung von Code for Karlsruhe.",
+      "newFile": "src/content/pages/satzung.md",
+      "oldFile": "../codeforka/content/de/mitmachen.md",
+      "field": "file",
+      "oldVersion": "Fußnote in mitmachen.md: 'Das OK Lab Karlsruhe ist ein informeller Zusammenschluss interessierter Menschen. Die Gründung eines gemeinnützigen Vereins ist gerade im Gespräch.'",
+      "newVersion": "Eigene Seite /satzung: 'Wir sind gerade dabei einen Verein zu gründen. Sobald das offiziell ist, erscheint hier unsere Satzung.'",
+      "context": "Die Seite wird im Footer unter 'Strukturen -> Code for Karlsruhe' verlinkt. Laut Web-Recherche ist das OK Lab Karlsruhe aktuell weiterhin eine nicht-rechtsfähige Ortsgruppe unter dem Dach der OKF Deutschland e.V., sodass der Platzhaltertext zum aktuellen Stand passt.",
+      "sources": [
+        {
+          "label": "OK Lab Karlsruhe / Code for Germany",
+          "url": "https://codefor.de/"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Entspricht dem tatsächlichen Status der laufenden Vereinsgründung und ist konsistent mit der alten Fußnote."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/pages/satzung.md",
+        "field": "file",
+        "newValue": "Beibehalten"
+      }
+    },
+    {
+      "id": "pages-and-meta-footer-07",
+      "entityType": "footer",
+      "entitySlug": "footer",
+      "entityTitle": "Website-Footer",
+      "category": "Struktur- & Entitätsänderung",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Footer-Struktur wurde von Rechtliches/Werkzeugkoffer/Über uns auf Strukturen/Weitere Information umgebaut.",
+      "newFile": "src/content/settings/footer.json",
+      "oldFile": "../codeforka/config.yaml",
+      "field": "file",
+      "oldVersion": "3 Spalten: Rechtliches (Impressum, Datenschutz, Grundsätze), Werkzeugkoffer (Github OKF, opendatahandbook.org, ABC der Offenheit), Über uns (Projekte, Mitmachen).",
+      "newVersion": "2 Spalten: Strukturen (Code for Karlsruhe -> /satzung, Code for Germany, Open Knowledge Foundation) und Weitere Information (Internes Tooling -> /tooling, Code of Conduct -> /about#coc, Impressum & Datenschutz -> /impressum) + Website-Quelltext-Link.",
+      "context": "Die externen Werkzeugkoffer-Links (opendatahandbook.org, ABC der Offenheit, github.com/okfde) wurden entfernt; dafür sind /satzung, /tooling und der Quellcode-Link auf https://github.com/CodeforKarlsruhe/ok-lab-karlsruhe.de neu hinzugekommen.",
+      "sources": [],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Die neue Footer-Struktur ist aufgeräumter und verlinkt alle wesentlichen rechtlichen und organisatorischen Seiten."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/settings/footer.json",
+        "field": "file",
+        "newValue": "Beibehalten"
+      }
+    },
+    {
+      "id": "pages-and-meta-nav-08",
+      "entityType": "structure",
+      "entitySlug": "header-navigation",
+      "entityTitle": "Hauptnavigation (Header) & Tooling-Seite",
+      "category": "Struktur- & Entitätsänderung",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Navigation wurde um Daten, Blog, Spotlight-Suche, Theme-Toggle und /tooling erweitert; /ueber und /mitmachen wurden zu /about zusammengefasst.",
+      "newFile": "src/components/layout/Header.astro",
+      "oldFile": "../codeforka/config.yaml",
+      "field": "file",
+      "oldVersion": "Navbar: Über uns (/ueber/), Veranstaltungen (/veranstaltungen/), Projekte (/projekte/), Mitmachen (/mitmachen), Code For Germany (extern).",
+      "newVersion": "Header.astro: Home (/), Termine (/events), Projekte (/projekte), Daten (/daten), Blog (/blog), Über uns (/about), Suche (Strg+K), Theme-Toggle, CTA Mitmachen (/about#mitmachen). Zusätzlich existiert /tooling (src/pages/tooling/index.astro) für die 5 Tools.",
+      "context": "Die neue Navigation bildet die erweiterten Inhaltstypen (Datenportale/-sätze, Blog, interne Tools) ab und bündelt Über uns & Mitmachen auf /about.",
+      "sources": [],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Strukturell konsistent mit der neuen Informationsarchitektur der Astro-Website."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/components/layout/Header.astro",
+        "field": "file",
+        "newValue": "Beibehalten"
+      }
+    },
+    {
+      "id": "pages-and-meta-en-removal-09",
+      "entityType": "structure",
+      "entitySlug": "en-localization",
+      "entityTitle": "Englische Sprachversion (../codeforka/content/en/*)",
+      "category": "Struktur- & Entitätsänderung",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Alle 42 englischsprachigen Inhaltsdateien aus ../codeforka/content/en/* wurden in der neuen Website nicht übernommen.",
+      "newFile": null,
+      "oldFile": "../codeforka/config.yaml",
+      "field": "file",
+      "oldVersion": "42 Dateien unter ../codeforka/content/en/* sowie englische Navbar-/Hero-/Footer-Konfiguration in ../codeforka/config.yaml (laut Kommentar in Zeile 51 noch nicht vollständig aktiviert).",
+      "newVersion": "Rein einsprachig deutsche Astro-Website ohne /en/-Routing.",
+      "context": "Im Alt-Repo existierten 42 englische Markdown-Dateien als Übersetzungsbasis. In der neuen Keystatic-/Astro-Struktur gibt es keine Mehrsprachigkeit mehr.",
+      "sources": [],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Eine gepflegte rein deutsche Website ist besser als eine unvollständige zweisprachige; i18n kann bei Bedarf später ergänzt werden."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/pages/home.json",
+        "field": "file",
+        "newValue": "Bewusste Entscheidung dokumentieren (einsprachig Deutsch)"
+      }
+    },
+    {
+      "id": "pages-and-meta-hugo-stubs-10",
+      "entityType": "structure",
+      "entitySlug": "hugo-legacy-stubs",
+      "entityTitle": "Hugo-Platzhalterseiten (news.md, actions/action.md)",
+      "category": "Struktur- & Entitätsänderung",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Zwei technische Hugo-Hilfsseiten (news.md und actions/action.md) wurden in der neuen Website ersatzlos entfernt.",
+      "newFile": null,
+      "oldFile": "../codeforka/content/de/news.md",
+      "field": "file",
+      "oldVersion": "news.md ('Leider gibt es keine akutellen Neuigkeiten', robotsdisallow: true) und actions/action.md ('title: PhPAction', 'Result...').",
+      "newVersion": null,
+      "context": "Beide Dateien waren technische Platzhalter/Skript-Endpunkte der alten Hugo-Seite ohne eigenen redaktionellen Inhalt und werden in Astro nicht mehr benötigt.",
+      "sources": [],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Veraltete technische Stubs aus Hugo sollten nicht migriert werden."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/pages/home.json",
+        "field": "file",
+        "newValue": "Entfernung beibehalten"
+      }
+    }
+  ]
+}

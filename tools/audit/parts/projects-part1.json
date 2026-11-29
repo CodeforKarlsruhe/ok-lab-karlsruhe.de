@@ -1,0 +1,916 @@
+{
+  "part": "projects-part1",
+  "auditedAt": "2026-11-29",
+  "coveredNewFiles": [
+    "src/content/projects/abfuhrtermine-ka.md",
+    "src/content/projects/auenlaend.md",
+    "src/content/projects/baum-alert-ka.md",
+    "src/content/projects/baumkataster.md",
+    "src/content/projects/bike-accident-map.md",
+    "src/content/projects/bike-parking.md",
+    "src/content/projects/cult-media-arts.md",
+    "src/content/projects/cyclesense.md",
+    "src/content/projects/direktvermarkter-karte.md",
+    "src/content/projects/fragdenstaat.md",
+    "src/content/projects/fragify-meinantrag.md",
+    "src/content/projects/ka-accessmap.md",
+    "src/content/projects/ka-kommunale-haushalte-bw.md",
+    "src/content/projects/ka-laufweite.md",
+    "src/content/projects/ka-mietmap.md",
+    "src/content/projects/ka-open-sense.md",
+    "src/content/projects/ka-strassennamen.md",
+    "src/content/projects/ka-woistmarkt.md",
+    "src/content/projects/karlsruhe-3d.md",
+    "src/content/projects/karlsruhe-app.md",
+    "src/content/projects/karlsruhe-btw2017-stadtteile.md",
+    "src/content/projects/kikaefer.md",
+    "src/content/projects/kleineanfragen.md",
+    "src/content/projects/klimadashboard.md",
+    "src/content/projects/klimakonzept.md"
+  ],
+  "coveredOldFiles": [
+    "../codeforka/content/de/projekte/_index.md",
+    "../codeforka/content/de/projekte/2015-02-20-ka-strassennamen.md",
+    "../codeforka/content/de/projekte/2015-02-23-ka-accessmap.md",
+    "../codeforka/content/de/projekte/2015-03-02-ka-woistmarkt.md",
+    "../codeforka/content/de/projekte/2015-12-15-ka-mietmap.md",
+    "../codeforka/content/de/projekte/2017-04-28-ka-kommunale-haushalte-bw.md",
+    "../codeforka/content/de/projekte/2017-10-08-karlsruhe-btw2017-stadtteile.md",
+    "../codeforka/content/de/projekte/2017-10-09-ka-open-sense.md",
+    "../codeforka/content/de/projekte/2018-06-20-direktvermarkter-karte.md",
+    "../codeforka/content/de/projekte/2019-10-01-baumkataster.md",
+    "../codeforka/content/de/projekte/2020-01-21-klimakonzept.md",
+    "../codeforka/content/de/projekte/2022-07-11-klimadashboard.md"
+  ],
+  "unchangedOrCleanNotes": [
+    {
+      "entity": "Projektübersicht (_index.md)",
+      "newFile": null,
+      "oldFile": "../codeforka/content/de/projekte/_index.md",
+      "note": "Alte Hugo-Übersichtsseite (nur Einleitungstext und Status-Kommentar); auf der neuen Website durch die Astro-Projektübersicht abgelöst."
+    },
+    {
+      "entity": "Straßennamen",
+      "newFile": "src/content/projects/ka-strassennamen.md",
+      "oldFile": "../codeforka/content/de/projekte/2015-02-20-ka-strassennamen.md",
+      "note": "Titel, Status (completed), Links (projectUrl, repoUrl), Person (torf) und Beschreibungstext sind deckungsgleich; 6 existierende Straßenschild-Grafiken wurden als Galerie ergänzt."
+    }
+  ],
+  "items": [
+    {
+      "id": "projects-part1-ka-open-sense-1",
+      "entityType": "project",
+      "entitySlug": "ka-open-sense",
+      "entityTitle": "Open Sense",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/projects/ka-open-sense.md `projectUrl` auf `https://play.google.com/store/apps/details?id=de.codefor.karlsruhe.opensense` setzen (statt `https://twitter.com/Ari42`) und `repoUrl: https://github.com/CodeforKarlsruhe/opensense` aus der alten Projektdatei ergänzen.",
+      "summary": "projectUrl verweist fälschlich auf den Twitter-Account des Autors statt auf die App, und repoUrl fehlt.",
+      "newFile": "src/content/projects/ka-open-sense.md",
+      "oldFile": "../codeforka/content/de/projekte/2017-10-09-ka-open-sense.md",
+      "field": "frontmatter.projectUrl",
+      "oldVersion": "links: Google Play (https://play.google.com/store/apps/details?id=de.codefor.karlsruhe.opensense) & Code auf Github (https://github.com/CodeforKarlsruhe/opensense); collaborators: Daniel Bälz (Twitter: https://twitter.com/Ari42)",
+      "newVersion": "projectUrl: https://twitter.com/Ari42 (kein repoUrl)",
+      "context": "Bei der Migration wurde der persönliche Twitter-Link von Daniel Bälz fälschlich als `projectUrl` übernommen, während die beiden eigentlichen Projektlinks (Google Play und GitHub-Repo `CodeforKarlsruhe/opensense`) verloren gingen. Zusätzlich wurden `externalLinks` (openSenseMap, Sensor Heatmap) und `status: active` (alt: `Fertig`) gesetzt.",
+      "sources": [
+        {
+          "label": "Alte Projektdatei 2017-10-09-ka-open-sense.md",
+          "url": "https://github.com/CodeforKarlsruhe/opensense"
+        }
+      ],
+      "recommendation": {
+        "action": "restore_old",
+        "confidence": "high",
+        "reason": "Die alte Projektdatei belegt eindeutig die korrekten Projekt-URLs (Google Play & GitHub-Repo)."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/projects/ka-open-sense.md",
+        "field": "projectUrl",
+        "oldValue": "https://twitter.com/Ari42",
+        "newValue": "https://play.google.com/store/apps/details?id=de.codefor.karlsruhe.opensense"
+      }
+    },
+    {
+      "id": "projects-part1-ka-open-sense-2",
+      "entityType": "project",
+      "entitySlug": "ka-open-sense",
+      "entityTitle": "Open Sense",
+      "category": "Inhalt entfernt / Fehlt",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/projects/ka-open-sense.md `repoUrl: https://github.com/CodeforKarlsruhe/opensense` hinzufügen.",
+      "summary": "GitHub-Repository-Link (`repoUrl`) aus der alten Projektdatei fehlt in der neuen Datei.",
+      "newFile": "src/content/projects/ka-open-sense.md",
+      "oldFile": "../codeforka/content/de/projekte/2017-10-09-ka-open-sense.md",
+      "field": "frontmatter.repoUrl",
+      "oldVersion": "https://github.com/CodeforKarlsruhe/opensense",
+      "newVersion": null,
+      "context": "In der alten Datei war `https://github.com/CodeforKarlsruhe/opensense` als Code-Link hinterlegt. In der neuen Datei fehlt das Feld `repoUrl` komplett.",
+      "sources": [
+        {
+          "label": "CodeforKarlsruhe/opensense",
+          "url": "https://github.com/CodeforKarlsruhe/opensense"
+        }
+      ],
+      "recommendation": {
+        "action": "restore_old",
+        "confidence": "high",
+        "reason": "Eindeutig in der Alt-Datei vorhanden."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/projects/ka-open-sense.md",
+        "field": "repoUrl",
+        "oldValue": null,
+        "newValue": "https://github.com/CodeforKarlsruhe/opensense"
+      }
+    },
+    {
+      "id": "projects-part1-ka-mietmap-1",
+      "entityType": "project",
+      "entitySlug": "ka-mietmap",
+      "entityTitle": "Mietpreise in Karlsruhe",
+      "category": "Inhalt entfernt / Fehlt",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/projects/ka-mietmap.md `repoUrl: https://github.com/CodeforKarlsruhe/mietmap` aus der alten Projektdatei ergänzen.",
+      "summary": "GitHub-Repository-Link (`repoUrl`) fehlt in der neuen Projektdatei.",
+      "newFile": "src/content/projects/ka-mietmap.md",
+      "oldFile": "../codeforka/content/de/projekte/2015-12-15-ka-mietmap.md",
+      "field": "frontmatter.repoUrl",
+      "oldVersion": "https://github.com/CodeforKarlsruhe/mietmap",
+      "newVersion": null,
+      "context": "Die alte Projektdatei verlinkt explizit auf `https://github.com/CodeforKarlsruhe/mietmap`. In der neuen Datei fehlt `repoUrl`. Zudem wurde `status` von `Fertig` auf `active` geändert und `datasetIds: [ka-stadtteilprofile]` ergänzt (obwohl die Karte laut Text auf Immobilienanzeigen basiert).",
+      "sources": [
+        {
+          "label": "CodeforKarlsruhe/mietmap",
+          "url": "https://github.com/CodeforKarlsruhe/mietmap"
+        }
+      ],
+      "recommendation": {
+        "action": "restore_old",
+        "confidence": "high",
+        "reason": "Repository-URL ist eindeutig in der alten Projektdatei dokumentiert."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/projects/ka-mietmap.md",
+        "field": "repoUrl",
+        "oldValue": null,
+        "newValue": "https://github.com/CodeforKarlsruhe/mietmap"
+      }
+    },
+    {
+      "id": "projects-part1-btw2017-1",
+      "entityType": "project",
+      "entitySlug": "karlsruhe-btw2017-stadtteile",
+      "entityTitle": "Die Bundestagswahl 2017 in den Karlsruher Stadtteilen",
+      "category": "Inhalt entfernt / Fehlt",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/projects/karlsruhe-btw2017-stadtteile.md `repoUrl: https://github.com/codeforkarlsruhe/btw2017-stadtteile` ergänzen.",
+      "summary": "GitHub-Repository-Link (`repoUrl`) aus der alten Projektdatei fehlt.",
+      "newFile": "src/content/projects/karlsruhe-btw2017-stadtteile.md",
+      "oldFile": "../codeforka/content/de/projekte/2017-10-08-karlsruhe-btw2017-stadtteile.md",
+      "field": "frontmatter.repoUrl",
+      "oldVersion": "https://github.com/codeforkarlsruhe/btw2017-stadtteile",
+      "newVersion": null,
+      "context": "In der alten Projektdatei war `https://github.com/codeforkarlsruhe/btw2017-stadtteile` als Quellcode-Link eingetragen; in der neuen Datei fehlt `repoUrl`. `datasetIds: [ka-stadtteilprofile]` wurde sinnvoll ergänzt.",
+      "sources": [
+        {
+          "label": "CodeforKarlsruhe/btw2017-stadtteile",
+          "url": "https://github.com/codeforkarlsruhe/btw2017-stadtteile"
+        }
+      ],
+      "recommendation": {
+        "action": "restore_old",
+        "confidence": "high",
+        "reason": "Repository-Link ist eindeutig in der Alt-Datei belegt."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/projects/karlsruhe-btw2017-stadtteile.md",
+        "field": "repoUrl",
+        "oldValue": null,
+        "newValue": "https://github.com/codeforkarlsruhe/btw2017-stadtteile"
+      }
+    },
+    {
+      "id": "projects-part1-haushalte-bw-1",
+      "entityType": "project",
+      "entitySlug": "ka-kommunale-haushalte-bw",
+      "entityTitle": "Kommunale Haushalte Baden-Württemberg",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "Den toten `externalLinks`-Eintrag `https://maxliesegang.github.io/karlsruhe-haushalt` (404) aus src/content/projects/ka-kommunale-haushalte-bw.md entfernen (oder durch das verifizierte Repo `https://github.com/maxliesegang/karlsruhe-haushalt` prüfen/ersetzen).",
+      "summary": "Neu ergänzter externalLink `maxliesegang.github.io/karlsruhe-haushalt` liefert HTTP 404.",
+      "newFile": "src/content/projects/ka-kommunale-haushalte-bw.md",
+      "oldFile": "../codeforka/content/de/projekte/2017-04-28-ka-kommunale-haushalte-bw.md",
+      "field": "frontmatter.externalLinks",
+      "oldVersion": null,
+      "newVersion": "https://maxliesegang.github.io/karlsruhe-haushalt",
+      "context": "Die Alt-Datei hatte nur den GitHub-Link. In der neuen Datei wurden 2 Screenshots sowie ein `externalLinks`-Eintrag zu Max Liesegangs Haushalts-Visualisierung ergänzt. Laut `link-check.json` liefert `https://maxliesegang.github.io/karlsruhe-haushalt` jedoch HTTP 404.",
+      "sources": [
+        { "label": "link-check.json", "url": "https://maxliesegang.github.io/karlsruhe-haushalt" }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Tote URL (404) sollte entfernt oder auf eine funktionierende URL korrigiert werden."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/projects/ka-kommunale-haushalte-bw.md",
+        "field": "externalLinks",
+        "oldValue": null,
+        "newValue": "[]"
+      }
+    },
+    {
+      "id": "projects-part1-ka-accessmap-1",
+      "entityType": "project",
+      "entitySlug": "ka-accessmap",
+      "entityTitle": "Access Map",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "Im Body von src/content/projects/ka-accessmap.md `http://codefor.de/projekte/2011-12-31-accessmap.html` durch die Ziel-URL `https://codefor.de/projekte/accessmap/` ersetzen.",
+      "summary": "Veralteter HTTP-Link auf das Berliner Ursprungsprojekt leitet per Redirect weiter.",
+      "newFile": "src/content/projects/ka-accessmap.md",
+      "oldFile": "../codeforka/content/de/projekte/2015-02-23-ka-accessmap.md",
+      "field": "body",
+      "oldVersion": "http://codefor.de/projekte/2011-12-31-accessmap.html",
+      "newVersion": "http://codefor.de/projekte/2011-12-31-accessmap.html",
+      "context": "In `ka-accessmap.md` wurde `projectUrl` auf `https://accessmap.karlsruhe.codefor.de/` aktualisiert, `datasetIds: [ka-barrierefreiheit]`, `externalLinks` (Geoportal) und 4 Screenshots ergänzt, sowie `status` von `Fertig` auf `active` geändert. Der alte Link im Body leitet laut `link-check.json` auf `https://codefor.de/projekte/accessmap/` weiter.",
+      "sources": [
+        { "label": "Code for Germany Access Map", "url": "https://codefor.de/projekte/accessmap/" }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Direkte HTTPS-Ziel-URL verhindert unnötigen Redirect."
+      },
+      "applySpec": {
+        "kind": "replace_text",
+        "file": "src/content/projects/ka-accessmap.md",
+        "oldValue": "http://codefor.de/projekte/2011-12-31-accessmap.html",
+        "newValue": "https://codefor.de/projekte/accessmap/"
+      }
+    },
+    {
+      "id": "projects-part1-ka-woistmarkt-1",
+      "entityType": "project",
+      "entitySlug": "ka-woistmarkt",
+      "entityTitle": "Wo ist Markt?",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Umfangreiche Erweiterung mit Teaser, externalLink, 4 Screenshots und Status-Wechsel von Fertig zu active.",
+      "newFile": "src/content/projects/ka-woistmarkt.md",
+      "oldFile": "../codeforka/content/de/projekte/2015-03-02-ka-woistmarkt.md",
+      "field": "body",
+      "oldVersion": "status: Fertig; 1 Absatz Beschreibung",
+      "newVersion": "status: active; erweiterter Text, externalLinks und 4 Screenshots (inkl. Berlin & Mallorca)",
+      "context": "Alle Alt-Infos (Titel, URLs, Torf) sind erhalten. `http://wo-ist-markt.de/#karlsruhe` wurde auf HTTPS aktualisiert. `status` wurde wie bei mehreren alten Projekten von `Fertig` auf `active` gesetzt.",
+      "sources": [{ "label": "wo-ist-markt.de", "url": "https://www.wo-ist-markt.de/" }],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Sinnvolle Aktualisierung und Dokumentation mit echten Screenshots."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/ka-woistmarkt.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-direktvermarkter-1",
+      "entityType": "project",
+      "entitySlug": "direktvermarkter-karte",
+      "entityTitle": "farmshops.eu Direktvermarkter Karte",
+      "category": "Inhalt ausgetauscht",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "repoUrl aktualisiert, 4 Screenshots ergänzt und englische Zwischenüberschrift in deutschem Text eingefügt.",
+      "newFile": "src/content/projects/direktvermarkter-karte.md",
+      "oldFile": "../codeforka/content/de/projekte/2018-06-20-direktvermarkter-karte.md",
+      "field": "body",
+      "oldVersion": "repoUrl: https://github.com/codeforkarlsruhe/direktvermarkter; rein deutscher Text",
+      "newVersion": "repoUrl: https://github.com/CodeforKarlsruhe/farmshops.eu; H2 auf Englisch ('## Data viewer for markets...')",
+      "context": "Der Alt-Text und Stefan Grotz wurden sauber übernommen, das Repo wurde auf `CodeforKarlsruhe/farmshops.eu` aktualisiert (funktionierend) und 4 Screenshots wurden ergänzt. Einziger kleiner Schönheitsfehler ist die englische H2-Überschrift.",
+      "sources": [{ "label": "farmshops.eu", "url": "https://farmshops.eu/" }],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "medium",
+        "reason": "Inhaltlich korrekt; englische H2-Überschrift kann optional eingedeutscht werden."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/direktvermarkter-karte.md",
+        "newValue": "Optional H2 eindeutschen"
+      }
+    },
+    {
+      "id": "projects-part1-baumkataster-1",
+      "entityType": "project",
+      "entitySlug": "baumkataster",
+      "entityTitle": "Baumkataster",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Kürzlich menschlich überarbeitet: Datensatz, Geoportal-Link, technischer Abschnitt und 4 Screenshots ergänzt.",
+      "newFile": "src/content/projects/baumkataster.md",
+      "oldFile": "../codeforka/content/de/projekte/2019-10-01-baumkataster.md",
+      "field": "body",
+      "oldVersion": "Kurzer 2-Absatz-Text aus dem Alt-Repo",
+      "newVersion": "Ausführliche Beschreibung, ka-baumkataster-data, Geoportal-Link, 4 Screenshots",
+      "context": "Laut Git-History (`fa70cb2`, `3fc8269`, `cb270ab` vom 25.11.2026) direkt von Alexander Melde bearbeitet und per PR #28 gemerged. Alle Alt-Daten (Andreas Kugel, Simon Haas, GitHub-Links, Originaltext) sind erhalten.",
+      "sources": [
+        {
+          "label": "GitHub Repo CodeforKarlsruhe/baumkataster",
+          "url": "https://github.com/CodeforKarlsruhe/baumkataster"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Verifizierte menschliche Überarbeitung."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/baumkataster.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-klimakonzept-1",
+      "entityType": "project",
+      "entitySlug": "klimakonzept",
+      "entityTitle": "Klimakonzept Karlsruhe",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "projectUrl (`presse.karlsruhe.de`) ist nicht mehr erreichbar (ENOTFOUND) und Bildnachweis fehlt.",
+      "newFile": "src/content/projects/klimakonzept.md",
+      "oldFile": "../codeforka/content/de/projekte/2020-01-21-klimakonzept.md",
+      "field": "frontmatter.projectUrl",
+      "oldVersion": "projectUrl: https://presse.karlsruhe.de/...; imgcaption: 'Foto: Stadt Karlsruhe'",
+      "newVersion": "projectUrl unverändert (ENOTFOUND); ohne imageAlt/Bildnachweis",
+      "context": "Die aus dem Alt-Repo übernommene URL auf `presse.karlsruhe.de/db/stadtzeitung/...` schlägt laut `link-check.json` mit `ENOTFOUND` fehl. Außerdem fehlt der im Alt-Repo gesetzte Bildnachweis `Foto: Stadt Karlsruhe`.",
+      "sources": [
+        {
+          "label": "Beteiligungsportal Karlsruhe (im Text)",
+          "url": "https://beteiligung.karlsruhe.de/content/bbv/details/90/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Tote Presse-URL prüfen/entfernen und ggf. `imageAlt: Foto: Stadt Karlsruhe` ergänzen."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/klimakonzept.md",
+        "newValue": "Tote projectUrl entfernen oder aktualisieren, Bildnachweis ergänzen"
+      }
+    },
+    {
+      "id": "projects-part1-klimadashboard-1",
+      "entityType": "project",
+      "entitySlug": "klimadashboard",
+      "entityTitle": "Klima-Dashboard und App / CO₂ runter",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Zusammengeführter Titel/Text mit Schrägstrichen, falsch benannter und TLS-fehlerhafter Link ('Critical Sensors') sowie 3 tote Links im Body.",
+      "newFile": "src/content/projects/klimadashboard.md",
+      "oldFile": "../codeforka/content/de/projekte/2022-07-11-klimadashboard.md",
+      "field": "frontmatter.externalLinks",
+      "oldVersion": "Titel: 'Klima-Dashboard und App'; Links: co2dash GitHub + Demos",
+      "newVersion": "Titel: 'Klima-Dashboard und App / CO₂ runter'; externalLink 'Critical Sensors' -> http://co2runter.ok-lab-karlsruhe.de/ (ERR_TLS_CERT_ALTNAME_INVALID); tote Links im Body",
+      "context": "In `klimadashboard.md` wurden zwei Themen/Texte unsauber mit `/` zusammenkopiert (`Klima-Dashboard und App / CO₂ runter`, `## Lokale Klimadaten im Überblick / Rechner: ...`). In `externalLinks` steht fälschlich der Name `Critical Sensors` für `http://co2runter.ok-lab-karlsruhe.de/` (TLS-Zertifikatsfehler). Im Body sind 3 Links aus dem Alt-Text tot: `klima.karlsruhe.de/blog/...` (404), `co2app.karlsruhe.de` (ENOTFOUND), `co2dash.karlsruhe.de` (ENOTFOUND).",
+      "sources": [
+        {
+          "label": "CodeforKarlsruhe/co2dash",
+          "url": "https://github.com/CodeforKarlsruhe/co2dash"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Titel/Body bereinigen, falsch beschrifteten `Critical Sensors`-Link entfernen/korrigieren und tote Subdomain-Links im Text markieren oder entfernen."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/klimadashboard.md",
+        "newValue": "Titel/Body glätten und kaputte externalLinks/Body-Links bereinigen"
+      }
+    },
+    {
+      "id": "projects-part1-kleineanfragen-1",
+      "entityType": "project",
+      "entitySlug": "kleineanfragen",
+      "entityTitle": "Kleine Anfragen",
+      "category": "Inhaltlicher Fehler / Veraltet",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/projects/kleineanfragen.md `status` von `active` auf `completed` ändern (Projekt wurde am 31.12.2020 eingestellt) und `repoUrl` von `https://github.com/kleineanfragen` (404) auf `https://github.com/robbi5/kleineanfragen` korrigieren.",
+      "summary": "Als 'active' markiert, obwohl kleineanfragen.de Ende 2020 eingestellt wurde; repoUrl ist 404.",
+      "newFile": "src/content/projects/kleineanfragen.md",
+      "oldFile": null,
+      "field": "frontmatter.status",
+      "oldVersion": null,
+      "newVersion": "status: active; repoUrl: https://github.com/kleineanfragen",
+      "context": "Neues externes Projekt ohne Alt-Datei. Laut Web-Recherche und dem offiziellen Repository wurde `kleineanfragen.de` am 31.12.2020 offiziell eingestellt und archiviert. Zudem zeigt `repoUrl` auf die nicht existierende GitHub-Org `https://github.com/kleineanfragen` (404) statt auf `https://github.com/robbi5/kleineanfragen`. Auch `https://kleineanfragen.de/baden-wuerttemberg` läuft in ein Timeout.",
+      "sources": [
+        {
+          "label": "GitHub robbi5/kleineanfragen",
+          "url": "https://github.com/robbi5/kleineanfragen"
+        },
+        { "label": "kleineanfragen.de", "url": "https://kleineanfragen.de/" }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Status und Repository-URL sind eindeutig durch das offizielle Archiv-Repo widerlegt."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/projects/kleineanfragen.md",
+        "field": "status",
+        "oldValue": "active",
+        "newValue": "completed"
+      }
+    },
+    {
+      "id": "projects-part1-kleineanfragen-2",
+      "entityType": "project",
+      "entitySlug": "kleineanfragen",
+      "entityTitle": "Kleine Anfragen",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/projects/kleineanfragen.md `repoUrl` auf `https://github.com/robbi5/kleineanfragen` ändern.",
+      "summary": "repoUrl `https://github.com/kleineanfragen` liefert HTTP 404.",
+      "newFile": "src/content/projects/kleineanfragen.md",
+      "oldFile": null,
+      "field": "frontmatter.repoUrl",
+      "oldVersion": null,
+      "newVersion": "https://github.com/kleineanfragen",
+      "context": "Das tatsächliche Open-Source-Repository von kleineanfragen liegt unter `https://github.com/robbi5/kleineanfragen`.",
+      "sources": [
+        {
+          "label": "GitHub robbi5/kleineanfragen",
+          "url": "https://github.com/robbi5/kleineanfragen"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Eindeutige korrekte Ziel-URL per GitHub verifiziert."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/projects/kleineanfragen.md",
+        "field": "repoUrl",
+        "oldValue": "https://github.com/kleineanfragen",
+        "newValue": "https://github.com/robbi5/kleineanfragen"
+      }
+    },
+    {
+      "id": "projects-part1-karlsruhe-app-1",
+      "entityType": "project",
+      "entitySlug": "karlsruhe-app",
+      "entityTitle": "Karlsruhe.App",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/projects/karlsruhe-app.md die Apple App Store URL von `https://apps.apple.com/de/app/karlsruhe-app/id1571434978` (404) auf `https://apps.apple.com/de/app/karlsruhe-app/id1593121516` korrigieren.",
+      "summary": "Apple App Store URL hat falsche App-ID (`id1571434978`, 404) statt `id1593121516`.",
+      "newFile": "src/content/projects/karlsruhe-app.md",
+      "oldFile": null,
+      "field": "frontmatter.externalLinks",
+      "oldVersion": null,
+      "newVersion": "https://apps.apple.com/de/app/karlsruhe-app/id1571434978",
+      "context": "Die offizielle Karlsruhe.App der Stadt Karlsruhe existiert real. Laut `link-check.json` liefern jedoch sowohl der App-Store-Link (`id1571434978`) als auch der Google-Play-Link (`de.karlsruhe.app`) HTTP 404. Die Web-Recherche zeigt als echte Apple-App-ID `id1593121516`.",
+      "sources": [
+        {
+          "label": "Apple App Store Karlsruhe.App",
+          "url": "https://apps.apple.com/app/karlsruhe-app/id1593121516"
+        },
+        {
+          "label": "Stadt Karlsruhe - Karlsruhe.App",
+          "url": "https://www.karlsruhe.de/stadt-rathaus/so-ist-karlsruhe/digital-smart/karlsruheapp"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Falsche App-ID mutmaßlich KI-halluziniert; korrekte Apple-ID ist verifiziert. Google-Play-Link ebenfalls gegenprüfen."
+      },
+      "applySpec": {
+        "kind": "replace_text",
+        "file": "src/content/projects/karlsruhe-app.md",
+        "oldValue": "https://apps.apple.com/de/app/karlsruhe-app/id1571434978",
+        "newValue": "https://apps.apple.com/de/app/karlsruhe-app/id1593121516"
+      }
+    },
+    {
+      "id": "projects-part1-baum-alert-ka-1",
+      "entityType": "project",
+      "entitySlug": "baum-alert-ka",
+      "entityTitle": "Baumradar & Gieß-Alert Karlsruhe",
+      "category": "Potentieller Platzhalter / Halluzination",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Neu erfundene Projekt-Idee ohne realen Beleg in Karlsruhe; referenziert zudem unpassenden Datensatz `ka-3d-model`.",
+      "newFile": "src/content/projects/baum-alert-ka.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: idea, status: idea, datasetIds: [ka-3d-model, ka-baumkataster-data]",
+      "context": "Für 'Baumradar & Gieß-Alert Karlsruhe' gibt es weder im Alt-Repo noch in der Web-Recherche einen Beleg (angelehnt an Projekte wie 'Gieß den Kiez' in anderen Städten). Zudem ist `ka-3d-model` (3D-Gebäudemodell) als Datensatz für eine Baumbewässerungs-Idee inhaltlich unplausibel.",
+      "sources": [{ "label": "OK Lab Karlsruhe", "url": "https://ok-lab-karlsruhe.de/" }],
+      "recommendation": {
+        "action": "delete",
+        "confidence": "medium",
+        "reason": "Typische KI-generierte Projektidee ohne Community-Bezug; nur behalten, falls vom Lab explizit als Ideensammlung gewünscht."
+      },
+      "applySpec": {
+        "kind": "delete_file",
+        "file": "src/content/projects/baum-alert-ka.md"
+      }
+    },
+    {
+      "id": "projects-part1-auenlaend-1",
+      "entityType": "project",
+      "entitySlug": "auenlaend",
+      "entityTitle": "Auenländ ChatBot (KarlA)",
+      "category": "Inhalt ergänzt",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": true,
+      "autoFixProposal": "In src/content/projects/auenlaend.md `repoUrl: https://github.com/CodeforKarlsruhe/auenlaend` ergänzen.",
+      "summary": "Reales OK-Lab-Projekt (Migration von KarlA / auenBot), aber `repoUrl` fehlt und Detailbehauptung zu Echtzeit-Daten prüfen.",
+      "newFile": "src/content/projects/auenlaend.md",
+      "oldFile": null,
+      "field": "frontmatter.repoUrl",
+      "oldVersion": null,
+      "newVersion": "kein repoUrl; Text erwähnt 'Echtzeit-Einbindung von Pegelständen, Flutungsdaten und Artenkatastern'",
+      "context": "Web-Recherche bestätigt `CodeforKarlsruhe/auenlaend` (Frontend) und `CodeforKarlsruhe/auenBot` (Backend) als echtes OK-Lab-Karlsruhe-Projekt für den Rheinauen-Chatbot KarlA2. `repoUrl` fehlt im Frontmatter. Die Angabe zu 'Echtzeit-Einbindung von Flutungsdaten und Artenkatastern' im Body sollte gegen den tatsächlichen Funktionsumfang gegengeprüft werden.",
+      "sources": [
+        {
+          "label": "GitHub CodeforKarlsruhe/auenlaend",
+          "url": "https://github.com/CodeforKarlsruhe/auenlaend"
+        },
+        {
+          "label": "GitHub CodeforKarlsruhe/auenBot",
+          "url": "https://github.com/CodeforKarlsruhe/auenBot"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Echtes Projekt des OK Lab Karlsruhe; `repoUrl` sollte ergänzt werden."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/projects/auenlaend.md",
+        "field": "repoUrl",
+        "oldValue": null,
+        "newValue": "https://github.com/CodeforKarlsruhe/auenlaend"
+      }
+    },
+    {
+      "id": "projects-part1-abfuhrtermine-ka-1",
+      "entityType": "project",
+      "entitySlug": "abfuhrtermine-ka",
+      "entityTitle": "Abfuhrtermine Karlsruhe",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Neues externes Community-Projekt (srwi/Abfuhrtermine-KA) mit gültigen URLs (200 OK).",
+      "newFile": "src/content/projects/abfuhrtermine-ka.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: external, projectUrl: https://srwi.github.io/Abfuhrtermine-KA/",
+      "context": "Neues externes Community-Projekt ohne Alt-Datei. GitHub-Repo, Live-Demo und Reddit-Thread sind laut `link-check.json` alle erreichbar (200 OK).",
+      "sources": [
+        { "label": "srwi/Abfuhrtermine-KA", "url": "https://github.com/srwi/Abfuhrtermine-KA" }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales, verifiziertes Community-Projekt aus Karlsruhe."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/abfuhrtermine-ka.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-bike-accident-map-1",
+      "entityType": "project",
+      "entitySlug": "bike-accident-map",
+      "entityTitle": "Bike Accident Map Karlsruhe",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Neues externes Projekt von Max Liesegang mit gültigen URLs (200 OK).",
+      "newFile": "src/content/projects/bike-accident-map.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: external, personIds: [max-liesegang]",
+      "context": "Neues externes Projekt ohne Alt-Datei. Demo (`maxliesegang.github.io/ppka-bike-accident-map/`) und Repo sind laut `link-check.json` erreichbar.",
+      "sources": [
+        {
+          "label": "maxliesegang/ppka-bike-accident-map",
+          "url": "https://github.com/maxliesegang/ppka-bike-accident-map"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales, verifiziertes Projekt."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/bike-accident-map.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-bike-parking-1",
+      "entityType": "project",
+      "entitySlug": "bike-parking",
+      "entityTitle": "Bike Parking Karlsruhe",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Neues externes Projekt von Max Liesegang mit gültigen URLs (200 OK).",
+      "newFile": "src/content/projects/bike-parking.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: external, personIds: [max-liesegang]",
+      "context": "Neues externes Projekt ohne Alt-Datei. Demo (`maxliesegang.github.io/bike-parking-karlsruhe/`) und Repo sind laut `link-check.json` erreichbar.",
+      "sources": [
+        {
+          "label": "maxliesegang/bike-parking-karlsruhe",
+          "url": "https://github.com/maxliesegang/bike-parking-karlsruhe"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales, verifiziertes Projekt."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/bike-parking.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-ka-laufweite-1",
+      "entityType": "project",
+      "entitySlug": "ka-laufweite",
+      "entityTitle": "KA Laufweite",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Neues externes Projekt von Max Liesegang mit gültigen URLs (200 OK).",
+      "newFile": "src/content/projects/ka-laufweite.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: external, personIds: [max-liesegang]",
+      "context": "Neues externes Projekt ohne Alt-Datei. Demo (`maxliesegang.github.io/ka-laufweite/`) und Repo sind laut `link-check.json` erreichbar.",
+      "sources": [
+        {
+          "label": "maxliesegang/ka-laufweite",
+          "url": "https://github.com/maxliesegang/ka-laufweite"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales, verifiziertes Projekt."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/ka-laufweite.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-cult-media-arts-1",
+      "entityType": "project",
+      "entitySlug": "cult-media-arts",
+      "entityTitle": "CULT: UNESCO City of Media Arts",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Reales EU-/UNESCO-Austauschprojekt (Modena x Karlsruhe) mit OK Lab Karlsruhe als Partner.",
+      "newFile": "src/content/projects/cult-media-arts.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: internal, status: completed, 2 Presseartikel",
+      "context": "Web-Recherche auf `karlsruhe.de` bestätigt das CULT-Projekt (Oktober 2024 – September 2025) und nennt das OK Lab Karlsruhe ausdrücklich als lokalen Partner.",
+      "sources": [
+        {
+          "label": "Stadt Karlsruhe CULT-Meldung",
+          "url": "https://www.karlsruhe.de/stadt-rathaus/aktuelles/meldungen/cult-modena-x-karlsruhe-discovering-media-arts"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales Projekt mit direkter Beteiligung des OK Lab Karlsruhe."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/cult-media-arts.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-cyclesense-1",
+      "entityType": "project",
+      "entitySlug": "cyclesense",
+      "entityTitle": "CycleSense – Radelnd Feinstaub messen",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Reales Karlsruher Citizen-Science-Projekt (Jugend forscht / KIT / technikaLab).",
+      "newFile": "src/content/projects/cyclesense.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: external, projectUrl: https://cyclesense.de/",
+      "context": "Web-Recherche bestätigt `cyclesense.de` als echtes Karlsruher Citizen-Science-Projekt zur mobilen Feinstaubmessung am Fahrrad.",
+      "sources": [{ "label": "CycleSense Karlsruhe", "url": "https://cyclesense.de/" }],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales externes Karlsruher Citizen-Science-Projekt."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/cyclesense.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-fragdenstaat-1",
+      "entityType": "project",
+      "entitySlug": "fragdenstaat",
+      "entityTitle": "FragDenStaat",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Reales bundesweites OKF-DE-Projekt, mit Alexander Melde als Ansprechperson verknüpft.",
+      "newFile": "src/content/projects/fragdenstaat.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: external, personIds: [alexander-melde], organizationIds: [okfn-de]",
+      "context": "FragDenStaat existiert real (OKF DE). Alle URLs funktionieren laut `link-check.json`.",
+      "sources": [{ "label": "FragDenStaat", "url": "https://fragdenstaat.de/" }],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales OKF-DE-Projekt, sauber als extern verlinkt."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/fragdenstaat.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-fragify-meinantrag-1",
+      "entityType": "project",
+      "entitySlug": "fragify-meinantrag",
+      "entityTitle": "Fragify & MeinAntrag",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Reale externe Tools von Project Insanity (Stuttgart) mit funktionierenden URLs.",
+      "newFile": "src/content/projects/fragify-meinantrag.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: external, projectUrl: https://fragify.project-insanity.org/",
+      "context": "Web-Recherche bestätigt `fragify.project-insanity.org` und `meinantrag.project-insanity.org` als reale Open-Source-/Civic-Tech-Tools von Project Insanity.",
+      "sources": [{ "label": "Fragify", "url": "https://fragify.project-insanity.org/" }],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales externes Projekt mit gültigen Links."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/fragify-meinantrag.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-karlsruhe-3d-1",
+      "entityType": "project",
+      "entitySlug": "karlsruhe-3d",
+      "entityTitle": "Karlsruhe Digitaler Zwilling",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Reales städtisches 3D-Stadtmodell im Geoportal Karlsruhe.",
+      "newFile": "src/content/projects/karlsruhe-3d.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: external, projectUrl: https://geoportal.karlsruhe.de/3d/karlsruhe_3d/",
+      "context": "Offizieller Digitaler Zwilling / 3D-Stadtmodell der Stadt Karlsruhe (Liegenschaftsamt / Geoportal), URL erreichbar.",
+      "sources": [
+        {
+          "label": "Geoportal Karlsruhe 3D",
+          "url": "https://geoportal.karlsruhe.de/3d/karlsruhe_3d/"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales externes Stadt-Karlsruhe-Projekt."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/karlsruhe-3d.md",
+        "newValue": "Behalten"
+      }
+    },
+    {
+      "id": "projects-part1-kikaefer-1",
+      "entityType": "project",
+      "entitySlug": "kikaefer",
+      "entityTitle": "Insekten-Erkennung „KI Käfer“",
+      "category": "Inhalt ergänzt",
+      "severity": "info",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "Reales internes OK-Lab-Projekt (`CodeforKarlsruhe/kikaefer`) mit 4 eigenen Versuchsaufbau-Screenshots.",
+      "newFile": "src/content/projects/kikaefer.md",
+      "oldFile": null,
+      "field": "file",
+      "oldVersion": null,
+      "newVersion": "scope: internal, repoUrl: https://github.com/CodeforKarlsruhe/kikaefer, 4 Screenshots",
+      "context": "Echtes Repository unter `CodeforKarlsruhe/kikaefer` (Andreas Kugel, Martin Weis, Alexander Melde), sauber dokumentiert mit eigenen Fotos des M5Stack-UnitV2-Versuchsaufbaus.",
+      "sources": [
+        {
+          "label": "GitHub CodeforKarlsruhe/kikaefer",
+          "url": "https://github.com/CodeforKarlsruhe/kikaefer"
+        }
+      ],
+      "recommendation": {
+        "action": "keep_new",
+        "confidence": "high",
+        "reason": "Reales, gut dokumentiertes OK-Lab-Projekt."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/kikaefer.md",
+        "newValue": "Behalten"
+      }
+    }
+  ]
+}

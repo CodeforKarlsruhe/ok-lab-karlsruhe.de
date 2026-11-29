@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content-Audit Review — OK Lab Karlsruhe</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-main">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <h1>Content-Audit Review</h1>
+            <p class="brand-sub">OK Lab Karlsruhe · Vergleich Alt (<code>codeforka</code>) vs. Neu (<code>oklab-home</code>)</p>
+          </div>
+        </div>
+
+        <div class="topbar-metrics" aria-label="Fortschritt und Status">
+          <div class="progress-block">
+            <div class="progress-label">
+              <span id="progress-text">0 / 0 entschieden</span>
+              <span id="progress-pct" class="muted">0 %</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <span class="kpi-pill" id="kpi-autofix" title="Automatisch behobene Einträge">0 Auto-Fixes</span>
+          <span class="kpi-pill" id="kpi-coverage" title="Dateien-Abdeckung aus dem Manifest">Abdeckung …</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary" id="btn-export-briefing">KI-Briefing exportieren</button>
+          <button type="button" class="btn btn-secondary" id="btn-download-decisions">decisions.json</button>
+          <button type="button" class="btn btn-ghost" id="btn-theme" title="Hell/Dunkel umschalten" aria-label="Farbschema umschalten">Dunkel</button>
+        </div>
+      </div>
+
+      <nav class="tabbar" aria-label="Ansichten">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="items">
+            Prüfpunkte <span class="tab-count" id="tab-count-items">0</span>
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="clean">
+            Geprüft &amp; Unauffällig <span class="tab-count" id="tab-count-clean">0</span>
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="coverage">
+            Abdeckungsbericht
+          </button>
+        </div>
+        <div class="tabbar-meta">
+          <span class="shortcuts-hint">
+            <kbd>j</kbd>/<kbd>k</kbd> Navigieren · <kbd>1</kbd>–<kbd>5</kbd> Entscheiden · <kbd>/</kbd> Suchen
+          </span>
+          <span class="save-indicator" id="save-indicator" aria-live="polite">Bereit</span>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main-wrap">
+      <div id="error-banner" class="error-banner" hidden></div>
+
+      <!-- TAB 1: ITEMS -->
+      <section id="view-items" class="view-section">
+        <div class="filterbar" role="region" aria-label="Filter">
+          <div class="filter-row">
+            <label class="filter-search">
+              <span class="sr-only">Volltextsuche</span>
+              <input
+                type="search"
+                id="filter-search"
+                placeholder="Suche in Titel, Summary, Dateiname, Kontext … (/)"
+                autocomplete="off"
+              />
+            </label>
+
+            <select id="filter-category" aria-label="Kategorie filtern"></select>
+            <select id="filter-entity" aria-label="Entitätstyp filtern"></select>
+            <select id="filter-severity" aria-label="Severity filtern"></select>
+            <select id="filter-status" aria-label="Status filtern">
+              <option value="all">Status: Alle</option>
+              <option value="undecided">Noch unentschieden</option>
+              <option value="decided">Entschieden</option>
+              <option value="open">Offen (ohne Auto-Fix)</option>
+              <option value="auto_fixed">Auto-Fix angewendet</option>
+            </select>
+            <select id="filter-rec" aria-label="Empfehlung filtern">
+              <option value="all">Empfehlung: Alle</option>
+              <option value="keep_new">Neue Fassung behalten</option>
+              <option value="restore_old">Alte Fassung übernehmen</option>
+              <option value="delete">Eintrag löschen</option>
+              <option value="merge">Merge</option>
+              <option value="fix_manual">Manuell beheben</option>
+              <option value="keep_autofix">Auto-Fix behalten</option>
+            </select>
+          </div>
+
+          <div class="filter-row filter-row-actions">
+            <div class="filter-left-tools">
+              <span class="filter-summary" id="filter-summary">0 Einträge angezeigt</span>
+              <div class="segmented" role="group" aria-label="Ansicht">
+                <button type="button" class="seg-btn is-active" data-group="flat">Flach</button>
+                <button type="button" class="seg-btn" data-group="category">Nach Kategorie</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-filters">Filter zurücksetzen</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-bulk-high-conf">
+              Alle High-Confidence-Empfehlungen im Filter übernehmen (<span id="bulk-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <aside class="item-list" id="item-list" aria-label="Liste der Prüfpunkte"></aside>
+          <article class="detail-pane" id="detail-pane" aria-label="Detailansicht"></article>
+        </div>
+      </section>
+
+      <!-- TAB 2: CLEAN NOTES -->
+      <section id="view-clean" class="view-section" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Geprüft &amp; Unauffällig</h2>
+              <p class="muted">Alle Dateien, die vollständig geprüft wurden und keine offenen Differenzen aufweisen.</p>
+            </div>
+            <div class="clean-controls">
+              <input type="search" id="clean-search" placeholder="Dateiname, Entität oder Bemerkung filtern …" />
+              <select id="clean-part-filter" aria-label="Audit-Part filtern"></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Entität</th>
+                  <th>Neue Datei</th>
+                  <th>Alte Datei</th>
+                  <th>Prüfnotiz</th>
+                  <th>Part</th>
+                </tr>
+              </thead>
+              <tbody id="clean-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: COVERAGE -->
+      <section id="view-coverage" class="view-section" hidden>
+        <div id="coverage-content" class="coverage-grid"></div>
+      </section>
+    </main>
+
+    <!-- BRIEFING MODAL -->
+    <div id="briefing-modal" class="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="modal-title">KI-Apply-Briefing exportiert</h2>
+            <p class="muted" id="modal-path"></p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-close-modal">Schließen</button>
+        </div>
+        <div class="modal-stats" id="modal-stats"></div>
+        <pre class="modal-pre" id="modal-markdown"></pre>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" id="btn-copy-briefing">Markdown kopieren</button>
+          <button type="button" class="btn btn-primary" id="btn-download-briefing">Als .md herunterladen</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
