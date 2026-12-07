@@ -13,6 +13,11 @@
         "name": "GitHub",
         "url": "https://github.com/CodeforKarlsruhe",
         "icon": "github"
+      },
+      {
+        "name": "Mastodon",
+        "url": "https://karlsruhe-social.de/@OKLabKA",
+        "icon": "mastodon"
       }
     ]
   },

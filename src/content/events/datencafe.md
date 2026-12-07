@@ -12,7 +12,6 @@ tags:
   - Useum
   - No-Code
   - ImpactHub
-status: past
 dates:
   - '2023-09-22'
   - '2023-10-27'

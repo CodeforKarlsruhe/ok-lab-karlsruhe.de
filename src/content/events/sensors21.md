@@ -8,7 +8,6 @@ tags:
   - Umwelt
   - ZKM
   - Critical Zones
-status: past
 dates:
   - '2021-03-12'
 location: ZKM

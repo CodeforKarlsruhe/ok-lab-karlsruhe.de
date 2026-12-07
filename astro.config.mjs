@@ -24,5 +24,10 @@ export default defineConfig({
     '/portale': '/daten#portale',
     '/organisationen': '/daten#organisationen',
     '/veranstaltungen': '/events',
+    '/ueber': '/about',
+    '/mitmachen': '/about#mitmachen',
+    '/grundsaetze': '/about#coc',
+    '/en': '/',
+    '/blog/2026-02-13-anmeldung-odd25': '/blog/2026-02-13-anmeldung-odd26',
   },
 });

@@ -7,7 +7,6 @@ tags:
   - Hackathon
   - Follow-up
   - Projekte
-status: past
 dates:
   - '2026-04-11'
 startTime: '14:00'

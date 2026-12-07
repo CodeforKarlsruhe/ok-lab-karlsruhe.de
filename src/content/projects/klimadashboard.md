@@ -22,8 +22,6 @@ datasetIds:
   - ka-umweltdaten
 relatedProjectIds: []
 externalLinks:
-  - name: Critical Sensors
-    url: http://co2runter.ok-lab-karlsruhe.de/
   - name: CO₂ runter Rechner (Stadt Karlsruhe)
     url: https://co2runter.karlsruhe.de
   - name: Sensor Heatmap (neposoft)
@@ -43,7 +41,7 @@ Apps und Dashboards zur Visualisierung von Klimadaten. / Wie viel CO₂ könnte 
 
 24.9.2022
 
-Nutzung der Apps für [_Klima Karlsruhe_](https://klima.karlsruhe.de/blog/energie-und-klimafestival-karlsruhe-fuer-15c/) => [App](https://co2app.karlsruhe.de) und [Dash](https://co2dash.karlsruhe.de)
+Nutzung der Apps für _Klima Karlsruhe_ => [App](https://co2app.ok-lab-karlsruhe.de) und [Dash](https://co2dash.ok-lab-karlsruhe.de/home)
 
 ## Bunte Nacht der Digitalisierung
 
@@ -51,7 +49,7 @@ Nutzung der Apps für [_Klima Karlsruhe_](https://klima.karlsruhe.de/blog/energi
 
 Start der CO2-App und des Dashboards
 
-Die Klima-Apps der werden weiter entwickelt. Mitarbeit und Anpassung an andere Umgebungen sind erwünscht.
+Die Klima-Apps werden weiter entwickelt. Mitarbeit und Anpassung an andere Umgebungen sind erwünscht.
 
 ## App
 

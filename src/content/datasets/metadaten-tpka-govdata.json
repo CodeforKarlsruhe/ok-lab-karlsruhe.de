@@ -5,7 +5,7 @@
   "publisherIds": ["stadt-karlsruhe"],
   "url": "https://my.hidrive.com/share/10.0hxq4we#$/DatenPortale",
   "tags": ["Open Data", "Verwaltung", "Demografie", "Migration"],
-  "formats": ["sonstige"],
+  "formats": ["api", "sonstige"],
   "portalId": "govdata-das-datenportal-fuer-deutschland",
   "size": "KA: 768 Datensätze, Govdata: ca. 500.000 Datensätze",
   "personIds": ["wolfgang-radke", "michael-riedmueller"],

@@ -7,7 +7,6 @@ tags:
   - KI
   - Workshop
   - Umwelt
-status: past
 dates:
   - '2025-11-14'
 startTime: '14:00'

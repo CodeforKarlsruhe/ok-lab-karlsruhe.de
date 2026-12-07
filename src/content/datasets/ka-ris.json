@@ -5,7 +5,7 @@
   "publisherIds": ["stadt-karlsruhe"],
   "url": "https://my.hidrive.com/share/10.0hxq4we#$/ka-ris",
   "tags": ["Politik", "Transparenz"],
-  "formats": ["pdf", "sonstige", "json", "sql", "embeddings"],
+  "formats": ["pdf", "sonstige", "json", "api", "sql", "embeddings"],
   "portalId": "ratsinformationssystem-mit-sitzungsprotokollen-aus-dem-gemeinderat",
   "size": "7GB",
   "personIds": ["wolfgang-radke", "jaro-eiermann", "andreas-kugel"],

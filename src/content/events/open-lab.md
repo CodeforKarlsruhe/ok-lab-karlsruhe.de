@@ -8,7 +8,6 @@ category: Treffen
 tags:
   - Community
   - Networking
-status: recurring
 isRegularMeeting: true
 rhythm: Jeden 2. Dienstag im Monat ab 19:00 Uhr
 dates:

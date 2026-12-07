@@ -7,7 +7,6 @@ tags:
   - Hackathon
   - Follow-up
   - Projekte
-status: past
 dates:
   - '2025-05-03'
   - '2025-05-25'

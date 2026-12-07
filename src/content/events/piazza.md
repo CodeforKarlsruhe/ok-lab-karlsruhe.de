@@ -9,7 +9,6 @@ tags:
   - Haushalt
   - Konferenz
   - Open Data
-status: past
 dates:
   - '2021-12-02'
 location: Online (Piazza Konferenz)

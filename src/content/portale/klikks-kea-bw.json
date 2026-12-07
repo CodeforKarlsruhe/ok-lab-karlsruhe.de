@@ -1,19 +1,12 @@
 {
-  "title": "KlikKS & KEA-BW",
+  "title": "KEA-BW (Klimaschutz- und Energieagentur)",
   "region": "badenWuerttemberg",
-  "description": "Ehrenamtliche und kommunale Netzwerke zur Förderung des Klimaschutzes.",
+  "url": "https://www.kea-bw.de/",
+  "description": "Landesenergieagentur Baden-Württemberg mit Förderprogrammen, Fachinformationen und kommunalen Klimaschutz-Netzwerken.",
   "subItems": [
     {
-      "title": "KlikKS Ehrenamtliche Klimaschutzpat:innen",
-      "url": "https://klikks-bw.de/"
-    },
-    {
-      "title": "KEA-BW Förderdatenbank",
-      "url": "https://www.kea-bw.de/foerderdatenbank"
-    },
-    {
-      "title": "Klimaschutzland BW",
-      "url": "https://klimaschutzland.baden-wuerttemberg.de/"
+      "title": "KEA-BW Förderprogrammsuche",
+      "url": "https://www.kea-bw.de/foerderprogrammsuche"
     }
   ]
 }

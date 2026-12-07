@@ -7,7 +7,6 @@ tags:
   - Open Data
   - Haushalt
   - Online
-status: past
 dates:
   - '2021-03-06'
 location: Online

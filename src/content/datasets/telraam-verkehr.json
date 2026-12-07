@@ -5,7 +5,7 @@
   "publisherIds": ["adfc-berlin", "telraam", "ok-lab-karlsruhe"],
   "url": "https://my.hidrive.com/#$/oklab-shared/telraam",
   "tags": ["Mobilität", "IoT"],
-  "formats": ["csv"],
+  "formats": ["csv", "api"],
   "portalId": "mit-forschen",
   "size": "Echtzeitdaten",
   "personIds": ["max-liesegang"],

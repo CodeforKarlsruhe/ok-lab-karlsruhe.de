@@ -29,7 +29,7 @@ featured: true
 
 ## Ist deine Kommune schon klimaneutral?
 
-> ""Offene Daten sind der Schlüssel, um lokale Klimapolitik transparent und überprüfbar zu machen." Fortschritt und Transparenz beim Klimaschutz in meiner Kommune"
+> "Offene Daten sind der Schlüssel, um lokale Klimapolitik transparent und überprüfbar zu machen." — Fortschritt und Transparenz beim Klimaschutz in meiner Kommune
 
 Eine Plattform zur Visualisierung lokaler Klimadaten und CO2-Emissionen der Stadt Karlsruhe, um Klimaziele transparent zu machen.
 
@@ -39,15 +39,11 @@ Die _codefor_ Community strebt an, die Klimadaten möglichst vieler Städte auf 
 
 Wir beteiligen uns an diesem Projekt mit den Daten aus Karlsruhe.
 
-### Benutzeroberfläche
-
-Die Plattform nutzt moderne Visualisierungstechniken, um komplexe Daten zugänglich zu machen:
-
 ### Kernfunktionen & Eigenschaften
 
-- **Echtzeit-Tracking:** Anbindung an städtische API-Schnittstellen.
-- **Historische Daten:** Vergleich aktueller Werte mit dem Basisjahr 1990.
-- **Geodaten:** Räumliche Verteilung von Emissionen im Stadtgebiet.
+- **Kommunale CO₂-Bilanzierung:** Aufbereitung und Darstellung der amtlichen Treibhausgasbilanzen und Emissionsdaten nach Sektoren.
+- **Schätzungs-Tool & Zielpfad-Vergleich:** Interaktive Einschätzung der eigenen Erwartung im Vergleich zu realen Emissionen, aktuellem Trend und Paris-Zielpfad.
+- **Offene Datenbasis & Städtevergleich:** Statische, offen nachvollziehbare Webplattform für Kommunen in ganz Deutschland auf Basis von CSV-Daten.
 
 ### Screenshots & Galerie
 

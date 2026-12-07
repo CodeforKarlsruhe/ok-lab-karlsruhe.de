@@ -7,7 +7,6 @@ tags:
   - Haushalt
   - Open Data
   - RC3
-status: past
 dates:
   - '2020-12-29'
 location: Online (RC3)

@@ -7,7 +7,6 @@ tags:
   - KI
   - Coding
   - Daten
-status: past
 isRegularMeeting: false
 dates:
   - '2023-08-23'

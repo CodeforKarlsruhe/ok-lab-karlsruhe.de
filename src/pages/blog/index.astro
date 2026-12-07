@@ -5,7 +5,12 @@ import PageHeader from '../../components/layout/PageHeader.astro';
 import Button from '../../components/ui/Button.astro';
 import Icon from '../../components/ui/Icon.astro';
 import BlogTimeline from '../../components/blog/BlogTimeline.astro';
-import { FEDIVERSE_DEFAULT_URL, FEDIVERSE_PROFILE_URL, loadBlogContext } from '../../utils/blog';
+import {
+  FEDIVERSE_DEFAULT_URL,
+  FEDIVERSE_PROFILE_URL,
+  MASTODON_PROFILE_URL,
+  loadBlogContext,
+} from '../../utils/blog';
 import { parseDateSafe } from '../../utils/events';
 
 const [rawPosts, ctx] = await Promise.all([getCollection('blog'), loadBlogContext()]);
@@ -25,6 +30,11 @@ const sortedPosts = [...rawPosts].sort(
         class="header-actions"
         style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;"
       >
+        <Button variant="outline" size="sm" href={MASTODON_PROFILE_URL} external>
+          <Icon slot="icon-left" name="mastodon" size={14} strokeWidth={2} />
+          <span>Mastodon</span>
+          <span class="link-arrow">🡵</span>
+        </Button>
         <Button variant="outline" size="sm" href={FEDIVERSE_DEFAULT_URL} external>
           <Icon slot="icon-left" name="lemmy" size={14} strokeWidth={2} />
           <span>Lemmy-Community</span>

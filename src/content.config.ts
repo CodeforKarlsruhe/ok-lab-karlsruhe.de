@@ -155,7 +155,9 @@ export const collections = {
       url: z.string().url().optional().or(z.literal('')),
       description: z.string().optional(),
       isOpenDataProvider: z.boolean().default(false),
-      region: z.enum(['karlsruhe', 'badenWuerttemberg', 'deutschland']).default('karlsruhe'),
+      region: z
+        .enum(['karlsruhe', 'badenWuerttemberg', 'deutschland', 'international'])
+        .default('karlsruhe'),
     }),
   }),
 
@@ -218,7 +220,6 @@ export const collections = {
         teaser: z.string().optional(),
         category: z.string().optional(),
         tags: z.array(z.string()).default([]),
-        status: z.string().default('active'),
         isRegularMeeting: z.boolean().default(false),
         rhythm: z.string().optional(),
         dates: z.array(z.string().or(z.date())).default([]),
@@ -291,7 +292,7 @@ export const collections = {
       title: z.string(),
       url: z.string().optional(),
       description: z.string().optional(),
-      region: z.enum(['karlsruhe', 'badenWuerttemberg', 'deutschland']),
+      region: z.enum(['karlsruhe', 'badenWuerttemberg', 'deutschland', 'international']),
       subItems: z
         .array(
           z.object({

@@ -2,7 +2,7 @@
 title: Anmeldung jetzt möglich!
 date: '2026-02-13'
 authorId: alexander-melde
-image: /assets/images/blog/2026-02-13-anmeldung-odd25/image.webp
+image: /assets/images/blog/2026-02-13-anmeldung-odd26/image.webp
 projectIds: []
 eventIds:
   - odd26

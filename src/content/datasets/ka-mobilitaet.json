@@ -5,10 +5,10 @@
   "publisherIds": ["stadt-karlsruhe-tiefbau", "mobidata-bw"],
   "url": "https://my.hidrive.com/share/10.0hxq4we#$/Mobilit%C3%A4t",
   "tags": ["Mobilität", "Open Data", "Verwaltung"],
-  "formats": ["csv", "json", "sonstige"],
+  "formats": ["csv", "json", "api", "sonstige"],
   "portalId": "mobidata-bw",
   "size": "TBA: ca. 50 Datensätze. Mobidata: ca. 800 Datensätze",
-  "personIds": ["marco-schrumpf", "patrick-schultz", "andreas-kugel"],
+  "personIds": ["marco-schrumpf", "patrick-schulz", "andreas-kugel"],
   "useCases": "Analysen rund um Mobilität in Karlsruhe und BW",
   "image": "/assets/images/datasets/ka-mobilitaet/image.webp"
 }

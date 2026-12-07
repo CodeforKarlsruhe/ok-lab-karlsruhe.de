@@ -19,7 +19,7 @@ tags:
   - DAS FEST
 projectUrl: https://ok-lab-demo.lovable.app/
 personIds:
-  - andreas-kugel
+  - milan-ferus-comelo
 organizationIds:
   - ok-lab-karlsruhe
 datasetIds:

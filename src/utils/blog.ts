@@ -3,6 +3,7 @@ import { parseDateSafe } from './events';
 
 export const FEDIVERSE_DEFAULT_URL = 'https://feddit.org/c/opendata_ka';
 export const FEDIVERSE_PROFILE_URL = 'https://feddit.org/u/codeforka';
+export const MASTODON_PROFILE_URL = 'https://karlsruhe-social.de/@OKLabKA';
 
 export function getDiscussionLabels(url: string): { feedLabel: string; ctaLabel: string } {
   let host = '';
