@@ -21,6 +21,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "images:check": "node scripts/check-images.mjs",
+    "images:fix": "node scripts/check-images.mjs --fix",
     "test": "vitest run",
     "prepare": "husky"
   },

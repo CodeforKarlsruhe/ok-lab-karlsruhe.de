@@ -41,6 +41,23 @@ jobs:
       - name: 📦 Abhängigkeiten installieren
         run: pnpm install --frozen-lockfile
 
+      - name: 🖼️ Bilder prüfen (WebP & max. 1920×1080 px)
+        id: check_images
+        run: node scripts/check-images.mjs
+
+      - name: 🔄 Nicht-konforme Bilder automatisch zu WebP konvertieren (PR)
+        if: steps.check_images.outputs.has_warnings == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          node scripts/check-images.mjs --fix
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A public src
+            git commit -m "chore(images): convert and optimize images to WebP"
+            git push
+          fi
+
       - name: ✨ Code-Formatierung automatisch anwenden (PR)
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
@@ -62,18 +79,14 @@ jobs:
       - name: 🧪 Unit-Tests ausführen (Vitest)
         run: pnpm run test
 
-      - name: 🖼️ Bilder prüfen (WebP & max. 1920×1080 px)
-        id: check_images
-        run: node scripts/check-images.mjs
-
-      - name: 🔄 Nicht-konforme Bilder als WebP aufbereiten
-        if: steps.check_images.outputs.has_warnings == 'true'
+      - name: 🔄 Nicht-konforme Bilder als WebP-Artefakt aufbereiten (Fallback)
+        if: steps.check_images.outputs.has_warnings == 'true' && !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           node scripts/check-images.mjs --output-dir optimized-images
 
-      - name: 📎 Konvertierte WebP-Bilder als Artefakt bereitstellen
-        if: steps.check_images.outputs.has_warnings == 'true'
+      - name: 📎 Konvertierte WebP-Bilder als Artefakt bereitstellen (Fallback)
+        if: steps.check_images.outputs.has_warnings == 'true' && !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         uses: actions/upload-artifact@v7
         with:
           name: optimized-webp-images

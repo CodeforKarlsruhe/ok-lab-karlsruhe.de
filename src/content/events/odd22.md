@@ -28,7 +28,7 @@ externalLinks:
   - name: 'Twitter #ka2020opendata'
     url: https://twitter.com/hashtag/ka2020opendata
   - name: Offene Daten in D (Übersichtsgrafik)
-    url: /assets/images/events/odd22/opendata-d.jpg
+    url: /assets/images/events/odd22/opendata-d.webp
 facts:
   - key: Anmeldung
     value: per Mail an odd@ok-lab-karlsruhe.de

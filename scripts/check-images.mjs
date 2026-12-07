@@ -8,6 +8,7 @@ export const MAX_HEIGHT = 1080;
 
 const RASTER_EXTS = new Set(['.webp', '.png', '.jpg', '.jpeg', '.gif', '.bmp', '.tiff', '.avif']);
 const IGNORED_DIRS = new Set(['vendor', 'fonts', 'videos']);
+const REF_EXTS = new Set(['.md', '.json', '.astro', '.ts', '.tsx', '.js', '.mjs', '.css']);
 
 export function isIgnoredImagePath(relPath) {
   const normalized = relPath.replace(/\\/g, '/');
@@ -140,31 +141,73 @@ function walkFiles(dir, baseDir, out = []) {
 
 function convertImageToWebp(srcAbs, destAbs) {
   fs.mkdirSync(path.dirname(destAbs), { recursive: true });
-  execFileSync(
-    'ffmpeg',
-    [
-      '-y',
-      '-i',
-      srcAbs,
-      '-vf',
-      `scale='min(${MAX_WIDTH},iw)':'min(${MAX_HEIGHT},ih)':force_original_aspect_ratio=decrease`,
-      '-c:v',
-      'libwebp',
-      '-quality',
-      '82',
-      destAbs,
-    ],
-    { stdio: 'pipe' }
-  );
+  const tmpAbs = `${destAbs}.tmp.webp`;
+  // shortcut: uses single-frame libwebp conversion; animated GIFs would lose frames if converted
+  try {
+    execFileSync(
+      'ffmpeg',
+      [
+        '-y',
+        '-i',
+        srcAbs,
+        '-vf',
+        `scale='min(${MAX_WIDTH},iw)':'min(${MAX_HEIGHT},ih)':force_original_aspect_ratio=decrease`,
+        '-c:v',
+        'libwebp',
+        '-quality',
+        '82',
+        tmpAbs,
+      ],
+      { stdio: 'pipe' }
+    );
+    fs.renameSync(tmpAbs, destAbs);
+  } catch (err) {
+    fs.rmSync(tmpAbs, { force: true });
+    throw err;
+  }
+}
+
+export function rewriteImageReferences(srcDir, oldPublicPath, newPublicPath) {
+  if (!fs.existsSync(srcDir) || oldPublicPath === newPublicPath) return [];
+  const pairs = [[oldPublicPath, newPublicPath]];
+  const oldEncoded = encodeURI(oldPublicPath);
+  const newEncoded = encodeURI(newPublicPath);
+  if (oldEncoded !== oldPublicPath) {
+    pairs.push([oldEncoded, newEncoded]);
+  }
+
+  const updated = [];
+  function visit(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        visit(abs);
+      } else if (REF_EXTS.has(path.extname(entry.name).toLowerCase())) {
+        const raw = fs.readFileSync(abs, 'utf8');
+        let next = raw;
+        for (const [from, to] of pairs) {
+          if (next.includes(from)) next = next.split(from).join(to);
+        }
+        if (next !== raw) {
+          fs.writeFileSync(abs, next, 'utf8');
+          updated.push(abs);
+        }
+      }
+    }
+  }
+  visit(srcDir);
+  return updated;
 }
 
 function main() {
   const args = process.argv.slice(2);
   const outIdx = args.indexOf('--output-dir');
   const outputDir = outIdx !== -1 ? args[outIdx + 1] : null;
+  const fix = args.includes('--fix');
   const strict = args.includes('--strict');
 
   const publicDir = path.resolve('public');
+  const srcDir = path.resolve('src');
   const files = walkFiles(publicDir, publicDir);
   const findings = [];
 
@@ -192,7 +235,7 @@ function main() {
 
   for (const item of findings) {
     const msg = `${item.relPath}: ${item.issues.join('; ')}`;
-    if (process.env.GITHUB_ACTIONS) {
+    if (process.env.GITHUB_ACTIONS && !fix) {
       console.log(
         `::warning file=${item.relPath}::${item.issues.join('; ')}. Converted WebP available in build artifacts.`
       );
@@ -200,7 +243,27 @@ function main() {
       console.warn(`WARNING: ${msg}`);
     }
 
-    if (outputDir) {
+    if (fix) {
+      const targetRel = item.relPublic.replace(/\.[^.]+$/, '.webp');
+      const destAbs = path.resolve(publicDir, targetRel);
+      const extChanged = path.resolve(item.abs) !== destAbs;
+      if (extChanged && fs.existsSync(destAbs)) {
+        console.error(
+          `  -> skipped ${item.relPath}: target public/${targetRel} already exists (resolve manually)`
+        );
+        process.exitCode = 1;
+        continue;
+      }
+      convertImageToWebp(item.abs, destAbs);
+      console.log(`  -> converted in-place: public/${targetRel}`);
+      if (extChanged) {
+        fs.unlinkSync(item.abs);
+        const refs = rewriteImageReferences(srcDir, `/${item.relPublic}`, `/${targetRel}`);
+        console.log(
+          `  -> removed ${item.relPath}, updated ${refs.length} reference file(s) in src/`
+        );
+      }
+    } else if (outputDir) {
       const targetRel = item.relPublic.replace(/\.[^.]+$/, '.webp');
       const destAbs = path.resolve(outputDir, targetRel);
       convertImageToWebp(item.abs, destAbs);
