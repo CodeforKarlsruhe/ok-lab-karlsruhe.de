@@ -13,7 +13,10 @@
           <span class="brand-dot" aria-hidden="true"></span>
           <div>
             <h1>Content-Audit Review</h1>
-            <p class="brand-sub">OK Lab Karlsruhe · Vergleich Alt (<code>codeforka</code>) vs. Neu (<code>oklab-home</code>)</p>
+            <p class="brand-sub">
+              OK Lab Karlsruhe · Vergleich Alt (<code>codeforka</code>) vs. Neu
+              (<code>oklab-home</code>)
+            </p>
           </div>
         </div>
 
@@ -23,24 +26,53 @@
               <span id="progress-text">0 / 0 entschieden</span>
               <span id="progress-pct" class="muted">0 %</span>
             </div>
-            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="progress-bar-wrap"
+            >
               <div class="progress-fill" id="progress-fill"></div>
             </div>
           </div>
-          <span class="kpi-pill" id="kpi-autofix" title="Automatisch behobene Einträge">0 Auto-Fixes</span>
-          <span class="kpi-pill" id="kpi-coverage" title="Dateien-Abdeckung aus dem Manifest">Abdeckung …</span>
+          <span class="kpi-pill" id="kpi-autofix" title="Automatisch behobene Einträge"
+            >0 Auto-Fixes</span
+          >
+          <span class="kpi-pill" id="kpi-coverage" title="Dateien-Abdeckung aus dem Manifest"
+            >Abdeckung …</span
+          >
         </div>
 
         <div class="topbar-actions">
-          <button type="button" class="btn btn-primary" id="btn-export-briefing">KI-Briefing exportieren</button>
-          <button type="button" class="btn btn-secondary" id="btn-download-decisions">decisions.json</button>
-          <button type="button" class="btn btn-ghost" id="btn-theme" title="Hell/Dunkel umschalten" aria-label="Farbschema umschalten">Dunkel</button>
+          <button type="button" class="btn btn-primary" id="btn-export-briefing">
+            KI-Briefing exportieren
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-download-decisions">
+            decisions.json
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="btn-theme"
+            title="Hell/Dunkel umschalten"
+            aria-label="Farbschema umschalten"
+          >
+            Dunkel
+          </button>
         </div>
       </div>
 
       <nav class="tabbar" aria-label="Ansichten">
         <div class="tabs" role="tablist">
-          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="items">
+          <button
+            type="button"
+            class="tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-tab="items"
+          >
             Prüfpunkte <span class="tab-count" id="tab-count-items">0</span>
           </button>
           <button type="button" class="tab" role="tab" aria-selected="false" data-tab="clean">
@@ -52,7 +84,8 @@
         </div>
         <div class="tabbar-meta">
           <span class="shortcuts-hint">
-            <kbd>j</kbd>/<kbd>k</kbd> Navigieren · <kbd>1</kbd>–<kbd>5</kbd> Entscheiden · <kbd>/</kbd> Suchen
+            <kbd>j</kbd>/<kbd>k</kbd> Navigieren · <kbd>1</kbd>–<kbd>5</kbd> Entscheiden ·
+            <kbd>/</kbd> Suchen
           </span>
           <span class="save-indicator" id="save-indicator" aria-live="polite">Bereit</span>
         </div>
@@ -104,10 +137,13 @@
                 <button type="button" class="seg-btn is-active" data-group="flat">Flach</button>
                 <button type="button" class="seg-btn" data-group="category">Nach Kategorie</button>
               </div>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-filters">Filter zurücksetzen</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-filters">
+                Filter zurücksetzen
+              </button>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-bulk-high-conf">
-              Alle High-Confidence-Empfehlungen im Filter übernehmen (<span id="bulk-count">0</span>)
+              Alle High-Confidence-Empfehlungen im Filter übernehmen (<span id="bulk-count">0</span
+              >)
             </button>
           </div>
         </div>
@@ -124,10 +160,17 @@
           <div class="panel-head">
             <div>
               <h2>Geprüft &amp; Unauffällig</h2>
-              <p class="muted">Alle Dateien, die vollständig geprüft wurden und keine offenen Differenzen aufweisen.</p>
+              <p class="muted">
+                Alle Dateien, die vollständig geprüft wurden und keine offenen Differenzen
+                aufweisen.
+              </p>
             </div>
             <div class="clean-controls">
-              <input type="search" id="clean-search" placeholder="Dateiname, Entität oder Bemerkung filtern …" />
+              <input
+                type="search"
+                id="clean-search"
+                placeholder="Dateiname, Entität oder Bemerkung filtern …"
+              />
               <select id="clean-part-filter" aria-label="Audit-Part filtern"></select>
             </div>
           </div>
@@ -167,8 +210,12 @@
         <div class="modal-stats" id="modal-stats"></div>
         <pre class="modal-pre" id="modal-markdown"></pre>
         <div class="modal-foot">
-          <button type="button" class="btn btn-secondary" id="btn-copy-briefing">Markdown kopieren</button>
-          <button type="button" class="btn btn-primary" id="btn-download-briefing">Als .md herunterladen</button>
+          <button type="button" class="btn btn-secondary" id="btn-copy-briefing">
+            Markdown kopieren
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-download-briefing">
+            Als .md herunterladen
+          </button>
         </div>
       </div>
     </div>
