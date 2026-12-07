@@ -1,0 +1,10 @@
+{
+  "updatedAt": "2026-12-07T15:32:54.198Z",
+  "decisions": {
+    "pages-and-meta-about-content-04": {
+      "action": "custom",
+      "comment": "soll offen bleiben für manuellen merge",
+      "decidedAt": "2026-12-07T14:06:39.703Z"
+    }
+  }
+}
