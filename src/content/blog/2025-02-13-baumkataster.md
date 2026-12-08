@@ -21,4 +21,4 @@ Unser Baumkataster visualisiert die Geokoordinaten und Arten aller städtischen 
 \
 🧠 Klicke auf eine Baumart und erhalte weitere Infos in einem praktischen Popup.\
 \
-📊 Vergleiche Einwohlerzahlen und Grünflächen, um herauszufinden, wo du am grünsten wohnen kannst!\
+📊 Vergleiche Einwohnerzahlen und Grünflächen, um herauszufinden, wo du am grünsten wohnen kannst!

@@ -10,7 +10,6 @@ tags:
   - Umwelt
   - ZKM
   - Biomedien
-status: active
 dates:
   - '2022-01-14'
 location: ZKM

@@ -7,7 +7,6 @@ tags:
   - Hackathon
   - Open Data
   - Umwelt
-status: past
 dates:
   - '2025-03-14'
   - '2025-03-15'
@@ -24,6 +23,8 @@ personIds:
   - josef-attmann
   - max-liesegang
   - wolfgang-radke
+  - julia-federspiel
+  - daniel-schwarz
 organizationIds:
   - ok-lab-karlsruhe
   - stadt-karlsruhe-wissenschaftsbuero
@@ -38,9 +39,13 @@ datasetIds:
   - taf-bw-intersection
   - ka-ris
   - ka-klimadashboard-data
+  - ka-fahrradunfaelle
   - zkm-besucherpfade
+  - telraam-verkehr
+  - metadaten-tpka-govdata
   - readi-open-data
   - ka-baumkataster-data
+  - inxr-reality
   - ka-stadtteilprofile
 externalLinks:
   - name: International Open Data Day
@@ -54,18 +59,6 @@ externalLinks:
       https://geoportal.karlsruhe.de/stadtplan/#data_s=id%3AdataSource_3-18fe2f0f1a4-layer-9-18fe2f0f1e3-layer-12%3A16817&widget_376=active_datasource_id:dataSource_3,center:937814.1454890482%2C6276898.3933723895%2C102100,scale:282.124294,rotation:0
   - name: Anmeldung
     url: https://pretix.eu/digital-codes/oddka25/
-  - name: Workshop CKAN
-    url: /projects/karlsruhe/odd2025/ws-ckan.pdf
-  - name: Workshop PowerBI
-    url: /projects/karlsruhe/odd2025/ws-power.pdf
-  - name: Workshop Führung HoLL
-    url: /projects/karlsruhe/odd2025/ws-führung.pdf
-  - name: Workshop Kryptographie
-    url: /projects/karlsruhe/odd2025/ws-crypto.pdf
-  - name: Workshop Blaupause
-    url: /projects/karlsruhe/odd2025/ws-vr.pdf
-  - name: Workshop Mini-City
-    url: /projects/karlsruhe/odd2025/ws-minicity.pdf
   - name: DatenCafe ZKM 05.04.2025
     url: https://zkm.de/de/2025/04/datencafe-useum
   - name: DatenCafe ZKM 03.05.2025
@@ -115,14 +108,22 @@ schedule:
     title: Check-In
     desc: Kurze Runde zu Stand und Planung
   - time: Sa 10:30
-    title: Hack & Workshops
-    desc: 'Weiter geht’s … Und parallel die Workshops (CKAN: 10:30)'
+    title: Hack & Workshop CKAN + Open Data Apps
+    desc: >-
+      Weiter geht’s … Parallel Workshop „CKAN + Open Data Apps – vom Portal zur
+      Anwendung“ (10:30–11:15 Uhr, OK Lab Karlsruhe, Datenabruf ohne
+      Vorkenntnisse).
   - time: Sa 11:30
     title: Workshop PowerBI
-    desc: Power für offene Daten mit PowerBI oder anderen DataTools
+    desc: >-
+      Power für offene Daten mit PowerBI oder anderen DataTools (11:30–12:15
+      Uhr, OK Lab Karlsruhe, Datenvisualisierung ohne Vorkenntnisse).
   - time: Sa 12:30
-    title: Führung
-    desc: Führung House of Living Labs
+    title: Führung House of Living Labs
+    desc: >-
+      Führung durch die über 2.000 m² große Forschungsumgebung des FZI House of
+      Living Labs mit Einblicken in Forschungsprojekte und Real-Life-Szenarien
+      (12:30–13:00 Uhr).
   - time: Sa 13:00
     title: Lunch
     desc: ''
@@ -132,14 +133,19 @@ schedule:
   - time: Sa 14:30
     title: Workshop Kryptographie
     desc: >-
-      Datenanalyse mit Kryptographischen Methoden ohne Kryptographischer
-      Expertise
+      Datenanalyse mit kryptographischen Methoden ohne kryptographische
+      Expertise (14:30–15:15 Uhr, OK Lab Karlsruhe).
   - time: Sa 15:30
-    title: Workshop Blaupause
-    desc: Blaupause
+    title: 'Workshop Blaupause: Ist das noch Bildhauerei?'
+    desc: >-
+      Von VR-Modellierung bis zum 3D-Druck mit Julia Federspiel (Studio
+      Blaupause): Moderne Werkzeuge (3D-Scan, 3D-Druck, VR) im Kontext
+      klassischer Bildhauerei – inkl. VR-Brille & Hands-on-Modellieren.
   - time: Sa 16:30
     title: Workshop Mini-City
-    desc: Mini-City
+    desc: >-
+      Mini City Karlsruhe (16:30–17:15 Uhr, Daniel Schwarz, Hochschule
+      Karlsruhe): Virtuelles Stadtmodell auf Basis offener Daten.
   - time: Sa 17:00
     title: Finalize
     desc: Ergebnis + Fortsetzungsidee formulieren. Folien abgeben
@@ -161,7 +167,7 @@ Hier finden die HackDays: Open Data for Urban Future statt. Gemeinsam wollen wir
 
 Der Open Data Hack Day ist nicht nur für Hacker oder IT-Profis! Wir orientieren uns an der Wikipedia-Definition von „Hacking“ – es geht darum, mit kreativen Methoden Lösungen für Herausforderungen zu finden. Jede:r kann mitmachen – egal ob Anfänger:in oder Expert:in, unabhängig von Alter und technischer Erfahrung!
 
-## ![alias="chart" style="width: 32px; display: inline-block !important;  background: none;  shadow: none; position: relative; bottom: -.5rem;  box-shadow: none !important; border: none !important; margin: 0 !important;"](/icons/chartUp.svg) Die Daten
+## Die Daten
 
 Wir haben verschiedene Datenquellen angezapft:
 
@@ -176,24 +182,17 @@ Wir haben verschiedene Datenquellen angezapft:
   - Überregional
     - [GovData](https://www.govdata.de/) Hier gibt es auch ["High Value Datasets"](https://www.govdata.de/suche?tags=hvd)
     - [Destatis](https://www.destatis.de/DE/Home/_inhalt.html)
-    - Auswahl aus der Länderstistik: [Unfallatlas](https://unfallatlas.statistikportal.de)
+    - Auswahl aus der Länderstatistik: [Unfallatlas](https://unfallatlas.statistikportal.de)
 
-Neben diesen Portalen, die speziell auf die Bereitstellung von Daten ausgerichtet sind, gibt es weitere interessante Quellen, neben Verwaltung auch aus (Bürger-) Wissenschaft und Forschung. Hier liegen die Information häufig in besonderen Formaten vor und müssen ggf umgewandelt werden.
+Neben diesen Portalen, die speziell auf die Bereitstellung von Daten ausgerichtet sind, gibt es weitere interessante Quellen, neben Verwaltung auch aus (Bürger-) Wissenschaft und Forschung. Hier liegen die Informationen häufig in besonderen Formaten vor und müssen ggf. umgewandelt werden:
 
-- [Ratsinformationssystem Karlsruhe](https://sitzungskalender.karlsruhe.de/db/ratsinformation/start)
-- 3D Daten Karlsruhe - zugänglich über das Transparenzportal, ggf Konvertierung notwendig. Auch beim **Mini-City** Projekt (siehe Workshops) geht es um die 3D-Daten  
-  ![alias="Zoo3D" style="width: 128px; display: inline-block !important;  background: none;  shadow: none; position: relative; bottom: -.5rem;  box-shadow: none !important; border: none !important; margin: 0 !important;"](/projects/karlsruhe/odd2025/zoo3d.png)
-- Der _IDEAL Household Energy Dataset_ des FZI enthält Daten zum Energieverbrauch aus 255 Haushalten im Vereinigten Königreich.
-- [Next-Bike Stationsdaten](https://api.nextbike.net/maps/nextbike-live.json?countries=de) Die Online-Daten stehen nur für eine kurze Zeitspanne zur Verfügung. Der vorhandene Datensatz stellt eine Sammlung der Daten seit 2022 zur Verfügung.
-- [Autonomes Fahren](https://github.com/fzi-forschungszentrum-informatik/test-area-autonomous-driving-dataset) Mobilitätsdaten: Trajektoriendaten auf eine Forschungskreuzung – der TAF-BW Datensatz.  
-  ![alias="TAF" style="width: 128px; display: inline-block !important;  background: none;  shadow: none; position: relative; bottom: -.5rem;  box-shadow: none !important; border: none !important; margin: 0 !important;"](/projects/karlsruhe/odd2025/taf.gif)
+- [Ratsinformationssystem Karlsruhe](/daten/ka-ris) ([Originalportal](https://sitzungskalender.karlsruhe.de/db/ratsinformation/start))
+- [3D-Stadtmodell Karlsruhe](/daten/ka-3d-model) – zugänglich über das Transparenzportal, ggf. Konvertierung notwendig. Auch beim **Mini-City** Projekt (siehe Workshops) geht es um die 3D-Daten.
+- [IDEAL Household Energy Dataset](/daten/ideal-household-energy) des FZI – enthält Daten zum Energieverbrauch aus 255 Haushalten im Vereinigten Königreich.
+- [Nextbike-Stationsdaten](/daten/ka-nextbike) ([Live-API](https://api.nextbike.net/maps/nextbike-live.json?countries=de)) – Sammlung historischer Daten seit 2022 im 5-Minuten-Takt.
+- [Autonomes Fahren – TAF-BW Datensatz](/daten/taf-bw-intersection) ([GitHub](https://github.com/fzi-forschungszentrum-informatik/test-area-autonomous-driving-dataset)) – Trajektoriendaten an einer Forschungskreuzung.
+- [Stadtradeln 2023/2024](/daten/ka-stadtradeln) ([stadtradeln.de](https://www.stadtradeln.de/home)) – Daten zu gefahrenen Wegen in Karlsruhe.
+- [ZKM Besucherbewegungen](/daten/zkm-besucherpfade) – Mobilitätsdaten aus der Ausstellung _Renaissance 3.0_ am ZKM.
+- [Klimaschutzkonzept & Klimadashboard](/daten/ka-klimadashboard-data) – Daten zu den geplanten Maßnahmen inkl. [Prototyp](https://dashboard.daten.city/).
 
-- [Stadtradeln 2023/2024](https://www.stadtradeln.de/home) - Daten zu gefahrenen Wegen in Karlsruhe  
-  ![alias="Radeln" style="width: 128px; display: inline-block !important;  background: none;  shadow: none; position: relative; bottom: -.5rem;  box-shadow: none !important; border: none !important; margin: 0 !important;"](/projects/karlsruhe/odd2025/radeln.png)
-- ZKM Besucherbewegungen: Spezielle _Mobilitätsdaten_ aus der Ausstellung _Renaissance 3.0_ am ZKM.
-  Hieraus können sehr interessante Visualisierungen erzeugt werden.  
-  ![alias="ZKM" style="width: 128px; display: inline-block !important;  background: none;  shadow: none; position: relative; bottom: -.5rem;  box-shadow: none !important; margin: 0 !important;"](/projects/karlsruhe/odd2025/zkm-tracks-small.jpg)
-- Das Klimaschutzkonzept Karlsruhe liefert einige Daten zu den geplanten Maßnahmen. Es gibt einen [Prototyp](https://dashboard.daten.city/) für
-  ein _Klimadashboard_ um diese und weitere Daten anzuzeigen.
-
-**Alle Datenquellen wurden von uns wenigstens auszugsweise abgerufen. Die Daten (und ggf Metadaten) liegen auf einem shared-Drive und können auf Eure Laptops kopiert werden.** [Daten Steckbriefe mit Links](/projects/karlsruhe/odd2025/daten.pdf)
+**Alle vorbereiteten Datensätze (inkl. Fahrradunfalldaten, Telraam-Verkehrszählung, Baumkataster, InXR und Stadtteilprofile) sind direkt als verknüpfte Datensätze mit Steckbriefen und Download-Links hinterlegt.**

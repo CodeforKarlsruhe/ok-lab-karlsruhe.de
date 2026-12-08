@@ -11,6 +11,7 @@ tags:
   - Visualisierung
   - Map
 projectUrl: http://codeforkarlsruhe.github.io/mietmap
+repoUrl: https://github.com/CodeforKarlsruhe/mietmap
 personIds:
   - torf
 organizationIds: []

@@ -8,7 +8,6 @@ tags:
   - Verein
   - Gründung
   - Community
-status: active
 isRegularMeeting: false
 dates:
   - '2026-12-08'

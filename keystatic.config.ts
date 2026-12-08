@@ -824,6 +824,7 @@ export default config({
             { label: 'Karlsruhe', value: 'karlsruhe' },
             { label: 'Baden-Württemberg', value: 'badenWuerttemberg' },
             { label: 'Deutschland', value: 'deutschland' },
+            { label: 'International', value: 'international' },
           ],
           defaultValue: 'karlsruhe',
         }),
@@ -841,7 +842,7 @@ export default config({
       format: { contentField: 'content' },
       entryLayout: 'content',
       previewUrl: '/events/{slug}',
-      columns: ['title', 'status', 'category', 'location'],
+      columns: ['title', 'category', 'location'],
       schema: {
         title: fields.slug({
           name: { label: 'Titel' },
@@ -873,17 +874,6 @@ export default config({
             itemLabel: (props) => props.value,
           }
         ),
-        status: fields.select({
-          label: 'Status',
-          options: [
-            { label: 'Aktiv / Geplant', value: 'active' },
-            { label: 'Regelmäßig (Wiederkehrend)', value: 'recurring' },
-            { label: 'Vergangen', value: 'past' },
-            { label: 'Abgeschlossen', value: 'completed' },
-            { label: 'Abgesagt', value: 'cancelled' },
-          ],
-          defaultValue: 'active',
-        }),
         isRegularMeeting: fields.checkbox({
           label: 'Regelmäßiges Haupt-Lab-Treffen (für Banner, Über-uns & Tooling)',
           defaultValue: false,
@@ -1082,6 +1072,7 @@ export default config({
             { label: 'Karlsruhe', value: 'karlsruhe' },
             { label: 'Baden-Württemberg', value: 'badenWuerttemberg' },
             { label: 'Deutschland', value: 'deutschland' },
+            { label: 'International', value: 'international' },
           ],
           defaultValue: 'karlsruhe',
         }),

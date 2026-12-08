@@ -9,7 +9,6 @@ tags:
   - Festival
   - Klima
   - Sensoren
-status: past
 dates:
   - '2024-07-21'
 startTime: '10:00'

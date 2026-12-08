@@ -29,9 +29,9 @@ relatedProjectIds: []
 externalLinks:
   - name: Frag die Platane (RAG Sprach-Interface)
     url: https://llama.ok-lab-karlsruhe.de/ragdemo/
-  - name: KI-Ideenwerkstatt für Umweltschutz
+  - name: KI-Ideenwerkstatt für Umweltschutz (ZUG)
     url: >-
-      https://www.ki-ideenwerkstatt.de/veranstaltungen/workshop-hat-jemand-mal-die-platanen-gefragt/
+      https://www.z-u-g.org/strategische-aufgaben/ki-ideenwerkstatt-umweltschutz/
 press:
   - title: Hat eigentlich jemand mal die Platanen gefragt?
     outlet: ZKM | Zentrum für Kunst und Medien

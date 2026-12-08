@@ -7,7 +7,7 @@ teaser: >-
   für KNIME, Power BI und Tableau.
 image: /assets/images/projects/odportals/image.webp
 scope: internal
-status: active
+status: completed
 category: Open Data
 tags:
   - CKAN

@@ -75,7 +75,11 @@ const protocolTypes = [
         gridClass="cards-grid"
         emptyId="no-results"
         emptyTitle="Keine Protokolle gefunden"
-        emptyDescription="Versuche es mit einem anderen Suchbegriff oder setze den Typ-Filter zurück."
+        emptyDescription={
+          sortedProtocols.length === 0
+            ? 'Aktuell sind noch keine öffentlichen Protokolle veröffentlicht.'
+            : 'Versuche es mit einem anderen Suchbegriff oder setze den Typ-Filter zurück.'
+        }
         emptyResetId="btn-reset-protocols"
         emptyResetLabel="Filter zurücksetzen"
       >
@@ -154,6 +158,8 @@ const protocolTypes = [
           filterCards();
         });
       }
+
+      filterCards();
     }
 
     if (document.readyState === 'loading') {

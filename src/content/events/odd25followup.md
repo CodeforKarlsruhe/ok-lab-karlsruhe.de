@@ -7,7 +7,6 @@ tags:
   - Hackathon
   - Follow-up
   - Projekte
-status: past
 dates:
   - '2025-05-03'
   - '2025-05-25'
@@ -34,11 +33,11 @@ externalLinks:
 
 Nach dem Hack ist vor dem Hack ...
 
-Die HackDays sind vorbei und, wie angekündigt, gibt es zwei Follow-Up-Termine im DatenCafé @USEUM in Kooperation mit dem ZKM. Hier Können Netzwerke, Ideen und Projekte weiter entwickelt werden es ist aber auch Platz für alle Deine Fragen.
+Die HackDays sind vorbei und, wie angekündigt, gibt es zwei Follow-Up-Termine im DatenCafé @USEUM in Kooperation mit dem ZKM. Hier können Netzwerke, Ideen und Projekte weiterentwickelt werden; es ist aber auch Platz für alle deine Fragen.
 
 Das DatenCafé @USEUM ist eine Weiterführung des Open Data Day durch das OK Lab Karlsruhe.
 
-Der Open Data Day ist eine weltweite Initiative, die jährlich auf die Bedeutung offener Daten aufmerksam macht. Die Veranstaltungen dazu finden in diesem Jahr zwischen dem 4. und 10. März statt – auch in Karlsruhe.
+Der Open Data Day ist eine weltweite Initiative, die jährlich auf die Bedeutung offener Daten aufmerksam macht. Die Veranstaltungen dazu fanden 2025 am 14. und 15. März statt – auch in Karlsruhe.
 
 In den DatenCafé-Treffen im ZKM USEUM werden Projekte aus den HackDays weiterentwickelt.
 

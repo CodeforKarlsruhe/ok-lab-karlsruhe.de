@@ -7,7 +7,6 @@ tags:
   - Umwelt
   - Sensoren
   - Feinstaub
-status: past
 isRegularMeeting: false
 dates:
   - '2019-07-01'

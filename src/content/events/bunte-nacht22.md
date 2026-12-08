@@ -9,7 +9,6 @@ tags:
   - Festival
   - Digitalisierung
   - Sensoren
-status: active
 isRegularMeeting: false
 dates:
   - '2022-07-01'

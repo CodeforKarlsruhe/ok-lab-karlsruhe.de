@@ -22,7 +22,7 @@ relatedProjectIds: []
 featured: true
 ---
 
-## Data viewer for markets, farmshops, milk and food vending machines and other direct marketers on openstreetmap.
+## Übersichtskarte für Wochenmärkte, Hofläden, Verkaufsautomaten und Direktvermarkter auf OpenStreetMap
 
 > "Übersichtskarte von Hofläden, Direktvermarktern, Milchautomaten in der Region."
 

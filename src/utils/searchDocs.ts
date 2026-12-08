@@ -197,6 +197,7 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
     karlsruhe: 'Karlsruhe & Umgebung',
     badenWuerttemberg: 'Land Baden-Württemberg',
     deutschland: 'Deutschland',
+    international: 'International',
   };
   const portale = await getCollection('portale');
   portale.forEach((item) => {

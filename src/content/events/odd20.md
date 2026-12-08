@@ -7,7 +7,6 @@ tags:
   - Open Data
   - ZKM
   - Aktionstag
-status: past
 isRegularMeeting: false
 dates:
   - '2020-03-07'
@@ -30,20 +29,10 @@ externalLinks:
     url: https://zkm.de/de/veranstaltung/2020/03/open-data-day
   - name: ZKM Map
     url: https://www.openstreetmap.org/way/224089410
-  - name: 'Folien: Einführung'
-    url: /data/odd20/Intro.pdf
-  - name: 'Folien: Klimadaten und Klimakonzept'
-    url: /data/odd20/KlimadatenUndKlimakonzept.pdf
-  - name: 'Artikel: Bäume'
-    url: https://bnn.de/lokales/karlsruhe/strassen-baeume-karlsruhe
-  - name: 'Artikel: Blüten'
-    url: https://bnn.de/lokales/karlsruhe/kirschblueten-locations-karlsruhe
-  - name: 'Folien: Transparenzportal KA 2.0'
-    url: /data/odd20/Transparenzportal2-0.pdf
-  - name: 'Folien: Daten+Kunst'
-    url: /data/odd20/KunstUndDaten.pdf
-  - name: Antragsskizze UNESCO
-    url: /data/odd20/antrag.pdf
+  - name: 'Artikel: Bäume (Archiv)'
+    url: https://web.archive.org/web/20200930161417/https://bnn.de/karlsruhe/strassen-baeume-karlsruhe
+  - name: 'Artikel: Blüten (Archiv)'
+    url: https://web.archive.org/web/20201028164207/https://bnn.de/karlsruhe/kirschblueten-locations-karlsruhe
   - name: 'Twitter Hashtag #ka2020opendata'
     url: https://twitter.com/hashtag/ka2020opendata
 galleryImages:
@@ -98,3 +87,17 @@ Unabhängig vom Alter und technischen Fähigkeiten – beim _Open Data Day_ kann
 Wir starten den _Open Data Day_ um 13:00 Uhr in der **Medialounge des ZKM** mit einer Einführung in die Welt der offenen Daten am Beispiel aktueller Projekte aus Karlsruhe und anderen Labs. Wir haben eine Reihe von Beiträgen zu offenen Daten aus Sicht der Verwaltung und der journalistischen Arbeit. Kleinere Workshops geben erste Einblicke in Datennutzung und -erzeugung, z. B. mit selbstgebauten Sensoren. Bis 18:00 Uhr werden wir gemeinsam Ideen für neue Datenstories, Visualisierungen oder Anwendungen (er)finden und die Bewerbung für das Förderprogramm der Stadt _UNESCO City of Media Arts_ planen.
 
 Neben der Arbeit mit den offenen Daten, die die Stadt Karlsruhe in ihrem Transparenzportal zur Verfügung stellt, wird dieses Jahr der Schwerpunkt auf Daten liegen, die für das neue Klimaschutzkonzept der Stadt wichtig sind. Zwischendurch kann gefragt, diskutiert und ausprobiert werden – wer ein Notebook mitbringt, kann die Ergebnisse des Tages gleich mit Nachhause nehmen.
+
+## Projektskizze „Touching Data“ (UNESCO City of Media Arts)
+
+Anlässlich der Ernennung Karlsruhes zur _UNESCO City of Media Arts_ (Oktober 2019) legte die Stadt Karlsruhe ein Projektförderprogramm für Medienkunst (100.000 € im Haushalt 2020) auf. Beim Open Data Day 2020 stellte das OK Lab Karlsruhe gemeinsam mit Medienkunst-Akteur:innen die Projektskizze **Touching Data / Daten Berühren** vor, um bis zum 31. März 2020 einen Förderantrag auszuarbeiten.
+
+Grundidee war es, digitale Daten – die zunächst abstrakt und symbolhaft sind – durch Kontext und Verknüpfungen in einem mobilen Objekt für Menschen in Karlsruhe (z. B. auf Wochenmärkten und Veranstaltungen) direkt erfahrbar zu machen. Zentrale Herausforderungen und Aspekte des „Berührens“:
+
+- **Geeignete Daten & Datenmodelle** (öffentliche Daten wie kommunale Statistik, Preisindizes oder Klimadaten, aber auch spekulative Konzepte – mit offen gelegtem Zusammenhang zwischen Daten und künstlerischer Umsetzung)
+- **IT- & Medien-Infrastruktur** für den mobilen und Outdoor-Einsatz (Video, AR oder mechanische Installationen wie datengetriebene Exoskelette oder Roboter)
+- **Vier Dimensionen des Berührens:**
+  - _Emotional:_ Daten berühren uns
+  - _Aktiv:_ Wir begreifen Daten und bekommen sie in den Griff
+  - _Passiv:_ Wir reagieren auf Daten oder werden davon beeinflusst
+  - _Aufdeckend:_ Was sind unsere verborgenen Daten, die wir nicht kennen oder kontrollieren können?

@@ -7,7 +7,6 @@ tags:
   - Open Data
   - Workshop
   - Datenstories
-status: active
 dates:
   - '2022-03-05'
 startTime: '14:00'
@@ -22,18 +21,14 @@ projectIds: []
 externalLinks:
   - name: International Open Data Day
     url: https://opendataday.org/de/
-  - name: Programmflyer
-    url: /data/2022/oddWorkshops.pdf
-  - name: Einführung (Folien)
-    url: /data/2022/oddIntro.pdf
   - name: Zusammenfassung Datenaufbereitung (PDF)
     url: https://cloud.ok-lab-karlsruhe.de/s/F4Hwd2pTMjFS7Ja
   - name: Daten in der Nextcloud
     url: https://cloud.ok-lab-karlsruhe.de/s/pqLDwpMGPAW9eFi
   - name: 'Twitter #ka2020opendata'
     url: https://twitter.com/hashtag/ka2020opendata
-  - name: Offene Daten in D
-    url: /data/2022/opendata-d.jpg
+  - name: Offene Daten in D (Übersichtsgrafik)
+    url: /assets/images/events/odd22/opendata-d.webp
 facts:
   - key: Anmeldung
     value: per Mail an odd@ok-lab-karlsruhe.de
@@ -65,11 +60,20 @@ Beim _Open Data Day_ kann jede/jeder mitmachen, unabhängig vom Alter und techni
 
 Wir haben folgende Workshop-Themen vorbereitet, die mit Euren Ideen ausgestaltet werden können:
 
-- Datenaufbereitung und Datenvisualisierung
-- Datenreise durch Karlsruher Open Data
-- Offene Umwelt- und Geodaten
-- Evtl zusätzlich:
-  - Umwelt und Klima
+### Datenaufbereitung und Datenvisualisierung
+
+Das OK Lab zeigt, wie man interaktiv Auswertungen mit offenen Daten erstellt. An Beispielen wird anschaulich vorgeführt, wie man von den Daten in einem Webportal bis zu einer eigenen Visualisierung kommt:
+
+- **Datenaufbereitung:** Umgang mit unterschiedlichen Bereitstellungsmethoden und Formaten (CSV, JSON, Excel, XML, PDF-Tabellen) sowie Auswahl, Verknüpfung und Konsolidierung von Daten.
+- **Datenvisualisierung:** Grundlagen der Darstellung in Visuals, Verbindungen zwischen Visuals und Einsatz von Filtern, um eigene Datenstories zu entwickeln. Alle genutzten Programme sind Open Source oder frei verfügbar.
+
+### Datenreise durch Karlsruher Open Data
+
+Welchen Wert haben offene Verwaltungsdaten für Bürgerinnen und Bürger? Am Beispiel von _Bauen und Wohnen_ zeigen wir, wie man durch ein Open-Data-Portal navigiert. In verschiedenen Rollen entwickeln Teilnehmende Ideen und Fragestellungen zu Verwaltungsdaten und erkunden in einem Frage-Antwort-Spiel die Datenlandschaft bis zu einer eigenen „Kurzgeschichte“.
+
+### Offene Umwelt- und Geodaten
+
+Eine Reise durch offene Umweltdaten und Ämter-Portale: Wie findet und visualisiert man Geodaten anhand von Schlagworten? Ausgewählte Dienste werden in [QGIS](https://qgis.org/) (ab Version 3.22 LTS) zu einer lokalen Kartendarstellung kombiniert – u. a. anhand der Stadtradeln-Datensätze zu genutzten Fahrradstrecken in Karlsruhe.
 
 Die Ergebnisse werden danach im Plenum vorgestellt und wir schauen gemeinsam, ob und wie einzelne Stories weiterentwickelt werden können.
 

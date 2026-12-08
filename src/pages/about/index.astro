@@ -32,28 +32,30 @@ const teamMembers = coreMembers.length > 0 ? coreMembers : allPersons.map(toMemb
 ---
 
 <Layout title="Über uns" activeNav="about">
-  {about?.hero && (
-    <SplitHero
-      titleLine1={about.hero.titleLine1}
-      titleHighlight={about.hero.titleHighlight}
-      lead={about.hero.lead}
-      image={about.hero.image}
-      imageAlt={about.hero.imageAlt || ''}
-    >
-      {about.hero.ctaText && (
-        <Button href={about.hero.ctaUrl || '#treffen'} variant="primary">
-          {about.hero.ctaText}
-        </Button>
-      )}
-    </SplitHero>
-  )}
+  <main>
+    {about?.hero && (
+      <SplitHero
+        titleLine1={about.hero.titleLine1}
+        titleHighlight={about.hero.titleHighlight}
+        lead={about.hero.lead}
+        image={about.hero.image}
+        imageAlt={about.hero.imageAlt || ''}
+      >
+        {about.hero.ctaText && (
+          <Button href={about.hero.ctaUrl || '#treffen'} variant="primary">
+            {about.hero.ctaText}
+          </Button>
+        )}
+      </SplitHero>
+    )}
 
-  <AboutContent
-    about={about}
-    openLabEvent={openLabEvent}
-    hacktEvent={hacktEvent}
-    calendarFeedUrl={calendarFeedUrl}
-    contactMail={contactMail}
-    teamMembers={teamMembers}
-  />
+    <AboutContent
+      about={about}
+      openLabEvent={openLabEvent}
+      hacktEvent={hacktEvent}
+      calendarFeedUrl={calendarFeedUrl}
+      contactMail={contactMail}
+      teamMembers={teamMembers}
+    />
+  </main>
 </Layout>

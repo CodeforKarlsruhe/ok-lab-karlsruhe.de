@@ -3,6 +3,28 @@ import { parseDateSafe } from './events';
 
 export const FEDIVERSE_DEFAULT_URL = 'https://feddit.org/c/opendata_ka';
 export const FEDIVERSE_PROFILE_URL = 'https://feddit.org/u/codeforka';
+export const MASTODON_PROFILE_URL = 'https://karlsruhe-social.de/@OKLabKA';
+
+export function getDiscussionLabels(url: string): { feedLabel: string; ctaLabel: string } {
+  let host = '';
+  try {
+    host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+  } catch {
+    host = '';
+  }
+  if (host === 'instagram.com' || host.endsWith('.instagram.com')) {
+    return { feedLabel: 'Auf Instagram ansehen', ctaLabel: 'Beitrag auf Instagram ansehen' };
+  }
+  if (
+    host === 'x.com' ||
+    host === 'twitter.com' ||
+    host.endsWith('.x.com') ||
+    host.endsWith('.twitter.com')
+  ) {
+    return { feedLabel: 'Auf X / Twitter ansehen', ctaLabel: 'Beitrag auf X / Twitter ansehen' };
+  }
+  return { feedLabel: 'Im Fediverse diskutieren', ctaLabel: 'Diskussion im Fediverse fortsetzen' };
+}
 
 export function formatBlogDate(date: string | Date): string {
   const parsed = parseDateSafe(date);

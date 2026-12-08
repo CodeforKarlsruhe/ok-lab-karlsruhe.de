@@ -1,0 +1,667 @@
+{
+  "generatedAt": "2026-12-07T15:32:54.195Z",
+  "schemaVersion": 1,
+  "summary": {
+    "totalItems": 17,
+    "openCount": 17,
+    "autoFixedCount": 0,
+    "resolvedCount": 132,
+    "unchangedOrCleanCount": 0,
+    "brokenLinksAddedFromCheck": 13,
+    "byCategory": {
+      "Link- / Bild- / Referenzfehler": 16,
+      "Inhalt entfernt / Fehlt": 1
+    },
+    "bySeverity": {
+      "high": 9,
+      "medium": 6,
+      "low": 2
+    },
+    "byEntityType": {
+      "event": 12,
+      "project": 4,
+      "page": 1
+    },
+    "byStatus": {
+      "open": 17
+    },
+    "byRecommendation": {
+      "fix_manual": 16,
+      "merge": 1
+    }
+  },
+  "coverage": {
+    "newFiles": {
+      "total": 292,
+      "covered": 292,
+      "percent": 100,
+      "missing": []
+    },
+    "oldDeFiles": {
+      "total": 86,
+      "covered": 86,
+      "percent": 100,
+      "missing": []
+    },
+    "oldEnFilesCount": 42,
+    "brokenRefs": 0,
+    "missingAssets": 0,
+    "partsLoaded": [
+      "blog",
+      "browser-checks",
+      "datasets-and-portals",
+      "events-and-series",
+      "pages-and-meta",
+      "persons-and-orgs",
+      "projects-part1",
+      "projects-part2"
+    ],
+    "duplicateIdsSkipped": [],
+    "integrity": {
+      "brokenRefs": 0,
+      "missingAssets": 0
+    }
+  },
+  "unchangedOrCleanNotes": [],
+  "items": [
+    {
+      "id": "link-check-broken-10",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "odd23",
+      "entityTitle": "Defekter Link (kacloud.karlsruhe.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 404): https://kacloud.karlsruhe.de/index.php/s/ApeExYHY9EdsB4C/download/Open_data_day_Klimaschutz_Monitoring.pdf",
+      "newFile": "src/content/events/odd23.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://kacloud.karlsruhe.de/index.php/s/ApeExYHY9EdsB4C/download/Open_data_day_Klimaschutz_Monitoring.pdf",
+      "context": "Automatischer Link-Check meldet HTTP 404 für https://kacloud.karlsruhe.de/index.php/s/ApeExYHY9EdsB4C/download/Open_data_day_Klimaschutz_Monitoring.pdf. Verwendet in: src/content/events/odd23.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 404)",
+          "url": "https://kacloud.karlsruhe.de/index.php/s/ApeExYHY9EdsB4C/download/Open_data_day_Klimaschutz_Monitoring.pdf"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 404; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/odd23.md",
+        "oldValue": "https://kacloud.karlsruhe.de/index.php/s/ApeExYHY9EdsB4C/download/Open_data_day_Klimaschutz_Monitoring.pdf",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-11",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "workshop25sbib",
+      "entityTitle": "Defekter Link (kalender.karlsruhe.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 404): https://kalender.karlsruhe.de/db/termine/literatur/code_week_workshop_daten_coding_visualisierung",
+      "newFile": "src/content/events/workshop25sbib.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://kalender.karlsruhe.de/db/termine/literatur/code_week_workshop_daten_coding_visualisierung",
+      "context": "Automatischer Link-Check meldet HTTP 404 für https://kalender.karlsruhe.de/db/termine/literatur/code_week_workshop_daten_coding_visualisierung. Verwendet in: src/content/events/workshop25sbib.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 404)",
+          "url": "https://kalender.karlsruhe.de/db/termine/literatur/code_week_workshop_daten_coding_visualisierung"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 404; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/workshop25sbib.md",
+        "oldValue": "https://kalender.karlsruhe.de/db/termine/literatur/code_week_workshop_daten_coding_visualisierung",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-20",
+      "sourcePart": "link-check",
+      "entityType": "project",
+      "entitySlug": "klimakonzept",
+      "entityTitle": "Defekter Link (presse.karlsruhe.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (ENOTFOUND): https://presse.karlsruhe.de/db/stadtzeitung/jahr2019/woche30/klimaschutzkonzept_2030_gehandelt_wird_bereits_jetzt.html",
+      "newFile": "src/content/projects/klimakonzept.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://presse.karlsruhe.de/db/stadtzeitung/jahr2019/woche30/klimaschutzkonzept_2030_gehandelt_wird_bereits_jetzt.html",
+      "context": "Automatischer Link-Check meldet ENOTFOUND für https://presse.karlsruhe.de/db/stadtzeitung/jahr2019/woche30/klimaschutzkonzept_2030_gehandelt_wird_bereits_jetzt.html. Verwendet in: src/content/projects/klimakonzept.md.",
+      "sources": [
+        {
+          "label": "Link-Check (ENOTFOUND)",
+          "url": "https://presse.karlsruhe.de/db/stadtzeitung/jahr2019/woche30/klimaschutzkonzept_2030_gehandelt_wird_bereits_jetzt.html"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit ENOTFOUND; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/klimakonzept.md",
+        "oldValue": "https://presse.karlsruhe.de/db/stadtzeitung/jahr2019/woche30/klimaschutzkonzept_2030_gehandelt_wird_bereits_jetzt.html",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-29",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "sensors21",
+      "entityTitle": "Defekter Link (zkm.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 404): https://zkm.de/de/fuehrung-workshop/2021/03/total-gaia-0",
+      "newFile": "src/content/events/sensors21.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://zkm.de/de/fuehrung-workshop/2021/03/total-gaia-0",
+      "context": "Automatischer Link-Check meldet HTTP 404 für https://zkm.de/de/fuehrung-workshop/2021/03/total-gaia-0. Verwendet in: src/content/events/sensors21.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 404)",
+          "url": "https://zkm.de/de/fuehrung-workshop/2021/03/total-gaia-0"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 404; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/sensors21.md",
+        "oldValue": "https://zkm.de/de/fuehrung-workshop/2021/03/total-gaia-0",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-30",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "sensors21",
+      "entityTitle": "Defekter Link (zkm.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 404): https://zkm.de/de/fuehrung-workshop/2021/04/total-gaia-digital-2",
+      "newFile": "src/content/events/sensors21.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://zkm.de/de/fuehrung-workshop/2021/04/total-gaia-digital-2",
+      "context": "Automatischer Link-Check meldet HTTP 404 für https://zkm.de/de/fuehrung-workshop/2021/04/total-gaia-digital-2. Verwendet in: src/content/events/sensors21.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 404)",
+          "url": "https://zkm.de/de/fuehrung-workshop/2021/04/total-gaia-digital-2"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 404; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/sensors21.md",
+        "oldValue": "https://zkm.de/de/fuehrung-workshop/2021/04/total-gaia-digital-2",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-31",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "sensors21",
+      "entityTitle": "Defekter Link (zkm.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 404): https://zkm.de/de/fuehrung-workshop/2021/05/total-gaia",
+      "newFile": "src/content/events/sensors21.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://zkm.de/de/fuehrung-workshop/2021/05/total-gaia",
+      "context": "Automatischer Link-Check meldet HTTP 404 für https://zkm.de/de/fuehrung-workshop/2021/05/total-gaia. Verwendet in: src/content/events/sensors21.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 404)",
+          "url": "https://zkm.de/de/fuehrung-workshop/2021/05/total-gaia"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 404; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/sensors21.md",
+        "oldValue": "https://zkm.de/de/fuehrung-workshop/2021/05/total-gaia",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-32",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "sensors22-2",
+      "entityTitle": "Defekter Link (zkm.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 404): https://zkm.de/de/fuehrung-workshop/2022/10/programmieren-mit-umweltsensoren-0",
+      "newFile": "src/content/events/sensors22-2.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://zkm.de/de/fuehrung-workshop/2022/10/programmieren-mit-umweltsensoren-0",
+      "context": "Automatischer Link-Check meldet HTTP 404 für https://zkm.de/de/fuehrung-workshop/2022/10/programmieren-mit-umweltsensoren-0. Verwendet in: src/content/events/sensors22-2.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 404)",
+          "url": "https://zkm.de/de/fuehrung-workshop/2022/10/programmieren-mit-umweltsensoren-0"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 404; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/sensors22-2.md",
+        "oldValue": "https://zkm.de/de/fuehrung-workshop/2022/10/programmieren-mit-umweltsensoren-0",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-33",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "sensors23-1",
+      "entityTitle": "Defekter Link (zkm.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 404): https://zkm.de/de/fuehrung-workshop/2023/05/programmieren-mit-umweltsensoren",
+      "newFile": "src/content/events/sensors23-1.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://zkm.de/de/fuehrung-workshop/2023/05/programmieren-mit-umweltsensoren",
+      "context": "Automatischer Link-Check meldet HTTP 404 für https://zkm.de/de/fuehrung-workshop/2023/05/programmieren-mit-umweltsensoren. Verwendet in: src/content/events/sensors23-1.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 404)",
+          "url": "https://zkm.de/de/fuehrung-workshop/2023/05/programmieren-mit-umweltsensoren"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 404; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/sensors23-1.md",
+        "oldValue": "https://zkm.de/de/fuehrung-workshop/2023/05/programmieren-mit-umweltsensoren",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-34",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "sensors22-2",
+      "entityTitle": "Defekter Link (zkm.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "high",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 404): https://zkm.de/de/search/site?search=programmieren&f%5B0%5D=node%253Afield_event_list_category%3Aworkshop",
+      "newFile": "src/content/events/sensors22-2.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://zkm.de/de/search/site?search=programmieren&f%5B0%5D=node%253Afield_event_list_category%3Aworkshop",
+      "context": "Automatischer Link-Check meldet HTTP 404 für https://zkm.de/de/search/site?search=programmieren&f%5B0%5D=node%253Afield_event_list_category%3Aworkshop. Verwendet in: src/content/events/sensors22-2.md, src/content/events/sensors23-1.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 404)",
+          "url": "https://zkm.de/de/search/site?search=programmieren&f%5B0%5D=node%253Afield_event_list_category%3Aworkshop"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 404; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/sensors22-2.md",
+        "oldValue": "https://zkm.de/de/search/site?search=programmieren&f%5B0%5D=node%253Afield_event_list_category%3Aworkshop",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-16",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "sensors19",
+      "entityTitle": "Defekter Link (luftdaten.info)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 500): https://luftdaten.info/",
+      "newFile": "src/content/events/sensors19.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://luftdaten.info/",
+      "context": "Automatischer Link-Check meldet HTTP 500 für https://luftdaten.info/. Verwendet in: src/content/events/sensors19.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 500)",
+          "url": "https://luftdaten.info/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 500; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/sensors19.md",
+        "oldValue": "https://luftdaten.info/",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-18",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "datencafe",
+      "entityTitle": "Defekter Link (medium.com)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 403): https://medium.com/@digital_codes/daten-cafe-no-code-for-data-literacy-c08201b7f181",
+      "newFile": "src/content/events/datencafe.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://medium.com/@digital_codes/daten-cafe-no-code-for-data-literacy-c08201b7f181",
+      "context": "Automatischer Link-Check meldet HTTP 403 für https://medium.com/@digital_codes/daten-cafe-no-code-for-data-literacy-c08201b7f181. Verwendet in: src/content/events/datencafe.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 403)",
+          "url": "https://medium.com/@digital_codes/daten-cafe-no-code-for-data-literacy-c08201b7f181"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 403; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/datencafe.md",
+        "oldValue": "https://medium.com/@digital_codes/daten-cafe-no-code-for-data-literacy-c08201b7f181",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-27",
+      "sourcePart": "link-check",
+      "entityType": "project",
+      "entitySlug": "odportals",
+      "entityTitle": "Defekter Link (www.karlsruhe.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (TIMEOUT): https://www.karlsruhe.de/wirtschaft-wissenschaft/wissenschaftsstadt/digitale-initiativen-und-projekte",
+      "newFile": "src/content/projects/odportals.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://www.karlsruhe.de/wirtschaft-wissenschaft/wissenschaftsstadt/digitale-initiativen-und-projekte",
+      "context": "Automatischer Link-Check meldet TIMEOUT für https://www.karlsruhe.de/wirtschaft-wissenschaft/wissenschaftsstadt/digitale-initiativen-und-projekte. Verwendet in: src/content/projects/odportals.md.",
+      "sources": [
+        {
+          "label": "Link-Check (TIMEOUT)",
+          "url": "https://www.karlsruhe.de/wirtschaft-wissenschaft/wissenschaftsstadt/digitale-initiativen-und-projekte"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit TIMEOUT; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/odportals.md",
+        "oldValue": "https://www.karlsruhe.de/wirtschaft-wissenschaft/wissenschaftsstadt/digitale-initiativen-und-projekte",
+        "newValue": null
+      }
+    },
+    {
+      "id": "link-check-broken-28",
+      "sourcePart": "link-check",
+      "entityType": "event",
+      "entitySlug": "cz",
+      "entityTitle": "Defekter Link (zkm.de)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Externer Link nicht erreichbar (HTTP 500): https://zkm.de/de/ausstellung/2020/05/critical-zones",
+      "newFile": "src/content/events/cz.md",
+      "oldFile": null,
+      "field": "url",
+      "oldVersion": null,
+      "newVersion": "https://zkm.de/de/ausstellung/2020/05/critical-zones",
+      "context": "Automatischer Link-Check meldet HTTP 500 für https://zkm.de/de/ausstellung/2020/05/critical-zones. Verwendet in: src/content/events/cz.md.",
+      "sources": [
+        {
+          "label": "Link-Check (HTTP 500)",
+          "url": "https://zkm.de/de/ausstellung/2020/05/critical-zones"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "URL antwortete mit HTTP 500; bitte prüfen, aktualisieren oder als Archivlink/entfernt markieren."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/cz.md",
+        "oldValue": "https://zkm.de/de/ausstellung/2020/05/critical-zones",
+        "newValue": null
+      }
+    },
+    {
+      "id": "pages-and-meta-about-content-04",
+      "entityType": "page",
+      "entitySlug": "about",
+      "entityTitle": "Über uns — Klimabündnis, Vorträge & Mitmachen-Zielgruppen",
+      "category": "Inhalt entfernt / Fehlt",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "autoFixProposal": null,
+      "summary": "Auf der neuen Über-uns-Seite fehlen die Klimabündnis-Mitgliedschaft, frühere Vortrags-/Video-Links und die expliziten Mitmachen-Zielgruppen.",
+      "newFile": "src/content/pages/about.json",
+      "oldFile": "../codeforka/content/de/ueber.md",
+      "field": "body",
+      "oldVersion": "ueber.md nennt Mitgliedschaft im Klimabündnis Karlsruhe (mit Logo) sowie 7 Links zu Videos/Folien/Panels (ODD24, ODD23, BMUV 2022, GPN22, House of Switzerland 2021, OpenGovWeek 2021, HdM 2020). mitmachen.md gliedert in 4 Zielgruppen (Bürger*in, Entwickler*in/Designer*in, Politik/Verwaltung, Journalist*in/Blogger*in) und nennt Impact Hub Kaiserstr. 97 + Kalender-Abo.",
+      "newVersion": "about.json bündelt Über-uns, Prinzipien, Mitmachen (2 Wege: Mitwirkende im Lab inkl. Entropia & Impact Hub; Verwaltung/Initiativen/Medien) und Code of Conduct; Klimabündnis-Mitgliedschaft und Vortrags-Links fehlen.",
+      "context": "Die beiden alten Seiten ueber.md und mitmachen.md sowie grundsaetze.md wurden in about.json zusammengeführt. Während Treffen/Kalender über Events eingebunden werden, gingen der Hinweis auf die Mitgliedschaft im Klimabündnis Karlsruhe sowie die Video-/Vortrags-Referenzen verloren. Neu hinzugekommen ist die Erwähnung von Entropia bei den Workshops.",
+      "sources": [
+        {
+          "label": "Klimabündnis Karlsruhe",
+          "url": "https://www.klimabuendnis-karlsruhe.de/"
+        }
+      ],
+      "recommendation": {
+        "action": "merge",
+        "confidence": "medium",
+        "reason": "Die kompaktere Struktur von about.json ist sinnvoll, die Mitgliedschaft im Klimabündnis Karlsruhe und ggf. ausgewählte Video-/Vortragslinks sollten aber ergänzt werden."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/pages/about.json",
+        "field": "whoWeAre.text",
+        "newValue": "Hinweis auf Mitgliedschaft im Klimabündnis Karlsruhe ergänzen"
+      },
+      "sourcePart": "pages-and-meta"
+    },
+    {
+      "id": "projects-part1-klimakonzept-1",
+      "entityType": "project",
+      "entitySlug": "klimakonzept",
+      "entityTitle": "Klimakonzept Karlsruhe",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "medium",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "projectUrl (`presse.karlsruhe.de`) ist nicht mehr erreichbar (ENOTFOUND) und Bildnachweis fehlt.",
+      "newFile": "src/content/projects/klimakonzept.md",
+      "oldFile": "../codeforka/content/de/projekte/2020-01-21-klimakonzept.md",
+      "field": "frontmatter.projectUrl",
+      "oldVersion": "projectUrl: https://presse.karlsruhe.de/...; imgcaption: 'Foto: Stadt Karlsruhe'",
+      "newVersion": "projectUrl unverändert (ENOTFOUND); ohne imageAlt/Bildnachweis",
+      "context": "Die aus dem Alt-Repo übernommene URL auf `presse.karlsruhe.de/db/stadtzeitung/...` schlägt laut `link-check.json` mit `ENOTFOUND` fehl. Außerdem fehlt der im Alt-Repo gesetzte Bildnachweis `Foto: Stadt Karlsruhe`.",
+      "sources": [
+        {
+          "label": "Beteiligungsportal Karlsruhe (im Text)",
+          "url": "https://beteiligung.karlsruhe.de/content/bbv/details/90/"
+        }
+      ],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "high",
+        "reason": "Tote Presse-URL prüfen/entfernen und ggf. `imageAlt: Foto: Stadt Karlsruhe` ergänzen."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/projects/klimakonzept.md",
+        "newValue": "Tote projectUrl entfernen oder aktualisieren, Bildnachweis ergänzen"
+      },
+      "sourcePart": "projects-part1"
+    },
+    {
+      "id": "events-extlinks-broken-01",
+      "entityType": "event",
+      "entitySlug": "multiple-broken-external-links",
+      "entityTitle": "Tote externe Links in 8 älteren Events (link-check.json)",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "In 8 älteren Events (cz, datencafe, odd23, sensors19/21/22-2/23-1, workshop25sbib) liefern externe Links 403/404/500.",
+      "newFile": "src/content/events/sensors21.md",
+      "oldFile": "../codeforka/content/de/projekte/2021-03-12-sensors21.md",
+      "field": "externalLinks / body",
+      "oldVersion": "Historische externe Links aus den Alt-Dateien unverändert übernommen",
+      "newVersion": "Betroffen laut link-check.json: cz.md (zkm 500), datencafe.md (medium 403), odd23.md (kacloud PDF 404), sensors19.md (luftdaten.info 500), sensors21.md (3x zkm 404), sensors22-2.md (2x zkm 404), sensors23-1.md (2x zkm 404), workshop25sbib.md (kalender.karlsruhe.de 404).",
+      "context": "Diese Links waren bereits auf der alten Website vorhanden und sind extern inzwischen abgelaufen oder umstrukturiert worden (z.B. ZKM-Relaunch, StadtKalender-Termine).",
+      "sources": [],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "Historische Links ggf. auf Archive.org umstellen oder als historisch markieren; luftdaten.info durch sensor.community ersetzen."
+      },
+      "applySpec": {
+        "kind": "manual_ai",
+        "file": "src/content/events/sensors21.md",
+        "field": "externalLinks",
+        "newValue": "Tote externe Links prüfen und bereinigen oder archivieren."
+      },
+      "sourcePart": "events-and-series"
+    },
+    {
+      "id": "projects-part2-rogl-1",
+      "entityType": "project",
+      "entitySlug": "rogl",
+      "entityTitle": "ROGL - Regionale Open Government Labore",
+      "category": "Link- / Bild- / Referenzfehler",
+      "severity": "low",
+      "status": "open",
+      "autoFixCandidate": false,
+      "summary": "BMI-Pressemitteilungs-URL schlägt im automatischen Link-Check mit HTTP 400 (Cookie-Check) fehl; Bildnachweis aus Alt-Datei fehlt.",
+      "newFile": "src/content/projects/rogl.md",
+      "oldFile": "../codeforka/content/de/projekte/2020-01-31-rogl.md",
+      "field": "frontmatter.projectUrl",
+      "oldVersion": "https://www.bmi.bund.de/SharedDocs/pressemitteilungen/DE/2019/09/open-government-labore.html",
+      "newVersion": "https://www.bmi.bund.de/SharedDocs/pressemitteilungen/DE/2019/09/open-government-labore.html",
+      "context": "Die BMI-URL stammt 1:1 aus dem Alt-Repo, liefert im Link-Check aber HTTP 400 wegen eines Bot-/Cookie-Checks auf `bmi.bund.de`. Außerdem wurde `imgcaption: \"Foto: Bundesministerium des Innern, für Bau und Heimat\"` aus dem Alt-Repo nicht als `imageAlt` übernommen.",
+      "sources": [],
+      "recommendation": {
+        "action": "fix_manual",
+        "confidence": "medium",
+        "reason": "BMI-URL im Browser prüfen (ggf. durch archive.org-Link ersetzen falls 404) und `imageAlt` mit dem Foto-Credit aus dem Alt-Repo ergänzen."
+      },
+      "applySpec": {
+        "kind": "set_field",
+        "file": "src/content/projects/rogl.md",
+        "field": "imageAlt",
+        "oldValue": "",
+        "newValue": "Foto: Bundesministerium des Innern, für Bau und Heimat"
+      },
+      "sourcePart": "projects-part2"
+    }
+  ]
+}

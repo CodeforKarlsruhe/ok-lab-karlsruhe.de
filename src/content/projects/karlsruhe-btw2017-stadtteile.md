@@ -11,6 +11,7 @@ tags:
   - Stadtteile
   - Analyse
 projectUrl: https://codeforkarlsruhe.github.io/btw2017-stadtteile
+repoUrl: https://github.com/codeforkarlsruhe/btw2017-stadtteile
 personIds:
   - torf
 organizationIds: []

@@ -1,5 +1,6 @@
 {
   "name": "LUBW Landesanstalt für Umwelt Baden-Württemberg",
   "url": "https://www.lubw.baden-wuerttemberg.de",
-  "description": "Umweltbehörde des Landes Baden-Württemberg."
+  "description": "Umweltbehörde des Landes Baden-Württemberg.",
+  "region": "badenWuerttemberg"
 }

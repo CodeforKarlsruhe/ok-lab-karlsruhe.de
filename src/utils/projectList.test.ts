@@ -49,7 +49,6 @@ function mockEvent(
     data: {
       title: `Event ${id}`,
       teaser: `Teaser for event ${id}`,
-      status: 'active',
       category: 'Workshop',
       tags: [],
       dates: ['2026-09-15'],
@@ -95,12 +94,20 @@ describe('generateProjectList', () => {
 
     const events = [
       mockEvent('e-okl', {
-        dates: ['2026-10-17'],
+        dates: ['2099-10-17'],
         organizationIds: ['ok-lab-karlsruhe'],
-        status: 'active',
+      }),
+      mockEvent('e-past', {
+        dates: ['2020-03-07'],
+        organizationIds: ['ok-lab-karlsruhe'],
+      }),
+      mockEvent('e-regular', {
+        dates: ['2020-01-01'],
+        isRegularMeeting: true,
+        organizationIds: ['ok-lab-karlsruhe'],
       }),
       mockEvent('e-other', {
-        dates: ['2026-11-01'],
+        dates: ['2099-11-01'],
         organizationIds: ['other-org'],
       }),
     ];
@@ -126,12 +133,12 @@ describe('generateProjectList', () => {
     expect(payload.lab.socials.github).toBe('https://github.com/CodeforKarlsruhe');
 
     // Only internal projects and okl events are included
-    expect(payload.projects).toHaveLength(2);
+    expect(payload.projects).toHaveLength(4);
 
     // Sorted descending by date
     expect(payload.projects[0].title).toBe('Event e-okl');
-    expect(payload.projects[0].date).toBe('20261017');
-    expect(payload.projects[0].year).toBe('2026');
+    expect(payload.projects[0].date).toBe('20991017');
+    expect(payload.projects[0].year).toBe('2099');
     expect(payload.projects[0].status).toBe('Laufend');
     expect(payload.projects[0].link).toBe('https://ok-lab-karlsruhe.de/events/e-okl');
     expect(payload.projects[0].lang).toBe('de');
@@ -141,6 +148,12 @@ describe('generateProjectList', () => {
     expect(payload.projects[1].year).toBe('2026');
     expect(payload.projects[1].link).toBe('https://ok-lab-karlsruhe.de/projekte/p-internal');
     expect(payload.projects[1].lang).toBe('de');
+
+    expect(payload.projects[2].title).toBe('Event e-past');
+    expect(payload.projects[2].status).toBe('Abgeschlossen');
+
+    expect(payload.projects[3].title).toBe('Event e-regular');
+    expect(payload.projects[3].status).toBe('Laufend');
   });
 
   it('maps categories correctly to codefor taxonomy', () => {

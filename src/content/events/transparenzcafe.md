@@ -10,7 +10,6 @@ tags:
   - ZKM
   - Seasons of Media Arts
   - Transparenzportal
-status: active
 isRegularMeeting: false
 dates:
   - '2019-06-01'

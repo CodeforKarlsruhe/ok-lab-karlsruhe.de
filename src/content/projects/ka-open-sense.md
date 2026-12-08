@@ -10,7 +10,8 @@ tags:
   - Sensoren
   - App
   - Umwelt
-projectUrl: https://twitter.com/Ari42
+projectUrl: https://tutorials.opensensemap.org/applications/applications-opensense/
+repoUrl: https://github.com/CodeforKarlsruhe/opensense
 personIds:
   - daniel-baelz
 organizationIds: []
@@ -22,6 +23,8 @@ externalLinks:
     url: https://opensensemap.org
   - name: Sensor Heatmap (neposoft)
     url: https://neposoft2.de/oklab/sensor/heatmap
+  - name: Daniel Bälz (Twitter)
+    url: https://twitter.com/Ari42
 ---
 
 ## Umweltdaten auf dem Smartphone

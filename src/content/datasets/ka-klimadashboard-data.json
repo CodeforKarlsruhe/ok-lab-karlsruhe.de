@@ -7,7 +7,7 @@
   "tags": ["Klima", "Energie"],
   "formats": ["pdf", "xlsx", "csv", "shp"],
   "portalId": "transparenzportal-der-stadt-karlsruhe",
-  "size": "Repo-Größe",
+  "size": "Unbekannt",
   "personIds": ["andreas-kugel"],
   "useCases": "Klimamonitoring, Klimadashboard, Heatmaps, OSM-Synchronisation",
   "image": "/assets/images/datasets/ka-klimadashboard-data/image.webp"

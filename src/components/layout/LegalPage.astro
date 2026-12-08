@@ -50,8 +50,8 @@ const { title, description, lastUpdated, showPrintButton = false } = Astro.props
 
       <article>
         <PrintBrandHeader printOnly={true} />
-        <div class="print-doc-title-block">
-          <h1>{title}</h1>
+        <div class="print-doc-title-block" aria-hidden="true">
+          <div class="print-doc-title">{title}</div>
           {lastUpdated && <div class="print-doc-meta">Stand: {lastUpdated}</div>}
         </div>
         <ProseContent class="legal-prose">
@@ -150,7 +150,7 @@ const { title, description, lastUpdated, showPrintButton = false } = Astro.props
       margin-bottom: 1.2em;
     }
 
-    .print-doc-title-block h1 {
+    .print-doc-title-block .print-doc-title {
       font-size: 18pt;
       font-weight: 700;
       line-height: 1.22;

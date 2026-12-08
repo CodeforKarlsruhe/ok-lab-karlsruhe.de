@@ -12,7 +12,6 @@ tags:
   - Useum
   - No-Code
   - ImpactHub
-status: active
 dates:
   - '2023-09-22'
   - '2023-10-27'
@@ -23,7 +22,7 @@ endTime: '15:00'
 location: ImpactHub Karlsruhe, Kaiserstr 97
 image: /assets/images/events/datencafe/image.svg
 featured: true
-registrationOpen: true
+registrationOpen: false
 registrationTitle: Einfach vorbei kommen!
 registrationText: >-
   Du willst mitmachen? Gerne kannst Du mit Ideen, Datenstories oder Code

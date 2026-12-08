@@ -7,7 +7,6 @@ tags:
   - Festival
   - Open Data
   - Sensoren
-status: past
 dates:
   - '2025-07-27'
 startTime: '10:00'

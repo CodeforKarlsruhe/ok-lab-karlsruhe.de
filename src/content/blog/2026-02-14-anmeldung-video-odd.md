@@ -12,7 +12,7 @@ fediverseUrl: https://www.instagram.com/codeforka/reel/DUt3En4jPfr/
 Workshops, Vorträge & Hackathon - für jeden was dabei! Eintritt frei!
 
 {% video
-   src="/assets/videos/blog/2026-02-14-anmeldung-video-odd/hackdays25trailer.mp4"
+   src="/assets/videos/blog/2026-02-14-anmeldung-video-odd/hackdays26trailer.mp4"
    caption="Hackdays 2026 Trailer 1 - Video Alexander Melde für OK Lab Karlsruhe"
    autoplay=false /%}
 
@@ -24,4 +24,4 @@ Wir bieten Workshops, Datensätze und Unterstützung, ihr bringt Ideen und die L
 \
 Für Verpflegung ist gesorgt.\
 \
-Komm vorbei!\
+Komm vorbei!

@@ -103,12 +103,18 @@ function getProjectStatus(status?: string): string {
   }
 }
 
-function getEventStatus(status?: string, eventDateStr?: string | null): string {
-  if (status === 'past') return 'Abgeschlossen';
-  if (status === 'active' || status === 'recurring') return 'Laufend';
-  if (eventDateStr) {
-    const d = parseDateSafe(eventDateStr);
-    if (!isNaN(d.getTime()) && d.getTime() < Date.now() - 24 * 60 * 60 * 1000) {
+function getEventStatus(
+  isRegularMeeting?: boolean,
+  dates?: (string | Date)[],
+  fallbackDateStr?: string | null
+): string {
+  if (isRegularMeeting) return 'Laufend';
+  const allDates = (dates && dates.length > 0 ? dates : fallbackDateStr ? [fallbackDateStr] : [])
+    .map((d) => parseDateSafe(d).getTime())
+    .filter((t) => !isNaN(t));
+  if (allDates.length > 0) {
+    const latest = Math.max(...allDates);
+    if (latest < Date.now() - 24 * 60 * 60 * 1000) {
       return 'Abgeschlossen';
     }
   }
@@ -167,7 +173,7 @@ export function generateProjectList({
       year,
       date,
       categories: CODEFOR_CATEGORIES,
-      status: getEventStatus(e.data.status, effDate),
+      status: getEventStatus(e.data.isRegularMeeting, e.data.dates, effDate),
       link: `${normalizedBase}/events/${e.id}`,
       img: formatImageUrl(e.data.image, normalizedBase),
       teaser: formatTeaser(e.data.teaser, e.body),

@@ -5,7 +5,7 @@
   "publisherIds": ["fzi"],
   "url": "https://api.nextbike.net/maps/nextbike-live.json?countries=de",
   "tags": ["Mobilität", "Sharing Economy", "Geodaten"],
-  "formats": ["json"],
+  "formats": ["json", "api"],
   "portalId": "mobidata-bw",
   "size": "2.5 TB (3 Jahre, 5-Min-Intervalle)",
   "personIds": [],

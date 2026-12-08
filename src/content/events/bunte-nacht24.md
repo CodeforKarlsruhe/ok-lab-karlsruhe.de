@@ -9,7 +9,6 @@ tags:
   - Festival
   - Digitalisierung
   - Sensoren
-status: active
 dates:
   - '2024-06-07'
 startTime: '15:00'

@@ -7,7 +7,6 @@ tags:
   - Open Data
   - Nachhaltigkeit
   - ZKM
-status: past
 dates:
   - '2023-03-04'
 startTime: '15:00'
@@ -30,25 +29,13 @@ externalLinks:
     url: https://zkm.de/de/veranstaltung/2023/03/open-data-day
   - name: ZKM Map
     url: https://www.openstreetmap.org/way/224089410
-  - name: 'Folien: Einführung'
-    url: /projects/karlsruhe/odd2023/odd23-Intro.pdf
-  - name: 'Folien: LGL'
-    url: /projects/karlsruhe/odd2023/odd23-LGL.pdf
-  - name: 'Folien: Impact Hub'
-    url: /projects/karlsruhe/odd2023/odd23-ImpactHub.pdf
   - name: 'Folien: Umwelt Amt'
     url: >-
       https://kacloud.karlsruhe.de/index.php/s/ApeExYHY9EdsB4C/download/Open_data_day_Klimaschutz_Monitoring.pdf
-  - name: 'Folien: IT Amt'
-    url: /projects/karlsruhe/odd2023/odd23-IT-Amt.pdf
   - name: Digitalstrategie KA
     url: https://web1.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00635290.pdf
-  - name: 'Folien: OK Lab Open Data'
-    url: /projects/karlsruhe/odd2023/odd23-OpenDataPortale.pdf
   - name: OK Lab Open Data (Github)
     url: https://github.com/CodeforKarlsruhe/open_data_portals
-  - name: 'Folien: OK Lab Common Voice'
-    url: /projects/karlsruhe/odd2023/odd23-CommonVoice.pdf
 galleryImages:
   - image: /assets/images/events/odd23/galleryImages/0/image.svg
 facts:

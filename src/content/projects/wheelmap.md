@@ -16,7 +16,7 @@ tags:
   - OpenStreetMap
   - Crowdsourcing
 projectUrl: https://wheelmap.org/
-repoUrl: https://github.com/sozialhelden/wheelmap-react-frontend
+repoUrl: https://github.com/sozialhelden/wheelmap-frontend
 personIds: []
 organizationIds:
   - sozialhelden

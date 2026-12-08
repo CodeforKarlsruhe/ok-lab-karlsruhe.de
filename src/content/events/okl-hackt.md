@@ -10,7 +10,6 @@ tags:
   - Hacking
   - Coding
   - Entropia
-status: recurring
 isRegularMeeting: true
 rhythm: Jeden 3. Dienstag im Monat ab 19:00 Uhr
 dates:
