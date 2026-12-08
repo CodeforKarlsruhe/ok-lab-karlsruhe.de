@@ -10,16 +10,16 @@ tags:
   - Community
 isRegularMeeting: false
 dates:
-  - '2026-12-08'
+  - 2026-12-08
 startTime: '19:00'
 endTime: '21:00'
-location: Impact Hub Karlsruhe, Kaiserstraße 97, 76133 Karlsruhe
-locationUrl: https://www.openstreetmap.org/way/304550742#map=19/49.00926/8.40815
+location: KIT Spark, Kaiserstraße 24, 76133 Karlsruhe
+locationUrl: >-
+  https://www.openstreetmap.org/way/108753911#map=20/49.0093204/8.4093945&layers=T
+imageAlt: Code for Karlsruhe Logo
 featured: true
 pinned: false
 registrationOpen: false
-image: /assets/images/okl.svg
-imageAlt: Code for Karlsruhe Logo
 personIds:
   - alexander-melde
 organizationIds:
@@ -28,10 +28,10 @@ projectIds: []
 datasetIds: []
 externalLinks: []
 galleryImages: []
+facts: []
 schedule:
   - time: 19:00 Uhr
     title: Doors & Ankommen
-    desc: ''
   - time: 19:15 Uhr
     title: Eröffnung & Formalia
     desc: >-
@@ -63,9 +63,7 @@ schedule:
       Protokolle und Beiblätter
   - time: 21:00 Uhr
     title: Ende des offiziellen Teils & offener Austausch
-    desc: ''
 ---
-
 Das Finanzamt hat grünes Licht für unseren Satzungsentwurf gegeben – jetzt machen wir es offiziell und gründen unseren Verein **„Code for Karlsruhe e. V.“**!
 
 Wir treffen uns, um den offiziellen Gründungsakt zu vollziehen: Wir verabschieden gemeinsam unsere Satzung, wählen den ersten Vorstand und legen die Rahmenbedingungen fest, damit wir anschließend mit der Registeranmeldung weitermachen können.
