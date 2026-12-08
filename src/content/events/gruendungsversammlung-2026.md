@@ -64,6 +64,7 @@ schedule:
   - time: 21:00 Uhr
     title: Ende des offiziellen Teils & offener Austausch
 ---
+
 Das Finanzamt hat grünes Licht für unseren Satzungsentwurf gegeben – jetzt machen wir es offiziell und gründen unseren Verein **„Code for Karlsruhe e. V.“**!
 
 Wir treffen uns, um den offiziellen Gründungsakt zu vollziehen: Wir verabschieden gemeinsam unsere Satzung, wählen den ersten Vorstand und legen die Rahmenbedingungen fest, damit wir anschließend mit der Registeranmeldung weitermachen können.
