@@ -100,7 +100,7 @@ const statusLabel = getProjectStatusLabel(project.data.status, project.data.scop
       image={pImg}
       imageAlt={project.data.imageAlt || project.data.title}
     >
-      {project.data.projectUrl && project.data.projectUrl !== '#' && (
+      {project.data.projectUrl && (
         <Button href={project.data.projectUrl} variant="primary" external>
           <svg
             width="15"
@@ -121,7 +121,7 @@ const statusLabel = getProjectStatusLabel(project.data.status, project.data.scop
           <span class="link-arrow">🡵</span>
         </Button>
       )}
-      {project.data.repoUrl && project.data.repoUrl !== '#' && (
+      {project.data.repoUrl && (
         <Button href={project.data.repoUrl} variant="outline" external>
           <svg
             width="15"

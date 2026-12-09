@@ -105,10 +105,10 @@ const isIdea = project.data.scope === 'idea';
   {project.data.externalLinks.length > 0 && (
     <SideCard title="Links & Ressourcen">
       <ul>
-        {project.data.externalLinks.map((l: any) => (
+        {project.data.externalLinks.map((l) => (
           <li>
             <a href={l.url} target="_blank" rel="noopener noreferrer" class="link-action">
-              <span>{l.name || l.title || l.url}</span>
+              <span>{l.name || l.url}</span>
               <span class="link-arrow">🡵</span>
             </a>
           </li>

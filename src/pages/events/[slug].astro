@@ -123,9 +123,7 @@ const pastDates = parsedDates
 const factsList = (event.facts || []).filter((f: any) => Boolean(f.value));
 const eImg = event.image ? (event.image.startsWith('/') ? event.image : `/${event.image}`) : null;
 const eventGalleryUrls: string[] = (event.galleryImages || [])
-  .map((img: string | { image?: string; url?: string }) =>
-    typeof img === 'string' ? img : img.image || img.url || ''
-  )
+  .map((img: { image: string }) => img.image)
   .filter(Boolean);
 const eventTimeText =
   [formattedEventDate, event.time !== 'TBA' ? event.time : ''].filter(Boolean).join(', ') ||

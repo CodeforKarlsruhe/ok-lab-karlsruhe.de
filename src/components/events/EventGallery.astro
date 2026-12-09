@@ -1,8 +1,13 @@
 ---
 import LightboxImage from '../ui/LightboxImage.astro';
 
+interface GalleryImage {
+  image: string;
+  imageAlt?: string;
+}
+
 interface Props {
-  images: any[];
+  images: GalleryImage[];
   eventTitle: string;
 }
 
@@ -12,11 +17,9 @@ const { images, eventTitle } = Astro.props;
 <div class="gallery-section">
   <div class="section-title">Impressionen</div>
   <div class="gallery">
-    {images.map((img: any) => {
-      const isObj = typeof img === 'object' && img !== null;
-      const url = isObj ? img.image || img.url : img;
-      const rawAlt = isObj ? img.imageAlt || img.alt || img.copyright || img.metadata : null;
-      const normUrl = url ? (url.startsWith('/') ? url : `/${url}`) : '/assets/images/sma.webp';
+    {images.map((img) => {
+      const normUrl = img.image.startsWith('/') ? img.image : `/${img.image}`;
+      const rawAlt = img.imageAlt || null;
       return (
         <div class="gallery-item">
           <LightboxImage

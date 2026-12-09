@@ -48,17 +48,14 @@ export const collections = {
       title: z.string(),
       teaser: z.string(),
       scope: z.enum(['internal', 'external', 'idea']).default('internal'),
-      status: z.string().default('active'),
+      status: z.enum(['active', 'completed', 'idea', 'archived']).default('active'),
       category: z.enum(CANONICAL_CATEGORIES),
       tags: z.array(z.string()).default([]),
       projectUrl: z.preprocess(
-        (val) => (val === '' || val === '#' ? undefined : val),
+        (val) => (val === '' ? undefined : val),
         z.string().url().optional()
       ),
-      repoUrl: z.preprocess(
-        (val) => (val === '' || val === '#' ? undefined : val),
-        z.string().url().optional()
-      ),
+      repoUrl: z.preprocess((val) => (val === '' ? undefined : val), z.string().url().optional()),
       personIds: z.array(z.string()).default([]),
       organizationIds: z.array(z.string()).default([]),
       datasetIds: z.array(z.string()).default([]),
@@ -69,8 +66,7 @@ export const collections = {
       externalLinks: z
         .array(
           z.object({
-            name: z.string().optional(),
-            title: z.string().optional(),
+            name: z.string(),
             url: z.string(),
           })
         )
@@ -127,7 +123,6 @@ export const collections = {
       size: z.string().optional(),
       teaser: z.string().optional(),
       personIds: z.array(z.string()).default([]),
-      contact: z.string().optional(),
       useCases: z.string().optional(),
       image: z.string().nullable().optional(),
       imageAlt: z.string().optional(),
@@ -218,7 +213,7 @@ export const collections = {
         title: z.string(),
         series: z.string().optional(),
         teaser: z.string().optional(),
-        category: z.string().optional(),
+        category: z.enum(['Workshop', 'Vortrag', 'Festival', 'Hackathon', 'Treffen']).optional(),
         tags: z.array(z.string()).default([]),
         isRegularMeeting: z.boolean().default(false),
         rhythm: z.string().optional(),
@@ -251,15 +246,10 @@ export const collections = {
           .default([]),
         galleryImages: z
           .array(
-            z.string().or(
-              z.object({
-                image: z.string().optional(),
-                imageAlt: z.string().optional(),
-                url: z.string().optional(),
-                copyright: z.string().optional(),
-                alt: z.string().optional(),
-              })
-            )
+            z.object({
+              image: z.string(),
+              imageAlt: z.string().optional(),
+            })
           )
           .default([]),
         facts: z
@@ -361,7 +351,7 @@ export const collections = {
       image: z.string().nullable().optional(),
       imageAlt: z.string().optional(),
       fediverseUrl: z.preprocess(
-        (val) => (val === '' || val === '#' ? undefined : val),
+        (val) => (val === '' ? undefined : val),
         z.string().url().optional()
       ),
     }),

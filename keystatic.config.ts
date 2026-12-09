@@ -451,7 +451,11 @@ export default config({
           slug: { label: 'Slug' },
         }),
         date: fields.date({ label: 'Datum' }),
-        teaser: fields.text({ label: 'Kurzbeschreibung', multiline: true }),
+        teaser: fields.text({
+          label: 'Kurzbeschreibung',
+          multiline: true,
+          validation: { isRequired: true },
+        }),
         image: fields.image({
           label: 'Bild',
           directory: 'public/assets/images/projects',
@@ -618,7 +622,10 @@ export default config({
       columns: ['title', 'date', 'type'],
       schema: {
         title: fields.slug({ name: { label: 'Titel des Treffens' } }),
-        date: fields.date({ label: 'Datum des Treffens' }),
+        date: fields.date({
+          label: 'Datum des Treffens',
+          validation: { isRequired: true },
+        }),
         type: fields.select({
           label: 'Art des Treffens',
           options: [
@@ -730,7 +737,11 @@ export default config({
           },
         }),
         teaser: fields.text({ label: 'Kurzbeschreibung / Teaser', multiline: true }),
-        description: fields.text({ label: 'Ausführliche Beschreibung', multiline: true }),
+        description: fields.text({
+          label: 'Ausführliche Beschreibung',
+          multiline: true,
+          validation: { isRequired: true },
+        }),
         publisherIds: fields.array(
           fields.relationship({
             label: 'Organisation',
@@ -742,7 +753,10 @@ export default config({
             itemLabel: (props) => props.value ?? '',
           }
         ),
-        url: fields.url({ label: 'Download- oder Quell-URL' }),
+        url: fields.url({
+          label: 'Download- oder Quell-URL',
+          validation: { isRequired: true },
+        }),
         tags: fields.array(
           fields.text({
             label: 'Thema / Schlagwort',

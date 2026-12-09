@@ -195,7 +195,7 @@ const dImg = rawImg ? (rawImg.startsWith('/') ? rawImg : `/${rawImg}`) : null;
       bottomMeta={[
         {
           label: 'Ansprechpartner',
-          value: resolvedPersons.map((p) => p.data.name).join(', ') || dataset.data.contact || '',
+          value: resolvedPersons.map((p) => p.data.name).join(', '),
         },
         { label: 'Verwendungszwecke', value: dataset.data.useCases || '' },
         { label: 'Download', value: dataset.data.url || '', mono: true },
