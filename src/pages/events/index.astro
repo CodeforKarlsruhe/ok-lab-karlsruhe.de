@@ -39,7 +39,7 @@ const EVENT_ORGANIZERS = Array.from(
 
 const EVENT_CATEGORIES = [
   'Alle',
-  ...new Set(EVENTS.map((e) => e.category).filter((c): c is string => Boolean(c))),
+  ...new Set(EVENTS.map((e) => e.category).filter((c): c is NonNullable<typeof c> => Boolean(c))),
 ];
 
 const eventTabs = [
