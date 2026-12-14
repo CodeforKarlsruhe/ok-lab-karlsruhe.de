@@ -6,14 +6,18 @@
     "primaryButtonText": "Nächstes Treffen",
     "secondaryButtonText": "Projekte ansehen",
     "image": "/assets/images/home/hero/image.webp",
-    "imageAlt": "Open Data Day Karlsruhe Arbeitsgruppe (© OK Lab Karlsruhe)"
+    "imageAlt": "OK Lab, Partner und Teilnehmer der Open Data Hackdays 2026 (© FZI / OK Lab Karlsruhe)"
   },
   "meetupBanner": {
     "showBanner": true,
     "highlightEvent": "odd26",
     "highlightBadge": "Schwerpunkt"
   },
-  "featuredProjects": ["ris-ki", "platachat", "klimadashboard"],
+  "featuredProjects": [
+    "ris-ki",
+    "platachat",
+    "klimadashboard"
+  ],
   "focusThemes": [
     {
       "title": "Klimaschutz & Umwelt",
