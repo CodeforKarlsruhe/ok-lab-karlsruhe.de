@@ -13,11 +13,7 @@
     "highlightEvent": "odd26",
     "highlightBadge": "Schwerpunkt"
   },
-  "featuredProjects": [
-    "ris-ki",
-    "platachat",
-    "klimadashboard"
-  ],
+  "featuredProjects": ["ris-ki", "platachat", "klimadashboard"],
   "focusThemes": [
     {
       "title": "Klimaschutz & Umwelt",
