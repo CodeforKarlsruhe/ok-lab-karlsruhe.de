@@ -1,145 +1,122 @@
 ---
 title: Impressum & Datenschutz
-description: Impressum und Datenschutzerklärung des OK Lab Karlsruhe (Trägerverein Open Knowledge Foundation Deutschland e.V.)
-lastUpdated: Mai 2023
+description: Impressum nach § 5 DDG und Datenschutzerklärung nach Art. 13 DSGVO für Code for Karlsruhe (i. G.) / OK Lab Karlsruhe
+lastUpdated: Dezember 2026
 ---
 
-**Vereinsadresse:**
+## Impressum
 
-Open Knowledge Foundation Deutschland e.V.  
-Singerstr. 109  
-10179 Berlin  
+**Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)**
+
+**Code for Karlsruhe** (Verein in Gründung; Träger des OK Lab Karlsruhe)
+
+**Postanschrift (keine Besucheradresse):**  
+Code for Karlsruhe  
+c/o Alexander Melde  
+Alte Friedrichstraße 104  
+76149 Karlsruhe  
 Deutschland
 
-### Kontaktdaten unseres Trägervereins Open Knowledge Foundation e. V.
+Dies ist ausschließlich eine Postanschrift – bitte keine Besuche vor Ort. Persönliche Besuche sind bei unseren offenen [Lab-Treffen](/about#treffen) willkommen.
 
-**Email**: <info@okfn.de>
+### Vertretungsberechtigter Vorstand (§ 26 BGB)
 
-**Telefon**: +49 30 97894230
+Andreas Kugel, Martin Weis, Jasmin Kunchiwala, Alexander Melde, Marie Bruns  
+(alle gleichberechtigt und einzelvertretungsberechtigt gemäß § 6 Abs. 1 der [Satzung](/satzung))
 
-**Vereinsregister Nr**: VR 30468 B
+### Kontakt
 
-**Umsatzsteuernummer**: DE278022128
+- **Allgemeine Anfragen** (OK Lab Karlsruhe, Projekte, Treffen): <info@ok-lab-karlsruhe.de>
+- **Offizielle Vereinsangelegenheiten** (Vorstand, Mitgliedsbeitritt, Rechtliches, Datenschutz, Spenden): <vorstand@code-for-karlsruhe.de>
 
-### Haftungsausschluss
+### Register- und Statushinweis
 
-Inhaltlich verantwortlich gemäß § 55 Abs. 2 RStV ist der jeweilige Autor eines Textes.
+Der Verein wurde am 8. Dezember 2026 in Karlsruhe gegründet und befindet sich derzeit in Gründung (Vorverein gemäß § 54 BGB). Die Eintragung in das Vereinsregister beim Amtsgericht Mannheim sowie die Feststellung der Gemeinnützigkeit beim Finanzamt Karlsruhe-Durlach sind beantragt; eine Vereinsregisternummer und eine Umsatzsteuer-Identifikationsnummer liegen noch nicht vor.
 
-### Haftung für Inhalte
+### Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
-Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach § 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
+Alexander Melde, Alte Friedrichstraße 104, 76149 Karlsruhe
 
-### Haftung für Links
+### Verbraucherstreitbeilegung (§ 36 VSBG)
 
-Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.
+Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
 
-### Urheberrecht
+### Haftung, Urheberrecht & Widerspruch
 
-Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Sie sind mit einer Creative Commons Lizenz urheberrechtlich geschützt. Sofern nicht anders angegeben, stehen die Inhalte dieser Seite unter der Creative Commons Namensnennung 3.0 DE Lizenz. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.
+- **Inhalte und Links:** Die Inhalte dieser Website werden mit Sorgfalt erstellt; für Richtigkeit, Vollständigkeit und Aktualität übernehmen wir keine Gewähr. Auf Inhalte extern verlinkter Websites Dritter haben wir keinen Einfluss; für diese ist stets der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir betroffene Inhalte oder Links umgehend.
+- **Urheberrecht:** Eigene Inhalte dieser Website stehen – sofern nicht anders gekennzeichnet – unter der Lizenz [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de). Der Quellcode der Website ist unter offenen Lizenzen auf [GitHub](https://github.com/CodeforKarlsruhe/ok-lab-karlsruhe.de) verfügbar; Rechte Dritter werden entsprechend gekennzeichnet.
+- **Werbewiderspruch:** Der Nutzung der im Impressum veröffentlichten Kontaktdaten zur Übersendung nicht ausdrücklich angeforderter Werbung, von Informationsmaterialien oder zu Zwecken der Markt- und Meinungsforschung wird widersprochen.
 
-## Datenschutzerklärung
+## Datenschutz
 
-Die Open Knowledge Foundation Deutschland e.V. (nachfolgend als „Open Knowledge Foundation“, „OKF“ oder „wir“ bezeichnet) betreibt die im Internet unter [https://ok-lab-karlsruhe.de](https://ok-lab-karlsruhe.de) und den jeweils dazu gehörenden Unterverzeichnissen und Subdomains abrufbare Internetseite (nachfolgend die „Website“).
+### 1. Verantwortlicher
 
-Die Open Knowledge Foundation möchte Ihnen mit dieser Datenschutzerklärung erläutern, welche Daten in welcher Form verarbeitet werden, wenn Sie unsere Website besuchen. Hiermit kommen wir zugleich unserer Informationspflicht gem. Art. 13 Datenschutz-Grundverordnung (DSGVO) Ihnen gegenüber nach.
+Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:
 
-### I. Verantwortlicher und Kontaktmöglichkeiten des Datenschutzbeauftragten
+Code for Karlsruhe (Verein in Gründung)  
+c/o Alexander Melde  
+Alte Friedrichstraße 104  
+76149 Karlsruhe  
+E-Mail: <vorstand@code-for-karlsruhe.de>
 
-Open Knowledge Foundation Deutschland e.V.
+Ein Datenschutzbeauftragter ist mangels Überschreitens der gesetzlichen Schwellenwerte (§ 38 BDSG) nicht benannt.
 
-Datenschutzbeauftragte
+### 2. Grundsatz: Keine Cookies, kein Tracking, lokale Schriftarten
 
-Singerstr. 109 | D-10179 Berlin
+Diese Website ist eine rein statische Internetpräsenz. Wir setzen **keine Cookies**, **keine Analyse- oder Tracking-Dienste** und **keine externen Schriftarten** ein. Alle Schriftarten (`Inter`, `Arimo`) sowie Bilder und Videos auf unserer Website werden lokal von unserem eigenen Server ausgeliefert. Beim bloßen Besuch der Website finden keine automatischen Anfragen an Drittanbieter statt.
 
-Email: <datenschutz@okfn.de> [\[OpenPGP\]](https://codefor.de/okf/datenschutz_okfn_de_pub.asc)
+### 3. Hosting & Server-Logfiles (STRATO)
 
-Tel.: +49-30-97894230
+Website und E-Mail-Postfächer werden bei der **STRATO GmbH**, Otto-Ostrowski-Straße 7, 10249 Berlin, auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO) gehostet.
 
-Fax: +49-30-85102320
+Beim Aufruf unserer Website erhebt und speichert der Webserver von STRATO automatisch technische Zugriffsdaten in sogenannten Server-Logfiles (IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene URL, HTTP-Statuscode, übertragene Datenmenge, Referrer-URL sowie Browser- und Betriebssysteminformationen). Diese Verarbeitung dient der technischen Auslieferung, Betriebssicherheit und Abwehr von Angriffen (**Art. 6 Abs. 1 lit. f DSGVO**). Laut STRATO werden IP-Adressen zur Missbrauchs- und Störungsbeseitigung gespeichert und spätestens nach 7 Tagen anonymisiert bzw. gelöscht.
 
-Unsere externe Datenschutzbeauftragte ist Beata-Konstanze Hubrig von der Rechtsanwaltskanzlei [https://kanzlei-hubrig.de/](https://kanzlei-hubrig.de/).
+### 4. Lokale Speicherung für das Farbschema (`localStorage`)
 
-### II. Personenbezogene Daten, Zwecke und Rechtsgrundlage der Datenverarbeitung
+Wenn du auf der Website manuell zwischen hellem und dunklem Farbschema wechselst, speichert dein Browser diese Auswahl lokal unter dem Schlüssel `theme` im `localStorage`. Es findet keine Übertragung an unseren Server oder an Dritte statt (**§ 25 Abs. 2 Nr. 2 TDDDG**; Einstellung lässt sich über den Design-Schalter oder die Browser-Einstellungen jederzeit löschen).
 
-#### 1. Personenbezogene Daten
+### 5. Standortkarte (OpenStreetMap – 2-Klick-Lösung)
 
-Nach der DSGVO sind personenbezogene Daten „alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person (im Folgenden „betroffene Person“) beziehen; als identifizierbar wird eine natürliche Person angesehen, die direkt oder indirekt, insbesondere mittels Zuordnung zu einer Kennung wie einem Namen, zu einer Kennnummer, zu Standortdaten, zu einer Online-Kennung oder zu einem oder mehreren besonderen Merkmalen identifiziert werden kann, die Ausdruck der physischen, physiologischen, genetischen, psychischen, wirtschaftlichen, kulturellen oder sozialen Identität dieser natürlichen Person sind.“
+Auf der Seite [Über uns](/about#treffen) bieten wir eine interaktive Standortkarte der **OpenStreetMap Foundation** (St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich) an. Diese Karte ist standardmäßig deaktiviert, sodass beim Seitenaufruf keine Daten an OpenStreetMap übertragen werden.
 
-#### 2. Allgemeine Nutzung der Website
+Erst wenn du aktiv auf „Karte laden“ klickst, wird die Karte geladen und dabei deine IP-Adresse sowie technische Browserdaten an Server von OpenStreetMap übermittelt (**Art. 6 Abs. 1 lit. a DSGVO**; Übermittlung in das Vereinigte Königreich auf Grundlage des EU-Angemessenheitsbeschlusses nach Art. 45 DSGVO). Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem du die Seite neu lädst. Weitere Informationen findest du in der [Datenschutzerklärung der OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy).
 
-**Logfiles**
+### 6. Kontaktaufnahme per E-Mail
 
-Wir erheben und speichern im Zuge Ihres Besuchs auf unserer Website keine personenbezogenen Daten. Unbeschadet der vorstehenden grundsätzlichen Gegebenheiten registriert aber der Webserver unseres Hosters automatisch Zugriffe auf die Websites und dabei insbesondere Ihre IP-Adresse. Zudem legt unser Hoster zur Erhaltung der Systemsicherheit sog. Logfiles an. Diese Informationen bleiben für uns anonym. Ein Rückschluss auf eine Person ist somit nicht möglich. Die Logfiles enthalten die folgenden Informationen:
+Wenn du uns per E-Mail kontaktierst (z. B. über <info@ok-lab-karlsruhe.de> oder <vorstand@code-for-karlsruhe.de>), verarbeiten wir deine E-Mail-Adresse sowie die mitgeteilten Inhalte zur Bearbeitung deines Anliegens und für etwaige Rückfragen. Rechtsgrundlage ist **Art. 6 Abs. 1 lit. b DSGVO** (soweit deine Anfrage auf eine Mitgliedschaft oder ein Vertragsverhältnis gerichtet ist) bzw. **Art. 6 Abs. 1 lit. f DSGVO** (berechtigtes Interesse an der sachgerechten Kommunikation).
 
-- IP-Adresse
-- Datum des Zugriffs
-- URL
-- Inhalte, auf die zugegriffen wurde, sowie die übertragenen Informationen
+Wir löschen diese Daten, sobald dein Anliegen abschließend geklärt ist und keine gesetzlichen Aufbewahrungspflichten (z. B. nach § 147 AO: 8 Jahre für Buchungsbelege und Rechnungen, 10 Jahre für Bücher und Aufzeichnungen) oder berechtigte Rechtsverfolgungsinteressen im Rahmen der zivilrechtlichen Verjährungsfristen (§§ 195, 199 BGB) entgegenstehen.
 
-**Kontakt**
+### 7. Mitgliedsantrag & Vereinsmitgliedschaft
 
-Nehmen Sie unter der auf unserer Website angegebenen Email-Adresse Kontakt zu uns auf, teilen Sie uns zumindest Ihre Email-Adresse mit, sowie gegebenenfalls weitere Informationen, die Sie in Ihrer Email preisgeben. Damit wir Ihr Anliegen bearbeiten können, müssen wir diese Daten verarbeiten. Die Rechtsgrundlage für die Datenverarbeitung ist Art. 6 Abs. 1 lit. a) DSGVO.
+Das Formular auf unserer Seite [Mitgliedsantrag](/mitgliedsantrag) wird ausschließlich lokal in deinem Browser aufbereitet, damit du es ausdrucken oder als PDF speichern kannst. Es erfolgt keine Übermittlung von Formulardaten an unseren Webserver.
 
-Für alle Email-Adressen der Domain **ok-lab-karlsruhe.de** nutzen wir [Strato](https://www.strato.de/) als Email-Provider. Mit Strato besteht ein Auftragsverarbeitungsvertrag nach EU- und deutschem Recht.
+Erst wenn du den ausgefüllten und unterschriebenen Antrag per E-Mail oder Post bei uns einreichst, verarbeiten wir deine Angaben zur Begründung und Durchführung der Mitgliedschaft sowie zur Erfüllung gesetzlicher Pflichten gemäß den dem Antrag beigefügten **Datenschutzhinweisen nach Art. 13 DSGVO** (**Art. 6 Abs. 1 lit. b, c bzw. lit. a DSGVO**).
 
-Für alle Email-Adressen der Domain **okfn.de** nutzen wir Google als Email-Provider. Im Europäischen Wirtschaftsraum (EWR) und der Schweiz werden Google-Dienste von der Google Ireland Limited, Irland, angeboten. Die Google Ireland Limited ist eine Tochtergesellschaft der Google LLC, Vereinigte Staaten von Amerika (Website: [https://www.google.com/intl/de/gmail/about/](https://www.google.com/intl/de/gmail/about/)). Weitere Informationen & Datenschutz sind hier zu finden: [https://policies.google.com/?hl=de](https://policies.google.com/?hl=de). Die Übermittlung von personenbezogenen Daten in Drittländer erfolgt abhängig vom jeweiligen Google-Dienst und unter Geltung der verschiedenen EU-Standardvertragsklauseln, sofern diese von Google angeboten werden. Weitere Informationen hierzu und der Verantwortlichkeit von Google finden Sie unter folgendem Link: [https://business.safety.google/gdpr/](https://business.safety.google/gdpr/). Eine Kopie der EU-Standardvertragsklauseln kann dort eingesehen werden.
+### 8. Externe Links (YouTube, GitHub, Fediverse u. a.)
 
-#### 3. Zwecke und Rechtsgrundlage der Datenverarbeitung
+Auf unserer Website verlinken wir auf externe Angebote (z. B. GitHub, YouTube, Mastodon, Feddit, Pretix oder unsere Nextcloud). Dabei handelt es sich um reine Hyperlinks und keine automatischen Einbettungen; beim Besuch unserer Website werden daher keine Daten an diese Dienste übertragen. Erst wenn du einen externen Link anklickst, verlässt du unsere Website und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
 
-Die Verarbeitung Ihrer IP-Adresse während des Verbindungsaufbaus erfolgt, damit wir Ihnen unsere Website zur Verfügung stellen können. Sie basiert auf Art. 6 Abs. 1 lit. f) DS-GVO. Unser berechtigtes Interesse besteht im genannten Zweck.
+### 9. Automatisierte Entscheidungsfindung
 
-Die Verarbeitung im Rahmen einer Kontaktaufnahme erfolgt, damit wir Ihre Anfrage bearbeiten und beantworten können. Die Rechtsgrundlage ist Art. 6 Abs. 1 lit. f) DS-GVO. Unser berechtigtes Interesse liegt im soeben genannten Zweck.
+Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) findet nicht statt.
 
-### III. Empfänger der Daten
+### 10. Deine Betroffenenrechte & Beschwerderecht
 
-Innerhalb unseres Unternehmens haben jeweils die Abteilungen auf Ihre Daten Zugriff, die für die Bearbeitung der Anliegen zuständig sind. Zudem setzen wir externe Dienstleister:innen ein, soweit wir Leistungen nicht oder nicht sinnvoll selbst vornehmen können. Diese externen Dienstleister:innen sind dabei vor allem Anbietende von IT-Dienstleistungen und Telekommunikationsdienste. Mit allen Dienstleister:innen haben wir einen AV-Vertrag geschlossen.
+Dir stehen gegenüber dem Verein folgende Rechte hinsichtlich deiner personenbezogenen Daten zu:
 
-### IV. Speicherdauer
+- **Auskunft** (Art. 15 DSGVO)
+- **Berichtigung** (Art. 16 DSGVO)
+- **Löschung** (Art. 17 DSGVO)
+- **Einschränkung der Verarbeitung** (Art. 18 DSGVO)
+- **Datenübertragbarkeit** (Art. 20 DSGVO)
+- **Widerspruch** gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21 DSGVO)
+- **Widerruf** erteilter Einwilligungen jederzeit mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO), ohne dass die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung berührt wird.
 
-Ihre Emails und Kontaktaufnahmen speichern wir so lange, wie es zur Bearbeitung Ihrer Anfrage erforderlich ist und speichern Sie anschließend für einen Zeitraum von 3 Jahren, falls Sie sich bezugnehmend auf Ihre ursprüngliche Frage noch einmal an uns wenden. Geschäfts- und Handelsbriefe archivieren wir aufgrund der Abgabenordnung zehn Jahre.
+Zur Ausübung deiner Rechte genügt eine formlose E-Mail an <vorstand@code-for-karlsruhe.de>.
 
-### V. Betroffenenrechte
+Zudem hast du das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO). Zuständig ist insbesondere:
 
-Die Datenschutz-Grundverordnung garantiert Ihnen gewisse Rechte, die Sie uns gegenüber – soweit die gesetzlichen Voraussetzungen vorliegen – geltend machen können.
-
-**Auskunftsrecht** der betroffenen Person (Art. 15 DSGVO): Sie haben das Recht, von uns eine Bestätigung darüber zu verlangen, ob Sie betreffende personenbezogene Daten verarbeitet werden und wenn ja, welche dies sind sowie die näheren Umstände der Datenverarbeitung.
-
-**Recht auf Berichtigung** (Art. 16 DSGVO): Sie haben das Recht, von uns unverzüglich die Berichtigung Sie betreffender unrichtiger personenbezogener Daten zu verlangen. Dabei haben Sie unter Berücksichtigung der Zwecke der Verarbeitung auch das Recht, die Vervollständigung unvollständiger personenbezogener Daten – auch mittels einer ergänzenden Erklärung – zu verlangen.
-
-**Recht auf Löschung** (Art. 17 DSGVO): Sie haben das Recht, von uns zu verlangen, dass Sie betreffende personenbezogene Daten unverzüglich gelöscht werden. Beachten Sie hier bitte die unter IV. beschriebene Ausnahme.
-
-**Recht auf Einschränkung der Verarbeitung** (Art. 18 DSGVO): Sie haben das Recht, von uns die Einschränkung der Verarbeitung zu verlangen.
-
-**Recht auf Datenübertragbarkeit** (Art. 20 DSGVO): Sie haben das Recht, im Falle der Verarbeitung aufgrund einer Einwilligung oder zur Erfüllung eines Vertrags, die Sie betreffenden personenbezogenen Daten, die Sie uns bereitgestellt haben, in einem strukturierten, gängigen und maschinenlesbaren Format zu erhalten, und diese Daten einem anderen Verantwortlichen ohne Behinderung durch uns zu übermitteln oder die Daten direkt an den anderen Verantwortlichen übermitteln zu lassen, soweit dies technisch machbar ist.
-
-**Widerspruchsrecht** (Art. 21 DSGVO): Sie haben das Recht, aus Gründen, die sich aus ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung Sie betreffender personenbezogener Daten, die aufgrund eines berechtigten Interesses unsererseits oder zur Wahrung einer Aufgabe im öffentlichen Interesse erforderlich ist, oder die in Ausübung öffentlicher Gewalt erfolgt, Widerspruch einzulegen.
-
-- Legen Sie Widerspruch ein, werden wir Ihre personenbezogenen Daten zukünftig nicht mehr verarbeiten, es sei denn, wir können zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.
-- Soweit wir Ihre personenbezogenen Daten verarbeiten, um Direktwerbung zu betreiben, haben Sie das Recht, jederzeit Widerspruch gegen die Verarbeitung einzulegen. Widersprechen Sie der Verarbeitung für Zwecke der Direktwerbung, so werden wir Ihre personenbezogenen Daten nicht mehr für diese Zwecke verarbeiten.
-
-**Recht auf Beschwerde bei einer Aufsichtsbehörde** (Art. 77 DSGVO i. V. m. § 19 BDSG): Sie haben das Recht, jederzeit Beschwerde bei einer Aufsichtsbehörde, insbesondere in dem Mitgliedstaat Ihres Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes, einzulegen, wenn Sie der Ansicht sind, dass die Verarbeitung der Sie betreffenden personenbezogenen Daten gegen geltendes Recht verstößt.
-
-Die Berliner Beauftragte für Datenschutz und Informationsfreiheit erreichen Sie wie folgt:
-
-- Alt-Moabit 59-61 | D-10555 Berlin
-- Email: mailbox@datenschutz-berlin.de
-- Tel.: +49-30-138890
-- Fax: +49-30-2155050
-
-### VI. Bestehen von automatisierten Entscheidungsfindungen (einschließlich Profiling)
-
-Wir verwenden keine automatisierten Entscheidungsfindungen.
-
-### VII. Internetspezifische Datenverarbeitungen
-
-Auf der Domain/Webseite **ok-lab-karlsruhe.de** verwenden wir keine „Cookies“ oder andere Tracking-Technologien.
-
-### VIII. Spenden und Bewerbungen
-
-Alle Informationen zu Spendenmöglichkeiten, Stellenangeboten und Bewerbungen finden Sie auf den Hauptseiten der [Open Knowledge Foundation](https://okfn.de/).
-
-### IX. Wenn Sie Anmerkungen oder Fragen haben
-
-Schutz und Sicherheit Ihrer Daten sind uns sehr wichtig. Ihre Fragen und Kommentare zum Datenschutz sind uns willkommen, schreiben Sie gern eine Email an <datenschutz@okfn.de>.
-
-Berlin, Mai 2023
+> **Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg (LfDI BW)**  
+> Heilbronner Straße 35, 70191 Stuttgart (Postfach 10 29 32, 70025 Stuttgart)  
+> E-Mail: <poststelle@lfdi.bwl.de>

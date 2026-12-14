@@ -13,6 +13,8 @@ interface Props {
 }
 
 const { title, description, lastUpdated, showPrintButton = false } = Astro.props;
+const hasIntroSlot = Astro.slots.has('intro');
+const hasToolbarSlot = Astro.slots.has('toolbar');
 ---
 
 <Layout title={title} description={description}>
@@ -25,26 +27,35 @@ const { title, description, lastUpdated, showPrintButton = false } = Astro.props
     />
 
     <div class="legal-container">
-      {showPrintButton && (
+      {hasIntroSlot && (
+        <div class="legal-intro">
+          <slot name="intro" />
+        </div>
+      )}
+
+      {(showPrintButton || hasToolbarSlot) && (
         <div class="legal-toolbar">
-          <Button variant="primary" id="btn-print-legal">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="6 9 6 2 18 2 18 9"></polyline>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-              <rect x="6" y="14" width="12" height="8"></rect>
-            </svg>
-            <span>Drucken / PDF</span>
-          </Button>
+          <slot name="toolbar" />
+          {showPrintButton && (
+            <Button variant="primary" id="btn-print-legal">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Drucken / PDF</span>
+            </Button>
+          )}
         </div>
       )}
 
@@ -92,9 +103,16 @@ const { title, description, lastUpdated, showPrintButton = false } = Astro.props
     padding: 3rem 1.5rem 5rem;
   }
 
+  .legal-intro {
+    margin-bottom: 1.5rem;
+  }
+
   .legal-toolbar {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
     margin-bottom: 1.25rem;
   }
 
@@ -120,6 +138,7 @@ const { title, description, lastUpdated, showPrintButton = false } = Astro.props
 
   @media print {
     :global(.legal-page-header),
+    .legal-intro,
     .legal-toolbar {
       display: none !important;
     }

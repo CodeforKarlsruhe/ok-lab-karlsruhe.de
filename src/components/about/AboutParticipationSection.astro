@@ -153,17 +153,59 @@ const showSection = Boolean(
           )}
         </div>
 
-        <div class="map-wrapper">
-          <iframe
-            src="https://www.openstreetmap.org/export/embed.html?bbox=8.3995%2C49.0040%2C8.4095%2C49.0150&layer=mapnik&marker=49.0092744%2C8.4078973"
-            loading="lazy"
-            title="Standort OK Lab Karlsruhe"
-          ></iframe>
+        <div class="map-wrapper" id="osm-map-container">
+          <div class="map-consent">
+            <p class="map-consent-title">Interaktive Karte (OpenStreetMap)</p>
+            <p class="map-consent-desc">
+              Zum Schutz deiner Privatsphäre wird die Karte erst nach Klick geladen. Dabei wird
+              deine IP-Adresse an die OpenStreetMap Foundation übertragen (
+              <a href="/impressum#datenschutz" class="link-inline">
+                Datenschutzhinweise
+              </a>
+              ).
+            </p>
+            <div class="map-consent-actions">
+              <button
+                type="button"
+                id="btn-load-osm-map"
+                class="btn btn-primary btn-sm"
+                data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=8.3995%2C49.0040%2C8.4095%2C49.0150&layer=mapnik&marker=49.0092744%2C8.4078973"
+              >
+                Karte laden
+              </button>
+              <a
+                href="https://www.openstreetmap.org/?mlat=49.0092744&mlon=8.4078973#map=16/49.0092744/8.4078973"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-inline map-external-link"
+              >
+                <span>Auf OpenStreetMap öffnen</span> <span class="link-arrow">🡵</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 )}
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('btn-load-osm-map');
+    const container = document.getElementById('osm-map-container');
+    if (!btn || !container) return;
+
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-map-src');
+      if (!src) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'Standort OK Lab Karlsruhe';
+      iframe.loading = 'lazy';
+      container.replaceChildren(iframe);
+    });
+  });
+</script>
 
 <style>
   header {
@@ -281,9 +323,47 @@ const showSection = Boolean(
     overflow: hidden;
     border: 1px solid var(--color-border);
     min-height: 260px;
+    background: var(--color-bg-subtle);
+    display: flex;
   }
 
-  iframe {
+  .map-consent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    width: 100%;
+  }
+
+  .map-consent-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .map-consent-desc {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .map-consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .map-external-link {
+    font-size: 0.82rem;
+  }
+
+  .map-wrapper :global(iframe) {
     width: 100%;
     height: 100%;
     min-height: 260px;
