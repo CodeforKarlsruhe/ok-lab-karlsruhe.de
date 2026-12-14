@@ -1,0 +1,1071 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import PrintBrandHeader from '../components/layout/PrintBrandHeader.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<Layout
+  title="Mitgliedsantrag"
+  description="Aufnahmeantrag und Mitgliedsdatenbogen für den Verein Code for Karlsruhe (Verein in Gründung)"
+>
+  <main>
+    <PageHeader
+      title="Mitgliedsantrag"
+      description="Aufnahmeantrag und Mitgliedsdatenbogen für den Verein Code for Karlsruhe (Verein in Gründung)"
+      note="Stand: Dezember 2026"
+      class="legal-page-header"
+    />
+
+    <div class="application-container">
+      <div class="legal-toolbar">
+        <Button href="/satzung" variant="secondary">
+          Satzung ansehen
+        </Button>
+        <Button variant="primary" id="btn-print-application">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Drucken / PDF (Strg+P)</span>
+        </Button>
+      </div>
+
+      <div class="screen-hint" role="note">
+        <strong>Hinweis zum Ausfüllen:</strong> Du kannst dieses Formular direkt hier im Browser
+        ausfüllen (es werden keine Daten an einen Server übertragen) oder leer über{' '}
+        <strong>Strg+P</strong> bzw.
+        <em>Drucken / PDF</em> auf zwei A4-Seiten ausdrucken bzw. als PDF speichern. Bitte sende den
+        unterschriebenen Antrag per E-Mail an{' '}
+        <a href="mailto:vorstand@code-for-karlsruhe.de" class="link-inline">
+          vorstand@code-for-karlsruhe.de
+        </a>
+        , per Post an{' '}
+        <strong>
+          Code for Karlsruhe, c/o Alexander Melde, Alte Friedrichstraße 104, 76149 Karlsruhe
+        </strong>{' '}
+        oder bringe ihn zu einem unserer{' '}
+        <a href="/about#treffen" class="link-inline">
+          Lab-Treffen
+        </a>{' '}
+        mit.
+      </div>
+
+      <article class="application-document">
+        <section class="sheet-page">
+          <PrintBrandHeader />
+
+          <div class="doc-title-block">
+            <h2>Aufnahmeantrag &amp; Mitgliedsdatenbogen</h2>
+            <p class="doc-subtitle">
+              Code for Karlsruhe (Verein in Gründung; zukünftig: „Code for Karlsruhe e. V.“)
+            </p>
+            <p class="doc-meta">
+              Stand: Dezember 2026 · Mitgliedsbeitrag gemäß Beitragsordnung: derzeit 0,00 € /
+              Geschäftsjahr
+            </p>
+          </div>
+
+          <section class="form-section">
+            <h3>1. Mitgliedschaft &amp; Kontaktdaten (§ 4 Abs. 2 der Satzung)</h3>
+
+            <div class="data-box">
+              <label class="field-row">
+                <span class="field-label">Vor- und Nachname:</span>
+                <input
+                  type="text"
+                  name="fullName"
+                  autocomplete="name"
+                  aria-label="Vor- und Nachname"
+                  class="field-input"
+                />
+              </label>
+
+              <label class="field-row">
+                <span class="field-label">
+                  Anschrift <span class="field-hint">(Straße, Hausnr., PLZ, Ort)</span>:
+                </span>
+                <input
+                  type="text"
+                  name="address"
+                  autocomplete="street-address"
+                  aria-label="Anschrift (Straße, Hausnummer, PLZ, Ort)"
+                  class="field-input"
+                />
+              </label>
+
+              <label class="field-row">
+                <span class="field-label">E-Mail-Adresse:</span>
+                <input
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  aria-label="E-Mail-Adresse"
+                  class="field-input"
+                />
+              </label>
+
+              <label class="field-row">
+                <span class="field-label">
+                  Telefonnummer <span class="field-hint">(freiwillig)</span>:
+                </span>
+                <input
+                  type="tel"
+                  name="phone"
+                  autocomplete="tel"
+                  aria-label="Telefonnummer (freiwillig)"
+                  class="field-input"
+                />
+              </label>
+
+              <div class="field-row age-row">
+                <span class="field-label">Volljährigkeit:</span>
+                <div class="age-options">
+                  <label class="check-option">
+                    <input type="checkbox" name="adult" />
+                    <span>Ich bin volljährig</span>
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="minor" />
+                    <span>Ich bin minderjährig, Geburtsdatum:</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="birthDate"
+                    aria-label="Geburtsdatum bei Minderjährigen"
+                    class="field-input birth-input"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p class="declaration-text">
+              Hiermit beantrage ich die Aufnahme als Mitglied in den Verein „Code for Karlsruhe“
+              gemäß § 4 Abs. 2 der Satzung, erkenne die Vereinssatzung an und bestätige den Erhalt
+              der beigefügten{' '}
+              <strong>
+                Datenschutzhinweise nach Art. 13 DSGVO (Seite 2, zum Verbleib beim Mitglied)
+              </strong>
+              .
+            </p>
+
+            <div class="sig-grid">
+              <div class="sig-block">
+                <div class="sig-line"></div>
+                <div class="sig-label">Ort, Datum</div>
+              </div>
+              <div class="sig-block">
+                <div class="sig-line"></div>
+                <div class="sig-label">Unterschrift Mitglied</div>
+                <div class="sig-sublabel">
+                  (Bei Minderjährigen zusätzlich Unterschrift der gesetzlichen Vertreter, § 4 Abs. 1
+                  Satzung)
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="consent-box">
+            <h3>
+              2. Freiwillige Einwilligung in Foto- und Bildaufnahmen (Art. 6 Abs. 1 lit. a DSGVO, §
+              22 KUG)
+            </h3>
+
+            <p class="consent-intro">
+              Ich willige freiwillig in die{' '}
+              <strong>Erstellung, Speicherung und Veröffentlichung</strong> von Foto- und
+              Bildaufnahmen meiner Person zum Zweck der Öffentlichkeitsarbeit des Vereins „Code for
+              Karlsruhe“ bzw. des „OK Lab Karlsruhe“ für die Dauer der Vereinstätigkeit bzw. bis zum
+              Widerruf ein:
+            </p>
+
+            <div class="consent-choices">
+              <div class="choice-group-title">Anlass:</div>
+              <div class="choice-row">
+                <span class="yn-pair">
+                  <label class="check-option">
+                    <input type="checkbox" name="photoEventsYes" />
+                    <span>Ja</span>
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="photoEventsNo" />
+                    <span>Nein</span>
+                  </label>
+                </span>
+                <span class="choice-text">
+                  <strong>Öffentliche Veranstaltungen des Vereins / des OK Lab Karlsruhe</strong>
+                </span>
+              </div>
+
+              <div class="choice-group-title">Veröffentlichungskanäle:</div>
+              <div class="choice-row">
+                <span class="yn-pair">
+                  <label class="check-option">
+                    <input type="checkbox" name="channelOpenYes" />
+                    <span>Ja</span>
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="channelOpenNo" />
+                    <span>Nein</span>
+                  </label>
+                </span>
+                <span class="choice-text">
+                  <strong>(a) Websites, GitHub &amp; offene Plattformen (Fediverse)</strong>{' '}
+                  <span class="choice-sub">
+                    (ok-lab-karlsruhe.de, codefor.de, GitHub, Mastodon, Feddit)
+                  </span>
+                </span>
+              </div>
+
+              <div class="choice-row">
+                <span class="yn-pair">
+                  <label class="check-option">
+                    <input type="checkbox" name="channelCommercialYes" />
+                    <span>Ja</span>
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="channelCommercialNo" />
+                    <span>Nein</span>
+                  </label>
+                </span>
+                <span class="choice-text">
+                  <strong>(b) Kommerzielle Social-Media-Plattformen</strong>{' '}
+                  <span class="choice-sub">(Instagram, LinkedIn)</span>
+                </span>
+              </div>
+            </div>
+
+            <p class="consent-notes">
+              <strong>Hinweise zur Einwilligung:</strong> Die Einwilligung ist freiwillig; aus einer
+              Nichterteilung entstehen keine Nachteile. Sie kann jederzeit mit Wirkung für die
+              Zukunft per E-Mail an <strong>vorstand@code-for-karlsruhe.de</strong> widerrufen
+              werden; die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt
+              unberührt. Bei Veröffentlichungen im Internet sind Bilder weltweit abrufbar und können
+              durch Dritte gespeichert oder weiterverbreitet werden; eine vollständige Entfernung
+              einmal veröffentlichter Bilder ist nur eingeschränkt möglich. Im Fediverse (z. B.
+              Mastodon, Feddit) werden Beiträge über ActivityPub dezentral auf fremden Servern
+              zwischengespeichert und können nach einem Widerruf technisch nicht vollständig von
+              Drittinstanzen entfernt werden. Bei der Nutzung US-amerikanischer Plattformen (z. B.
+              Instagram, LinkedIn, GitHub) kann eine Übermittlung personenbezogener Daten in
+              Drittländer (insbesondere USA) auf Grundlage des EU-U.S. Data Privacy Framework bzw.
+              von EU-Standardvertragsklauseln erfolgen; bei einem etwaigen Wegfall des
+              Angemessenheitsbeschlusses bestehen erhöhte Risiken behördlicher Zugriffe ohne
+              gleichwertigen Rechtsschutz. Auskünfte zu den eingesetzten Garantien (Art. 13, 44 ff.
+              DSGVO) erteilt der Vorstand auf Anfrage. Bei Minderjährigen ist die Einwilligung der
+              Sorgeberechtigten (bei gemeinsamem Sorgerecht beider Elternteile) sowie bei
+              entsprechender Einsichtsfähigkeit (in der Regel ab dem vollendeten 14. Lebensjahr)
+              zusätzlich des Jugendlichen selbst erforderlich.
+            </p>
+
+            <div class="sig-grid sig-grid-compact">
+              <div class="sig-block">
+                <div class="sig-line"></div>
+                <div class="sig-label">Ort, Datum</div>
+              </div>
+              <div class="sig-block">
+                <div class="sig-line"></div>
+                <div class="sig-label">Unterschrift (Foto-Einwilligung)</div>
+                <div class="sig-sublabel">
+                  (Bei Minderjährigen: Sorgeberechtigte; ab ca. 14 Jahren zusätzlich Jugendlicher)
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="board-note">
+            <strong>Interner Vermerk Vorstand:</strong> Aufnahme nach § 4 Abs. 2 der Satzung
+            beschlossen am <span class="blank-line short"></span>
+            <span class="blank-gap"></span> Kürzel / Unterschrift:{' '}
+            <span class="blank-line long"></span>
+          </div>
+        </section>
+
+        <hr class="page-divider" aria-hidden="true" />
+
+        <section class="sheet-page sheet-page-break">
+          <div class="privacy-sheet">
+            <h2>Datenschutzhinweise gemäß Art. 13 DSGVO</h2>
+            <p class="privacy-subtitle">
+              Informationsblatt zum Verbleib beim Mitglied · Code for Karlsruhe
+            </p>
+
+            <h3>1. Verantwortlicher und Datenschutzbeauftragter</h3>
+            <p>
+              Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist der Verein{' '}
+              <strong>„Code for Karlsruhe“</strong>, Sitz Karlsruhe (E-Mail:{' '}
+              <strong>vorstand@code-for-karlsruhe.de</strong>).
+            </p>
+            <p>
+              <strong>Postanschrift:</strong> Code for Karlsruhe, c/o Alexander Melde, Alte
+              Friedrichstraße 104, 76149 Karlsruhe
+            </p>
+            <p>
+              Ein Datenschutzbeauftragter ist mangels Überschreitens der gesetzlichen Schwellenwerte
+              (§ 38 BDSG) derzeit nicht benannt.
+            </p>
+
+            <h3>2. Zwecke, Rechtsgrundlagen und Erforderlichkeit der Angaben</h3>
+            <p>
+              Wir verarbeiten deine Pflichtangaben (
+              <strong>Vor- und Nachname, Anschrift, E-Mail-Adresse</strong> sowie bei Minderjährigen
+              das Geburtsdatum) ausschließlich zur Begründung und Durchführung der Mitgliedschaft
+              (einschließlich der gesetzlichen Wahrnehmung mitgliedschaftlicher Rechte zwischen den
+              Mitgliedern), für offizielle Vereinsangelegenheiten sowie zur Einladung zu
+              Mitgliederversammlungen in Textform (§ 7 Abs. 1 der Satzung) auf Grundlage von{' '}
+              <strong>Art. 6 Abs. 1 lit. b DSGVO</strong>. Ohne diese Pflichtangaben ist eine
+              Mitgliedschaft nicht möglich. Soweit Daten zur Erfüllung gesetzlicher Melde-,
+              Register- oder Aufbewahrungspflichten (z. B. gegenüber Finanzamt, Vereins- oder
+              Transparenzregister) verarbeitet werden, erfolgt dies auf Grundlage von{' '}
+              <strong>Art. 6 Abs. 1 lit. c DSGVO</strong>.
+            </p>
+            <p>
+              Die Angabe einer <strong>Telefonnummer</strong> ist freiwillig und erfolgt auf
+              Grundlage deiner Einwilligung (<strong>Art. 6 Abs. 1 lit. a DSGVO</strong>). Sofern du
+              gesondert in die Erstellung und Veröffentlichung von{' '}
+              <strong>Foto- und Bildaufnahmen</strong> einwilligst, erfolgt deren Verarbeitung auf
+              Grundlage von <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> i. V. m.{' '}
+              <strong>§ 22 KUG</strong> für die Öffentlichkeitsarbeit (Websites ok-lab-karlsruhe.de,
+              codefor.de, GitHub, offene Fediverse-Plattformen wie Mastodon und Feddit sowie
+              Instagram und LinkedIn).
+            </p>
+
+            <h3>3. Empfängerkategorien und Drittlandtransfers</h3>
+            <p>
+              Eine Weitergabe deiner Daten zu Werbezwecken oder an unbefugte Dritte erfolgt nicht.
+              Empfänger personenbezogener Daten können im jeweils erforderlichen Umfang sein:
+            </p>
+            <ul>
+              <li>
+                <strong>Behörden und Register:</strong> das zuständige Finanzamt (z. B. im Rahmen
+                der Gemeinnützigkeitsprüfung) sowie – bei Gründungs- und Vorstandsmitgliedern – das{' '}
+                <strong>
+                  Amtsgericht Mannheim (Vereinsregister, öffentlich einsehbar nach § 79 BGB)
+                </strong>{' '}
+                und das <strong>Transparenzregister</strong> (§ 20a GwG),
+              </li>
+              <li>
+                <strong>Banken und Versicherer</strong> im Rahmen der Zahlungs-, Beitrags- bzw.
+                Schadensabwicklung,
+              </li>
+              <li>
+                <strong>beauftragte IT-, E-Mail- und Hosting-Dienstleister</strong> als
+                Auftragsverarbeiter gemäß Art. 28 DSGVO,
+              </li>
+              <li>
+                <strong>andere Vereinsmitglieder</strong>, soweit diese ein berechtigtes
+                mitgliedschaftliches Interesse darlegen (z. B. zur Wahrnehmung von
+                Minderheitenrechten nach § 7 Abs. 1 der Satzung oder zur Willensbildung vor
+                Mitgliederversammlungen, vgl. BGH, Urteil vom 10.12.2025 – II ZR 132/24),
+              </li>
+              <li>
+                <strong>bei erteilter Foto-Einwilligung:</strong> die Öffentlichkeit sowie die
+                Betreiber der genannten Online- und Social-Media-Plattformen (bei US-Anbietern ggf.
+                Drittlandtransfer auf Basis des EU-U.S. Data Privacy Framework bzw. von
+                EU-Standardvertragsklauseln).
+              </li>
+            </ul>
+
+            <h3>4. Speicherdauer und Profiling</h3>
+            <p>
+              Deine Mitgliedsdaten werden für die Dauer der Mitgliedschaft gespeichert und nach
+              deren Beendigung gelöscht, soweit keine gesetzlichen Aufbewahrungspflichten oder
+              berechtigte Rechtsverfolgungsinteressen entgegenstehen: Für Buchungsbelege und
+              Rechnungen gelten nach § 147 AO (i. d. F. des 4. Bürokratieentlastungsgesetzes, ab 1.
+              Januar 2025) <strong>8 Jahre</strong>, für Bücher, Aufzeichnungen und Jahresabschlüsse{' '}
+              <strong>10 Jahre</strong>; darüber hinaus können Daten bis zum Ablauf der allgemeinen
+              zivilrechtlichen Verjährungsfristen (§§ 195, 199 BGB, i. d. R. 3 Jahre) zur Klärung
+              etwaiger Ansprüche aus der Mitgliedschaft aufbewahrt werden. Protokolle von
+              Mitgliederversammlungen sowie die Satzungsurschrift (einschließlich der Namen der
+              Gründungs- und Vorstandsmitglieder) werden aus vereins- und nachweisrechtlichen
+              Gründen dauerhaft aufbewahrt (<strong>Art. 6 Abs. 1 lit. c und f DSGVO</strong>).
+              Fotos auf Grundlage deiner Einwilligung werden für die Dauer der Vereinstätigkeit bzw.
+              bis zu deinem Widerruf verwendet. Eine automatisierte Entscheidungsfindung
+              einschließlich Profiling findet nicht statt.
+            </p>
+
+            <h3>5. Deine Betroffenenrechte, Widerruf und Beschwerderecht</h3>
+            <p>
+              Dir stehen gegenüber dem Verein die Rechte auf <strong>Auskunft</strong> (Art. 15
+              DSGVO), <strong>Berichtigung</strong> (Art. 16 DSGVO), <strong>Löschung</strong> (Art.
+              17 DSGVO), <strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO),{' '}
+              <strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO) sowie{' '}
+              <strong>Widerspruch</strong> (Art. 21 DSGVO, soweit eine Verarbeitung auf Art. 6 Abs.
+              1 lit. f DSGVO gestützt wird) zu.
+            </p>
+            <p>
+              Erteilte Einwilligungen (z. B. zur Telefonnummer oder zu Fotoaufnahmen) kannst du
+              jederzeit per E-Mail an <strong>vorstand@code-for-karlsruhe.de</strong> mit Wirkung
+              für die Zukunft widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten
+              Verarbeitung bleibt davon unberührt (Art. 7 Abs. 3 Satz 2 DSGVO).
+            </p>
+            <p>
+              Zudem steht dir ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu (Art. 77
+              DSGVO). Zuständig ist insbesondere:
+            </p>
+            <blockquote>
+              <strong>
+                Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit
+                Baden-Württemberg (LfDI BW)
+              </strong>
+              <br />
+              Heilbronner Straße 35, 70191 Stuttgart (Postfach 10 29 32, 70025 Stuttgart)
+              <br />
+              E-Mail: poststelle@lfdi.bwl.de
+            </blockquote>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btnPrint = document.getElementById('btn-print-application');
+    btnPrint?.addEventListener('click', () => {
+      window.print();
+    });
+  });
+</script>
+
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 1.3cm 1.5cm 1.3cm 1.5cm;
+  }
+
+  main {
+    background: var(--color-bg);
+    min-height: 80vh;
+  }
+
+  .application-container {
+    max-width: calc(210mm + 3rem);
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+
+  .legal-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .screen-hint {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1.25rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .screen-hint strong {
+    color: var(--color-text);
+  }
+
+  .application-document {
+    font-family: var(--font-family-doc);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.6cm 1.5cm;
+    box-shadow: var(--shadow-sm);
+    color: var(--color-text);
+  }
+
+  .doc-title-block {
+    margin-bottom: 1rem;
+  }
+
+  .doc-title-block h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.22;
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .doc-subtitle {
+    font-size: 0.92rem;
+    color: var(--color-text-secondary);
+    margin: 0.25rem 0 0;
+  }
+
+  .doc-meta {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    margin: 0.2rem 0 0;
+  }
+
+  .form-section h3,
+  .consent-box h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 0.55rem;
+    color: var(--color-text);
+  }
+
+  .data-box {
+    border-top: 1.5px solid var(--color-text);
+    border-bottom: 1.5px solid var(--color-text);
+    padding: 0.45rem 0;
+    margin-bottom: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .field-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--color-text);
+  }
+
+  .field-label {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .field-hint {
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+
+  .field-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1px solid var(--color-border-strong);
+    background: transparent;
+    padding: 0.1rem 0.25rem;
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: var(--color-text);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-bottom-color: var(--color-primary);
+  }
+
+  .age-row {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .age-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .birth-input {
+    min-width: 110px;
+    max-width: 160px;
+  }
+
+  .check-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    font-size: 0.86rem;
+    color: var(--color-text);
+  }
+
+  .check-option input[type='checkbox'] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 1.2px solid var(--color-text);
+    border-radius: 2px;
+    background: var(--color-surface);
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .check-option input[type='checkbox']:checked::after {
+    content: '✓';
+    position: absolute;
+    inset: -2px 0 0 1px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text);
+  }
+
+  .declaration-text {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--color-text);
+    margin: 0 0 1rem;
+  }
+
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin: 1.25rem 0 1rem;
+  }
+
+  .sig-grid-compact {
+    margin: 1rem 0 0.1rem;
+  }
+
+  .sig-line {
+    border-top: 1px solid var(--color-text);
+    margin-bottom: 0.25rem;
+  }
+
+  .sig-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .sig-sublabel {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    line-height: 1.3;
+  }
+
+  .consent-box {
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-subtle);
+    padding: 0.8rem 0.95rem;
+    margin-top: 0.85rem;
+    border-radius: 4px;
+  }
+
+  .consent-intro {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--color-text);
+    margin: 0 0 0.5rem;
+  }
+
+  .consent-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .choice-group-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-top: 0.2rem;
+  }
+
+  .choice-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .yn-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+    padding-top: 0.05rem;
+  }
+
+  .choice-sub {
+    font-size: 0.74rem;
+    color: var(--color-text-secondary);
+  }
+
+  .consent-notes {
+    font-size: 0.72rem;
+    line-height: 1.36;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .consent-notes strong {
+    color: var(--color-text);
+  }
+
+  .board-note {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem;
+  }
+
+  .blank-line {
+    display: inline-block;
+    border-bottom: 1px solid var(--color-text-muted);
+    height: 0.9em;
+  }
+
+  .blank-line.short {
+    width: 6.5rem;
+  }
+
+  .blank-line.long {
+    flex: 1;
+    min-width: 8rem;
+  }
+
+  .blank-gap {
+    display: inline-block;
+    width: 0.8rem;
+  }
+
+  .page-divider {
+    border: none;
+    border-top: 1px dashed var(--color-border-strong);
+    margin: 2rem 0;
+  }
+
+  .privacy-sheet h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .privacy-subtitle {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin: 0.15rem 0 0.9rem;
+  }
+
+  .privacy-sheet h3 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0.75rem 0 0.25rem;
+    color: var(--color-text);
+  }
+
+  .privacy-sheet p,
+  .privacy-sheet li {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+
+  .privacy-sheet p {
+    margin: 0 0 0.4rem;
+  }
+
+  .privacy-sheet ul {
+    margin: 0.2rem 0 0.45rem 1.25rem;
+    padding: 0;
+  }
+
+  .privacy-sheet li {
+    margin-bottom: 0.2rem;
+  }
+
+  .privacy-sheet strong {
+    color: var(--color-text);
+  }
+
+  .privacy-sheet blockquote {
+    margin: 0.35rem 0 0;
+    padding: 0.4rem 0.75rem;
+    border-left: 2px solid var(--color-border-strong);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .application-document {
+      padding: 1.25rem;
+    }
+
+    .field-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.2rem;
+    }
+
+    .sig-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .choice-row {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+
+  @media print {
+    :global(.legal-page-header),
+    .legal-toolbar,
+    .screen-hint,
+    .page-divider {
+      display: none !important;
+    }
+
+    main {
+      background: #ffffff !important;
+      min-height: 0 !important;
+    }
+
+    .application-container {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .application-document {
+      font-family: var(--font-family-doc) !important;
+      background: #ffffff !important;
+      color: #1a1a1a !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+
+    .doc-title-block {
+      margin-bottom: 0.55rem;
+    }
+
+    .doc-title-block h2 {
+      font-size: 16pt;
+      color: #1a1a1a !important;
+    }
+
+    .doc-subtitle {
+      font-size: 9.5pt;
+      color: #4b5563 !important;
+      margin-top: 0.15rem;
+    }
+
+    .doc-meta {
+      font-size: 8pt;
+      color: #4b5563 !important;
+      margin-top: 0.1rem;
+    }
+
+    .form-section h3,
+    .consent-box h3 {
+      font-size: 10.5pt;
+      margin: 0 0 0.35rem;
+      color: #1a1a1a !important;
+    }
+
+    .data-box {
+      border-top: 0.8pt solid #1a1a1a !important;
+      border-bottom: 0.8pt solid #1a1a1a !important;
+      padding: 0.28rem 0;
+      margin-bottom: 0.45rem;
+      gap: 0.28rem;
+    }
+
+    .field-row {
+      font-size: 9.2pt;
+      color: #1a1a1a !important;
+    }
+
+    .field-hint {
+      font-size: 8pt;
+      color: #4b5563 !important;
+    }
+
+    .field-input {
+      border-bottom: 0.5pt solid #1a1a1a !important;
+      font-size: 9.2pt;
+      color: #1a1a1a !important;
+      padding: 0.02rem 0.15rem;
+    }
+
+    .check-option {
+      font-size: 9pt;
+      color: #1a1a1a !important;
+    }
+
+    .check-option input[type='checkbox'] {
+      width: 9.5pt;
+      height: 9.5pt;
+      border: 0.6pt solid #1a1a1a !important;
+      border-radius: 0;
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .check-option input[type='checkbox']:checked::after {
+      font-size: 8.5pt;
+      color: #1a1a1a !important;
+      inset: -1.5pt 0 0 0.8pt;
+    }
+
+    .declaration-text {
+      font-size: 9pt;
+      line-height: 1.35;
+      color: #1a1a1a !important;
+      margin: 0 0 0.6rem;
+    }
+
+    .sig-grid {
+      gap: 1.4cm;
+      margin: 0.7rem 0 0.55rem;
+    }
+
+    .sig-grid-compact {
+      margin: 0.65rem 0 0.05rem;
+    }
+
+    .sig-line {
+      border-top: 0.5pt solid #1a1a1a !important;
+    }
+
+    .sig-label {
+      font-size: 8.5pt;
+      color: #1a1a1a !important;
+    }
+
+    .sig-sublabel {
+      font-size: 7pt;
+      color: #4b5563 !important;
+    }
+
+    .consent-box {
+      border: 0.8pt solid #4b5563 !important;
+      background: #f9fafb !important;
+      border-radius: 0 !important;
+      padding: 0.45rem 0.55rem;
+      margin-top: 0.45rem;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .consent-intro {
+      font-size: 8pt;
+      line-height: 1.3;
+      color: #1a1a1a !important;
+      margin-bottom: 0.3rem;
+    }
+
+    .consent-choices {
+      gap: 0.14rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .choice-group-title {
+      font-size: 8.5pt;
+      color: #1a1a1a !important;
+    }
+
+    .choice-row {
+      font-size: 8.5pt;
+      line-height: 1.25;
+      color: #1a1a1a !important;
+    }
+
+    .choice-sub {
+      font-size: 7.2pt;
+      color: #4b5563 !important;
+    }
+
+    .consent-notes {
+      font-size: 7pt;
+      line-height: 1.28;
+      color: #4b5563 !important;
+    }
+
+    .consent-notes strong {
+      color: #1a1a1a !important;
+    }
+
+    .board-note {
+      margin-top: 0.4rem;
+      font-size: 7.8pt;
+      color: #4b5563 !important;
+    }
+
+    .blank-line {
+      border-bottom: 0.5pt solid #4b5563 !important;
+    }
+
+    .sheet-page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .privacy-sheet h2 {
+      font-size: 13pt;
+      color: #1a1a1a !important;
+    }
+
+    .privacy-subtitle {
+      font-size: 8.5pt;
+      color: #4b5563 !important;
+      margin-bottom: 0.5rem;
+    }
+
+    .privacy-sheet h3 {
+      font-size: 9.5pt;
+      color: #1a1a1a !important;
+      margin: 0.5rem 0 0.18rem;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .privacy-sheet p,
+    .privacy-sheet li {
+      font-size: 8.4pt;
+      line-height: 1.32;
+      color: #1a1a1a !important;
+    }
+
+    .privacy-sheet p {
+      margin-bottom: 0.28rem;
+    }
+
+    .privacy-sheet ul {
+      margin: 0.15rem 0 0.3rem 1.2rem;
+    }
+
+    .privacy-sheet li {
+      margin-bottom: 0.12rem;
+    }
+
+    .privacy-sheet blockquote {
+      border-left: 1.5pt solid #4b5563 !important;
+      font-size: 8.2pt;
+      color: #1a1a1a !important;
+    }
+  }
+</style>

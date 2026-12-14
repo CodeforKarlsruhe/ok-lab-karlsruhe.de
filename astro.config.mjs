@@ -28,6 +28,7 @@ export default defineConfig({
     '/mitmachen': '/about#mitmachen',
     '/grundsaetze': '/about#coc',
     '/en': '/',
+    '/datenschutz': '/impressum#datenschutz',
     '/blog/2026-02-13-anmeldung-odd25': '/blog/2026-02-13-anmeldung-odd26',
   },
 });

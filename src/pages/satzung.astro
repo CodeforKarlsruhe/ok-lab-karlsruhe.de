@@ -1,5 +1,6 @@
 ---
 import LegalPage from '../components/layout/LegalPage.astro';
+import Button from '../components/ui/Button.astro';
 import { getEntry, render } from 'astro:content';
 
 const page = await getEntry('pages', 'satzung');
@@ -15,5 +16,55 @@ const { Content } = await render(page);
   lastUpdated={page.data.lastUpdated}
   showPrintButton={true}
 >
+  <section slot="intro" class="verein-intro" aria-label="Über den Verein">
+    <h2>Code for Karlsruhe (Verein in Gründung)</h2>
+    <p>
+      <strong>Code for Karlsruhe</strong> wurde am 8. Dezember 2026 als gemeinnütziger Trägerverein
+      für das OK Lab Karlsruhe gegründet. Die Eintragung in das Vereinsregister (Amtsgericht
+      Mannheim) sowie die formale Feststellung der Gemeinnützigkeit (Finanzamt Karlsruhe-Durlach)
+      sind beantragt. Der laufende Mitgliedsbeitrag beträgt gemäß Beitragsordnung derzeit{' '}
+      <strong>0,00 € pro Geschäftsjahr</strong> – alle Interessierten können über den{' '}
+      <a href="/mitgliedsantrag" class="link-inline">
+        Mitgliedsantrag
+      </a>{' '}
+      beitreten oder bei einem unserer{' '}
+      <a href="/about#treffen" class="link-inline">
+        Lab-Treffen
+      </a>{' '}
+      vorbeischauen.
+    </p>
+  </section>
+  <Button slot="toolbar" href="/mitgliedsantrag" variant="secondary">
+    Mitgliedsantrag
+  </Button>
   <Content />
 </LegalPage>
+
+<style>
+  .verein-intro {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-xl);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .verein-intro h2 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0 0 0.45rem;
+  }
+
+  .verein-intro p {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .verein-intro strong {
+    color: var(--color-text);
+  }
+</style>
