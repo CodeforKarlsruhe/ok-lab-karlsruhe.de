@@ -7,7 +7,9 @@ imageAlt: Screenshot Gemeinderatradar
 scope: external
 status: active
 category: Urban Data
-tags: []
+tags:
+  - ris
+  - ratsinformationssystem
 projectUrl: https://maxliesegang.github.io/karlsruhe-oparl-viewer/
 repoUrl: https://github.com/maxliesegang/karlsruhe-oparl-viewer
 personIds:
