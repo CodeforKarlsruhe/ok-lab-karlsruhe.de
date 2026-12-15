@@ -1,5 +1,6 @@
 ---
 title: Desinformationssystem
+date: 2026-07-28
 teaser: Karlsruher Ratsdokumente
 image: /assets/images/projects/desinformationssystem/image.png
 imageAlt: Screenshot DIS
