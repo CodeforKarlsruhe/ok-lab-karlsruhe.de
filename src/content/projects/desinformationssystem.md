@@ -5,7 +5,7 @@ image: /assets/images/projects/desinformationssystem/image.png
 imageAlt: Screenshot DIS
 scope: internal
 status: active
-category: Urban Data
+category: Politik
 tags:
   - ris
   - ratsinformationssystem
