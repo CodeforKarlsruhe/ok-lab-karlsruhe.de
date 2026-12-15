@@ -2,7 +2,7 @@
 title: Desinformationssystem
 date: 2026-07-28
 teaser: Karlsruher Ratsdokumente
-image: /assets/images/projects/desinformationssystem/image.png
+image: /assets/images/projects/desinformationssystem/image.webp
 imageAlt: Screenshot DIS
 scope: internal
 status: active
@@ -23,10 +23,11 @@ externalLinks: []
 press: []
 featured: false
 ---
-![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-47.png)
 
-![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-27.png)
+![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-47.webp)
 
-![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-51.png)
+![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-27.webp)
 
-![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-07.png)
+![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-51.webp)
+
+![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-07.webp)
