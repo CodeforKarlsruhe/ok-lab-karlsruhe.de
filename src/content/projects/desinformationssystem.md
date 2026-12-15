@@ -1,0 +1,29 @@
+---
+title: Desinformationssystem
+teaser: Karlsruher Ratsdokumente
+image: /assets/images/projects/desinformationssystem/image.png
+imageAlt: Screenshot DIS
+scope: internal
+status: active
+category: Urban Data
+tags:
+  - ris
+  - ratsinformationssystem
+projectUrl: https://dis.delphi.tools/
+personIds: []
+organizationIds: []
+datasetIds: []
+relatedProjectIds:
+  - ris-ki
+  - gemeinderats-radar
+externalLinks: []
+press: []
+featured: false
+---
+![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-47.png)
+
+![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-27.png)
+
+![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-51.png)
+
+![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-07.png)
