@@ -2,7 +2,7 @@
 title: GemeinderatsRadar
 date: 2025-01-22
 teaser: Insights about local council consultations
-image: /assets/images/projects/gemeinderats-radar/image.png
+image: /assets/images/projects/gemeinderats-radar/image.webp
 imageAlt: Screenshot Gemeinderatradar
 scope: external
 status: active
@@ -22,6 +22,7 @@ externalLinks: []
 press: []
 featured: false
 ---
+
 GemeinderatsRadar is designed to provide insights and structured information about local council agendas, documents, and consultations.
 
 The application fetches, organizes, and displays data from sources like the OParl standard, making it more accessible to interested citizens.
