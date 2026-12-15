@@ -10,6 +10,7 @@ tags:
   - ris
   - ratsinformationssystem
 projectUrl: https://dis.delphi.tools/
+repoUrl: https://github.com/1612elphi/desinformationssystem
 personIds:
   - ruby-morgan-voigt
 organizationIds: []
