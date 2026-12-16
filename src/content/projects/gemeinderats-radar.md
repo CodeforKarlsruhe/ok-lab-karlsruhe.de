@@ -6,7 +6,7 @@ image: /assets/images/projects/gemeinderats-radar/image.webp
 imageAlt: Screenshot Gemeinderatradar
 scope: external
 status: active
-category: Urban Data
+category: Politik
 tags:
   - ris
   - ratsinformationssystem
