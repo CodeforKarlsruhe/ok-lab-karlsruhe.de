@@ -142,7 +142,7 @@ const dropdownConfigs = [
 
 <script>
   import Fuse from 'fuse.js';
-  import { type SearchDoc, highlightHtml } from '../utils/search';
+  import { type SearchDoc, SEARCH_FUSE_OPTIONS, highlightHtml } from '../utils/search';
 
   let cachedIndex: SearchDoc[] | null = null;
   let fuseInstance: Fuse<SearchDoc> | null = null;
@@ -227,20 +227,7 @@ const dropdownConfigs = [
     const searchIndex = cachedIndex || [];
 
     if (!fuseInstance) {
-      fuseInstance = new Fuse(searchIndex, {
-        keys: [
-          { name: 'title', weight: 0.4 },
-          { name: 'personNames', weight: 0.25 },
-          { name: 'organizationNames', weight: 0.2 },
-          { name: 'tags', weight: 0.2 },
-          { name: 'typeLabel', weight: 0.15 },
-          { name: 'category', weight: 0.1 },
-          { name: 'description', weight: 0.05 },
-        ],
-        threshold: 0.38,
-        ignoreLocation: true,
-        includeScore: true,
-      });
+      fuseInstance = new Fuse(searchIndex, SEARCH_FUSE_OPTIONS);
     }
 
     function resolveIndexName(group: keyof typeof filterState, val: string): string {

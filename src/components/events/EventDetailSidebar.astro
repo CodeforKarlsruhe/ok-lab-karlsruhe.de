@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { parseDateSafe } from '../../utils/events';
 import Button from '../ui/Button.astro';
 import TagPill from '../ui/TagPill.astro';
 import SideCard from '../cards/SideCard.astro';
@@ -11,9 +12,17 @@ interface Props {
   resolvedProjects: CollectionEntry<'projects'>[];
   resolvedOrganizations: CollectionEntry<'organizations'>[];
   resolvedPersons: CollectionEntry<'persons'>[];
+  relatedProtocols?: CollectionEntry<'protocols'>[];
 }
 
-const { event, factsList, resolvedProjects, resolvedOrganizations, resolvedPersons } = Astro.props;
+const {
+  event,
+  factsList,
+  resolvedProjects,
+  resolvedOrganizations,
+  resolvedPersons,
+  relatedProtocols = [],
+} = Astro.props;
 ---
 
 <div class="sidebar-col">
@@ -29,7 +38,7 @@ const { event, factsList, resolvedProjects, resolvedOrganizations, resolvedPerso
             style="width: 100%; justify-content: center;"
           >
             <span>{event.registrationButton || 'Jetzt anmelden'}</span>
-            <span class="link-arrow">🡵</span>
+            <span class="link-arrow"></span>
           </Button>
         </div>
       )}
@@ -102,7 +111,7 @@ const { event, factsList, resolvedProjects, resolvedOrganizations, resolvedPerso
           <li>
             {org.data.url ? (
               <a href={org.data.url} target="_blank" rel="noopener noreferrer" class="link-subtle">
-                <span>{org.data.name}</span> <span class="link-arrow">🡵</span>
+                <span>{org.data.name}</span> <span class="link-arrow"></span>
               </a>
             ) : (
               <span>{org.data.name}</span>
@@ -138,10 +147,30 @@ const { event, factsList, resolvedProjects, resolvedOrganizations, resolvedPerso
           <li>
             <a href={l.url} target="_blank" rel="noopener noreferrer" class="link-action">
               <span>{l.name || l.title || 'Link'}</span>
-              <span class="link-arrow">🡵</span>
+              <span class="link-arrow"></span>
             </a>
           </li>
         ))}
+      </ul>
+    </SideCard>
+  )}
+
+  {relatedProtocols.length > 0 && (
+    <SideCard title="Zugehörige Protokolle">
+      <ul>
+        {relatedProtocols.map((proto) => {
+          const dateStr = parseDateSafe(proto.data.date).toLocaleDateString('de-DE');
+          return (
+            <li>
+              <a href={`/protokolle/${proto.id}`} class="link-subtle">
+                {proto.data.title}
+              </a>
+              <span class="side-card-sub">
+                {dateStr} ({proto.data.type})
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </SideCard>
   )}
