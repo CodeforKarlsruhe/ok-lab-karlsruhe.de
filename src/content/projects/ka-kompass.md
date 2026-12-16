@@ -1,7 +1,7 @@
 ---
 title: Karlsruhe Kompass App
 date: 2026-12-01
-teaser: Die Karlsruhe.App in Besser
+teaser: Die Karlsruhe.App in besser.
 image: /assets/images/projects/ka-kompass/image.webp
 imageAlt: Screenshot Karlsruhe Kompass
 scope: external
@@ -20,4 +20,4 @@ press: []
 featured: false
 ---
 
-Prototype einer Stadt-App für Karlsruhe. Services, Termine, News and Abfallsammlung, sauber sortiert.
+Prototyp einer Stadt-App für Karlsruhe. Services, Termine, News and Abfallsammlung, sauber sortiert.
