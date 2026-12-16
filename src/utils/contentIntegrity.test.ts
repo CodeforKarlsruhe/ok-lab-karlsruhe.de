@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
 
@@ -138,5 +140,101 @@ describe('content integrity', () => {
     }
 
     expect(broken).toEqual([]);
+  });
+
+  it('stores all Keystatic images on disk and under each collection entry slug directory', async () => {
+    const [projects, datasets, persons, events, blog, home, about] = await Promise.all([
+      reader.collections.projects.all(),
+      reader.collections.datasets.all(),
+      reader.collections.persons.all(),
+      reader.collections.events.all(),
+      reader.collections.blog.all(),
+      reader.singletons.home.read(),
+      reader.singletons.about.read(),
+    ]);
+
+    const invalid: string[] = [];
+    const checkImage = (from: string, value: string | null | undefined, expectedPrefix: string) => {
+      if (!value) return;
+      if (!value.startsWith(expectedPrefix)) {
+        invalid.push(`${from}: "${value}" must start with "${expectedPrefix}"`);
+      }
+      const diskPath = path.join(process.cwd(), 'public', value.replace(/^\/+/, ''));
+      if (!fs.existsSync(diskPath)) {
+        invalid.push(`${from}: missing file at ${diskPath}`);
+      }
+    };
+
+    for (const { slug, entry } of projects) {
+      checkImage(`projects/${slug}.image`, entry.image, `/assets/images/projects/${slug}/`);
+    }
+    for (const { slug, entry } of datasets) {
+      checkImage(`datasets/${slug}.image`, entry.image, `/assets/images/datasets/${slug}/`);
+    }
+    for (const { slug, entry } of persons) {
+      checkImage(`persons/${slug}.image`, entry.image, `/assets/images/persons/${slug}/`);
+    }
+    for (const { slug, entry } of events) {
+      checkImage(`events/${slug}.image`, entry.image, `/assets/images/events/${slug}/`);
+      entry.galleryImages.forEach((item, index) => {
+        checkImage(
+          `events/${slug}.galleryImages[${index}].image`,
+          item.image,
+          `/assets/images/events/${slug}/`
+        );
+      });
+    }
+    for (const { slug, entry } of blog) {
+      checkImage(`blog/${slug}.image`, entry.image, `/assets/images/blog/${slug}/`);
+    }
+    checkImage('home.hero.image', home?.hero.image, '/assets/images/home/');
+    checkImage('about.hero.image', about?.hero.image, '/assets/images/about/');
+
+    expect(invalid).toEqual([]);
+  });
+
+  it('has valid local src paths for all Keystatic video tags in content markdown', () => {
+    const contentRoot = path.join(process.cwd(), 'src/content');
+    const invalid: string[] = [];
+
+    for (const collection of ['blog', 'events', 'projects', 'protocols']) {
+      const dir = path.join(contentRoot, collection);
+      if (!fs.existsSync(dir)) continue;
+
+      for (const file of fs.readdirSync(dir)) {
+        if (!file.endsWith('.md')) continue;
+        const slug = file.slice(0, -3);
+        const expectedPrefix = `/assets/videos/${collection}/${slug}/`;
+        const text = fs.readFileSync(path.join(dir, file), 'utf8');
+
+        for (const match of text.matchAll(/\{%\s*video([\s\S]*?)%\}/g)) {
+          const srcMatch = match[1].match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/);
+          const src = srcMatch?.[1] ?? srcMatch?.[2] ?? '';
+          if (!src) {
+            invalid.push(`${collection}/${slug}: video tag missing src`);
+            continue;
+          }
+          if (!src.startsWith(expectedPrefix)) {
+            invalid.push(`${collection}/${slug}: "${src}" must start with "${expectedPrefix}"`);
+          }
+          const diskPath = path.join(process.cwd(), 'public', src.replace(/^\/+/, ''));
+          if (!fs.existsSync(diskPath)) {
+            invalid.push(`${collection}/${slug}: missing video file at ${diskPath}`);
+          }
+        }
+      }
+    }
+
+    expect(invalid).toEqual([]);
+  });
+
+  it('evaluates keystatic.config.ts without global process (browser hydration)', async () => {
+    vi.stubGlobal('process', undefined);
+    try {
+      const mod = await import(/* @vite-ignore */ `../../keystatic.config.ts?t=${Date.now()}`);
+      expect(mod.default).toBeDefined();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

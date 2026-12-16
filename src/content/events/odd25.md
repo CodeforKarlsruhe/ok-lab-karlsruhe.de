@@ -7,13 +7,16 @@ tags:
   - Hackathon
   - Open Data
   - Umwelt
+isRegularMeeting: false
 dates:
-  - '2025-03-14'
-  - '2025-03-15'
+  - 2025-03-14
+  - 2025-03-15
 startTime: '17:00'
 endTime: '20:00'
 location: House of Living Labs, FZI
 image: /assets/images/events/odd25/image.webp
+featured: false
+pinned: false
 registrationOpen: false
 personIds:
   - andreas-kugel
@@ -71,7 +74,7 @@ galleryImages:
   - image: /assets/images/events/odd25/galleryImages/0/image.webp
   - image: /assets/images/events/odd25/galleryImages/1/image.webp
   - image: /assets/images/events/odd25/galleryImages/2/image.webp
-  - image: /assets/images/events/odd25/image.webp
+  - image: /assets/images/events/odd25/galleryImages/3/image.webp
 facts:
   - key: Thema
     value: Open Data to Tackle the Polycrisis
@@ -126,7 +129,6 @@ schedule:
       (12:30–13:00 Uhr).
   - time: Sa 13:00
     title: Lunch
-    desc: ''
   - time: Sa 14:00
     title: Hack
     desc: Noch weiter …
@@ -157,7 +159,6 @@ schedule:
     desc: Ergebnisse zeigen + besprechen
   - time: Sa 20:00
     title: Ende
-    desc: ''
 ---
 
 ## Was sind die HackDays?
@@ -166,6 +167,19 @@ Der **Open Data Day** ist ein jährlich stattfindendes, internationales Event, d
 Hier finden die HackDays: Open Data for Urban Future statt. Gemeinsam wollen wir mit offenen Daten innovative Lösungen für urbane Herausforderungen entwickeln.
 
 Der Open Data Hack Day ist nicht nur für Hacker oder IT-Profis! Wir orientieren uns an der Wikipedia-Definition von „Hacking“ – es geht darum, mit kreativen Methoden Lösungen für Herausforderungen zu finden. Jede:r kann mitmachen – egal ob Anfänger:in oder Expert:in, unabhängig von Alter und technischer Erfahrung!
+
+{% table %}
+- Rückblick 2025
+
+---
+
+- {% video
+     src="/assets/videos/events/odd25/odd25-day1.mp4"
+     caption="Rückblick Open Data HackDays 2025 (Tag 1) • Video: Alexander Melde"
+     autoplay=false /%}
+
+  Außerdem: [Rückblick 2024 (YouTube)](https://www.youtube.com/watch?v=289RJwps2Sk)
+{% /table %}
 
 ## Die Daten
 
@@ -178,7 +192,6 @@ Wir haben verschiedene Datenquellen angezapft:
     - [Re@di Opendata Portal](https://opendata.readi.de/), Baden-Baden, Bretten, Bruchsal, Ettlingen, Rastatt, Rheinstetten, Stutensee
     - [Open Data BW](https://www.daten-bw.de/)
     - [Regionalstatistik](https://www.regionalstatistik.de/genesis/online/)
-
   - Überregional
     - [GovData](https://www.govdata.de/) Hier gibt es auch ["High Value Datasets"](https://www.govdata.de/suche?tags=hvd)
     - [Destatis](https://www.destatis.de/DE/Home/_inhalt.html)
