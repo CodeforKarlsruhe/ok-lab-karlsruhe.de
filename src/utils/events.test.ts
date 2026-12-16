@@ -5,6 +5,10 @@ import {
   createIcsDownload,
   getSeriesInfo,
   getEventPrimaryDate,
+  getEffectiveEventDate,
+  getEventDayMonth,
+  isEventUpcoming,
+  selectHomeMeetupEvents,
   computeSeriesGrouped,
   parseEventDatesList,
   formatEventTime,
@@ -184,6 +188,81 @@ describe('events utils', () => {
         end: { h: 17, m: 30, hhmm: '17:30' },
       });
       expect(parseEventTimeRange('TBA', undefined)).toEqual({ start: undefined, end: undefined });
+    });
+  });
+
+  describe('date-aware homepage meetup selection', () => {
+    const openLab = {
+      id: 'open-lab',
+      dates: ['2027-03-09', '2027-02-09', '2026-12-08'],
+    };
+    const hackt = {
+      id: 'okl-hackt',
+      dates: ['2027-03-16', '2027-02-16', '2027-01-19', '2026-12-15'],
+    };
+    const odd27 = {
+      id: 'odd27',
+      dates: ['2027-03-06', '2027-03-07'],
+    };
+
+    it('resolves effective date and badge relative to explicit now date', () => {
+      const dec16 = new Date(2026, 11, 16, 20, 48, 0);
+      expect(getEffectiveEventDate(hackt, dec16)).toBe('2027-01-19');
+      expect(getEventDayMonth(hackt, dec16)).toEqual({ day: '19', month: 'JAN' });
+
+      const jan19 = new Date(2027, 0, 19, 23, 30, 0);
+      expect(getEffectiveEventDate(hackt, jan19)).toBe('2027-01-19');
+      expect(isEventUpcoming(hackt, jan19)).toBe(true);
+
+      const jan20 = new Date(2027, 0, 20, 9, 0, 0);
+      expect(getEffectiveEventDate(openLab, jan20)).toBe('2027-02-09');
+      expect(getEventDayMonth(openLab, jan20)).toEqual({ day: '09', month: 'FEB' });
+    });
+
+    it('picks the earlier regular meeting in slot 1 across 2027 Q1 dates', () => {
+      expect(
+        selectHomeMeetupEvents([openLab, hackt], odd27, new Date(2026, 11, 16)).map((e) => e.id)
+      ).toEqual(['okl-hackt', 'odd27']);
+
+      expect(
+        selectHomeMeetupEvents([openLab, hackt], odd27, new Date(2027, 0, 19)).map((e) => e.id)
+      ).toEqual(['okl-hackt', 'odd27']);
+
+      expect(
+        selectHomeMeetupEvents([openLab, hackt], odd27, new Date(2027, 0, 20)).map((e) => e.id)
+      ).toEqual(['open-lab', 'odd27']);
+
+      expect(
+        selectHomeMeetupEvents([openLab, hackt], odd27, new Date(2027, 1, 10)).map((e) => e.id)
+      ).toEqual(['okl-hackt', 'odd27']);
+
+      expect(
+        selectHomeMeetupEvents([openLab, hackt], odd27, new Date(2027, 1, 17)).map((e) => e.id)
+      ).toEqual(['open-lab', 'odd27']);
+
+      expect(
+        selectHomeMeetupEvents([openLab, hackt], odd27, new Date(2027, 2, 8)).map((e) => e.id)
+      ).toEqual(['open-lab', 'okl-hackt']);
+
+      expect(
+        selectHomeMeetupEvents([openLab, hackt], odd27, new Date(2027, 2, 10)).map((e) => e.id)
+      ).toEqual(['okl-hackt', 'open-lab']);
+
+      expect(
+        selectHomeMeetupEvents([openLab, hackt], odd27, new Date(2027, 2, 17)).map((e) => e.id)
+      ).toEqual(['open-lab', 'okl-hackt']);
+    });
+
+    it('orders both regular meetings by next date without highlight and preserves order on ties', () => {
+      expect(
+        selectHomeMeetupEvents([openLab, hackt], undefined, new Date(2026, 11, 16)).map((e) => e.id)
+      ).toEqual(['okl-hackt', 'open-lab']);
+
+      const tieA = { id: 'open-lab', dates: ['2027-02-09'] };
+      const tieB = { id: 'okl-hackt', dates: ['2027-02-09'] };
+      expect(
+        selectHomeMeetupEvents([tieA, tieB], undefined, new Date(2027, 0, 1)).map((e) => e.id)
+      ).toEqual(['open-lab', 'okl-hackt']);
     });
   });
 });
