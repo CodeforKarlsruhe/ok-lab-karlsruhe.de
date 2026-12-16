@@ -18,7 +18,7 @@ tags:
   - OParl
   - Transparenz
   - Open Data
-repoUrl: https://github.com/digital-codes/risk
+repoUrl: https://github.com/digital-codes/riski
 personIds:
   - joachim-olma
   - wolfgang-radke
