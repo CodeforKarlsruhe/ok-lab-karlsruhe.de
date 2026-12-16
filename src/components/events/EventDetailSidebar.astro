@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { parseDateSafe } from '../../utils/events';
+import { formatEventDates, parseDateSafe } from '../../utils/events';
 import Button from '../ui/Button.astro';
 import TagPill from '../ui/TagPill.astro';
 import SideCard from '../cards/SideCard.astro';
@@ -8,6 +8,8 @@ import PrintModeMenu from '../print/PrintModeMenu.astro';
 
 interface Props {
   event: any;
+  isUpcoming?: boolean;
+  nextSeriesEvent?: any;
   factsList: { key: string; value: string }[];
   resolvedProjects: CollectionEntry<'projects'>[];
   resolvedOrganizations: CollectionEntry<'organizations'>[];
@@ -17,6 +19,8 @@ interface Props {
 
 const {
   event,
+  isUpcoming = true,
+  nextSeriesEvent = null,
   factsList,
   resolvedProjects,
   resolvedOrganizations,
@@ -26,46 +30,64 @@ const {
 ---
 
 <div class="sidebar-col">
-  {(event.registrationOpen || event.registrationText || event.registrationTitle) && (
-    <SideCard accent={true} title={event.registrationTitle || 'Interesse?'}>
-      {event.registrationText && <p class="accent-desc">{event.registrationText}</p>}
-      {event.registrationOpen && event.registrationUrl && (
-        <div style="margin-bottom: 0.75rem;">
+  {isUpcoming
+    ? (event.registrationOpen || event.registrationText || event.registrationTitle) && (
+        <SideCard accent={true} title={event.registrationTitle || 'Interesse?'}>
+          {event.registrationText && <p class="accent-desc">{event.registrationText}</p>}
+          {event.registrationOpen && event.registrationUrl && (
+            <div style="margin-bottom: 0.75rem;">
+              <Button
+                variant="primary"
+                href={event.registrationUrl}
+                external={true}
+                style="width: 100%; justify-content: center;"
+              >
+                <span>{event.registrationButton || 'Jetzt anmelden'}</span>
+                <span class="link-arrow"></span>
+              </Button>
+            </div>
+          )}
           <Button
-            variant="primary"
-            href={event.registrationUrl}
-            external={true}
+            variant="outline"
+            href={`mailto:${event.registrationMail || 'info@ok-lab-karlsruhe.de'}`}
             style="width: 100%; justify-content: center;"
           >
-            <span>{event.registrationButton || 'Jetzt anmelden'}</span>
+            <svg
+              slot="icon-left"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Kontakt aufnehmen</span>
+          </Button>
+        </SideCard>
+      )
+    : nextSeriesEvent && (
+        <SideCard accent={true} title="Nächste Ausgabe">
+          <p class="accent-desc">
+            Dieses Event ist vorbei, doch die nächste Ausgabe ist bereits angekündigt:{' '}
+            <strong>{nextSeriesEvent.title}</strong>
+            {formatEventDates(nextSeriesEvent) ? ` (${formatEventDates(nextSeriesEvent)})` : ''}.
+          </p>
+          <Button
+            variant="primary"
+            href={`/events/${nextSeriesEvent.id}`}
+            style="width: 100%; justify-content: center;"
+          >
+            <span>Zur nächsten Ausgabe</span>
             <span class="link-arrow"></span>
           </Button>
-        </div>
+        </SideCard>
       )}
-      <Button
-        variant="outline"
-        href={`mailto:${event.registrationMail || 'info@ok-lab-karlsruhe.de'}`}
-        style="width: 100%; justify-content: center;"
-      >
-        <svg
-          slot="icon-left"
-          width="13"
-          height="13"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="22,6 12,13 2,6"></polyline>
-        </svg>
-        <span>Kontakt aufnehmen</span>
-      </Button>
-    </SideCard>
-  )}
 
   {(factsList.length > 0 || (event.tags && event.tags.length > 0)) && (
     <SideCard title="Fakten">

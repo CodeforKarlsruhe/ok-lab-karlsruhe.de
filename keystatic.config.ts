@@ -23,7 +23,7 @@ function createVideoComponent(folder: string) {
 }
 
 const isGitHubMode =
-  process.env.KEYSTATIC_MODE === 'github' ||
+  (typeof process !== 'undefined' && process.env?.KEYSTATIC_MODE === 'github') ||
   import.meta.env?.KEYSTATIC_MODE === 'github' ||
   Boolean(import.meta.env?.PROD);
 

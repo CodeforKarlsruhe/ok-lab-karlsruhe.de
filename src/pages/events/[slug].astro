@@ -16,6 +16,7 @@ import {
   getEffectiveEventDate,
   getEventDayMonth,
   formatEventDates,
+  isEventUpcoming,
   parseEventDatesList,
   parseDateSafe,
   type ParsedEventDate,
@@ -55,6 +56,7 @@ const event = {
   description: eventEntry.body,
 };
 
+const isUpcoming = isEventUpcoming(event);
 const seriesInfo = getSeriesInfo(event.id, allEvents);
 const otherSeriesEvents = (seriesInfo?.seriesEvents || [])
   .filter((se: any) => se.id !== event.id)
@@ -65,6 +67,15 @@ const otherSeriesEvents = (seriesInfo?.seriesEvents || [])
       parseDateSafe(getEffectiveEventDate(b) || 0).getTime() -
       parseDateSafe(getEffectiveEventDate(a) || 0).getTime()
   );
+const upcomingSeriesEvents = otherSeriesEvents
+  .filter((ev: any) => isEventUpcoming(ev))
+  .sort(
+    (a: any, b: any) =>
+      parseDateSafe(getEffectiveEventDate(a) || 0).getTime() -
+      parseDateSafe(getEffectiveEventDate(b) || 0).getTime()
+  );
+const pastSeriesEvents = otherSeriesEvents.filter((ev: any) => !isEventUpcoming(ev));
+const nextSeriesEvent = upcomingSeriesEvents[0] ?? null;
 
 const [allDatasets, allPersons, allOrganizations, allProjects, allProtocols] = await Promise.all([
   getCollection('datasets'),
@@ -164,11 +175,22 @@ const eventTimeText =
 
           <EventDatesSection event={event} upcomingDates={upcomingDates} pastDates={pastDates} />
 
-          {otherSeriesEvents.length > 0 && (
+          {upcomingSeriesEvents.length > 0 && (
+            <div class="past-editions-block">
+              <h3 class="section-title">Nächste Ausgaben</h3>
+              <div class="linked-datasets-grid">
+                {upcomingSeriesEvents.map((ev) => (
+                  <EventCard event={ev} slim={true} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {pastSeriesEvents.length > 0 && (
             <div class="past-editions-block">
               <h3 class="section-title">Vergangene Ausgaben</h3>
               <div class="linked-datasets-grid">
-                {otherSeriesEvents.map((ev) => (
+                {pastSeriesEvents.map((ev) => (
                   <EventCard event={ev} slim={true} />
                 ))}
               </div>
@@ -206,6 +228,8 @@ const eventTimeText =
 
       <EventDetailSidebar
         event={event}
+        isUpcoming={isUpcoming}
+        nextSeriesEvent={nextSeriesEvent}
         factsList={factsList}
         resolvedProjects={resolvedProjects}
         resolvedOrganizations={resolvedOrganizations}
