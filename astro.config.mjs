@@ -9,14 +9,20 @@ import { remarkMarkdocVideo } from './src/utils/remark-markdoc-video.ts';
 import { rehypeMarkdownImageMeta } from './src/utils/rehype-markdown-image-meta.ts';
 import { rehypeMarkdownExternalLinks } from './src/utils/rehype-markdown-external-links.ts';
 
-const isBuild = process.argv.includes('build') || process.env.npm_lifecycle_event === 'build';
+const isDev =
+  process.argv.includes('dev') ||
+  process.env.npm_lifecycle_event === 'dev' ||
+  process.env.npm_lifecycle_event === 'start';
+const isNetlify = Boolean(process.env.NETLIFY);
+const useKeystatic = isDev || isNetlify;
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ok-lab-karlsruhe.de',
   output: 'static',
-  adapter: isBuild ? netlify() : node({ mode: 'standalone' }),
-  integrations: [react(), keystatic(), sitemap()],
+  // Static SFTP builds omit the Netlify adapter so Astro emits HTML redirect files in dist/.
+  adapter: isNetlify ? netlify() : isDev ? node({ mode: 'standalone' }) : undefined,
+  integrations: [react(), ...(useKeystatic ? [keystatic()] : []), sitemap()],
   markdown: {
     remarkPlugins: [remarkMarkdocTable, remarkMarkdocVideo],
     rehypePlugins: [rehypeMarkdownImageMeta, rehypeMarkdownExternalLinks],
