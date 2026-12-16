@@ -54,6 +54,7 @@ projectIds:
   - cyclesense
   - karlsruhe-3d
   - odportals
+  - karlsruhe-event-kalender
 datasetIds:
   - ka-ris
   - ka-umweltdaten
@@ -163,6 +164,7 @@ Konkrete Themen- und Datenbereiche für 2027 stellen wir bereit, sobald das Prog
 - **[Hat eigentlich jemand mal die Platanen gefragt?](/projekte/platachat)** – KI-Sprachinterface zu Stadtgrün- und Umweltdaten
 - **[Karlsruhe Digitaler Zwilling](/projekte/karlsruhe-3d)** – 3D-Stadtmodell auf Basis offener Geodaten
 - **[CycleSense](/projekte/cyclesense)** & **[Open Data Portale](/projekte/odportals)** – Radverkehrs-Umweltdaten und Auswertungen öffentlicher CKAN-Portale
+- **[Ein gemeinsamer Kalender für Karlsruhe](/projekte/karlsruhe-event-kalender)** – Projektidee für eine offene Datendrehscheibe, die Karlsruhes Veranstaltungskalender zusammenführt
 
 ## Eindrücke aus den letzten Jahren
 

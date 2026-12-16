@@ -227,20 +227,6 @@
   text-decoration-color: var(--color-primary-hover);
 }
 
-.markdown-body a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child))::after,
-.prose-content a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child))::after {
-  content: '🡵';
-  display: inline-block;
-  margin-left: var(--space-1, 0.25rem);
-  text-decoration: none;
-  transition: transform var(--transition-fast, 150ms ease);
-}
-
-.markdown-body a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child)):hover::after,
-.prose-content a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child)):hover::after {
-  transform: translateX(3px);
-}
-
 .markdown-body strong {
   font-weight: var(--font-bold);
   color: var(--color-text);
