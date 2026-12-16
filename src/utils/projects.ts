@@ -8,11 +8,21 @@ export interface RelatedProjectsResult {
   type: RelatedProjectsType;
 }
 
+function extractRefId(pRef: unknown): string | undefined {
+  if (typeof pRef === 'string') return pRef;
+  if (pRef && typeof pRef === 'object') {
+    const refObj = pRef as { id?: string; slug?: string };
+    return refObj.id || refObj.slug;
+  }
+  return undefined;
+}
+
 /**
  * Resolves related projects (or ideas) for a given project entry.
  *
  * Priority order:
- * 1. Explicitly linked projects via `relatedProjectIds` (if defined and non-empty).
+ * 1. Explicitly linked projects via `relatedProjectIds` (bidirectional: outgoing links first,
+ *    then incoming backlinks from other projects referencing `currentProject.id`).
  * 2. Projects within the same category (matching scope: idea vs non-idea).
  * 3. Global fallback to other projects (matching scope: idea vs non-idea).
  */
@@ -24,25 +34,37 @@ export function getRelatedProjects(
   const isIdea = currentProject.data.scope === 'idea';
   const explicitRelatedIds = currentProject.data.relatedProjectIds || [];
 
-  // 1. Explicit related projects
-  if (explicitRelatedIds.length > 0) {
-    const explicitProjects = explicitRelatedIds
-      .map((pRef) => {
-        const id = typeof pRef === 'string' ? pRef : (pRef as any)?.id || (pRef as any)?.slug;
-        return allProjects.find((p) => p.id === id);
-      })
-      .filter(
-        (p): p is CollectionEntry<'projects'> => p !== undefined && p.id !== currentProject.id
-      )
-      .slice(0, limit);
+  // 1. Explicit related projects (outgoing + incoming backlinks, deduplicated)
+  const seen = new Set<string>([currentProject.id]);
+  const explicitProjects: CollectionEntry<'projects'>[] = [];
 
-    if (explicitProjects.length > 0) {
-      return {
-        projects: explicitProjects,
-        title: 'Verknüpfte Projekte',
-        type: 'explicit',
-      };
+  for (const pRef of explicitRelatedIds) {
+    const id = extractRefId(pRef);
+    if (!id || seen.has(id)) continue;
+    const match = allProjects.find((p) => p.id === id);
+    if (match) {
+      seen.add(match.id);
+      explicitProjects.push(match);
     }
+  }
+
+  for (const candidate of allProjects) {
+    if (seen.has(candidate.id)) continue;
+    const linksToCurrent = (candidate.data.relatedProjectIds || []).some(
+      (pRef) => extractRefId(pRef) === currentProject.id
+    );
+    if (linksToCurrent) {
+      seen.add(candidate.id);
+      explicitProjects.push(candidate);
+    }
+  }
+
+  if (explicitProjects.length > 0) {
+    return {
+      projects: explicitProjects.slice(0, limit),
+      title: 'Verknüpfte Projekte',
+      type: 'explicit',
+    };
   }
 
   // 2. Same category resolution

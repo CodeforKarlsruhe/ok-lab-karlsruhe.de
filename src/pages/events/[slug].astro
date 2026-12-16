@@ -66,12 +66,17 @@ const otherSeriesEvents = (seriesInfo?.seriesEvents || [])
       parseDateSafe(getEffectiveEventDate(a) || 0).getTime()
   );
 
-const [allDatasets, allPersons, allOrganizations, allProjects] = await Promise.all([
+const [allDatasets, allPersons, allOrganizations, allProjects, allProtocols] = await Promise.all([
   getCollection('datasets'),
   getCollection('persons'),
   getCollection('organizations'),
   getCollection('projects'),
+  getCollection('protocols'),
 ]);
+
+const relatedProtocols = allProtocols
+  .filter((proto) => proto.data.eventId === event.id)
+  .sort((a, b) => parseDateSafe(b.data.date).getTime() - parseDateSafe(a.data.date).getTime());
 
 const linkedDatasets: CollectionEntry<'datasets'>[] = (event.datasetIds || [])
   .map((id: string) => allDatasets.find((d) => d.id === id))
@@ -205,6 +210,7 @@ const eventTimeText =
         resolvedProjects={resolvedProjects}
         resolvedOrganizations={resolvedOrganizations}
         resolvedPersons={resolvedPersons}
+        relatedProtocols={relatedProtocols}
       />
     </div>
 

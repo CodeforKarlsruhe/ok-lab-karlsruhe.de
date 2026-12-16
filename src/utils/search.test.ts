@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { escapeHtml, sanitizeUrl, highlightHtml, typeIcons, type SearchDoc } from './search';
+import {
+  escapeHtml,
+  sanitizeUrl,
+  highlightHtml,
+  stripMarkdownForSearch,
+  SEARCH_FUSE_OPTIONS,
+  typeIcons,
+  type SearchDoc,
+} from './search';
 
 describe('search utils', () => {
   describe('escapeHtml', () => {
@@ -213,6 +221,83 @@ describe('search utils', () => {
       expect([...docs, blogDoc].filter((d) => d.type === 'blog').map((d) => d.id)).toEqual([
         'blog-1',
       ]);
+    });
+  });
+
+  describe('stripMarkdownForSearch', () => {
+    it('strips HTML comments, Markdoc tags, and Markdown syntax while preserving text', () => {
+      const md = [
+        '<!-- hidden comment -->',
+        '## Überschrift',
+        '{% table %}',
+        '| Spalte | Wert |',
+        '{% /table %}',
+        'Text mit [Linktext](https://example.com) und ![Alt-Text](/img.webp).',
+        '{% video src="/clip.mp4" /%}',
+      ].join('\n');
+
+      const stripped = stripMarkdownForSearch(md);
+      expect(stripped).toBe('Überschrift Spalte Wert Text mit Linktext und Alt-Text.');
+      expect(stripped).not.toContain('hidden comment');
+      expect(stripped).not.toContain('{%');
+    });
+
+    it('handles undefined and empty input', () => {
+      expect(stripMarkdownForSearch(undefined)).toBe('');
+      expect(stripMarkdownForSearch('')).toBe('');
+    });
+  });
+
+  describe('SEARCH_FUSE_OPTIONS slug and body search', () => {
+    it('matches by slug and body, ranks title above body, and avoids prefixed id false matches', async () => {
+      const Fuse = (await import('fuse.js')).default;
+      const docs: SearchDoc[] = [
+        {
+          id: 'project-ris-ki',
+          slug: 'ris-ki',
+          title: 'Rathaus KI',
+          description: 'Stadtratsvorlagen analysieren',
+          body: 'Experiment mit Sprachmodellen im Gemeinderat.',
+          type: 'project',
+          typeLabel: 'Lab-Projekt',
+          url: '/projekte/ris-ki',
+        },
+        {
+          id: 'project-sensor',
+          slug: 'ka-open-sense',
+          title: 'Feinstaubsensor',
+          description: 'Messwerte in Karlsruhe',
+          body: 'Verknüpft mit dem Thema Nanodet und TensorFlow.',
+          type: 'project',
+          typeLabel: 'Lab-Projekt',
+          url: '/projekte/ka-open-sense',
+        },
+        {
+          id: 'project-nanodet',
+          slug: 'kikaefer',
+          title: 'Nanodet Insekten-Erkennung',
+          description: 'Bildverarbeitung',
+          body: 'Kamera am Gerät.',
+          type: 'project',
+          typeLabel: 'Lab-Projekt',
+          url: '/projekte/kikaefer',
+        },
+      ];
+
+      const fuse = new Fuse(docs, SEARCH_FUSE_OPTIONS);
+
+      const bySlug = fuse.search('ris-ki');
+      expect(bySlug[0]?.item.slug).toBe('ris-ki');
+
+      const byBody = fuse.search('TensorFlow');
+      expect(byBody.map((r) => r.item.slug)).toContain('ka-open-sense');
+
+      const ranked = fuse.search('Nanodet');
+      expect(ranked[0]?.item.slug).toBe('kikaefer');
+
+      // "project" must not match all docs via their prefixed `project-*` id
+      const prefixProbe = fuse.search('project-ris');
+      expect(prefixProbe.every((r) => r.item.slug !== 'ka-open-sense')).toBe(true);
     });
   });
 });
