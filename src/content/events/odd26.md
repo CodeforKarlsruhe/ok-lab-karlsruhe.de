@@ -7,18 +7,22 @@ tags:
   - Open Data
   - Hackathon
   - Umwelt
+isRegularMeeting: false
 dates:
-  - '2026-03-14'
-  - '2026-03-15'
+  - 2026-03-14
+  - 2026-03-15
 startTime: '10:00'
 endTime: '18:00'
 location: House of Living Labs, FZI, Haid-und-Neu Str 5a, 76131 Karlsruhe
+locationUrl: >-
+  https://geoportal.karlsruhe.de/stadtplan/#data_s=id%3AdataSource_3-18fe2f0f1a4-layer-9-18fe2f0f1e3-layer-12%3A16817&widget_376=active_datasource_id:dataSource_3,center:937814.1454890482%2C6276898.3933723895%2C102100,scale:282.124294,rotation:0
 image: /assets/images/events/odd26/image.webp
 imageAlt: Open Data Day Karlsruhe Arbeitsgruppe (© OK Lab Karlsruhe)
 featured: true
+pinned: false
 registrationOpen: false
 registrationTitle: Bereit zum Hacken?
-registrationText: Sichere dir deinen Platz für 2026. Die Plätze sind begrenzt.
+registrationText: Die Hackdays 2026 sind vorbei, aber mach doch 2027 mit!
 registrationButton: Am Hackathon teilnehmen
 registrationUrl: https://pretix.eu/digital-codes/oddka26/
 personIds:
@@ -47,21 +51,8 @@ datasetIds:
 externalLinks:
   - name: International Open Data Day
     url: https://opendataday.org
-  - name: Tickets
-    url: https://pretix.eu/digital-codes/oddka26/
-  - name: 'Youtube: Aktuelle Videos'
-    url: https://youtu.be/1tEjQ0NAu6I
-  - name: 'Instagram: Reel Trailer'
-    url: https://www.instagram.com/reel/DUtbRMzjoAC/
-  - name: 'Youtube: Eindrücke von 2024'
-    url: https://youtu.be/lFcIXbp3C3Y
-  - name: Video in unserer Cloud
-    url: https://my.hidrive.com/lnk/dMhK7cNFy
   - name: House of Living Labs
     url: https://www.fzi.de/erleben/house-of-living-labs/
-  - name: Stadtplan FZI
-    url: >-
-      https://geoportal.karlsruhe.de/stadtplan/#data_s=id%3AdataSource_3-18fe2f0f1a4-layer-9-18fe2f0f1e3-layer-12%3A16817&widget_376=active_datasource_id:dataSource_3,center:937814.1454890482%2C6276898.3933723895%2C102100,scale:282.124294,rotation:0
 galleryImages:
   - image: /assets/images/events/odd26/galleryImages/0/image.webp
   - image: /assets/images/events/odd26/galleryImages/1/image.webp
@@ -88,7 +79,6 @@ schedule:
     desc: Coding Session
   - time: Sa 12:00
     title: Lunch
-    desc: ''
   - time: Sa 13:00
     title: Coding & Vortrag CorrelAid
     desc: >-
@@ -121,10 +111,8 @@ schedule:
       zusammenführen und visualisieren (Windows-Laptop mit PowerBI Desktop).
   - time: Sa 19:00
     title: Wrap-Up Coding
-    desc: ''
   - time: So 10:00
     title: Warm-Up Coding
-    desc: ''
   - time: So 10:30
     title: Coding & Workshop Offene Geodaten finden und nutzen
     desc: >-
@@ -135,8 +123,8 @@ schedule:
     title: Workshop PV-Planung aus Anwendersicht
     desc: >-
       Mit Wolfgang Radke (11:20–12:10 Uhr): Erfahrungsbericht und Empfehlungen
-      aus einem selbst umgesetzten Photovoltaik-Projekt anhand von
-      Jahres- und Tagesverlaufsdaten.
+      aus einem selbst umgesetzten Photovoltaik-Projekt anhand von Jahres- und
+      Tagesverlaufsdaten.
   - time: So 12:15
     title: Workshop Das Karlsruher Ratsinformationssystem
     desc: >-
@@ -145,13 +133,12 @@ schedule:
       nutzbar machen.
   - time: So 13:00
     title: Lunch
-    desc: ''
   - time: So 13:30
     title: Workshop Daten-Hörshop (Sonifikation)
     desc: >-
-      Mit Jia Liu (13:30–14:45 Uhr): Auditive Repräsentation von Umweltdaten
-      (z. B. Winddaten) als überraschender Zugang zur Datenanalyse (eigener
-      Laptop mit Browser).
+      Mit Jia Liu (13:30–14:45 Uhr): Auditive Repräsentation von Umweltdaten (z.
+      B. Winddaten) als überraschender Zugang zur Datenanalyse (eigener Laptop
+      mit Browser).
   - time: So 14:50
     title: Workshop Der Auenbot (KI/RAG)
     desc: >-
@@ -166,10 +153,8 @@ schedule:
       Community-Organisation in der Zivilgesellschaft.
   - time: So 16:30
     title: Presentations
-    desc: ''
   - time: So 17:30
     title: Wrap-Up
-    desc: ''
 ---
 
 Der **Open Data Day** ist ein jährlich stattfindendes, internationales Event, das weltweit die Bedeutung offener Daten in den Fokus rückt. Überall organisieren lokale Gruppen eigene Veranstaltungen – so auch in Karlsruhe!
@@ -180,3 +165,28 @@ Der Open Data Hack Day ist nicht nur für Hacker oder IT-Profis! Wir orientieren
 Wir werden noch weitere Infos zu den Datenbereichen bereitstellen, schau gelegentlich an den angegebenen URLs nach. Wenn Du ein Ticket hast, informieren wir Dich über Neuigkeiten.
 
 Zusätzlich wurde bei Interesse eine ca. einstündige **Führung durch das FZI House of Living Labs** angeboten (über 2.000 m² Forschungsumgebung mit Einblicken in Forschungsprojekte und Real-Life-Szenarien).
+
+{% table %}
+- Rückblick 2026
+- Rückblick 2025
+
+---
+
+- {% video
+     src="/assets/videos/events/odd26/odd26recap.mp4"
+     caption="Rückblick Open Data HackDays 2026 • Video von Geruhn für OK Lab Karlsruhe"
+     autoplay=false /%}
+
+  Alternativ: [Querformat (YouTube)](https://www.youtube.com/watch?v=jw0WmJZ2Jao)
+
+  Außerdem: [Trailer 2026 (YouTube)](https://youtu.be/1tEjQ0NAu6I)
+
+  Außerdem: [Trailer 2026 (Instagram)](https://www.instagram.com/reel/DUtbRMzjoAC/) / [Cloud](https://my.hidrive.com/lnk/dMhK7cNFy)
+
+- {% video
+     src="/assets/videos/events/odd26/odd25-day1.mp4"
+     caption="Rückblick Open Data HackDays 2025 (Tag 1) • Video: Alexander Melde"
+     autoplay=false /%}
+
+  Außerdem: [Rückblick 2024 (YouTube)](https://www.youtube.com/watch?v=289RJwps2Sk)
+{% /table %}
