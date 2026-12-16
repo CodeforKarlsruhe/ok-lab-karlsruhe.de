@@ -270,7 +270,8 @@ const hasRelations =
 
   .post-media :global(img) {
     width: 100%;
-    max-height: 440px;
+    max-height: min(65vh, 440px);
+    max-height: min(65svh, 440px);
     object-fit: cover;
     display: block;
     border-radius: var(--radius-md);
