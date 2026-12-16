@@ -1,6 +1,6 @@
 ---
 title: RIS in der Tasche
-date: '2026-08-01'
+date: 2026-08-01
 teaser: >-
   Ratsinformationen effizient auswerten – kombiniert semantische Suche mit einem
   domänenspezifischen Wissensgraphen.
@@ -18,7 +18,7 @@ tags:
   - OParl
   - Transparenz
   - Open Data
-repoUrl: https://codeberg.org/digital-codes/riski
+repoUrl: https://github.com/digital-codes/risk
 personIds:
   - joachim-olma
   - wolfgang-radke
@@ -34,7 +34,6 @@ externalLinks:
 press: []
 featured: true
 ---
-
 ## Ratsinformationen effizient auswerten
 
 > "Ratsinformationen mit KI und domänenspezifischem Wissensgraph effizient und lokal erschließen."
