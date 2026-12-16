@@ -119,6 +119,7 @@
   import type Fuse from 'fuse.js';
   import {
     type SearchDoc,
+    SEARCH_FUSE_OPTIONS,
     escapeHtml,
     sanitizeUrl,
     highlightHtml,
@@ -158,20 +159,7 @@
       ]);
       if (!res.ok) throw new Error('Search index load failed');
       searchIndex = await res.json();
-      fuseInstance = new Fuse(searchIndex, {
-        keys: [
-          { name: 'title', weight: 0.4 },
-          { name: 'personNames', weight: 0.25 },
-          { name: 'organizationNames', weight: 0.2 },
-          { name: 'tags', weight: 0.2 },
-          { name: 'typeLabel', weight: 0.15 },
-          { name: 'category', weight: 0.1 },
-          { name: 'description', weight: 0.05 },
-        ],
-        threshold: 0.38,
-        ignoreLocation: true,
-        includeScore: true,
-      });
+      fuseInstance = new Fuse(searchIndex, SEARCH_FUSE_OPTIONS);
       isIndexLoaded = true;
     } catch (e) {
       console.error('Error loading search index:', e);

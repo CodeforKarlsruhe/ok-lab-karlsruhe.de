@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { parseDateSafe } from '../../utils/events';
 import Button from '../ui/Button.astro';
 import TagPill from '../ui/TagPill.astro';
 import SideCard from '../cards/SideCard.astro';
@@ -11,9 +12,17 @@ interface Props {
   resolvedProjects: CollectionEntry<'projects'>[];
   resolvedOrganizations: CollectionEntry<'organizations'>[];
   resolvedPersons: CollectionEntry<'persons'>[];
+  relatedProtocols?: CollectionEntry<'protocols'>[];
 }
 
-const { event, factsList, resolvedProjects, resolvedOrganizations, resolvedPersons } = Astro.props;
+const {
+  event,
+  factsList,
+  resolvedProjects,
+  resolvedOrganizations,
+  resolvedPersons,
+  relatedProtocols = [],
+} = Astro.props;
 ---
 
 <div class="sidebar-col">
@@ -142,6 +151,26 @@ const { event, factsList, resolvedProjects, resolvedOrganizations, resolvedPerso
             </a>
           </li>
         ))}
+      </ul>
+    </SideCard>
+  )}
+
+  {relatedProtocols.length > 0 && (
+    <SideCard title="Zugehörige Protokolle">
+      <ul>
+        {relatedProtocols.map((proto) => {
+          const dateStr = parseDateSafe(proto.data.date).toLocaleDateString('de-DE');
+          return (
+            <li>
+              <a href={`/protokolle/${proto.id}`} class="link-subtle">
+                {proto.data.title}
+              </a>
+              <span class="side-card-sub">
+                {dateStr} ({proto.data.type})
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </SideCard>
   )}

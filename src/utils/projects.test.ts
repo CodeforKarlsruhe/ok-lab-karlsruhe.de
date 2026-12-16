@@ -120,6 +120,31 @@ describe('getRelatedProjects', () => {
 
     expect(result.projects).toHaveLength(0);
   });
+
+  it('resolves incoming backlinks bidirectionally even when current project has no outgoing links', () => {
+    const p1 = mockProject('p1', 'Urban Data', 'internal', ['p2']);
+    const p2 = mockProject('p2', 'Open Data', 'internal', []);
+    const p3 = mockProject('p3', 'Civic Tech', 'internal', [{ collection: 'projects', id: 'p2' }]);
+
+    const result = getRelatedProjects(p2, [p1, p2, p3]);
+
+    expect(result.type).toBe('explicit');
+    expect(result.title).toBe('Verknüpfte Projekte');
+    expect(result.projects.map((p) => p.id)).toEqual(['p1', 'p3']);
+  });
+
+  it('merges outgoing links first, deduplicates mutual links, and respects limit', () => {
+    const p1 = mockProject('p1', 'Urban Data', 'internal', ['p2', 'p3']);
+    const p2 = mockProject('p2', 'Open Data', 'internal', ['p1']);
+    const p3 = mockProject('p3', 'Politik', 'external');
+    const p4 = mockProject('p4', 'Civic Tech', 'internal', ['p1']);
+    const p5 = mockProject('p5', 'Civic Tech', 'internal', ['p1']);
+
+    const result = getRelatedProjects(p1, [p1, p2, p3, p4, p5], 3);
+
+    expect(result.type).toBe('explicit');
+    expect(result.projects.map((p) => p.id)).toEqual(['p2', 'p3', 'p4']);
+  });
 });
 
 describe('getLighthouseProjects', () => {
