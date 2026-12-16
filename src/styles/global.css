@@ -149,6 +149,13 @@ a {
   transition: transform var(--transition-fast, 150ms ease);
 }
 
+/* External links: screen readers get the alt text after the slash instead of the arrow.
+   First line is the fallback for browsers without alt text support; \fe0e prevents emoji style. */
+.link-arrow::before {
+  content: '\2197\fe0e';
+  content: '\2197\fe0e' / '(öffnet in neuem Tab)';
+}
+
 .link-action .link-arrow,
 .card-link .link-arrow {
   margin-left: 0;
