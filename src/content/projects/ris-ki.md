@@ -34,6 +34,7 @@ externalLinks:
 press: []
 featured: true
 ---
+
 ## Ratsinformationen effizient auswerten
 
 > "Ratsinformationen mit KI und domänenspezifischem Wissensgraph effizient und lokal erschließen."
