@@ -38,7 +38,7 @@ const {
             style="width: 100%; justify-content: center;"
           >
             <span>{event.registrationButton || 'Jetzt anmelden'}</span>
-            <span class="link-arrow">🡵</span>
+            <span class="link-arrow"></span>
           </Button>
         </div>
       )}
@@ -111,7 +111,7 @@ const {
           <li>
             {org.data.url ? (
               <a href={org.data.url} target="_blank" rel="noopener noreferrer" class="link-subtle">
-                <span>{org.data.name}</span> <span class="link-arrow">🡵</span>
+                <span>{org.data.name}</span> <span class="link-arrow"></span>
               </a>
             ) : (
               <span>{org.data.name}</span>
@@ -147,7 +147,7 @@ const {
           <li>
             <a href={l.url} target="_blank" rel="noopener noreferrer" class="link-action">
               <span>{l.name || l.title || 'Link'}</span>
-              <span class="link-arrow">🡵</span>
+              <span class="link-arrow"></span>
             </a>
           </li>
         ))}
