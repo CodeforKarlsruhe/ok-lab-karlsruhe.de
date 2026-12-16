@@ -61,12 +61,7 @@
   gap: 1.5rem;
 }
 
-/* --- 2-Column Grids (Recurring Meetings, Home Meetups) --- */
-.recurring-meetings-section {
-  margin-bottom: 2.5rem;
-}
-
-.meetings-grid,
+/* --- 2-Column Grid (Home Meetups) --- */
 .meetups-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -176,12 +171,6 @@
   .portals-grid,
   .orgs-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 860px) {
-  .meetings-grid {
-    grid-template-columns: 1fr;
   }
 }
 
