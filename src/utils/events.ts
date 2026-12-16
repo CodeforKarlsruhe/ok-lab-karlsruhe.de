@@ -118,6 +118,36 @@ export function isEventUpcoming(ev: any, now: Date = new Date()): boolean {
 }
 
 /**
+ * Splits events into upcoming (sorted soonest first) and past (sorted newest first).
+ */
+export function splitUpcomingAndPastEvents<T>(
+  events: T[],
+  now: Date = new Date()
+): { upcoming: T[]; past: T[] } {
+  const upcoming: Array<{ ev: T; time: number }> = [];
+  const past: Array<{ ev: T; time: number }> = [];
+
+  for (const ev of events) {
+    const eff = getEffectiveEventDate(ev, now);
+    const parsed = eff ? parseDateSafe(eff).getTime() : 0;
+    const time = Number.isNaN(parsed) ? 0 : parsed;
+    if (isEventUpcoming(ev, now)) {
+      upcoming.push({ ev, time });
+    } else {
+      past.push({ ev, time });
+    }
+  }
+
+  upcoming.sort((a, b) => a.time - b.time);
+  past.sort((a, b) => b.time - a.time);
+
+  return {
+    upcoming: upcoming.map((item) => item.ev),
+    past: past.map((item) => item.ev),
+  };
+}
+
+/**
  * Selects up to two events for the homepage "Termine" section:
  * Slot 1 always shows the earliest upcoming regular meeting (or falls back in input order),
  * and Slot 2 shows an active upcoming highlight event or the other regular meeting.

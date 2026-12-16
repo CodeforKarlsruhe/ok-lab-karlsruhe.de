@@ -8,6 +8,7 @@ import {
   getEffectiveEventDate,
   getEventDayMonth,
   isEventUpcoming,
+  splitUpcomingAndPastEvents,
   selectHomeMeetupEvents,
   computeSeriesGrouped,
   parseEventDatesList,
@@ -263,6 +264,29 @@ describe('events utils', () => {
       expect(
         selectHomeMeetupEvents([tieA, tieB], undefined, new Date(2027, 0, 1)).map((e) => e.id)
       ).toEqual(['open-lab', 'okl-hackt']);
+    });
+  });
+
+  describe('splitUpcomingAndPastEvents', () => {
+    it('partitions upcoming and past events and sorts each group appropriately', () => {
+      const now = new Date(2026, 11, 16, 20, 0, 0); // 2026-12-16
+      const events = [
+        { id: 'past-old', dates: ['2024-03-01'] },
+        { id: 'past-recent', dates: ['2026-12-08'] },
+        { id: 'upcoming-later', dates: ['2027-03-06'] },
+        { id: 'upcoming-today', dates: ['2026-12-16'] },
+        { id: 'recurring-upcoming', dates: ['2026-12-08', '2027-01-19'] },
+        { id: 'no-date' },
+      ];
+
+      const { upcoming, past } = splitUpcomingAndPastEvents(events, now);
+
+      expect(upcoming.map((e) => e.id)).toEqual([
+        'upcoming-today',
+        'recurring-upcoming',
+        'upcoming-later',
+      ]);
+      expect(past.map((e) => e.id)).toEqual(['past-recent', 'past-old', 'no-date']);
     });
   });
 });
