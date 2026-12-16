@@ -7,6 +7,7 @@ import node from '@astrojs/node';
 import { remarkMarkdocTable } from './src/utils/remark-markdoc-table.ts';
 import { remarkMarkdocVideo } from './src/utils/remark-markdoc-video.ts';
 import { rehypeMarkdownImageMeta } from './src/utils/rehype-markdown-image-meta.ts';
+import { rehypeMarkdownExternalLinks } from './src/utils/rehype-markdown-external-links.ts';
 
 const isBuild = process.argv.includes('build') || process.env.npm_lifecycle_event === 'build';
 
@@ -18,7 +19,7 @@ export default defineConfig({
   integrations: [react(), keystatic(), sitemap()],
   markdown: {
     remarkPlugins: [remarkMarkdocTable, remarkMarkdocVideo],
-    rehypePlugins: [rehypeMarkdownImageMeta],
+    rehypePlugins: [rehypeMarkdownImageMeta, rehypeMarkdownExternalLinks],
   },
   redirects: {
     '/portale': '/daten#portale',
