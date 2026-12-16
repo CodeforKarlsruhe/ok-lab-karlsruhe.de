@@ -210,7 +210,7 @@ const extItems = externalLinks?.items || [];
                   class="link-subtle entity-card-sublink"
                 >
                   <span>{s.title}</span>
-                  <span class="link-arrow">🡵</span>
+                  <span class="link-arrow"></span>
                 </a>
               ) : (
                 <span class="entity-card-sublink">{s.title}</span>
@@ -224,7 +224,7 @@ const extItems = externalLinks?.items || [];
     <div class="card-bottom">
       <a href={url} target={target} rel={rel} class="card-link">
         <span>{actionText}</span>
-        {isExternal ? <span class="link-arrow">🡵</span> : <ArrowRight />}
+        {isExternal ? <span class="link-arrow"></span> : <ArrowRight />}
       </a>
     </div>
   </div>

@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import { getEventPrimaryDate, parseDateSafe } from './events';
-import type { SearchDoc } from './search';
+import { stripMarkdownForSearch, type SearchDoc } from './search';
 
 const normalizeImage = (img?: string | null): string | undefined => {
   if (!img) return undefined;
@@ -36,10 +36,13 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
     const isExt = p.data.scope === 'external';
     const { personIds, personNames } = resolvePersons(p.data.personIds || []);
     const { organizationIds, organizationNames } = resolveOrgs(p.data.organizationIds || []);
+    const plainBody = stripMarkdownForSearch(p.body);
     docs.push({
       id: `project-${p.id}`,
+      slug: p.id,
       title: p.data.title,
       description: p.data.teaser || '',
+      body: plainBody || undefined,
       type: isIdea ? 'idea' : 'project',
       typeLabel: isIdea ? 'Ideenschmiede' : isExt ? 'Empfohlenes Projekt' : 'Lab-Projekt',
       url: `/projekte/${p.id}`,
@@ -58,6 +61,7 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
   persons.forEach((person) => {
     docs.push({
       id: `person-${person.id}`,
+      slug: person.id,
       title: person.data.name,
       description: person.data.role,
       type: 'person',
@@ -76,13 +80,16 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
   const events = await getCollection('events');
   events.forEach((e) => {
     const rawDate = getEventPrimaryDate(e);
-    const cleanDesc = e.data.teaser || (e.body || '').replace(/[\r\n#*_`]+/g, ' ').slice(0, 200);
+    const plainBody = stripMarkdownForSearch(e.body);
+    const cleanDesc = e.data.teaser || plainBody.slice(0, 200);
     const { personIds, personNames } = resolvePersons(e.data.personIds || []);
     const { organizationIds, organizationNames } = resolveOrgs(e.data.organizationIds || []);
     docs.push({
       id: `event-${e.id}`,
+      slug: e.id,
       title: e.data.title,
       description: cleanDesc,
+      body: plainBody || undefined,
       type: 'event',
       typeLabel: 'Event',
       url: `/events/${e.id}`,
@@ -106,6 +113,7 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
     const { organizationIds, organizationNames } = resolveOrgs(d.data.publisherIds || []);
     docs.push({
       id: `dataset-${d.id}`,
+      slug: d.id,
       title: d.data.title,
       description: (d.data.description || d.data.teaser || '')
         .replace(/[\r\n#*_`]+/g, ' ')
@@ -138,11 +146,14 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
     const stats: string[] = [];
     if (attCount > 0) stats.push(`${attCount} Teilnehmende`);
     if (decCount > 0) stats.push(`${decCount} ${decCount === 1 ? 'Beschluss' : 'Beschlüsse'}`);
+    const plainBody = stripMarkdownForSearch(pr.body);
 
     docs.push({
       id: `protocol-${pr.id}`,
+      slug: pr.id,
       title: pr.data.title,
       description: stats.length > 0 ? stats.join(' · ') : `Treffen am ${formattedDate}`,
+      body: plainBody || undefined,
       type: 'protocol',
       typeLabel: 'Protokoll',
       url: `/protokolle/${pr.id}`,
@@ -155,20 +166,12 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
   });
 
   // 6. Blog posts
-  const stripMarkdown = (md: string) =>
-    md
-      .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-      .replace(/[\r\n#*_`>]+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-
   const blogPosts = (await getCollection('blog')).sort(
     (a, b) => parseDateSafe(b.data.date).getTime() - parseDateSafe(a.data.date).getTime()
   );
   blogPosts.forEach((post) => {
     const formattedDate = parseDateSafe(post.data.date).toLocaleDateString('de-DE');
-    const plainBody = stripMarkdown(post.body || '');
+    const plainBody = stripMarkdownForSearch(post.body);
     const explicitTitle = post.data.title?.trim();
     const fallbackTitle =
       plainBody.length > 70
@@ -177,8 +180,10 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
     const { personIds, personNames } = resolvePersons([post.data.authorId]);
     docs.push({
       id: `blog-${post.id}`,
+      slug: post.id,
       title: explicitTitle || fallbackTitle,
       description: plainBody.slice(0, 200),
+      body: plainBody || undefined,
       type: 'blog',
       typeLabel: 'Blog',
       url: `/blog/${post.id}`,
@@ -203,6 +208,7 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
   portale.forEach((item) => {
     docs.push({
       id: `portal-${item.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      slug: item.id,
       title: item.data.title,
       description: item.data.description || '',
       type: 'portal',
@@ -252,6 +258,7 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
     const descParts = [org.data.description, regionLabel].filter(Boolean);
     docs.push({
       id: `org-${org.id}`,
+      slug: org.id,
       title: org.data.name,
       description: descParts.join(' · ') || 'Organisation / Partner',
       type: 'organization',

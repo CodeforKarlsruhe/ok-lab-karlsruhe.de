@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import EventCard from '../cards/EventCard.astro';
 import Button from '../ui/Button.astro';
-import { formatEventTime, getEffectiveEventDate, parseDateSafe } from '../../utils/events';
+import { formatEventTime, isEventUpcoming, selectHomeMeetupEvents } from '../../utils/events';
 
 interface Props {
   rawEvents: CollectionEntry<'events'>[];
@@ -13,44 +13,38 @@ interface Props {
 
 const { rawEvents, title, highlightEventId, highlightBadge } = Astro.props;
 
-const today = new Date();
-today.setHours(0, 0, 0, 0);
-
-const isUpcoming = (ev?: CollectionEntry<'events'>): ev is CollectionEntry<'events'> => {
-  if (!ev) return false;
-  const eff = getEffectiveEventDate(ev);
-  if (!eff) return false;
-  const d = parseDateSafe(eff);
-  return !isNaN(d.getTime()) && d.getTime() >= today.getTime();
-};
+const now = new Date();
 
 const openLab = rawEvents.find((e) => e.id === 'open-lab');
 const hackt = rawEvents.find((e) => e.id === 'okl-hackt');
 const highlightCandidate = highlightEventId
   ? rawEvents.find((e) => e.id === highlightEventId)
   : undefined;
-const activeHighlight = isUpcoming(highlightCandidate) ? highlightCandidate : undefined;
+const initialHighlight =
+  highlightCandidate && isEventUpcoming(highlightCandidate, now) ? highlightCandidate : undefined;
 
-const upcomingRegular = [openLab, hackt]
-  .filter((ev): ev is CollectionEntry<'events'> =>
-    Boolean(ev && ev !== activeHighlight && isUpcoming(ev))
-  )
-  .sort(
-    (a, b) =>
-      parseDateSafe(getEffectiveEventDate(a)!).getTime() -
-      parseDateSafe(getEffectiveEventDate(b)!).getTime()
-  )[0];
+const initialSelected = selectHomeMeetupEvents([openLab, hackt], initialHighlight, now);
+const initialSelectedIds = new Set(initialSelected.map((e) => e.id));
 
-const cards: Array<{ event?: CollectionEntry<'events'>; category?: string }> = activeHighlight
-  ? [
-      { event: upcomingRegular || openLab },
-      { event: activeHighlight, category: highlightBadge || activeHighlight.data.category },
-    ]
-  : [{ event: openLab }, { event: hackt }];
+const candidateEvents = [
+  ...initialSelected,
+  ...[openLab, hackt].filter((ev): ev is CollectionEntry<'events'> =>
+    Boolean(ev && !initialSelectedIds.has(ev.id))
+  ),
+];
 
-const visibleCards = cards.filter(
-  (item): item is { event: CollectionEntry<'events'>; category?: string } => Boolean(item.event)
-);
+function serializeDates(ev: CollectionEntry<'events'>): string {
+  const dates = Array.isArray(ev.data.dates) ? ev.data.dates : [];
+  return JSON.stringify(
+    dates.map((d) =>
+      typeof d === 'string'
+        ? d.split('T')[0]
+        : d instanceof Date
+          ? d.toISOString().split('T')[0]
+          : String(d).split('T')[0]
+    )
+  );
+}
 ---
 
 <section class="page-section" id="termine">
@@ -59,16 +53,26 @@ const visibleCards = cards.filter(
       <h2>{title}</h2>
     </div>
 
-    <div class="meetups-grid">
-      {visibleCards.map(({ event, category }) => (
-        <div class="card-wrapper">
-          <EventCard
-            event={event}
-            time={formatEventTime(event.data.startTime, event.data.endTime)}
-            category={category}
-          />
-        </div>
-      ))}
+    <div class="meetups-grid" data-home-meetups-grid>
+      {candidateEvents.map((event) => {
+        const isHighlight = event === initialHighlight;
+        return (
+          <div
+            class="card-wrapper"
+            data-meetup-card
+            data-meetup-id={event.id}
+            data-meetup-role={isHighlight ? 'highlight' : 'regular'}
+            data-event-dates={serializeDates(event)}
+            hidden={!initialSelectedIds.has(event.id)}
+          >
+            <EventCard
+              event={event}
+              time={formatEventTime(event.data.startTime, event.data.endTime)}
+              category={isHighlight ? highlightBadge || event.data.category : undefined}
+            />
+          </div>
+        );
+      })}
     </div>
 
     <div class="center-actions">
@@ -78,3 +82,75 @@ const visibleCards = cards.filter(
     </div>
   </div>
 </section>
+
+<style>
+  .card-wrapper[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  import {
+    getEffectiveEventDate,
+    getEventDayMonth,
+    selectHomeMeetupEvents,
+  } from '../../utils/events';
+
+  function updateHomeMeetups() {
+    const grid = document.querySelector<HTMLElement>('[data-home-meetups-grid]');
+    if (!grid) return;
+
+    const now = new Date();
+    const regularOrder = ['open-lab', 'okl-hackt'];
+    const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-meetup-card]')).map((el) => {
+      let dates: string[] = [];
+      try {
+        const parsed = JSON.parse(el.dataset.eventDates || '[]');
+        if (Array.isArray(parsed)) dates = parsed;
+      } catch {
+        dates = [];
+      }
+      return {
+        el,
+        id: el.dataset.meetupId || '',
+        role: el.dataset.meetupRole || 'regular',
+        dates,
+      };
+    });
+
+    const regularItems = items
+      .filter((item) => item.role !== 'highlight')
+      .sort((a, b) => regularOrder.indexOf(a.id) - regularOrder.indexOf(b.id));
+    const highlightItem = items.find((item) => item.role === 'highlight');
+
+    const selected = selectHomeMeetupEvents(regularItems, highlightItem, now);
+    const selectedSet = new Set(selected);
+
+    for (const item of items) {
+      const isVisible = selectedSet.has(item);
+      item.el.hidden = !isVisible;
+      if (isVisible && item.dates.length > 0) {
+        const eff = getEffectiveEventDate({ dates: item.dates }, now);
+        const card = item.el.querySelector<HTMLElement>('article.event-card');
+        if (card && eff) {
+          card.dataset.date = eff;
+        }
+        const { day, month } = getEventDayMonth({ dates: item.dates }, now);
+        const monthEl = item.el.querySelector('.entity-card-date .date-month');
+        const dayEl = item.el.querySelector('.entity-card-date .date-day');
+        if (monthEl) monthEl.textContent = month;
+        if (dayEl) dayEl.textContent = day;
+      }
+    }
+
+    for (const item of selected) {
+      grid.appendChild(item.el);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateHomeMeetups);
+  } else {
+    updateHomeMeetups();
+  }
+</script>

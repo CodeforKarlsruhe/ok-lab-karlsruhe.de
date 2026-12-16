@@ -1,7 +1,11 @@
+import type { IFuseOptions } from 'fuse.js';
+
 export interface SearchDoc {
   id: string;
+  slug?: string;
   title: string;
   description: string;
+  body?: string;
   type:
     | 'project'
     | 'event'
@@ -25,6 +29,36 @@ export interface SearchDoc {
   personNames?: string[];
   organizationIds?: string[];
   organizationNames?: string[];
+}
+
+export const SEARCH_FUSE_OPTIONS: IFuseOptions<SearchDoc> = {
+  keys: [
+    { name: 'title', weight: 0.4 },
+    { name: 'slug', weight: 0.25 },
+    { name: 'personNames', weight: 0.25 },
+    { name: 'organizationNames', weight: 0.2 },
+    { name: 'tags', weight: 0.2 },
+    { name: 'typeLabel', weight: 0.15 },
+    { name: 'category', weight: 0.1 },
+    { name: 'description', weight: 0.08 },
+    { name: 'body', weight: 0.05 },
+  ],
+  threshold: 0.38,
+  ignoreLocation: true,
+  includeScore: true,
+};
+
+/** Strip Markdown, Markdoc tags, and HTML comments to plain text for full-text search indexing. */
+export function stripMarkdownForSearch(md?: string): string {
+  if (!md) return '';
+  return md
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/\{%[\s\S]*?%\}/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[\r\n#*_`>~|]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export function escapeHtml(str: string): string {
