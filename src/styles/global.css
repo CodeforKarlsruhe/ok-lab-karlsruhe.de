@@ -151,7 +151,9 @@ a {
 
 /* External links: an SVG looks the same everywhere, arrow characters depend on system fonts.
    Screen readers get the alt text; the first content line is the fallback without alt text support. */
-.link-arrow::before {
+.link-arrow::before,
+.markdown-body a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child))::after,
+.prose-content a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child))::after {
   content: '';
   content: '' / '(öffnet in neuem Tab)';
   display: inline-block;
@@ -163,8 +165,17 @@ a {
     center / contain no-repeat;
 }
 
+.markdown-body a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child))::after,
+.prose-content a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child))::after {
+  margin-left: var(--space-1, 0.25rem);
+  text-decoration: none;
+  transition: transform var(--transition-fast, 150ms ease);
+}
+
 @media (forced-colors: active) {
-  .link-arrow::before {
+  .link-arrow::before,
+  .markdown-body a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child))::after,
+  .prose-content a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child))::after {
     background: LinkText;
     forced-color-adjust: none;
   }
@@ -180,7 +191,9 @@ a {
 .link-subtle:hover .link-arrow,
 .link-inline:hover .link-arrow,
 .btn:hover .link-arrow,
-a:hover .link-arrow {
+a:hover .link-arrow,
+.markdown-body a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child)):hover::after,
+.prose-content a[target='_blank']:not(:has(.link-arrow)):not(:has(> img:only-child)):hover::after {
   transform: translateX(3px);
 }
 

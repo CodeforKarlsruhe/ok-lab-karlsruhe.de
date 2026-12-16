@@ -71,11 +71,10 @@ export function getEventPrimaryDate(ev: any): string | null {
  * For recurring events or series with upcoming dates, finds the nearest upcoming date (>= today).
  * Otherwise falls back to the primary (first) date or latest date.
  */
-export function getEffectiveEventDate(ev: any): string | null {
+export function getEffectiveEventDate(ev: any, now: Date = new Date()): string | null {
   const dates = ev?.dates || ev?.data?.dates;
   if (Array.isArray(dates) && dates.length > 0) {
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
     const sorted = [...dates]
       .map((d) =>
         typeof d === 'string'
@@ -85,7 +84,7 @@ export function getEffectiveEventDate(ev: any): string | null {
             : String(d).split('T')[0]
       )
       .sort();
-    const upcoming = sorted.find((d) => parseDateSafe(d).getTime() >= now.getTime());
+    const upcoming = sorted.find((d) => parseDateSafe(d).getTime() >= today.getTime());
     return upcoming || sorted[0];
   }
   return getEventPrimaryDate(ev);
@@ -96,14 +95,59 @@ export function getEffectiveEventDate(ev: any): string | null {
  * - day: "14" or "—"
  * - month: "MÄR" or "TERM"
  */
-export function getEventDayMonth(ev: any): { day: string; month: string } {
-  const dateStr = getEffectiveEventDate(ev) || getEventPrimaryDate(ev);
+export function getEventDayMonth(ev: any, now?: Date): { day: string; month: string } {
+  const dateStr = getEffectiveEventDate(ev, now) || getEventPrimaryDate(ev);
   if (!dateStr) return { day: '—', month: 'TERM' };
   const d = parseDateSafe(dateStr);
   if (isNaN(d.getTime())) return { day: '—', month: 'TERM' };
   const day = String(d.getDate()).padStart(2, '0');
   const month = d.toLocaleString('de-DE', { month: 'short' }).replace('.', '').toUpperCase();
   return { day, month };
+}
+
+/**
+ * Checks whether an event has an effective date today or in the future.
+ */
+export function isEventUpcoming(ev: any, now: Date = new Date()): boolean {
+  if (!ev) return false;
+  const eff = getEffectiveEventDate(ev, now);
+  if (!eff) return false;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+  const d = parseDateSafe(eff);
+  return !isNaN(d.getTime()) && d.getTime() >= today.getTime();
+}
+
+/**
+ * Selects up to two events for the homepage "Termine" section:
+ * Slot 1 always shows the earliest upcoming regular meeting (or falls back in input order),
+ * and Slot 2 shows an active upcoming highlight event or the other regular meeting.
+ */
+export function selectHomeMeetupEvents<T>(
+  regularEvents: Array<T | undefined>,
+  highlight?: T,
+  now: Date = new Date()
+): T[] {
+  const activeHighlight = highlight && isEventUpcoming(highlight, now) ? highlight : undefined;
+
+  const orderedRegular = regularEvents
+    .filter((ev): ev is T => Boolean(ev && ev !== activeHighlight))
+    .map((ev, index) => {
+      const upcoming = isEventUpcoming(ev, now);
+      const eff = upcoming ? getEffectiveEventDate(ev, now) : null;
+      const time = eff ? parseDateSafe(eff).getTime() : Number.POSITIVE_INFINITY;
+      return { ev, index, upcoming, time };
+    })
+    .sort((a, b) => {
+      if (a.upcoming !== b.upcoming) return a.upcoming ? -1 : 1;
+      if (a.time !== b.time) return a.time - b.time;
+      return a.index - b.index;
+    })
+    .map((item) => item.ev);
+
+  if (activeHighlight) {
+    return orderedRegular[0] ? [orderedRegular[0], activeHighlight] : [activeHighlight];
+  }
+  return orderedRegular;
 }
 
 /**
