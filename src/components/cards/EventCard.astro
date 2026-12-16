@@ -77,7 +77,7 @@ const date =
 const resolvedDayMonth =
   !(propDateDay ?? raw.dateDay) && !(propDateMonth ?? raw.dateMonth) && event
     ? getEventDayMonth(event)
-    : { day: '', month: '' };
+    : { day: '', month: '', year: undefined };
 
 const dateDay = propDateDay ?? raw.dateDay ?? resolvedDayMonth.day;
 const dateMonth = propDateMonth ?? raw.dateMonth ?? resolvedDayMonth.month;
@@ -97,6 +97,11 @@ const dayStr =
 const monthStr =
   dateMonth ||
   (dateObj && !isNaN(dateObj.getTime()) ? dateObj.toLocaleString('de-DE', { month: 'short' }) : '');
+const dateYear =
+  resolvedDayMonth.year ??
+  (dateObj && !isNaN(dateObj.getTime()) && dateObj.getFullYear() !== new Date().getFullYear()
+    ? String(dateObj.getFullYear())
+    : undefined);
 
 const searchCorpus =
   `${title} ${teaser || ''} ${description || ''} ${location || ''} ${category || ''}`.toLowerCase();
@@ -116,7 +121,7 @@ const displayTime = time && time.trim() ? time.trim() : 'TBA';
   url={`/events/${id}`}
   image={image}
   imageAlt={imageAlt}
-  date={dayStr && monthStr ? { day: dayStr, month: monthStr } : undefined}
+  date={dayStr && monthStr ? { day: dayStr, month: monthStr, year: dateYear } : undefined}
   topRight={displayTime}
   category={displayCategory}
   description={teaser || description}

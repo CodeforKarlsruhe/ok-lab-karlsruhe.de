@@ -95,14 +95,18 @@ export function getEffectiveEventDate(ev: any, now: Date = new Date()): string |
  * - day: "14" or "—"
  * - month: "MÄR" or "TERM"
  */
-export function getEventDayMonth(ev: any, now?: Date): { day: string; month: string } {
+export function getEventDayMonth(
+  ev: any,
+  now: Date = new Date()
+): { day: string; month: string; year?: string } {
   const dateStr = getEffectiveEventDate(ev, now) || getEventPrimaryDate(ev);
   if (!dateStr) return { day: '—', month: 'TERM' };
   const d = parseDateSafe(dateStr);
   if (isNaN(d.getTime())) return { day: '—', month: 'TERM' };
   const day = String(d.getDate()).padStart(2, '0');
   const month = d.toLocaleString('de-DE', { month: 'short' }).replace('.', '').toUpperCase();
-  return { day, month };
+  const year = d.getFullYear() !== now.getFullYear() ? String(d.getFullYear()) : undefined;
+  return year ? { day, month, year } : { day, month };
 }
 
 /**
