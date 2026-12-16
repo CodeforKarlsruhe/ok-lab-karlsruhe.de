@@ -22,6 +22,7 @@ externalLinks: []
 press: []
 featured: false
 ---
+
 GemeinderatsRadar is designed to provide insights and structured information about local council agendas, documents, and consultations.
 
 The application fetches, organizes, and displays data from sources like the OParl standard, making it more accessible to interested citizens.
