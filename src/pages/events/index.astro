@@ -5,15 +5,14 @@ import ViewSwitcher from '../../components/ui/ViewSwitcher.astro';
 import FilterableGrid from '../../components/ui/FilterableGrid.astro';
 import FilterDropdown from '../../components/ui/FilterDropdown.astro';
 import EventCard from '../../components/cards/EventCard.astro';
-import EntityCard from '../../components/cards/EntityCard.astro';
 import EventViewDropdown from '../../components/events/EventViewDropdown.astro';
 import EventsCalendar from '../../components/events/EventsCalendar.astro';
 import { getCollection } from 'astro:content';
 import {
-  getEffectiveEventDate,
   parseDateSafe,
   computeSeriesGrouped,
   parseEventTimeRange,
+  splitUpcomingAndPastEvents,
 } from '../../utils/events';
 
 const rawEvents = await getCollection('events');
@@ -47,29 +46,26 @@ const eventTabs = [
   { id: 'calendar', label: 'Kalender' },
 ];
 
-// Helper: Sort events with pinned first, then date descending
-function sortEvents(list: any[]) {
-  return [...list].sort((a, b) => {
-    if (a.pinned && !b.pinned) return -1;
-    if (!a.pinned && b.pinned) return 1;
-
-    const dateStrA = getEffectiveEventDate(a);
-    const dateStrB = getEffectiveEventDate(b);
-    const dateA = dateStrA ? parseDateSafe(dateStrA).getTime() : 0;
-    const dateB = dateStrB ? parseDateSafe(dateStrB).getTime() : 0;
-    return dateB - dateA;
-  });
-}
-
+const now = new Date();
 const seriesRepMap = computeSeriesGrouped(EVENTS);
-const allSortedEvents = sortEvents(EVENTS);
+const { upcoming: upcomingEvents, past: pastEvents } = splitUpcomingAndPastEvents(EVENTS, now);
+const eventGroups = [
+  { id: 'upcoming', heading: 'Kommende Termine', items: upcomingEvents },
+  { id: 'past', heading: 'Vergangene Termine', items: pastEvents },
+];
 
-// Specific recurring meetings for banner cards (SSOT via isRegularMeeting)
-const regularMeetings = EVENTS.filter((e) => e.isRegularMeeting);
-const openLabEvent =
-  regularMeetings.find((e) => e.id === 'open-lab') || EVENTS.find((e) => e.id === 'open-lab');
-const hacktEvent =
-  regularMeetings.find((e) => e.id === 'okl-hackt') || EVENTS.find((e) => e.id === 'okl-hackt');
+function serializeDates(ev: (typeof EVENTS)[number]): string {
+  const dates = Array.isArray(ev.dates) ? ev.dates : [];
+  return JSON.stringify(
+    dates.map((d) =>
+      typeof d === 'string'
+        ? d.split('T')[0]
+        : d instanceof Date
+          ? d.toISOString().split('T')[0]
+          : String(d).split('T')[0]
+    )
+  );
+}
 
 // Prepare events data for FullCalendar: expand recurring dates into distinct calendar entries
 const calendarEvents: any[] = [];
@@ -124,31 +120,6 @@ EVENTS.forEach((ev) => {
     />
 
     <div class="main-container">
-      <!-- Two Recurring Meetings Cards -->
-      <section class="recurring-meetings-section" aria-label="Regelmäßige monatliche Treffen">
-        <div class="meetings-grid">
-          <!-- Card 1: Lab-Treffen (Orga & Austausch) -->
-          <EntityCard
-            mode="image"
-            hideImage={true}
-            title={openLabEvent?.title || 'Open Lab'}
-            description={openLabEvent?.teaser}
-            url="/events/open-lab"
-            actionText="Details ansehen"
-          />
-
-          <!-- Card 2: OK Lab HACKT (Coding Workshop) -->
-          <EntityCard
-            mode="image"
-            hideImage={true}
-            title={hacktEvent?.title || 'OK Lab HACKT'}
-            description={hacktEvent?.teaser}
-            url="/events/okl-hackt"
-            actionText="Details & Anmeldung"
-          />
-        </div>
-      </section>
-
       <!-- View Switcher Tabs: Kacheln vs Kalender -->
       <ViewSwitcher tabs={eventTabs} id="events-view-switcher" />
 
@@ -166,8 +137,7 @@ EVENTS.forEach((ev) => {
           }))}
           pillsId="category-pills"
           pillsDataAttr="data-cat"
-          gridId="events-grid"
-          gridClass="events-grid"
+          hasCustomGrid={true}
           emptyId="no-events-result"
           emptyTitle="Keine Termine gefunden"
           emptyDescription="Passe deine Filtereinstellungen oder Suchbegriffe an."
@@ -187,19 +157,31 @@ EVENTS.forEach((ev) => {
             <EventViewDropdown />
           </Fragment>
 
-          {allSortedEvents.map((ev) => {
-            const repInfo = ev.series ? seriesRepMap.get(ev.series) : null;
-            const isRepresentative = !ev.series || (repInfo && repInfo.id === ev.id);
-            const moreCount = repInfo && repInfo.id === ev.id ? repInfo.moreCount : 0;
+          {eventGroups.map((group) => (
+            <div
+              class="events-group"
+              id={`events-${group.id}-section`}
+              hidden={group.items.length === 0}
+            >
+              <h2 class="section-title">{group.heading}</h2>
+              <div id={`events-${group.id}-grid`} class="events-grid">
+                {group.items.map((ev) => {
+                  const repInfo = ev.series ? seriesRepMap.get(ev.series) : null;
+                  const isRepresentative = !ev.series || (repInfo && repInfo.id === ev.id);
+                  const moreCount = repInfo && repInfo.id === ev.id ? repInfo.moreCount : 0;
 
-            return (
-              <EventCard
-                event={ev}
-                isRepresentative={Boolean(isRepresentative)}
-                moreCount={moreCount}
-              />
-            );
-          })}
+                  return (
+                    <EventCard
+                      event={ev}
+                      isRepresentative={Boolean(isRepresentative)}
+                      moreCount={moreCount}
+                      data-event-dates={serializeDates(ev)}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </FilterableGrid>
       </section>
 
@@ -209,21 +191,41 @@ EVENTS.forEach((ev) => {
   </main>
 </Layout>
 
+<style>
+  .events-group[hidden] {
+    display: none;
+  }
+
+  .events-group:not([hidden]) + .events-group:not([hidden]) {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+</style>
+
 <script>
-  // @ts-nocheck
-  document.addEventListener('DOMContentLoaded', () => {
+  import {
+    getEffectiveEventDate,
+    getEventDayMonth,
+    splitUpcomingAndPastEvents,
+  } from '../../utils/events';
+
+  function initEventsPage() {
     let currentCategory = 'Alle';
     let currentOrganizer = 'Alle';
     let searchQuery = '';
-    let isGrouped = true;
+    let isGrouped = false;
 
-    const tabBtns = document.querySelectorAll('.view-tab-btn');
+    const tabBtns = document.querySelectorAll<HTMLElement>('.view-tab-btn');
     const viewCards = document.getElementById('view-cards');
     const viewCalendar = document.getElementById('view-calendar');
     const headerDesc = document.getElementById('hero-desc');
-    const searchInput = document.getElementById('event-search');
-    const catPills = document.querySelectorAll('#category-pills .filter-pill');
-    const cards = document.querySelectorAll('.event-card');
+    const searchInput = document.getElementById('event-search') as HTMLInputElement | null;
+    const catPills = document.querySelectorAll<HTMLElement>('#category-pills .filter-pill');
+    const upcomingSection = document.getElementById('events-upcoming-section');
+    const upcomingGrid = document.getElementById('events-upcoming-grid');
+    const pastSection = document.getElementById('events-past-section');
+    const pastGrid = document.getElementById('events-past-grid');
     const noResults = document.getElementById('no-events-result');
     const btnReset = document.getElementById('btn-reset-events');
 
@@ -231,7 +233,7 @@ EVENTS.forEach((ev) => {
     const viewDropdown = document.getElementById('view-dropdown');
     const viewToggleBtn = document.getElementById('view-toggle-btn');
     const viewMenu = document.getElementById('view-menu');
-    const viewRadios = document.querySelectorAll('input[name="view-mode"]');
+    const viewRadios = document.querySelectorAll<HTMLInputElement>('input[name="view-mode"]');
 
     if (viewToggleBtn && viewMenu) {
       viewToggleBtn.addEventListener('click', (e) => {
@@ -245,7 +247,7 @@ EVENTS.forEach((ev) => {
         viewToggleBtn.setAttribute('aria-expanded', String(isOpen));
       });
       document.addEventListener('click', (e) => {
-        if (!e.target.closest('#view-dropdown')) {
+        if (!(e.target as Element | null)?.closest('#view-dropdown')) {
           viewMenu.classList.remove('open');
           viewDropdown?.classList.remove('is-open');
           viewToggleBtn.setAttribute('aria-expanded', 'false');
@@ -255,8 +257,8 @@ EVENTS.forEach((ev) => {
 
     viewRadios.forEach((radio) => {
       radio.addEventListener('change', (e) => {
-        isGrouped = e.target.value === 'true';
-        viewMenu.classList.remove('open');
+        isGrouped = (e.target as HTMLInputElement).value === 'true';
+        viewMenu?.classList.remove('open');
         viewDropdown?.classList.remove('is-open');
         viewToggleBtn?.setAttribute('aria-expanded', 'false');
         filterCards();
@@ -264,7 +266,8 @@ EVENTS.forEach((ev) => {
     });
 
     // Switch View Tabs
-    function switchTab(tabId) {
+    function switchTab(tabId: string | undefined) {
+      if (!tabId) return;
       tabBtns.forEach((btn) => {
         const active = btn.dataset.tab === tabId;
         btn.classList.toggle('active', active);
@@ -272,16 +275,16 @@ EVENTS.forEach((ev) => {
       });
 
       if (tabId === 'calendar') {
-        viewCards.classList.remove('active');
-        viewCalendar.classList.add('active');
+        viewCards?.classList.remove('active');
+        viewCalendar?.classList.add('active');
         if (headerDesc) {
           headerDesc.textContent =
             'Alle Termine, Hackathons und Workshops im interaktiven Kalenderüberblick. Synchronisiert mit unserem öffentlichen Nextcloud-Kalender.';
         }
         document.dispatchEvent(new CustomEvent('events:show-calendar'));
       } else {
-        viewCalendar.classList.remove('active');
-        viewCards.classList.add('active');
+        viewCalendar?.classList.remove('active');
+        viewCards?.classList.add('active');
         if (headerDesc) {
           headerDesc.textContent =
             'Wir verbinden Menschen durch Technologie und Vernetzung. Mache mit bei unseren Hackathons, Workshops und Meetups in Karlsruhe.';
@@ -311,7 +314,7 @@ EVENTS.forEach((ev) => {
     // Search input (listening to input handles typing + clearing via ExpandableSearch)
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value.trim().toLowerCase();
+        searchQuery = (e.target as HTMLInputElement).value.trim().toLowerCase();
         filterCards();
       });
     }
@@ -330,7 +333,7 @@ EVENTS.forEach((ev) => {
         catPills.forEach((p) => {
           p.classList.toggle(
             'active',
-            (p.getAttribute('data-cat') || p.textContent.trim()) === 'Alle'
+            (p.getAttribute('data-cat') || p.textContent?.trim()) === 'Alle'
           );
         });
         const orgWrap = document.getElementById('dropdown-wrap-organizer');
@@ -345,7 +348,7 @@ EVENTS.forEach((ev) => {
           orgSelected.textContent = '';
           orgSelected.classList.add('hidden');
         }
-        orgWrap?.querySelectorAll('.dropdown-option').forEach((opt) => {
+        orgWrap?.querySelectorAll<HTMLElement>('.dropdown-option').forEach((opt) => {
           const isAll = opt.dataset.val === 'Alle';
           opt.classList.toggle('active', isAll);
           opt.setAttribute('aria-selected', String(isAll));
@@ -354,18 +357,61 @@ EVENTS.forEach((ev) => {
       });
     }
 
-    document.addEventListener('filter-change', (e) => {
-      if (e.detail?.group === 'organizer') {
-        currentOrganizer = e.detail.value || 'Alle';
+    document.addEventListener('filter-change', (e: Event) => {
+      const detail = (e as CustomEvent<{ group?: string; value?: string }>).detail;
+      if (detail?.group === 'organizer') {
+        currentOrganizer = detail.value || 'Alle';
         filterCards();
       }
     });
 
-    // Filter Cards Logic with Series Grouping
-    function filterCards() {
-      let count = 0;
+    function syncEventGroups() {
+      if (!upcomingGrid || !pastGrid) return;
+      const now = new Date();
+      const allCards = Array.from(document.querySelectorAll<HTMLElement>('.event-card'));
+      const items = allCards.map((el) => {
+        let dates: string[] = [];
+        try {
+          const parsed = JSON.parse(el.dataset.eventDates || '[]');
+          if (Array.isArray(parsed)) dates = parsed;
+        } catch {
+          dates = [];
+        }
+        return { el, dates };
+      });
 
-      cards.forEach((card) => {
+      const { upcoming, past } = splitUpcomingAndPastEvents(items, now);
+      const groups: Array<{ grid: HTMLElement; list: typeof items }> = [
+        { grid: upcomingGrid, list: upcoming },
+        { grid: pastGrid, list: past },
+      ];
+
+      for (const { grid, list } of groups) {
+        for (const item of list) {
+          if (item.dates.length > 0) {
+            const eff = getEffectiveEventDate({ dates: item.dates }, now);
+            if (eff) item.el.dataset.date = eff;
+            const { day, month, year } = getEventDayMonth({ dates: item.dates }, now);
+            const monthEl = item.el.querySelector('.entity-card-date .date-month');
+            const dayEl = item.el.querySelector('.entity-card-date .date-day');
+            const yearEl = item.el.querySelector<HTMLElement>('.entity-card-date .date-year');
+            if (monthEl) monthEl.textContent = month;
+            if (dayEl) dayEl.textContent = day;
+            if (yearEl) {
+              yearEl.textContent = year || '';
+              yearEl.hidden = !year;
+            }
+          }
+          grid.appendChild(item.el);
+        }
+      }
+    }
+
+    function filterGrid(grid: HTMLElement | null): number {
+      if (!grid) return 0;
+      let visible = 0;
+
+      grid.querySelectorAll<HTMLElement>('.event-card').forEach((card) => {
         const cat = card.dataset.category;
         const orgs = (card.dataset.organizers || '').split(',').filter(Boolean);
         const searchTxt = card.dataset.search || '';
@@ -378,26 +424,39 @@ EVENTS.forEach((ev) => {
             ? orgs.length > 0 && !orgs.includes('ok-lab-karlsruhe')
             : orgs.includes(currentOrganizer));
         const matchesSearch = !searchQuery || searchTxt.includes(searchQuery);
-
-        let matchesGrouping = true;
-        if (isGrouped && !isRepresentative) {
-          matchesGrouping = false;
-        }
+        const matchesGrouping = !isGrouped || isRepresentative;
 
         if (matchesCategory && matchesOrganizer && matchesSearch && matchesGrouping) {
           card.style.display = 'flex';
-          count++;
+          visible++;
         } else {
           card.style.display = 'none';
         }
       });
 
+      return visible;
+    }
+
+    // Filter Cards Logic with Series Grouping
+    function filterCards() {
+      const upcomingVisible = filterGrid(upcomingGrid);
+      const pastVisible = filterGrid(pastGrid);
+
+      if (upcomingSection) upcomingSection.hidden = upcomingVisible === 0;
+      if (pastSection) pastSection.hidden = pastVisible === 0;
+
       if (noResults) {
-        noResults.classList.toggle('hidden', count > 0);
+        noResults.classList.toggle('hidden', upcomingVisible + pastVisible > 0);
       }
     }
 
-    // Initial filter run
+    syncEventGroups();
     filterCards();
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEventsPage);
+  } else {
+    initEventsPage();
+  }
 </script>

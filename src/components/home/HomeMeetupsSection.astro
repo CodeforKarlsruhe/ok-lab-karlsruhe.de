@@ -135,11 +135,16 @@ function serializeDates(ev: CollectionEntry<'events'>): string {
         if (card && eff) {
           card.dataset.date = eff;
         }
-        const { day, month } = getEventDayMonth({ dates: item.dates }, now);
+        const { day, month, year } = getEventDayMonth({ dates: item.dates }, now);
         const monthEl = item.el.querySelector('.entity-card-date .date-month');
         const dayEl = item.el.querySelector('.entity-card-date .date-day');
+        const yearEl = item.el.querySelector<HTMLElement>('.entity-card-date .date-year');
         if (monthEl) monthEl.textContent = month;
         if (dayEl) dayEl.textContent = day;
+        if (yearEl) {
+          yearEl.textContent = year || '';
+          yearEl.hidden = !year;
+        }
       }
     }
 

@@ -2,8 +2,8 @@
 title: Open Lab
 series: open-lab
 teaser: >-
-  Unser monatliches Lab-Treffen für Orga, Projektfortschritte und Austausch.
-  Komm vorbei und lerne uns kennen – keine Voraussetzungen!
+  Offenes Lab-Treffen für Orga, Projektfortschritte und Austausch. Komm vorbei
+  und lerne uns kennen – keine Voraussetzungen!
 category: Treffen
 tags:
   - Community
