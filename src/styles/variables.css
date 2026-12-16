@@ -89,7 +89,7 @@
   /* Text Colors (Light Mode) */
   --color-text: #1a1a1a; /* Primary text */
   --color-text-secondary: #555555; /* Secondary text / Teasers */
-  --color-text-muted: #777777; /* Captions, sublines, meta info */
+  --color-text-muted: #666666; /* Captions, sublines, meta info */
   --color-text-light: #888888; /* Subtle footnotes */
   --color-text-inverse: #ffffff; /* Text on dark backgrounds */
   --color-text-on-primary: #ffffff;
