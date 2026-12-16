@@ -149,11 +149,25 @@ a {
   transition: transform var(--transition-fast, 150ms ease);
 }
 
-/* External links: screen readers get the alt text after the slash instead of the arrow.
-   First line is the fallback for browsers without alt text support; \fe0e prevents emoji style. */
+/* External links: an SVG looks the same everywhere, arrow characters depend on system fonts.
+   Screen readers get the alt text; the first content line is the fallback without alt text support. */
 .link-arrow::before {
-  content: '\2197\fe0e';
-  content: '\2197\fe0e' / '(öffnet in neuem Tab)';
+  content: '';
+  content: '' / '(öffnet in neuem Tab)';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.1em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22.3 22.3'%3E%3Cpath d='M5.1 0h17.2v17.2l-5.1 5.1V8.85L3.75 22.3 0 18.55 13.45 5.1H0z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .link-arrow::before {
+    background: LinkText;
+    forced-color-adjust: none;
+  }
 }
 
 .link-action .link-arrow,
