@@ -13,6 +13,9 @@ tags:
 isRegularMeeting: true
 rhythm: Jeden 3. Dienstag im Monat ab 19:00 Uhr
 dates:
+  - '2027-03-16'
+  - '2027-02-16'
+  - '2027-01-19'
   - '2026-12-15'
   - '2026-11-17'
   - '2026-10-20'

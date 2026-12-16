@@ -41,11 +41,14 @@ personIds:
   - patricia-bonaudo
   - patrick-rother
   - adamantia-goulandris
+  - daniel-schwarz
 organizationIds:
   - ok-lab-karlsruhe
   - fzi
   - stadt-karlsruhe-wissenschaftsbuero
   - stadt-karlsruhe-it
+  - hochschule-karlsruhe
+  - edih-aics
 projectIds:
   - ris-ki
   - auenlaend
@@ -109,7 +112,7 @@ facts:
   - key: Tickets
     value: '2 Varianten: Ticket to Hack & Ticket to Learn'
   - key: Verpflegung
-    value: Getränke, Obst und Verpflegung an beiden Tagen
+    value: Getränke (gesponsert von EDIH AICS), Obst und Verpflegung an beiden Tagen
   - key: Ausrüstung
     value: Laptop & USB-Stick mitbringen (Leihgeräte auf Anfrage)
 schedule: []
@@ -142,7 +145,7 @@ Geplant sind wieder **zwei parallele Tracks**: ein **Coding- und Projekt-Track**
 - **Ticket to Hack**: Für alle, die an beiden Tagen ein eigenes Projekt voranbringen oder in einem Team mitarbeiten möchten (inkl. Zugang zu allen Workshops).
 - **Ticket to Learn**: Für alle, die erst einmal schnuppern möchten oder gezielt einzelne Workshops besuchen wollen – spontanes Mitmachen in den Projekten ist natürlich trotzdem möglich.
 
-Getränke, Obst und Verpflegung stehen an beiden Tagen bereit. Bitte bringe deinen eigenen **Laptop** und einen **USB-Stick** mit. Falls du kein eigenes Gerät hast, schreib uns vorab an [odd@ok-lab-karlsruhe.de](mailto:odd@ok-lab-karlsruhe.de) – wir haben auch Leihgeräte vorrätig.
+Getränke (gesponsert von [EDIH AICS](https://edih-aics.eu/)), Obst und Verpflegung stehen an beiden Tagen bereit. Bitte bringe deinen eigenen **Laptop** und einen **USB-Stick** mit. Falls du kein eigenes Gerät hast, schreib uns vorab an [odd@ok-lab-karlsruhe.de](mailto:odd@ok-lab-karlsruhe.de) – wir haben auch Leihgeräte vorrätig.
 
 ## Für Partner, Datenpat:innen & Institutionen
 
@@ -190,3 +193,5 @@ Die Open Data HackDays Karlsruhe werden gemeinsam getragen und unterstützt von:
 - [FZI Forschungszentrum Informatik](https://www.fzi.de/)
 - [Stadt Karlsruhe – Amt für Informationstechnik und Digitalisierung](https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/206-amt-fuer-informationstechnik-und-digitalisierung)
 - [Stadt Karlsruhe – Wissenschaftsbüro / karlsruhe.digital](https://karlsruhe.digital/)
+- [Hochschule Karlsruhe (HKA)](https://www.h-ka.de/)
+- [EDIH AICS](https://edih-aics.eu/) (Getränkesponsoring)
