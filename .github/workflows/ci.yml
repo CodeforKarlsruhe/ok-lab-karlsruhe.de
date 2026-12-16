@@ -3,7 +3,7 @@ name: CI & Deploy
 on:
   push:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -45,29 +45,47 @@ jobs:
         id: check_images
         run: node scripts/check-images.mjs
 
-      - name: 🔄 Nicht-konforme Bilder automatisch zu WebP konvertieren (PR)
-        if: steps.check_images.outputs.has_warnings == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+      - name: ✨ Bilder & Formatierung automatisch anwenden (PR / Dry-Run bei Draft)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HAS_IMAGE_WARNINGS: ${{ steps.check_images.outputs.has_warnings }}
+          IS_DRAFT: ${{ github.event.pull_request.draft }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          node scripts/check-images.mjs --fix
-          if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A public src
-            git commit -m "chore(images): convert and optimize images to WebP"
-            git push
+          images_changed=false
+          if [ "$HAS_IMAGE_WARNINGS" = "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+            node scripts/check-images.mjs --fix
+            git add -A public
+            git add -u
+            if ! git diff --cached --quiet; then
+              images_changed=true
+            fi
           fi
 
-      - name: ✨ Code-Formatierung automatisch anwenden (PR)
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        run: |
           pnpm run format
-          if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -u
-            git commit -m "style: auto-format with Prettier"
-            git push
+          format_changed=false
+          if [ -n "$(git diff --name-only)" ]; then
+            format_changed=true
+          fi
+          git add -u
+
+          if ! git diff --cached --quiet; then
+            if [ "$IS_DRAFT" = "true" ]; then
+              git reset --quiet
+              echo "::notice::Draft PR: Autofixes wurden als Dry-Run angewendet (nicht gepusht). Bei 'Ready for review' committet der Bot automatisch."
+            else
+              if [ "$images_changed" = "true" ] && [ "$format_changed" = "true" ]; then
+                msg="chore: optimize images to WebP and auto-format"
+              elif [ "$images_changed" = "true" ]; then
+                msg="chore(images): convert and optimize images to WebP"
+              else
+                msg="style: auto-format with Prettier"
+              fi
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "$msg"
+              git push
+            fi
           fi
 
       - name: 🎨 Code-Formatierung prüfen (Prettier check only)
