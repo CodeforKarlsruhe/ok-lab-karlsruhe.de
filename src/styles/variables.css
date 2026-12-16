@@ -21,9 +21,10 @@
   --color-primary-900: #6b2307;
 
   /* Semantic Primary Shortcuts */
-  --color-primary: var(--color-primary-500);
-  --color-primary-hover: var(--color-primary-600);
-  --color-primary-active: var(--color-primary-700);
+  /* 500 and 600 are below 4.5:1 with white (WCAG 2.2 AA, 1.4.3), so text and buttons start at 700 */
+  --color-primary: var(--color-primary-700);
+  --color-primary-hover: var(--color-primary-800);
+  --color-primary-active: var(--color-primary-900);
   --color-primary-light: var(--color-primary-100);
   --color-primary-subtle: var(--color-primary-200);
   --color-primary-contrast: #ffffff;
@@ -340,8 +341,12 @@
   --color-primary-500: #f06a32; /* Slightly brighter orange for dark contrast */
   --color-primary-600: #fa8048; /* Lighter hover on dark */
   --color-primary-700: #e8581c;
+  --color-primary: var(--color-primary-600);
+  --color-primary-hover: var(--color-primary-400);
+  --color-primary-active: var(--color-primary-500);
   --color-primary-light: rgba(240, 106, 50, 0.18);
   --color-primary-subtle: rgba(240, 106, 50, 0.1);
+  --color-primary-contrast: #12100e; /* White is below 4.5:1 on the bright dark mode orange */
 
   /* Secondary Neutral Button / Pill Tone */
   --color-secondary-800: #f5efeb;
@@ -439,8 +444,12 @@
     --color-primary-500: #f06a32;
     --color-primary-600: #fa8048;
     --color-primary-700: #e8581c;
+    --color-primary: var(--color-primary-600);
+    --color-primary-hover: var(--color-primary-400);
+    --color-primary-active: var(--color-primary-500);
     --color-primary-light: rgba(240, 106, 50, 0.18);
     --color-primary-subtle: rgba(240, 106, 50, 0.1);
+    --color-primary-contrast: #12100e;
     --color-secondary-800: #f5efeb;
     --color-secondary-600: #e8e0d8;
     --color-secondary: #282420;

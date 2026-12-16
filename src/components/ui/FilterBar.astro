@@ -334,7 +334,7 @@ const {
   :global(.filter-pill.active) {
     background: var(--color-primary);
     border-color: var(--color-primary);
-    color: #ffffff;
+    color: var(--color-primary-contrast);
     font-weight: 500;
   }
 
@@ -349,8 +349,8 @@ const {
   }
 
   :global(.filter-pill.active .pill-count) {
-    background: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
+    background: transparent;
+    color: var(--color-primary-contrast);
   }
 
   /* --- Grouped Filters (Search | Thema ⌄ | Format ⌄) --- */

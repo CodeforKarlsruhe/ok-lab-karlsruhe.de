@@ -178,6 +178,7 @@
 .image-meta-badge:focus-within .image-meta-btn,
 .image-meta-badge.is-open .image-meta-btn {
   background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
   border-color: rgba(255, 255, 255, 0.85);
   transform: scale(1.08);
   outline: none;
