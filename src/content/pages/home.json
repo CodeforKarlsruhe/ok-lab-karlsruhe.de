@@ -10,7 +10,7 @@
   },
   "meetupBanner": {
     "showBanner": true,
-    "highlightEvent": "odd26",
+    "highlightEvent": "odd27",
     "highlightBadge": "Schwerpunkt"
   },
   "featuredProjects": ["ris-ki", "platachat", "klimadashboard"],
