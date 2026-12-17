@@ -11,7 +11,7 @@ dates:
   - 2027-01-12
 startTime: Uhrzeit folgt
 location: Ort folgt
-image: /assets/images/events/neujahrsfeier-2027/image.jpeg
+image: /assets/images/events/neujahrsfeier-2027/image.webp
 imageAlt: Symbolbild zur Neujahrsfeier, KI generiert.
 featured: false
 pinned: false
@@ -29,6 +29,7 @@ facts:
     value: Mitglieder, Freund:innen & Interessierte des OK Lab
 schedule: []
 ---
+
 ## Save the Date: 12. Januar 2027
 
 Zum Start ins neue Jahr laden wir am **Dienstag, den 12. Januar 2027** zu unserer gemeinsamen **Neujahrsfeier** ein.
