@@ -1,8 +1,6 @@
 ---
 title: Neujahrsfeier
-teaser: >-
-  Save the Date: Am Dienstag, den 12. Januar 2027 feiern wir gemeinsam ins neue
-  Jahr – statt des regulären Open-Lab-Treffens. Ort und Uhrzeit folgen.
+teaser: Wir feiern gemeinsam den Start des neuen Jahres! Ort und Uhrzeit folgen.
 category: Treffen
 tags:
   - Community
@@ -10,12 +8,15 @@ tags:
   - Save the Date
 isRegularMeeting: false
 dates:
-  - '2027-01-12'
+  - 2027-01-12
 startTime: Uhrzeit folgt
 location: Ort folgt
+image: /assets/images/events/neujahrsfeier-2027/image.jpeg
+imageAlt: Symbolbild zur Neujahrsfeier, KI generiert.
 featured: false
 pinned: false
 registrationOpen: false
+registrationMail: info@ok-lab-karlsruhe.de
 personIds: []
 organizationIds:
   - ok-lab-karlsruhe
@@ -24,13 +25,10 @@ datasetIds: []
 externalLinks: []
 galleryImages: []
 facts:
-  - key: Status
-    value: Save the Date – Ort und Uhrzeit folgen
   - key: Zielgruppe
     value: Mitglieder, Freund:innen & Interessierte des OK Lab
 schedule: []
 ---
-
 ## Save the Date: 12. Januar 2027
 
 Zum Start ins neue Jahr laden wir am **Dienstag, den 12. Januar 2027** zu unserer gemeinsamen **Neujahrsfeier** ein.
