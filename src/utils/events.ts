@@ -95,14 +95,18 @@ export function getEffectiveEventDate(ev: any, now: Date = new Date()): string |
  * - day: "14" or "—"
  * - month: "MÄR" or "TERM"
  */
-export function getEventDayMonth(ev: any, now?: Date): { day: string; month: string } {
+export function getEventDayMonth(
+  ev: any,
+  now: Date = new Date()
+): { day: string; month: string; year?: string } {
   const dateStr = getEffectiveEventDate(ev, now) || getEventPrimaryDate(ev);
   if (!dateStr) return { day: '—', month: 'TERM' };
   const d = parseDateSafe(dateStr);
   if (isNaN(d.getTime())) return { day: '—', month: 'TERM' };
   const day = String(d.getDate()).padStart(2, '0');
   const month = d.toLocaleString('de-DE', { month: 'short' }).replace('.', '').toUpperCase();
-  return { day, month };
+  const year = d.getFullYear() !== now.getFullYear() ? String(d.getFullYear()) : undefined;
+  return year ? { day, month, year } : { day, month };
 }
 
 /**
@@ -115,6 +119,36 @@ export function isEventUpcoming(ev: any, now: Date = new Date()): boolean {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
   const d = parseDateSafe(eff);
   return !isNaN(d.getTime()) && d.getTime() >= today.getTime();
+}
+
+/**
+ * Splits events into upcoming (sorted soonest first) and past (sorted newest first).
+ */
+export function splitUpcomingAndPastEvents<T>(
+  events: T[],
+  now: Date = new Date()
+): { upcoming: T[]; past: T[] } {
+  const upcoming: Array<{ ev: T; time: number }> = [];
+  const past: Array<{ ev: T; time: number }> = [];
+
+  for (const ev of events) {
+    const eff = getEffectiveEventDate(ev, now);
+    const parsed = eff ? parseDateSafe(eff).getTime() : 0;
+    const time = Number.isNaN(parsed) ? 0 : parsed;
+    if (isEventUpcoming(ev, now)) {
+      upcoming.push({ ev, time });
+    } else {
+      past.push({ ev, time });
+    }
+  }
+
+  upcoming.sort((a, b) => a.time - b.time);
+  past.sort((a, b) => b.time - a.time);
+
+  return {
+    upcoming: upcoming.map((item) => item.ev),
+    past: past.map((item) => item.ev),
+  };
 }
 
 /**

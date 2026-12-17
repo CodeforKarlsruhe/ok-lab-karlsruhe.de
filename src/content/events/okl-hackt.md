@@ -2,8 +2,8 @@
 title: OK Lab HACKT@Entropia
 series: okl-hackt
 teaser: >-
-  Offener Community-Coding-Workshop in den Räumen von Entropia. Bring gerne
-  deinen Laptop, Fragen oder eigene Projektideen mit.
+  Offener Community-Coding-Workshop: Zusammen basteln wir an Ideen & Projekten.
+  Bring gerne deinen Laptop, Fragen oder eigene Projektideen mit.
 category: Workshop
 tags:
   - Community

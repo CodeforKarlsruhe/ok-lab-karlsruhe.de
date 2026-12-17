@@ -22,9 +22,9 @@ function extractRefId(pRef: unknown): string | undefined {
  *
  * Priority order:
  * 1. Explicitly linked projects via `relatedProjectIds` (bidirectional: outgoing links first,
- *    then incoming backlinks from other projects referencing `currentProject.id`).
- * 2. Projects within the same category (matching scope: idea vs non-idea).
- * 3. Global fallback to other projects (matching scope: idea vs non-idea).
+ *    then incoming backlinks from other projects referencing `currentProject.id`; not capped by `limit`).
+ * 2. Projects within the same category (matching scope: idea vs non-idea, capped by `limit`).
+ * 3. Global fallback to other projects (matching scope: idea vs non-idea, capped by `limit`).
  */
 export function getRelatedProjects(
   currentProject: CollectionEntry<'projects'>,
@@ -61,7 +61,7 @@ export function getRelatedProjects(
 
   if (explicitProjects.length > 0) {
     return {
-      projects: explicitProjects.slice(0, limit),
+      projects: explicitProjects,
       title: 'Verknüpfte Projekte',
       type: 'explicit',
     };

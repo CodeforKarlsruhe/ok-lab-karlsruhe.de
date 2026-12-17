@@ -134,6 +134,8 @@
 
 /* --- Unified Markdown / Rich Text Styles --- */
 .markdown-body {
+  --markdown-media-max-height: min(65vh, 520px);
+  --markdown-media-max-height: min(65svh, 520px);
   font-size: var(--text-base);
   line-height: var(--leading-relaxed);
   color: var(--color-text);
@@ -286,8 +288,11 @@
 .markdown-body video {
   border-radius: var(--radius-md);
   margin: var(--space-4) 0;
+  display: block;
+  width: auto;
   max-width: 100%;
   height: auto;
+  max-height: var(--markdown-media-max-height);
 }
 
 .markdown-body .image-meta-wrapper {
@@ -304,11 +309,45 @@
   margin: 0;
 }
 
+/* Keep video info badge clear of native bottom playback controls */
+.markdown-body .image-meta-wrapper:has(> video) > .image-meta-badge {
+  top: var(--space-2);
+  bottom: auto;
+}
+
+.markdown-body .image-meta-wrapper:has(> video) > .image-meta-badge .image-meta-popover {
+  top: calc(100% + 8px);
+  bottom: auto;
+  transform: translateY(-6px);
+}
+
+.markdown-body .image-meta-wrapper:has(> video) > .image-meta-badge:hover .image-meta-popover,
+.markdown-body
+  .image-meta-wrapper:has(> video)
+  > .image-meta-badge:focus-within
+  .image-meta-popover,
+.markdown-body .image-meta-wrapper:has(> video) > .image-meta-badge.is-open .image-meta-popover {
+  transform: translateY(0);
+}
+
+.markdown-body .image-meta-wrapper:has(> video) > .image-meta-badge .image-meta-popover::after {
+  top: -5px;
+  bottom: auto;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border);
+}
+
 .markdown-body table {
   width: 100%;
   border-collapse: collapse;
   margin: var(--space-5) 0;
   font-size: var(--text-sm);
+}
+
+.markdown-body table:has(img, video) {
+  table-layout: fixed;
 }
 
 .markdown-body th,
@@ -329,17 +368,20 @@
 .markdown-body th img,
 .markdown-body td video,
 .markdown-body th video {
-  margin: 0;
+  margin: 0 auto;
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: var(--markdown-media-max-height);
 }
 
 .markdown-body td .image-meta-wrapper,
 .markdown-body th .image-meta-wrapper {
   display: block;
-  width: 100%;
-  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 /* --- Right Column (Sidebar) --- */
@@ -483,6 +525,11 @@
 }
 
 @media (max-width: 650px) {
+  .markdown-body table:has(img, video) th,
+  .markdown-body table:has(img, video) td {
+    padding: var(--space-1-5);
+  }
+
   .linked-datasets-grid,
   .related-entities-grid {
     grid-template-columns: 1fr;
