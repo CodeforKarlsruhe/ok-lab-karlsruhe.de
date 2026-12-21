@@ -122,5 +122,22 @@ const { dataset, publisherString, resolvedPublishers, linkedPortal, resolvedPers
     </SideCard>
   )}
 
+  <SideCard title="Hinweis & Verantwortung">
+    <p class="disclaimer-text">
+      Aufgeführte Datensätze werden von den jeweiligen Herausgebern oder Mitwirkenden eigenständig
+      gepflegt. Für Vollständigkeit, Aktualität und Verfügbarkeit übernehmen Code for Karlsruhe / OK
+      Lab Karlsruhe keine Haftung. Offizielle Vereinsangebote kennzeichnen wir künftig gesondert.
+    </p>
+  </SideCard>
+
   <PrintModeMenu />
 </div>
+
+<style>
+  .disclaimer-text {
+    margin: 0;
+    font-size: var(--text-xs, 0.75rem);
+    line-height: var(--leading-relaxed, 1.65);
+    color: var(--color-text-muted);
+  }
+</style>
