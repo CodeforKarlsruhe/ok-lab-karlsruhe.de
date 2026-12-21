@@ -5,12 +5,13 @@ interface Props {
   event: any;
   dayStr?: string;
   monthStr?: string;
+  yearStr?: string;
   formattedEventDate?: string;
   availableViews: { id: string; label: string }[];
   showViewSelector: boolean;
 }
 
-const { event, dayStr, monthStr, formattedEventDate, availableViews, showViewSelector } =
+const { event, dayStr, monthStr, yearStr, formattedEventDate, availableViews, showViewSelector } =
   Astro.props;
 ---
 
@@ -27,6 +28,7 @@ const { event, dayStr, monthStr, formattedEventDate, availableViews, showViewSel
       <div class="date-badge">
         <span class="month">{monthStr}</span>
         <span class="day">{dayStr}</span>
+        {yearStr && <span class="year">{yearStr}</span>}
       </div>
     )}
   </div>
@@ -219,6 +221,16 @@ const { event, dayStr, monthStr, formattedEventDate, availableViews, showViewSel
   .date-badge .day {
     font-size: 1.5rem;
     display: block;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .date-badge .year {
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    margin-top: 0.2rem;
+    display: block;
+    color: var(--color-text-secondary);
     font-variant-numeric: tabular-nums;
   }
 
