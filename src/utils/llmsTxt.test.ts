@@ -146,7 +146,7 @@ describe('buildLlmsTxt', () => {
     expect(out).toContain('https://feddit.org/c/opendata_ka');
   });
 
-  it('orders featured, active internal, and idea projects without duplicates and omits external entries', () => {
+  it('orders featured, active internal, idea, and recommended external projects without duplicates', () => {
     const out = buildLlmsTxt(
       {
         projects: [
@@ -175,8 +175,19 @@ describe('buildLlmsTxt', () => {
             scope: 'internal',
             status: 'completed',
           }),
+          mockProject('ext-2', {
+            title: 'Beta Empfehlung',
+            scope: 'external',
+            status: 'active',
+          }),
           mockProject('ext-1', {
-            title: 'Externes Tool',
+            title: 'Alpha Empfehlung',
+            scope: 'external',
+            status: 'active',
+            featured: true,
+          }),
+          mockProject('ext-1', {
+            title: 'Alpha Empfehlung',
             scope: 'external',
             status: 'active',
             featured: true,
@@ -189,23 +200,32 @@ describe('buildLlmsTxt', () => {
       now
     );
 
-    expect(out).toContain('4 eigene Projekte, 1 Ideen-Hub, 1 empfohlenes externes Projekt');
+    expect(out).toContain('4 eigene Projekte, 1 Ideen-Hub, 2 empfohlene externe Projekte');
+    expect(out).toContain('zentrales Verzeichnis für Civic-Tech- und Open-Source-Projekte');
     expect(out).toContain('https://ok-lab-karlsruhe.de/projekte#verwandte');
 
     const iBeta = out.indexOf('[Beta Highlight]');
     const iZeta = out.indexOf('[Zeta Highlight]');
     const iAlpha = out.indexOf('[Alpha Aktiv]');
     const iIdea = out.indexOf('[Zukunfts-Hub (Idee)]');
+    const iExtHeading = out.indexOf(
+      '## Verzeichnis empfohlener Civic-Tech-Projekte (Karlsruhe & Region)'
+    );
+    const iExtAlpha = out.indexOf('[Alpha Empfehlung]');
+    const iExtBeta = out.indexOf('[Beta Empfehlung]');
 
     expect(iBeta).toBeGreaterThan(-1);
     expect(iZeta).toBeGreaterThan(iBeta);
     expect(iAlpha).toBeGreaterThan(iZeta);
     expect(iIdea).toBeGreaterThan(iAlpha);
+    expect(iExtHeading).toBeGreaterThan(iIdea);
+    expect(iExtAlpha).toBeGreaterThan(iExtHeading);
+    expect(iExtBeta).toBeGreaterThan(iExtAlpha);
 
-    // Deduplicated and excludes non-featured completed / external entries
+    // Deduplicated and excludes non-featured completed internal entries
     expect(out.match(/\/projekte\/featured-active\)/g)).toHaveLength(1);
+    expect(out.match(/\/projekte\/ext-1\)/g)).toHaveLength(1);
     expect(out).not.toContain('completed-normal');
-    expect(out).not.toContain('/projekte/ext-1');
   });
 
   it('includes regular meetings with rhythm, sorts upcoming events soonest first, and skips past non-regular events', () => {

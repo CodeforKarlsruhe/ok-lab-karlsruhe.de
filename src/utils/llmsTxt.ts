@@ -76,7 +76,8 @@ export function buildLlmsTxt(
   const projects = dedupeById(input.projects);
   const internalCount = projects.filter((p) => p.data.scope === 'internal').length;
   const ideaCount = projects.filter((p) => p.data.scope === 'idea').length;
-  const externalCount = projects.filter((p) => p.data.scope === 'external').length;
+  const externalProjects = projects.filter((p) => p.data.scope === 'external').sort(byTitleDe);
+  const externalCount = externalProjects.length;
 
   const usedProjectIds = new Set<string>();
   const pickProjects = (predicate: (p: CollectionEntry<'projects'>) => boolean) =>
@@ -103,9 +104,7 @@ export function buildLlmsTxt(
         ? '1 empfohlenes externes Projekt'
         : `${externalCount} empfohlene externe Projekte`,
     ];
-    projectLines.push(
-      `Übersicht über ${countParts.join(', ')}. Empfohlene externe Projekte stehen unter [Verwandte Projekte](${url('/projekte#verwandte')}).`
-    );
+    projectLines.push(`Übersicht über ${countParts.join(', ')}.`);
     projectLines.push('');
   }
 
@@ -114,6 +113,23 @@ export function buildLlmsTxt(
     const label =
       project.data.scope === 'idea' ? `${project.data.title} (Idee)` : project.data.title;
     projectLines.push(formatBullet(label, url(`/projekte/${project.id}`), teaser));
+  }
+
+  const externalProjectLines: string[] = [];
+  if (externalProjects.length > 0) {
+    externalProjectLines.push(
+      `Wir bauen ein zentrales Verzeichnis für Civic-Tech- und Open-Source-Projekte in und um Karlsruhe auf ([alle empfohlenen Projekte](${url('/projekte#verwandte')})).`
+    );
+    externalProjectLines.push('');
+    for (const project of externalProjects) {
+      externalProjectLines.push(
+        formatBullet(
+          project.data.title,
+          url(`/projekte/${project.id}`),
+          cleanText(project.data.teaser, 160)
+        )
+      );
+    }
   }
 
   // Events: regular meetings with rhythm + upcoming non-regular events sorted soonest first.
@@ -170,7 +186,7 @@ export function buildLlmsTxt(
     formatBullet(
       'Projekte',
       url('/projekte'),
-      'Eigene Projekte, Ideen-Hubs und regionale Empfehlungen'
+      'Eigene Projekte, Ideen-Hubs und ein zentrales Verzeichnis für Civic-Tech-Projekte in und um Karlsruhe'
     ),
     formatBullet('Termine', url('/events'), 'Regelmäßige Treffen, Hackdays und Workshops'),
     formatBullet(
@@ -205,6 +221,14 @@ export function buildLlmsTxt(
     '## Ausgewählte & aktive Projekte',
     '',
     ...(projectLines.length > 0 ? projectLines : ['Aktuell sind keine Projekte hinterlegt.']),
+    ...(externalProjectLines.length > 0
+      ? [
+          '',
+          '## Verzeichnis empfohlener Civic-Tech-Projekte (Karlsruhe & Region)',
+          '',
+          ...externalProjectLines,
+        ]
+      : []),
     '',
     '## Kommende Termine & regelmäßige Treffen',
     '',
