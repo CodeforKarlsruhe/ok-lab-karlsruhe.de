@@ -6,15 +6,22 @@ teaser: >-
 scope: idea
 status: idea
 category: Politik
+tags:
+  - RIS
+  - Ratsinformationssystem
+  - OParl
+  - Transparenz
 personIds:
   - wolfgang-radke
   - joachim-olma
 organizationIds: []
 datasetIds:
   - ka-ris
+relatedProjectIds:
+  - ris-ki
 ---
 
-Aufbauend auf unserem Projekt 'RIS in der Tasche' und den OParl-Daten soll ein Benachrichtigungs-Bot entstehen, der Bürgerinnen und Initiativen via Mastodon, Matrix oder E-Mail benachrichtigt, sobald Dokumente zu abonnierten Stichworten (z. B. 'Klimaschutz', 'Radverkehr', 'Schulsanierung') im Gemeinderat eingebracht werden.
+Aufbauend auf unserem Projekt 'RIS-KI' und den OParl-Daten soll ein Benachrichtigungs-Bot entstehen, der Bürgerinnen und Initiativen via Mastodon, Matrix oder E-Mail benachrichtigt, sobald Dokumente zu abonnierten Stichworten (z. B. 'Klimaschutz', 'Radverkehr', 'Schulsanierung') im Gemeinderat eingebracht werden.
 
 ### Gesuchte Mitstreiter & Mitmachen
 
@@ -24,4 +31,4 @@ Für die Umsetzung dieser Projektidee suchen wir Menschen mit folgenden Interess
 - Keyword-Extraktion / NLP
 - Interessierte Bürgerinnen & Initiativen
 
-Du möchtest mitmachen oder hast Feedback? Diskutiere mit uns auf [Codeberg](https://codeberg.org/digital-codes/riski) oder schreibe an [info@ok-lab-karlsruhe.de](mailto:info@ok-lab-karlsruhe.de).
+Du möchtest mitmachen oder hast Feedback? Diskutiere mit uns auf [GitHub](https://github.com/digital-codes/riski) oder schreibe an [info@ok-lab-karlsruhe.de](mailto:info@ok-lab-karlsruhe.de).
