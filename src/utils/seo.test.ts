@@ -63,6 +63,10 @@ describe('toMetaDescription', () => {
     expect(result.endsWith('…')).toBe(true);
     expect(result.length).toBeLessThanOrEqual(80);
     expect(result).not.toMatch(/\s…$/);
+
+    const defaultResult = toMetaDescription(longText);
+    expect(defaultResult.endsWith('…')).toBe(true);
+    expect(defaultResult.length).toBeLessThanOrEqual(155);
   });
 });
 

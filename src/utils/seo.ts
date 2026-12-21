@@ -52,7 +52,7 @@ export function buildCanonicalUrl(pathname: string, site?: URL | string): string
   return `${getOrigin(site)}${normalized}`;
 }
 
-export function toMetaDescription(input?: string, maxLength = 160): string {
+export function toMetaDescription(input?: string, maxLength = 155): string {
   if (!input) return DEFAULT_DESCRIPTION;
   const cleaned = stripMarkdown(input.replace(/\{%[\s\S]*?%\}/g, ' ').replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')

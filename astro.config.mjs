@@ -18,9 +18,14 @@ const useKeystatic = isDev || isNetlify;
 
 const excludedSitemapPaths = new Set(['/suche', '/suche/', '/tooling', '/tooling/']);
 
+const site =
+  process.env.SITE_URL ||
+  (process.env.NETLIFY && process.env.CONTEXT !== 'production' && process.env.DEPLOY_PRIME_URL) ||
+  'https://ok-lab-karlsruhe.de';
+
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://ok-lab-karlsruhe.de',
+  site,
   output: 'static',
   // Static SFTP builds omit the Netlify adapter so Astro emits HTML redirect files in dist/.
   adapter: isNetlify ? netlify() : isDev ? node({ mode: 'standalone' }) : undefined,
