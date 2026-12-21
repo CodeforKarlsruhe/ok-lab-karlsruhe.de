@@ -16,6 +16,7 @@ tags:
   - Bürgerbeteiligung
   - Karlsruhe
   - Transparenz
+  - Ratsinformationssystem
 projectUrl: https://verwaltungstracker.de/
 personIds: []
 organizationIds:
