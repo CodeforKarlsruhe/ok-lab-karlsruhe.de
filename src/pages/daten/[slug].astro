@@ -12,6 +12,7 @@ import BlogTimeline from '../../components/blog/BlogTimeline.astro';
 import EntityPrintSheets from '../../components/print/EntityPrintSheets.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getEffectiveEventDate, parseDateSafe } from '../../utils/events';
+import { buildBreadcrumbJsonLd, buildDatasetJsonLd } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const datasets = await getCollection('datasets');
@@ -87,7 +88,24 @@ const rawImg = dataset.data.image;
 const dImg = rawImg ? (rawImg.startsWith('/') ? rawImg : `/${rawImg}`) : null;
 ---
 
-<Layout title={dataset.data.title} activeNav="daten">
+<Layout
+  title={dataset.data.title}
+  description={dataset.data.teaser || dataset.data.description}
+  image={dImg}
+  imageAlt={dataset.data.imageAlt || dataset.data.title}
+  activeNav="daten"
+  jsonLd={[
+    buildDatasetJsonLd(dataset, resolvedPublishers, Astro.site),
+    buildBreadcrumbJsonLd(
+      [
+        { name: 'Startseite', path: '/' },
+        { name: 'Offene Daten', path: '/daten' },
+        { name: dataset.data.title, path: `/daten/${dataset.id}` },
+      ],
+      Astro.site
+    ),
+  ]}
+>
   <div class="dataset-detail-container">
     <Breadcrumb href="/daten" label="Zurück zu allen Datensätzen" />
 

@@ -6,6 +6,7 @@ import FilterableGrid from '../../components/ui/FilterableGrid.astro';
 import ProjectCard from '../../components/cards/ProjectCard.astro';
 import CtaBanner from '../../components/ui/CtaBanner.astro';
 import { getCollection } from 'astro:content';
+import { buildBreadcrumbJsonLd } from '../../utils/seo';
 
 const allProjects = await getCollection('projects');
 
@@ -37,7 +38,18 @@ const tabs = [
 ];
 ---
 
-<Layout title="Unsere Projekte" activeNav="projekte">
+<Layout
+  title="Unsere Projekte"
+  description="Eigene Open-Source-Projekte aus dem Lab, ein regionales Verzeichnis für Civic Tech rund um Karlsruhe und offene Ideen zum Mitmachen."
+  activeNav="projekte"
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: 'Projekte', path: '/projekte' },
+    ],
+    Astro.site
+  )}
+>
   <main class="projects-page">
     <PageHeader
       title="Unsere Projekte"

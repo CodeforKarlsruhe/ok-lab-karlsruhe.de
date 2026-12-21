@@ -2,6 +2,7 @@
 import LegalPage from '../components/layout/LegalPage.astro';
 import Button from '../components/ui/Button.astro';
 import { getEntry, render } from 'astro:content';
+import { buildBreadcrumbJsonLd } from '../utils/seo';
 
 const page = await getEntry('pages', 'satzung');
 if (!page) {
@@ -15,6 +16,13 @@ const { Content } = await render(page);
   description={page.data.description}
   lastUpdated={page.data.lastUpdated}
   showPrintButton={true}
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: page.data.title, path: '/satzung' },
+    ],
+    Astro.site
+  )}
 >
   <section slot="intro" class="verein-intro" aria-label="Über den Verein">
     <h2>Code for Karlsruhe (Verein in Gründung)</h2>

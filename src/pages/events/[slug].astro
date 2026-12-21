@@ -23,6 +23,7 @@ import {
   type ParsedEventDate,
 } from '../../utils/events';
 import { stripMarkdown } from '../../utils/qrcode';
+import { buildBreadcrumbJsonLd, buildEventJsonLd } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const allEvents = await getCollection('events');
@@ -154,7 +155,24 @@ const eventTimeText =
   '';
 ---
 
-<Layout title={event.title} activeNav="events">
+<Layout
+  title={event.title}
+  description={event.teaser || event.description}
+  image={eImg}
+  imageAlt={event.imageAlt || event.title}
+  activeNav="events"
+  jsonLd={[
+    buildEventJsonLd(eventEntry, resolvedOrganizations, Astro.site),
+    buildBreadcrumbJsonLd(
+      [
+        { name: 'Startseite', path: '/' },
+        { name: 'Termine', path: '/events' },
+        { name: event.title, path: `/events/${event.id}` },
+      ],
+      Astro.site
+    ),
+  ]}
+>
   <div class="container event-detail-page">
     <Breadcrumb href="/events" label="Zurück zur Terminübersicht" />
 

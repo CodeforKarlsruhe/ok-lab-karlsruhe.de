@@ -10,14 +10,16 @@ interface Props {
   description?: string;
   lastUpdated?: string | Date;
   showPrintButton?: boolean;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown> | null | undefined>;
 }
 
-const { title, description, lastUpdated, showPrintButton = false } = Astro.props;
+const { title, description, lastUpdated, showPrintButton = false, noindex, jsonLd } = Astro.props;
 const hasIntroSlot = Astro.slots.has('intro');
 const hasToolbarSlot = Astro.slots.has('toolbar');
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} noindex={noindex} jsonLd={jsonLd}>
   <main>
     <PageHeader
       title={title}

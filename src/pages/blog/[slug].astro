@@ -7,6 +7,7 @@ import BlogPostCard from '../../components/blog/BlogPostCard.astro';
 import { loadBlogContext, resolveBlogMeta } from '../../utils/blog';
 import { buildSearchDocs } from '../../utils/searchDocs';
 import type { SearchDoc } from '../../utils/search';
+import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const [posts, allSearchDocs] = await Promise.all([getCollection('blog'), buildSearchDocs()]);
@@ -25,6 +26,12 @@ const { post, allSearchDocs } = Astro.props;
 const ctx = await loadBlogContext();
 const meta = resolveBlogMeta(post, ctx);
 const pageTitle = post.data.title || `Blog-Beitrag vom ${meta.formattedDate}`;
+const bImg = post.data.image
+  ? post.data.image.startsWith('/')
+    ? post.data.image
+    : `/${post.data.image}`
+  : null;
+const blogPostJsonLd = buildBlogPostingJsonLd(post, meta.author?.data.name, Astro.site);
 
 const searchDocMap = new Map(allSearchDocs.map((doc) => [doc.id, doc]));
 const relatedDocs = [
@@ -34,7 +41,28 @@ const relatedDocs = [
 ].filter((doc): doc is SearchDoc => Boolean(doc));
 ---
 
-<Layout title={pageTitle} activeNav="blog">
+<Layout
+  title={pageTitle}
+  description={post.body || pageTitle}
+  image={bImg}
+  imageAlt={post.data.imageAlt || pageTitle}
+  ogType="article"
+  publishedTime={
+    typeof blogPostJsonLd.datePublished === 'string' ? blogPostJsonLd.datePublished : undefined
+  }
+  activeNav="blog"
+  jsonLd={[
+    blogPostJsonLd,
+    buildBreadcrumbJsonLd(
+      [
+        { name: 'Startseite', path: '/' },
+        { name: 'Blog & Impulse', path: '/blog' },
+        { name: pageTitle, path: `/blog/${post.id}` },
+      ],
+      Astro.site
+    ),
+  ]}
+>
   <main class="blog-detail-page">
     <div class="detail-container">
       <Breadcrumb href="/blog" label="Zurück zum Blog" />

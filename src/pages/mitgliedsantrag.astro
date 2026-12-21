@@ -3,11 +3,19 @@ import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/layout/PageHeader.astro';
 import PrintBrandHeader from '../components/layout/PrintBrandHeader.astro';
 import Button from '../components/ui/Button.astro';
+import { buildBreadcrumbJsonLd } from '../utils/seo';
 ---
 
 <Layout
   title="Mitgliedsantrag"
   description="Aufnahmeantrag und Mitgliedsdatenbogen für den Verein Code for Karlsruhe (Verein in Gründung)"
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: 'Mitgliedsantrag', path: '/mitgliedsantrag' },
+    ],
+    Astro.site
+  )}
 >
   <main>
     <PageHeader
