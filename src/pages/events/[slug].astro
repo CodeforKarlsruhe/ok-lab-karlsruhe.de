@@ -15,6 +15,7 @@ import {
   getSeriesInfo,
   getEffectiveEventDate,
   getEventDayMonth,
+  getEventPrimaryDate,
   formatEventDates,
   isEventUpcoming,
   parseEventDatesList,
@@ -117,6 +118,12 @@ const resolvedProjects: CollectionEntry<'projects'>[] = (event.projectIds || [])
   );
 
 const { day: dayStr, month: monthStr } = getEventDayMonth(event);
+const effectiveDateStr = getEffectiveEventDate(event) || getEventPrimaryDate(event);
+const parsedEffectiveDate = effectiveDateStr ? parseDateSafe(effectiveDateStr) : null;
+const yearStr =
+  parsedEffectiveDate && !isNaN(parsedEffectiveDate.getTime())
+    ? String(parsedEffectiveDate.getFullYear())
+    : undefined;
 const formattedEventDate = formatEventDates(event);
 
 const availableViews: { id: string; label: string }[] = [{ id: 'infos', label: 'Infos' }];
@@ -155,6 +162,7 @@ const eventTimeText =
       event={event}
       dayStr={dayStr}
       monthStr={monthStr}
+      yearStr={yearStr}
       formattedEventDate={formattedEventDate}
       availableViews={availableViews}
       showViewSelector={showViewSelector}

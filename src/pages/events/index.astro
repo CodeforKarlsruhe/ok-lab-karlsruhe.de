@@ -149,7 +149,6 @@ EVENTS.forEach((ev) => {
               label="Veranstalter"
               options={[
                 { id: 'Alle', label: 'Alle Veranstalter' },
-                { id: '__guest__', label: 'Zu Gast (Externe)' },
                 ...EVENT_ORGANIZERS.map((org) => ({ id: org.id, label: org.name })),
               ]}
               activeValue="Alle"
@@ -418,11 +417,7 @@ EVENTS.forEach((ev) => {
         const isRepresentative = card.dataset.isRepresentative === 'true';
 
         const matchesCategory = currentCategory === 'Alle' || cat === currentCategory;
-        const matchesOrganizer =
-          currentOrganizer === 'Alle' ||
-          (currentOrganizer === '__guest__'
-            ? orgs.length > 0 && !orgs.includes('ok-lab-karlsruhe')
-            : orgs.includes(currentOrganizer));
+        const matchesOrganizer = currentOrganizer === 'Alle' || orgs.includes(currentOrganizer);
         const matchesSearch = !searchQuery || searchTxt.includes(searchQuery);
         const matchesGrouping = !isGrouped || isRepresentative;
 
