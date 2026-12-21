@@ -96,6 +96,13 @@ const jsonLdItems = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).fi
       <script type="application/ld+json" is:inline set:html={serializeJsonLd(item)} />
     ))}
 
+    <link
+      rel="preload"
+      href="/fonts/inter/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" type="image/svg+xml" href="/assets/images/okl.svg" />
     <link
       rel="alternate"

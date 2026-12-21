@@ -107,7 +107,7 @@ EVENTS.forEach((ev) => {
       organizers: (ev.organizationIds || []).map((id: string) => orgMap.get(id) || id),
       location: ev.location,
       time: ev.time,
-      description: ev.teaser || ev.description,
+      ...(ev.teaser ? { description: ev.teaser } : {}),
     });
   });
 });

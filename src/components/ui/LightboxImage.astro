@@ -10,6 +10,8 @@ interface Props {
   copyright?: string | null;
   imgClass?: string;
   loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchpriority?: 'high' | 'low' | 'auto';
   dataFallback?: string;
 }
 
@@ -22,6 +24,8 @@ const {
   copyright,
   imgClass = '',
   loading,
+  decoding,
+  fetchpriority,
   dataFallback,
 } = Astro.props;
 
@@ -33,6 +37,8 @@ const resolvedCaption = (caption || copyright || metadata || metaAlt || alt || '
   alt={alt}
   class={imgClass}
   loading={loading}
+  decoding={decoding}
+  fetchpriority={fetchpriority}
   data-lightbox="true"
   data-caption={resolvedCaption}
   data-fallback={dataFallback}
