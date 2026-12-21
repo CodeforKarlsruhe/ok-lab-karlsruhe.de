@@ -27,7 +27,7 @@ function toAbsoluteUrl(base: string, path: string): string {
 
 function cleanText(input?: string, maxLength = 180): string {
   if (!input) return '';
-  const withoutTags = input.replace(/\{%[^%]*%\}/g, ' ').replace(/<[^>]+>/g, ' ');
+  const withoutTags = input.replace(/\{%[\s\S]*?%\}/g, ' ').replace(/<[^>]+>/g, ' ');
   const stripped = stripMarkdown(withoutTags);
   if (!stripped || stripped.length <= maxLength) return stripped;
 
@@ -184,7 +184,7 @@ export function buildLlmsTxt(
       url('/protokolle'),
       'Öffentliche Protokolle von Treffen und Sitzungen'
     ),
-    formatBullet('Satzung', url('/satzung'), 'Vereinssatzung von Code for Karlsruhe e. V.'),
+    formatBullet('Satzung', url('/satzung'), 'Vereinssatzung von Code for Karlsruhe (i. G.)'),
     formatBullet(
       'Impressum & Datenschutz',
       url('/impressum'),
