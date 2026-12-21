@@ -14,6 +14,26 @@
     "highlightBadge": "Schwerpunkt"
   },
   "featuredProjects": ["ris-ki", "platachat", "klimadashboard"],
+  "trendingTopics": [
+    {
+      "title": "Ratsinformationssystem (RIS)",
+      "description": "RIS-KI, GemeinderatsRadar und Desinformationssystem bereiten Vorlagen und Protokolle aus dem Karlsruher Gemeinderat auf und machen sie durchsuchbar.",
+      "icon": "landmark",
+      "href": "/suche?q=RIS"
+    },
+    {
+      "title": "Karlsruher Kalender",
+      "description": "Konzept für eine offene Datendrehscheibe, die verstreute Veranstaltungskalender in Karlsruhe über Standards wie iCal, RSS und ActivityPub zusammenführt.",
+      "icon": "ical",
+      "href": "/projekte/karlsruhe-event-kalender"
+    },
+    {
+      "title": "Stadtklima & Umweltdaten",
+      "description": "Offene Umweltsensoren, CO₂-Rechner und der Stadtplan für heiße Tage machen lokale Luftdaten, Klimaschutz und kühle Orte in Karlsruhe sichtbar.",
+      "icon": "leaf",
+      "href": "/projekte/klimadashboard"
+    }
+  ],
   "focusThemes": [
     {
       "title": "Klimaschutz & Umwelt",
@@ -40,6 +60,7 @@
   "sectionTexts": {
     "eventsTitle": "Termine",
     "projectsTitle": "Ausgewählte Projekte",
+    "trendingTitle": "Aktuelle Trendthemen",
     "themesTitle": "Themenschwerpunkte",
     "ctaTitle": "Mitmachen bei Code for Karlsruhe",
     "ctaDesc": "Freiwillige aus Softwareentwicklung, Design, Recherche und Zivilgesellschaft gestalten gemeinsam digitale Werkzeuge für Karlsruhe.",
