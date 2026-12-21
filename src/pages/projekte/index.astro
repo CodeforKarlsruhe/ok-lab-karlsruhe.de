@@ -41,7 +41,7 @@ const tabs = [
   <main class="projects-page">
     <PageHeader
       title="Unsere Projekte"
-      description="Open-Source-Software, Karten und Datenanalysen aus Karlsruhe. Entdecke unsere laufenden und abgeschlossenen Initiativen."
+      description="Eigene Open-Source-Projekte aus dem Lab, ein regionales Verzeichnis für Civic Tech rund um Karlsruhe und offene Ideen zum Mitmachen."
     />
 
     <div class="main-container">
@@ -75,13 +75,19 @@ const tabs = [
               <ProjectCard project={p} scope="internal" />
             ))}
           </div>
+          <p class="projects-disclaimer">
+            Hinweis: Aufgeführte Projekte werden von den jeweiligen Mitwirkenden oder Teams
+            eigenständig gepflegt und laufen nicht automatisch unter der Haftung von Code for
+            Karlsruhe / OK Lab Karlsruhe. Offizielle Vereinsprojekte kennzeichnen wir künftig
+            gesondert.
+          </p>
         </section>
 
         <!-- Tab Panel 2: Verwandte & Empfohlene Projekte -->
         <section class="tab-panel" id="panel-external">
           <CtaBanner
-            title="Kennst du ein weiteres Open-Source-Projekt für Karlsruhe?"
-            description="Wir machen Werkzeuge aus der Zivilgesellschaft sichtbar. Wenn du selbst ein Projekt entwickelt hast oder eine Initiative kennst, die hier fehlt, gib uns gerne Bescheid."
+            title="Ein zentrales Verzeichnis für Civic Tech in der Region"
+            description="Wir bauen hier eine zentrale Übersicht für Civic-Tech- und Open-Source-Projekte in und um Karlsruhe auf. Du betreust selbst ein Projekt oder kennst eines, das hier fehlt? Schreib uns."
             buttonText="Projekt vorschlagen"
             buttonHref="mailto:info@ok-lab-karlsruhe.de?subject=Projekt-Empfehlung%20f%C3%BCr%20OK%20Lab%20Karlsruhe"
             variant="outline"
@@ -93,6 +99,11 @@ const tabs = [
               <ProjectCard project={p} scope="external" />
             ))}
           </div>
+          <p class="projects-disclaimer">
+            Hinweis: Diese Projekte werden von externen Beteiligten oder Teams eigenständig
+            betrieben und laufen nicht unter der Haftung von Code for Karlsruhe / OK Lab Karlsruhe.
+            Offizielle Vereinsprojekte kennzeichnen wir künftig gesondert.
+          </p>
         </section>
 
         <!-- Tab Panel 3: Ideenschmiede -->
@@ -127,15 +138,18 @@ const tabs = [
     const tabPanels = document.querySelectorAll('.tab-panel');
     const searchInput = document.getElementById('search-input');
     const pillsContainer = document.getElementById('category-pills');
-    const heroDesc = document.querySelector('.hero-desc') || document.getElementById('hero-desc');
+    const heroDesc =
+      document.querySelector('.hero-desc') ||
+      document.getElementById('hero-desc') ||
+      document.querySelector('.projects-page header p');
     const noResults = document.getElementById('no-results');
     const btnReset = document.getElementById('btn-reset-filters');
 
     const descTexts = {
       internal:
-        'Wir entwickeln Open-Source-Lösungen, visualisieren offene Daten und bauen Werkzeuge für eine bessere, transparentere Stadtgesellschaft in Karlsruhe. Entdecke unsere aktuellen und vergangenen Initiativen.',
+        'Eigene Open-Source-Projekte aus dem Lab, ein regionales Verzeichnis für Civic Tech rund um Karlsruhe und offene Ideen zum Mitmachen.',
       external:
-        'Spannende Civic-Tech-Lösungen, Open-Data-Karten und Werkzeuge aus der Community und von Partnern, die wir gerne empfehlen und unterstützen – auch wenn sie nicht vom OK Lab Karlsruhe initiiert wurden.',
+        'Wir bauen ein zentrales Verzeichnis für Civic-Tech- und Open-Source-Projekte in und um Karlsruhe auf. Hier sammeln wir Werkzeuge, Karten und Initiativen von anderen Teams und Partnern. Vorschläge sind jederzeit willkommen.',
       ideas:
         'Frische Ideen, Konzepte und Experimente für Karlsruhe. Finde spannende Themen zum Mitmachen oder bringe deine eigene Projektidee in unsere Community ein!',
     };
@@ -338,3 +352,15 @@ const tabs = [
     initProjectFilters();
   }
 </script>
+
+<style>
+  .projects-disclaimer {
+    margin: var(--space-8) 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-subtle, var(--color-border));
+    font-size: var(--text-xs);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-muted);
+    max-width: 72ch;
+  }
+</style>

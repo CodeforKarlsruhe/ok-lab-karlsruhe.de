@@ -17,6 +17,7 @@ interface Props {
 const { project, statusLabel, resolvedOrganizations, resolvedPersons, relatedProtocols } =
   Astro.props;
 const isIdea = project.data.scope === 'idea';
+const isExternal = project.data.scope === 'external';
 ---
 
 <div class="sidebar-col">
@@ -158,5 +159,24 @@ const isIdea = project.data.scope === 'idea';
     </SideCard>
   )}
 
+  {!isIdea && (
+    <SideCard title="Hinweis & Verantwortung">
+      <p class="disclaimer-text">
+        {isExternal
+          ? 'Dieses Projekt wird von externen Beteiligten oder Teams eigenständig gepflegt und läuft nicht unter der Verantwortung oder Haftung von Code for Karlsruhe / OK Lab Karlsruhe. Offizielle Vereinsprojekte kennzeichnen wir künftig gesondert.'
+          : 'Projekte auf dieser Seite werden von den jeweiligen Mitwirkenden oder Teams eigenständig gepflegt. Sie laufen nicht automatisch unter der Verantwortung oder Haftung von Code for Karlsruhe / OK Lab Karlsruhe. Offizielle Vereinsprojekte kennzeichnen wir künftig gesondert.'}
+      </p>
+    </SideCard>
+  )}
+
   <PrintModeMenu />
 </div>
+
+<style>
+  .disclaimer-text {
+    margin: 0;
+    font-size: var(--text-xs, 0.75rem);
+    line-height: var(--leading-relaxed, 1.65);
+    color: var(--color-text-muted);
+  }
+</style>
