@@ -4,6 +4,7 @@ import SplitHero from '../../components/layout/SplitHero.astro';
 import AboutContent from '../../components/about/AboutContent.astro';
 import Button from '../../components/ui/Button.astro';
 import { getEntry, getCollection } from 'astro:content';
+import { buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '../../utils/seo';
 
 // SSOT: Query regular meetings directly from events
 const allEvents = await getCollection('events');
@@ -31,7 +32,23 @@ const coreMembers = allPersons.filter((m) => m.data.isCoreTeam).map(toMember);
 const teamMembers = coreMembers.length > 0 ? coreMembers : allPersons.map(toMember);
 ---
 
-<Layout title="Über uns" activeNav="about">
+<Layout
+  title="Über uns"
+  description={about?.hero?.lead}
+  image={about?.hero?.image}
+  imageAlt={about?.hero?.imageAlt}
+  activeNav="about"
+  jsonLd={[
+    buildOrganizationJsonLd(Astro.site),
+    buildBreadcrumbJsonLd(
+      [
+        { name: 'Startseite', path: '/' },
+        { name: 'Über uns', path: '/about' },
+      ],
+      Astro.site
+    ),
+  ]}
+>
   <main>
     {about?.hero && (
       <SplitHero

@@ -16,13 +16,21 @@ const isDev =
 const isNetlify = Boolean(process.env.NETLIFY);
 const useKeystatic = isDev || isNetlify;
 
+const excludedSitemapPaths = new Set(['/suche', '/suche/', '/tooling', '/tooling/']);
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ok-lab-karlsruhe.de',
   output: 'static',
   // Static SFTP builds omit the Netlify adapter so Astro emits HTML redirect files in dist/.
   adapter: isNetlify ? netlify() : isDev ? node({ mode: 'standalone' }) : undefined,
-  integrations: [react(), ...(useKeystatic ? [keystatic()] : []), sitemap()],
+  integrations: [
+    react(),
+    ...(useKeystatic ? [keystatic()] : []),
+    sitemap({
+      filter: (page) => !excludedSitemapPaths.has(new URL(page).pathname),
+    }),
+  ],
   markdown: {
     remarkPlugins: [remarkMarkdocTable, remarkMarkdocVideo],
     rehypePlugins: [rehypeMarkdownImageMeta, rehypeMarkdownExternalLinks],

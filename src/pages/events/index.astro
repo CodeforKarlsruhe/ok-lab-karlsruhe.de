@@ -14,6 +14,7 @@ import {
   parseEventTimeRange,
   splitUpcomingAndPastEvents,
 } from '../../utils/events';
+import { buildBreadcrumbJsonLd } from '../../utils/seo';
 
 const rawEvents = await getCollection('events');
 const allOrganizations = await getCollection('organizations');
@@ -112,7 +113,18 @@ EVENTS.forEach((ev) => {
 });
 ---
 
-<Layout title="Termine" activeNav="events">
+<Layout
+  title="Termine"
+  description="Treffen, Workshops und Veranstaltungen rund um Open Data in Karlsruhe."
+  activeNav="events"
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: 'Termine', path: '/events' },
+    ],
+    Astro.site
+  )}
+>
   <main class="events-page">
     <PageHeader
       title="Termine"

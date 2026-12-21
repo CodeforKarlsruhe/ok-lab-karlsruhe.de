@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import ProtocolSheet from '../../components/protocols/ProtocolSheet.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { parseDateSafe } from '../../utils/events';
+import { buildBreadcrumbJsonLd } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const protocols = await getCollection('protocols');
@@ -64,13 +65,26 @@ const linkedProjects = (proto.data.linkedProjectIds || []).map((pRef) => {
   const match = allProjects.find((p) => p.id === id);
   return { id, title: match ? match.data.title : id };
 });
+const typeLabel = typeLabels[proto.data.type] || proto.data.type;
 ---
 
-<Layout title={proto.data.title} activeNav="protokolle">
+<Layout
+  title={proto.data.title}
+  description={`${typeLabel} vom ${formattedDate}: ${proto.body || proto.data.title}`}
+  activeNav="protokolle"
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: 'Protokolle', path: '/protokolle' },
+      { name: proto.data.title, path: `/protokolle/${proto.id}` },
+    ],
+    Astro.site
+  )}
+>
   <ProtocolSheet
     proto={proto}
     formattedDate={formattedDate}
-    typeLabel={typeLabels[proto.data.type] || proto.data.type}
+    typeLabel={typeLabel}
     facilitator={facilitator}
     scribe={scribe}
     attendeesList={attendeesList}

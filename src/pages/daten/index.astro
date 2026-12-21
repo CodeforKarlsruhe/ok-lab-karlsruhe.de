@@ -6,6 +6,7 @@ import FilterableGrid from '../../components/ui/FilterableGrid.astro';
 import DatasetCard from '../../components/cards/DatasetCard.astro';
 import ResourceCard from '../../components/cards/ResourceCard.astro';
 import { getCollection } from 'astro:content';
+import { buildBreadcrumbJsonLd } from '../../utils/seo';
 
 const allDatasets = await getCollection('datasets');
 const allPortals = await getCollection('portale');
@@ -86,7 +87,18 @@ const dataTabs = [
 ];
 ---
 
-<Layout title="Offene Daten & Portale" activeNav="daten">
+<Layout
+  title="Offene Daten & Portale"
+  description="Kuratierte Sammlung offener Datensätze, kommunaler Portale und Schnittstellen für Karlsruhe und Baden-Württemberg."
+  activeNav="daten"
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: 'Offene Daten & Portale', path: '/daten' },
+    ],
+    Astro.site
+  )}
+>
   <main class="datasets-page">
     <PageHeader
       title="Offene Daten & Portale"

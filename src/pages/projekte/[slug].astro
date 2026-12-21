@@ -13,6 +13,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { getProjectStatusLabel } from '../../content.config';
 import { getEffectiveEventDate, parseDateSafe } from '../../utils/events';
 import { stripMarkdown } from '../../utils/qrcode';
+import { buildBreadcrumbJsonLd, buildProjectJsonLd } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -80,7 +81,21 @@ const statusLabel = getProjectStatusLabel(project.data.status, project.data.scop
 
 <Layout
   title={isIdea ? `${project.data.title} – Ideenschmiede` : project.data.title}
+  description={project.data.teaser || project.body}
+  image={pImg}
+  imageAlt={project.data.imageAlt || project.data.title}
   activeNav="projekte"
+  jsonLd={[
+    buildProjectJsonLd(project, resolvedPersons, resolvedOrganizations, Astro.site),
+    buildBreadcrumbJsonLd(
+      [
+        { name: 'Startseite', path: '/' },
+        { name: 'Projekte', path: '/projekte' },
+        { name: project.data.title, path: `/projekte/${project.id}` },
+      ],
+      Astro.site
+    ),
+  ]}
 >
   <div class="container project-detail-page">
     <Breadcrumb

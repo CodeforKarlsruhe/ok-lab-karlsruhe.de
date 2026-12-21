@@ -1,6 +1,7 @@
 ---
 import LegalPage from '../components/layout/LegalPage.astro';
 import { getEntry, render } from 'astro:content';
+import { buildBreadcrumbJsonLd } from '../utils/seo';
 
 const page = await getEntry('pages', 'impressum');
 if (!page) {
@@ -13,6 +14,13 @@ const { Content } = await render(page);
   title={page.data.title}
   description={page.data.description}
   lastUpdated={page.data.lastUpdated}
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: page.data.title, path: '/impressum' },
+    ],
+    Astro.site
+  )}
 >
   <Content />
 </LegalPage>

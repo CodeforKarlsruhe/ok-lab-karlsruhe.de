@@ -5,6 +5,7 @@ import Button from '../../components/ui/Button.astro';
 import FilterableGrid from '../../components/ui/FilterableGrid.astro';
 import ProtocolCard from '../../components/cards/ProtocolCard.astro';
 import { getCollection } from 'astro:content';
+import { buildBreadcrumbJsonLd } from '../../utils/seo';
 
 const protocols = await getCollection('protocols');
 const projects = await getCollection('projects');
@@ -25,7 +26,18 @@ const protocolTypes = [
 ];
 ---
 
-<Layout title="Protokolle" activeNav="protokolle">
+<Layout
+  title="Protokolle"
+  description="Alle öffentlichen Treffen, Beschlüsse und Arbeitsergebnisse des OK Lab Karlsruhe transparent dokumentiert."
+  activeNav="protokolle"
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: 'Protokolle', path: '/protokolle' },
+    ],
+    Astro.site
+  )}
+>
   <main class="protocols-page">
     <PageHeader
       title="Protokolle"

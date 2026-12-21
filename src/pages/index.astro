@@ -9,6 +9,7 @@ import HomeBlogSection from '../components/home/HomeBlogSection.astro';
 import HomeCtaSection from '../components/home/HomeCtaSection.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { getLighthouseProjects } from '../utils/projects';
+import { buildOrganizationJsonLd, buildWebsiteJsonLd } from '../utils/seo';
 
 const homeEntry = await getEntry('pages', 'home');
 if (!homeEntry) {
@@ -22,7 +23,14 @@ const lighthouseProjects = getLighthouseProjects(allProjects, homeData?.featured
 const usedLighthouseIds = new Set(lighthouseProjects.map((p) => p.id));
 ---
 
-<Layout title="Offene Daten für ein besseres Karlsruhe" activeNav="home">
+<Layout
+  title="Offene Daten für ein besseres Karlsruhe"
+  description={homeData.hero.lead}
+  image={homeData.hero.image}
+  imageAlt={homeData.hero.imageAlt}
+  activeNav="home"
+  jsonLd={[buildOrganizationJsonLd(Astro.site), buildWebsiteJsonLd(Astro.site)]}
+>
   <SplitHero
     titleLine1={homeData.hero.titleLine1}
     titleHighlight={homeData.hero.titleHighlight}

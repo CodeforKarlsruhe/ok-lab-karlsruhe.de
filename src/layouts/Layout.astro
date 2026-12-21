@@ -3,11 +3,25 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import SearchSpotlight from '../components/search/SearchSpotlight.astro';
 import '../styles/main.css';
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  buildCanonicalUrl,
+  serializeJsonLd,
+  toAbsoluteUrl,
+  toMetaDescription,
+} from '../utils/seo';
 
 interface Props {
   title: string;
   description?: string;
   activeNav?: string;
+  image?: string | null;
+  imageAlt?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown> | null | undefined>;
 }
 
 const pathname = Astro.url.pathname;
@@ -32,9 +46,23 @@ if (pathname === '/' || pathname === '') {
 
 const {
   title,
-  description = 'OK Lab Karlsruhe — Civic Tech, Open Data & Wissensgraph Plattform',
+  description = DEFAULT_DESCRIPTION,
   activeNav = computedNav,
+  image,
+  imageAlt,
+  ogType = 'website',
+  publishedTime,
+  noindex = false,
+  jsonLd,
 } = Astro.props;
+
+const metaDescription = toMetaDescription(description);
+const canonicalUrl = buildCanonicalUrl(pathname, Astro.site);
+const ogImageUrl = toAbsoluteUrl(image || DEFAULT_OG_IMAGE, Astro.site);
+const fullTitle = `${title} — OK Lab Karlsruhe`;
+const jsonLdItems = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).filter(
+  (item): item is Record<string, unknown> => Boolean(item)
+);
 ---
 
 <!doctype html>
@@ -42,8 +70,32 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} — OK Lab Karlsruhe</title>
-    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:site_name" content="OK Lab Karlsruhe" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {jsonLdItems.map((item) => (
+      <script type="application/ld+json" is:inline set:html={serializeJsonLd(item)} />
+    ))}
+
     <link rel="icon" type="image/svg+xml" href="/assets/images/okl.svg" />
     <link
       rel="alternate"

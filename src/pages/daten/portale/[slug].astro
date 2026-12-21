@@ -6,6 +6,7 @@ import Button from '../../../components/ui/Button.astro';
 import DatasetCard from '../../../components/cards/DatasetCard.astro';
 import SideCard from '../../../components/cards/SideCard.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { buildBreadcrumbJsonLd } from '../../../utils/seo';
 
 export async function getStaticPaths() {
   const portale = await getCollection('portale');
@@ -38,7 +39,22 @@ const regionLabel = REGION_LABELS[portal.data.region] ?? portal.data.region;
 const subItems = portal.data.subItems || [];
 ---
 
-<Layout title={`${portal.data.title} – Datenportale`} activeNav="daten">
+<Layout
+  title={`${portal.data.title} – Datenportale`}
+  description={
+    portal.data.description ||
+    `Datenportal ${portal.data.title} (${regionLabel}) in der Übersicht des OK Lab Karlsruhe.`
+  }
+  activeNav="daten"
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: 'Offene Daten & Portale', path: '/daten' },
+      { name: portal.data.title, path: `/daten/portale/${portal.id}` },
+    ],
+    Astro.site
+  )}
+>
   <div class="dataset-detail-container">
     <Breadcrumb href="/daten#portale" label="Zurück zu allen Datenportalen" />
 
