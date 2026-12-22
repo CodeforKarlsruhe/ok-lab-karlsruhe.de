@@ -17,6 +17,7 @@ interface Props {
   description?: string;
   badge?: string;
   subItems?: SubItem[];
+  hasLinkedEntries?: boolean;
   slim?: boolean;
   class?: string;
   [key: string]: any;
@@ -29,6 +30,7 @@ const {
   description: propDescription,
   badge: propBadge,
   subItems: propSubItems,
+  hasLinkedEntries = true,
   slim = false,
   class: className = '',
   ...rest
@@ -45,7 +47,8 @@ const isOrg = Boolean(
   resource && 'collection' in resource && resource.collection === 'organizations'
 );
 const title = propTitle ?? raw.title ?? raw.name ?? '';
-const orgSearchUrl = isOrg && raw.id ? `/suche?org=${encodeURIComponent(raw.id)}` : undefined;
+const orgSearchUrl =
+  isOrg && raw.id && hasLinkedEntries ? `/suche?org=${encodeURIComponent(raw.id)}` : undefined;
 const externalUrl = isOrg && raw.url ? String(raw.url) : undefined;
 const url =
   propUrl ??

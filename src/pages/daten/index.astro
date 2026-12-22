@@ -9,6 +9,7 @@ import ResourceCard from '../../components/cards/ResourceCard.astro';
 import { getCollection } from 'astro:content';
 import { buildBreadcrumbJsonLd } from '../../utils/seo';
 import { REGION_LABELS } from '../../utils/regions';
+import { buildSearchDocs } from '../../utils/searchDocs';
 
 const allDatasets = await getCollection('datasets');
 const allPortals = await getCollection('portale');
@@ -72,6 +73,13 @@ const portalsList = allPortals.sort((a, b) => {
 });
 const orgsList = [...allOrganizations].sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
 const openDataOrgCount = orgsList.filter((org) => org.data.isOpenDataProvider).length;
+
+const searchDocs = await buildSearchDocs();
+const linkedOrgIds = new Set(
+  searchDocs
+    .filter((d) => !['person', 'tag', 'organization'].includes(d.type))
+    .flatMap((d) => d.organizationIds || [])
+);
 
 const regionPills = [
   { id: 'all', label: 'Alle', active: true },
@@ -162,6 +170,11 @@ const dataTabs = [
 
       <!-- Tab Panel 3: Organisationen -->
       <section class="tab-panel" id="panel-organizations">
+        <p class="orgs-intro">
+          Übersicht über Open-Data-Anbieter sowie Partner- und Kooperationsorganisationen aus
+          Verwaltung, Wissenschaft, Kultur und Zivilgesellschaft. Mit dem Filter „Anbieter“ lässt
+          sich die Ansicht auf Open-Data-Herausgeber eingrenzen.
+        </p>
         <FilterableGrid
           mode="flat"
           searchId="org-search"
@@ -189,7 +202,7 @@ const dataTabs = [
             menuRight={true}
           />
           {orgsList.map((p) => (
-            <ResourceCard resource={p} />
+            <ResourceCard resource={p} hasLinkedEntries={linkedOrgIds.has(p.id)} />
           ))}
         </FilterableGrid>
       </section>
@@ -489,6 +502,14 @@ const dataTabs = [
 </script>
 
 <style>
+  .orgs-intro {
+    margin: 0 0 var(--space-5);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    max-width: 72ch;
+  }
+
   .datasets-disclaimer {
     margin: var(--space-8) 0 0;
     padding-top: var(--space-4);
