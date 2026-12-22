@@ -31,7 +31,9 @@ Visualisierung Karlsruher Straßennamen nach Geschlechtern.
 
 ### Ziele & Hintergrund
 
-- Visualisiert die nach Menschen benannten Karlsruher Straßen und deren Geschlechter.
+Das Projekt aus dem Jahr 2015 untersucht, nach welchen Persönlichkeiten Karlsruher Straßen benannt sind, und macht die Verteilung der Geschlechter auf einer interaktiven Karte sichtbar. So wird auf einen Blick erkennbar, wie ungleich Frauen und Männer im Straßenbild vertreten sind – und welche Geschichten hinter ausgewählten Namen stehen.
+
+Die Web-Anwendung sowie der Quellcode sind über GitHub Pages und `CodeforKarlsruhe/streetnames` öffentlich zugänglich. Beispiele aus dem Stadtgebiet zeigen die unten stehenden Ausschnitte.
 
 {% table %}
 ---

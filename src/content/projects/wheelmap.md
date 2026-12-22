@@ -30,4 +30,10 @@ externalLinks:
     url: https://sozialhelden.de/
 ---
 
-Wheelmap.org ist eine von Sozialhelden e.V. ins Leben gerufene Karte zur Suche und Markierung rollstuhlgerechter Orte weltweit. Alle gesammelten Informationen fließen direkt in OpenStreetMap zurück.
+Wheelmap.org ist eine von [Sozialhelden e. V.](https://sozialhelden.de/) entwickelte Online-Karte zur Suche und Bewertung rollstuhlgerechter Orte. Öffentlich zugängliche Einrichtungen – etwa Cafés, Ämter, Haltestellen oder Geschäfte – lassen sich nach einem einfachen Ampelsystem einstufen (rollstuhlgerecht, teilweise rollstuhlgerecht, nicht rollstuhlgerecht oder unbekannt).
+
+### Offene Datenbasis & Bezug zu Karlsruhe
+
+Alle Einträge basieren auf OpenStreetMap und fließen direkt in die freie Weltkarte zurück. Dadurch profitieren auch andere Kartenanwendungen und lokale Barrierefreiheitsprojekte von jeder einzelnen Markierung. Der Quellcode des Frontends ist auf GitHub öffentlich einsehbar.
+
+Im Kontext des OK Lab Karlsruhe berührt Wheelmap dieselbe Datenbasis wie der verknüpfte Datensatz _Barrierefreiheit_, der Informationen aus dem Transparenzportal, vom Liegenschaftsamt, aus AccessibilityMap und OpenStreetMap zusammenführt. Ergänzende lokale Ansätze wie KA AccessMap und Rollirad24 knüpfen thematisch daran an.

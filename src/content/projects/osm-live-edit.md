@@ -28,4 +28,8 @@ relatedProjectIds:
 externalLinks: []
 ---
 
-See OpenStreetMap edits happen in real time: Zeigt live rund um die Uhr, wo auf der Welt gerade Straßen, Wege oder Gebäude in die freie Weltkarte eingetragen werden.
+_Show Me The Way_ (aus dem Umfeld von `osmlab`) macht laufende Änderungen an OpenStreetMap in Echtzeit sichtbar. Sobald irgendwo auf der Welt Straßen, Wege, Gebäude oder Points of Interest ergänzt oder aktualisiert werden, erscheinen die Bearbeitungen direkt auf der Live-Karte.
+
+### Bezug zur offenen Karten-Community
+
+Der Quellcode des Projekts ist öffentlich auf GitHub verfügbar. Für Neueinsteiger:innen und interessierte Stadtgesellschaft veranschaulicht das Werkzeug anschaulich, wie eine kollaborative Geodatenbank fortlaufend gepflegt wird. In dieser Übersicht ist es mit der OpenStreetMap-Organisation, dem lokalen OpenStreetMap-Karlsruhe-Meetup sowie den Projekten Open Data Karlsruhe, Karlsruhe 3D und Wheelmap verknüpft.

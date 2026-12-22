@@ -228,11 +228,12 @@ describe('content integrity', () => {
     expect(invalid).toEqual([]);
   });
 
-  it('has no case-duplicate tags across projects, events, and blog', async () => {
-    const [projects, events, blog] = await Promise.all([
+  it('has no case-duplicate tags across projects, events, blog, and datasets', async () => {
+    const [projects, events, blog, datasets] = await Promise.all([
       reader.collections.projects.all(),
       reader.collections.events.all(),
       reader.collections.blog.all(),
+      reader.collections.datasets.all(),
     ]);
 
     const seen = new Map<string, Map<string, string[]>>();
@@ -240,6 +241,7 @@ describe('content integrity', () => {
       ['projects', projects],
       ['events', events],
       ['blog', blog],
+      ['datasets', datasets],
     ] as const) {
       for (const { slug, entry } of entries) {
         for (const tag of entry.tags ?? []) {

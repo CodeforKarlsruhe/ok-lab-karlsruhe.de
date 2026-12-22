@@ -36,4 +36,8 @@ Visualisierung der Karlsruher Wahldaten zur Bundestagswahl 2017.
 
 ### Ziele & Hintergrund
 
-- Verschiedenste spannende Visualisierungen der Karlsruher Wahldaten für die Bundestagswahl 2017. Interaktive Karte und Analysen.
+Rund um die Bundestagswahl 2017 entstand im OK Lab Karlsruhe ein gemeinsames Visualisierungsprojekt, um die lokalen Wahlergebnisse interaktiv aufzubereiten. In einer Karte und ergänzenden Darstellungen lassen sich die Ergebnisse für Karlsruhe erkunden und vergleichen.
+
+### Umsetzung & Einordnung
+
+Code und Web-Anwendung sind über das Repository `CodeforKarlsruhe/wahlkarte` sowie die zugehörige GitHub-Pages-Seite öffentlich zugänglich. Das Projekt steht in direkter Verbindung mit der vertiefenden Stadtteil-Auswertung _Die Bundestagswahl 2017 in den Karlsruher Stadtteilen_ und nutzt als Hintergrunddaten die statistischen _Stadtteilprofile Karlsruhe_.

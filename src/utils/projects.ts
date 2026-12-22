@@ -26,6 +26,17 @@ function extractRefId(pRef: unknown): string | undefined {
   return undefined;
 }
 
+function matchesScope(
+  candidate: CollectionEntry<'projects'>,
+  currentId: string,
+  isIdea: boolean
+): boolean {
+  return (
+    candidate.id !== currentId &&
+    (isIdea ? candidate.data.scope === 'idea' : candidate.data.scope !== 'idea')
+  );
+}
+
 /**
  * Resolves related projects (or ideas) for a given project entry.
  *
@@ -82,10 +93,7 @@ export function getRelatedProjects(
   const currentTags = normalizeTags(currentProject.data.tags);
   if (currentTags.size > 0) {
     const tagMatches = allProjects
-      .filter(
-        (p) =>
-          p.id !== currentProject.id && (isIdea ? p.data.scope === 'idea' : p.data.scope !== 'idea')
-      )
+      .filter((p) => matchesScope(p, currentProject.id, isIdea))
       .map((p) => {
         const candidateTags = normalizeTags(p.data.tags);
         let overlap = 0;
@@ -110,13 +118,11 @@ export function getRelatedProjects(
 
   // 3. Same category resolution
   const categoryProjects = allProjects
-    .filter((p) => {
-      if (p.id === currentProject.id) return false;
-      if (isIdea) {
-        return p.data.scope === 'idea' && p.data.category === currentProject.data.category;
-      }
-      return p.data.scope !== 'idea' && p.data.category === currentProject.data.category;
-    })
+    .filter(
+      (p) =>
+        matchesScope(p, currentProject.id, isIdea) &&
+        p.data.category === currentProject.data.category
+    )
     .slice(0, limit);
 
   if (categoryProjects.length > 0) {
@@ -132,13 +138,7 @@ export function getRelatedProjects(
 
   // 4. Global fallback
   const fallbackProjects = allProjects
-    .filter((p) => {
-      if (p.id === currentProject.id) return false;
-      if (isIdea) {
-        return p.data.scope === 'idea';
-      }
-      return p.data.scope !== 'idea';
-    })
+    .filter((p) => matchesScope(p, currentProject.id, isIdea))
     .slice(0, limit);
 
   const title = isIdea ? 'Weitere Ideen' : 'Weitere Projekte';
