@@ -39,7 +39,7 @@
 
 <IfModule mod_headers.c>
   <IfModule mod_setenvif.c>
-    SetEnvIf Request_URI "^/(_astro|fonts)/" OKLAB_IMMUTABLE
+    SetEnvIf Request_URI "^/_astro/" OKLAB_IMMUTABLE
   </IfModule>
 
   # Revalidate HTML, feeds, JSON and plain-text files (e.g. llms.txt, robots.txt)
