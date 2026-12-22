@@ -460,6 +460,20 @@ export default config({
                 }),
                 alt: fields.text({ label: 'Alternativtext', validation: { isRequired: true } }),
                 note: fields.text({ label: 'Kurzhinweis (optional)', multiline: true }),
+                downloads: fields.array(
+                  fields.object({
+                    label: fields.text({ label: 'Label', validation: { isRequired: true } }),
+                    url: fields.text({
+                      label: 'Pfad unter public/',
+                      validation: { isRequired: true },
+                    }),
+                    filename: fields.text({ label: 'Dateiname', validation: { isRequired: true } }),
+                  }),
+                  {
+                    label: 'Downloads',
+                    itemLabel: (props) => props.fields.label.value,
+                  }
+                ),
               }),
               {
                 label: 'Logovarianten',
@@ -468,6 +482,33 @@ export default config({
             ),
           },
           { label: 'Logos' }
+        ),
+        photos: fields.object(
+          {
+            heading: fields.text({ label: 'Überschrift', validation: { isRequired: true } }),
+            intro: fields.text({ label: 'Einleitung', multiline: true }),
+            downloadLabel: fields.text({ label: 'Download-Label' }),
+            items: fields.array(
+              fields.object({
+                title: fields.text({ label: 'Titel', validation: { isRequired: true } }),
+                src: fields.text({
+                  label: 'Pfad unter public/',
+                  validation: { isRequired: true },
+                }),
+                downloadName: fields.text({
+                  label: 'Download-Dateiname',
+                  validation: { isRequired: true },
+                }),
+                alt: fields.text({ label: 'Alternativtext', validation: { isRequired: true } }),
+                credit: fields.text({ label: 'Urheberhinweis', validation: { isRequired: true } }),
+              }),
+              {
+                label: 'Pressefotos',
+                itemLabel: (props) => props.fields.title.value,
+              }
+            ),
+          },
+          { label: 'Pressefotos' }
         ),
         colors: fields.object(
           {
@@ -538,11 +579,6 @@ export default config({
             heading: fields.text({ label: 'Überschrift', validation: { isRequired: true } }),
             intro: fields.text({ label: 'Einleitung', multiline: true }),
             emailHeading: fields.text({ label: 'E-Mail Überschrift', defaultValue: 'E-Mail' }),
-            email: fields.text({
-              label: 'Kontakt-E-Mail',
-              defaultValue: 'info@ok-lab-karlsruhe.de',
-              validation: { isRequired: true },
-            }),
             copyButtonLabel: fields.text({
               label: 'Button-Text',
               defaultValue: 'Adresse kopieren',
@@ -555,22 +591,6 @@ export default config({
               label: 'Kanäle Überschrift',
               defaultValue: 'Kanäle',
             }),
-            channels: fields.array(
-              fields.object({
-                label: fields.text({ label: 'Name', validation: { isRequired: true } }),
-                value: fields.text({ label: 'Anzeigetext', validation: { isRequired: true } }),
-                href: fields.text({ label: 'URL', validation: { isRequired: true } }),
-                icon: fields.relationship({
-                  label: 'Icon',
-                  collection: 'icons',
-                  validation: { isRequired: true },
-                }),
-              }),
-              {
-                label: 'Kanäle',
-                itemLabel: (props) => props.fields.label.value,
-              }
-            ),
           },
           { label: 'Pressekontakt & Links' }
         ),

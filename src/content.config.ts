@@ -331,9 +331,34 @@ export const collections = {
             downloadName: z.string(),
             alt: z.string(),
             note: z.string().optional(),
+            downloads: z
+              .array(
+                z.object({
+                  label: z.string(),
+                  url: z.string(),
+                  filename: z.string(),
+                })
+              )
+              .default([]),
           })
         ),
       }),
+      photos: z
+        .object({
+          heading: z.string(),
+          intro: z.string(),
+          downloadLabel: z.string(),
+          items: z.array(
+            z.object({
+              title: z.string(),
+              src: z.string(),
+              downloadName: z.string(),
+              alt: z.string(),
+              credit: z.string(),
+            })
+          ),
+        })
+        .optional(),
       colors: z.object({
         heading: z.string(),
         intro: z.string(),
@@ -377,18 +402,9 @@ export const collections = {
         heading: z.string(),
         intro: z.string(),
         emailHeading: z.string(),
-        email: z.string(),
         copyButtonLabel: z.string(),
         copyLabel: z.string(),
         channelsHeading: z.string(),
-        channels: z.array(
-          z.object({
-            label: z.string(),
-            value: z.string(),
-            href: z.string(),
-            icon: z.string(),
-          })
-        ),
       }),
     }),
   }),

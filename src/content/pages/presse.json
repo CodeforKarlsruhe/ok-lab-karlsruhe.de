@@ -21,14 +21,47 @@
         "src": "/assets/images/okl.svg",
         "downloadName": "ok-lab-karlsruhe-logo.svg",
         "alt": "OK Lab Karlsruhe Sechseck-Logo",
-        "note": "Kompakter Beschnitt (167 × 192), Standard-Website-Logo."
+        "note": "Kompakter Beschnitt (167 × 192), Standard-Website-Logo.",
+        "downloads": [
+          {
+            "label": "SVG herunterladen",
+            "url": "/assets/images/okl.svg",
+            "filename": "ok-lab-karlsruhe-logo.svg"
+          }
+        ]
       },
       {
         "name": "Quadratisch (2025)",
         "src": "/assets/images/presse/okl-rect.svg",
         "downloadName": "ok-lab-karlsruhe-logo-rect.svg",
         "alt": "OK Lab Karlsruhe quadratisches Logo",
-        "note": "Quadratische Arbeitsfläche (192 × 192), ideal für Avatare. Hinweis: referenziert RobotoBold (Ubuntu-Paket fonts-roboto-fontface)."
+        "note": "Quadratische Arbeitsfläche (192 × 192) mit in Pfade umgewandelter Schrift, ideal für Avatare und Druck.",
+        "downloads": [
+          {
+            "label": "SVG herunterladen",
+            "url": "/assets/images/presse/okl-rect.svg",
+            "filename": "ok-lab-karlsruhe-logo-rect.svg"
+          },
+          {
+            "label": "PDF (Druck) herunterladen",
+            "url": "/assets/images/presse/okl-rect.pdf",
+            "filename": "ok-lab-karlsruhe-logo-rect.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "photos": {
+    "heading": "Pressefotos",
+    "intro": "Freigegebene Bilder zur redaktionellen Berichterstattung. Bitte die jeweilige Quellenangabe nennen.",
+    "downloadLabel": "Foto herunterladen",
+    "items": [
+      {
+        "title": "Open Data Hackdays 2026 — Gruppenfoto",
+        "src": "/assets/images/home/hero/image.webp",
+        "downloadName": "ok-lab-karlsruhe-odd26-gruppenfoto.webp",
+        "alt": "OK Lab, Partner und Teilnehmende der Open Data Hackdays 2026",
+        "credit": "© FZI / OK Lab Karlsruhe"
       }
     ]
   },
@@ -169,7 +202,7 @@
   },
   "typography": {
     "heading": "Typografie",
-    "intro": "Alle Schriftarten werden lokal von unserem eigenen Server ausgeliefert — es werden keine externen Font-CDNs geladen.",
+    "intro": "Alle Schriftarten liegen lokal auf unserem Server, ohne externe Font-CDNs.",
     "badgePrefix": "Schnitte",
     "fonts": [
       {
@@ -216,29 +249,8 @@
     "heading": "Pressekontakt & Links",
     "intro": "Für Interviewanfragen, Hintergrundgespräche, Bildfreigaben oder Vorträge erreichst du uns am schnellsten per E-Mail.",
     "emailHeading": "E-Mail",
-    "email": "info@ok-lab-karlsruhe.de",
     "copyButtonLabel": "Adresse kopieren",
     "copyLabel": "E-Mail-Adresse",
-    "channelsHeading": "Kanäle",
-    "channels": [
-      {
-        "label": "GitHub",
-        "value": "github.com/CodeforKarlsruhe",
-        "href": "https://github.com/CodeforKarlsruhe",
-        "icon": "github"
-      },
-      {
-        "label": "Mastodon",
-        "value": "karlsruhe-social.de/@OKLabKA",
-        "href": "https://karlsruhe-social.de/@OKLabKA",
-        "icon": "mastodon"
-      },
-      {
-        "label": "Feddit",
-        "value": "feddit.org/c/opendata_ka",
-        "href": "https://feddit.org/c/opendata_ka",
-        "icon": "lemmy"
-      }
-    ]
+    "channelsHeading": "Kanäle"
   }
 }

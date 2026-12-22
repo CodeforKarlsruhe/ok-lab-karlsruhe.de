@@ -5,13 +5,41 @@ import PageHeader from '../components/layout/PageHeader.astro';
 import Badge from '../components/ui/Badge.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
+import { FEDIVERSE_DEFAULT_URL } from '../utils/blog';
 import { buildBreadcrumbJsonLd } from '../utils/seo';
 
-const entry = await getEntry('presse', 'presse');
+const [entry, aboutEntry, footerEntry] = await Promise.all([
+  getEntry('presse', 'presse'),
+  getEntry('pages', 'about'),
+  getEntry('footer', 'footer'),
+]);
 if (!entry) {
   throw new Error('Presse-Konfiguration (src/content/pages/presse.json) fehlt.');
 }
-const { title, description, boilerplate, logos, colors, typography, contact } = entry.data;
+const { title, description, boilerplate, logos, photos, colors, typography, contact } = entry.data;
+const contactMail =
+  typeof aboutEntry?.data.contactMail === 'string' && aboutEntry.data.contactMail
+    ? aboutEntry.data.contactMail
+    : 'info@ok-lab-karlsruhe.de';
+
+const displayHost = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const footerChannels = (footerEntry?.data.brand.links ?? [])
+  .filter((link) => !link.url.startsWith('mailto:') && link.icon)
+  .map((link) => ({
+    label: link.name,
+    value: displayHost(link.url),
+    href: link.url,
+    icon: link.icon!,
+  }));
+const channels = [
+  ...footerChannels,
+  {
+    label: 'Feddit',
+    value: displayHost(FEDIVERSE_DEFAULT_URL),
+    href: FEDIVERSE_DEFAULT_URL,
+    icon: 'lemmy',
+  },
+];
 ---
 
 <Layout
@@ -91,10 +119,15 @@ const { title, description, boilerplate, logos, colors, typography, contact } = 
                 </div>
 
                 <div class="action-row">
-                  <Button href={logo.src} download={logo.downloadName} variant="outline" size="sm">
-                    <Icon slot="icon-left" name="ical" size={14} strokeWidth={2} />
-                    <span>{logos.downloadLabel}</span>
-                  </Button>
+                  {(logo.downloads.length > 0
+                    ? logo.downloads
+                    : [{ label: logos.downloadLabel, url: logo.src, filename: logo.downloadName }]
+                  ).map((dl) => (
+                    <Button href={dl.url} download={dl.filename} variant="outline" size="sm">
+                      <Icon slot="icon-left" name="ical" size={14} strokeWidth={2} />
+                      <span>{dl.label}</span>
+                    </Button>
+                  ))}
                 </div>
               </div>
             </article>
@@ -106,6 +139,41 @@ const { title, description, boilerplate, logos, colors, typography, contact } = 
         </p>
       </div>
     </section>
+
+    <!-- 2b. Pressefotos -->
+    {photos && photos.items.length > 0 && (
+      <section class="page-section" aria-labelledby="section-photos">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 id="section-photos">{photos.heading}</h2>
+            <p class="section-intro">{photos.intro}</p>
+          </div>
+
+          <div class="meetups-grid">
+            {photos.items.map((photo) => (
+              <figure class="card photo-card">
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <figcaption class="card-body">
+                  <div class="card-title">{photo.title}</div>
+                  <p class="card-description">{photo.credit}</p>
+                  <div class="action-row">
+                    <Button
+                      href={photo.src}
+                      download={photo.downloadName}
+                      variant="outline"
+                      size="sm"
+                    >
+                      <Icon slot="icon-left" name="ical" size={14} strokeWidth={2} />
+                      <span>{photos.downloadLabel}</span>
+                    </Button>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
 
     <!-- 3. Farben -->
     <section class="page-section" aria-labelledby="section-colors">
@@ -217,8 +285,8 @@ const { title, description, boilerplate, logos, colors, typography, contact } = 
                 <h3 class="card-title">{contact.emailHeading}</h3>
               </div>
               <p class="contact-mail">
-                <a href={`mailto:${contact.email}`} class="link-inline">
-                  {contact.email}
+                <a href={`mailto:${contactMail}`} class="link-inline">
+                  {contactMail}
                 </a>
               </p>
               <div class="action-row">
@@ -226,7 +294,7 @@ const { title, description, boilerplate, logos, colors, typography, contact } = 
                   variant="outline"
                   size="sm"
                   class="copy-btn"
-                  data-copy-text={contact.email}
+                  data-copy-text={contactMail}
                   data-copy-label={contact.copyLabel}
                 >
                   <Icon slot="icon-left" name="copy" size={14} strokeWidth={2} />
@@ -251,7 +319,7 @@ const { title, description, boilerplate, logos, colors, typography, contact } = 
             <div class="card-body">
               <h3 class="card-title">{contact.channelsHeading}</h3>
               <ul class="channel-list">
-                {contact.channels.map((ch) => (
+                {channels.map((ch) => (
                   <li>
                     <a
                       href={ch.href}
@@ -406,6 +474,17 @@ const { title, description, boilerplate, logos, colors, typography, contact } = 
     line-height: var(--leading-relaxed);
     max-width: var(--max-width-prose);
     margin: var(--space-5) 0 0;
+  }
+
+  .photo-card {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 
   /* Color swatch square */

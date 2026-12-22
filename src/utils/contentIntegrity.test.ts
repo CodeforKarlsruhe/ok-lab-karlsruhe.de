@@ -142,10 +142,6 @@ describe('content integrity', () => {
       check('about', 'principles.icon', principle.icon, 'icons');
     }
 
-    for (const channel of presse?.contact.channels ?? []) {
-      check('presse', 'contact.channels.icon', channel.icon, 'icons');
-    }
-
     expect(broken).toEqual([]);
   });
 
@@ -199,6 +195,12 @@ describe('content integrity', () => {
     checkImage('about.hero.image', about?.hero.image, '/assets/images/about/');
     for (const logo of presse?.logos.items ?? []) {
       checkImage(`presse.logos.${logo.downloadName}`, logo.src, '/assets/images/');
+      for (const dl of logo.downloads) {
+        checkImage(`presse.logos.${dl.filename}`, dl.url, '/assets/images/');
+      }
+    }
+    for (const photo of presse?.photos.items ?? []) {
+      checkImage(`presse.photos.${photo.downloadName}`, photo.src, '/assets/images/');
     }
     for (const font of presse?.typography.fonts ?? []) {
       for (const dl of font.downloads) {
