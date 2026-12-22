@@ -30,7 +30,7 @@ press: []
 featured: false
 ---
 
-**F.A.R.T. (Finally A Reliable Timetable)** ist eine schlanke Community-Abfahrtstafel für den Karlsruher Nahverkehr, die als Open-Source-Projekt auf GitHub gepflegt wird. Statt klassischer Listenansicht ordnet sie anstehende Abfahrten kompakt nach Gleisen – etwa `GLEIS 21–24` am Hauptbahnhof.
+**F.A.R.T. (Finally A Reliable Timetable)** ist eine schlanke Community-Abfahrtstafel für den Karlsruher Nahverkehr, die als Open-Source-Projekt auf GitHub gepflegt wird. Sie ordnet anstehende Abfahrten nach Gleisen, etwa `GLEIS 21–24` am Hauptbahnhof.
 
 ## Oberfläche & Funktionen
 

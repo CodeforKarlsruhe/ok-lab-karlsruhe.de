@@ -2,8 +2,8 @@
 title: KVV & Bahn Hub Karlsruhe
 date: '2026-12-22'
 teaser: >-
-  Übersicht über offene ÖPNV-Datenquellen, technische Standards wie GTFS und
-  TRIAS sowie Community-Projekte rund um KVV und Bahn in Karlsruhe.
+  Übersicht über offene ÖPNV-Datenquellen, technische Standards wie GTFS, TRIAS
+  und GBFS sowie Community-Projekte rund um KVV und Bahn in Karlsruhe.
 image: /assets/images/projects/kvv-bahn-hub-karlsruhe/image.webp
 imageAlt: >-
   Screenshot des offenen Mobilitätsdatenportals MobiData BW (© MobiData BW /
@@ -40,6 +40,18 @@ externalLinks:
     url: https://projekte.kvv-efa.de/GTFS/google_transit.zip
   - name: Karlsruher Verkehrsverbund (KVV)
     url: https://www.kvv.de/
+  - name: DB API Marketplace (Open Data & APIs)
+    url: https://developers.deutschebahn.com/db-api-marketplace/apis/
+  - name: Transitous
+    url: https://transitous.org/
+  - name: MOTIS Routing Engine
+    url: https://motis-project.de/
+  - name: MobiData BW GBFS v3 Manifest
+    url: https://api.mobidata-bw.de/sharing/gbfs/v3/manifest.json
+  - name: KVV.nextbike
+    url: https://www.kvv-nextbike.de/
+  - name: Stadtmobil
+    url: https://www.stadtmobil.de/
   - name: Mobilithek (Bundesportal)
     url: https://mobilithek.info/
   - name: bwegt (Nahverkehr BW)
@@ -56,6 +68,14 @@ externalLinks:
     url: https://mobilitydatabase.org/
   - name: OpenStreetMap Karlsruhe Wiki
     url: https://wiki.openstreetmap.org/wiki/Karlsruhe
+  - name: MOTIS (GitHub)
+    url: https://github.com/motis-project/motis
+  - name: x2gbfs (MobiData BW, GitHub)
+    url: https://github.com/mobidata-bw/x2gbfs
+  - name: GBFS Spezifikation (MobilityData, GitHub)
+    url: https://github.com/MobilityData/gbfs
+  - name: lamassu (Entur, GitHub)
+    url: https://github.com/entur/lamassu
   - name: public-transport-enabler (GitHub)
     url: https://github.com/schildbach/public-transport-enabler
   - name: kvv-departure-board (GitHub)
@@ -68,9 +88,9 @@ featured: false
 
 ## Ausgangslage
 
-Rund um Bus, Bahn und Straßenbahn in Karlsruhe existieren bemerkenswert viele offene Datenquellen, Referenzkarten und unabhängige Community-Projekte. Sie verteilen sich allerdings auf landes- und bundesweite Plattformen, sprechen unterschiedliche Protokolle (GTFS, TRIAS, EFA-BW, GBFS) und sind für neue Mitwirkende schwer zu überblicken.
+Rund um Bus, Bahn und Straßenbahn in Karlsruhe gibt es viele offene Datenquellen, Referenzkarten und unabhängige Community-Projekte. Sie verteilen sich allerdings auf landes- und bundesweite Plattformen, sprechen unterschiedliche Protokolle (GTFS, TRIAS, EFA-BW, GBFS) und sind für neue Mitwirkende schwer zu überblicken.
 
-Dieser Hub bündelt geprüfte Einstiegspunkte, technische Standards und konkrete Projekte rund um KVV und Regionalverkehr als Arbeitsgrundlage für Hackdays, Auswertungen und neue Civic-Tech-Anwendungen.
+Dieser Hub bündelt geprüfte Einstiegspunkte, technische Standards und konkrete Projekte rund um KVV, Sharing und Regionalverkehr als Arbeitsgrundlage für Hackdays, Auswertungen und neue Civic-Tech-Anwendungen.
 
 ## Technische Standards & Lizenzkompatibilität
 
@@ -110,7 +130,7 @@ Für ÖPNV-Projekte in Karlsruhe entscheidet die richtige Kombination aus Datenf
 
 - **GBFS**
 - Standard für Sharing-Mobilität (Leihräder, E-Scooter, Carsharing)
-- Stationen, freie Fahrzeuge und Ladezustände als JSON-Feeds; u. a. über MobiData BW für multimodale Routen verknüpfbar
+- Stationen, freie Fahrzeuge und Ladezustände als JSON-Feeds ([Spezifikation auf GitHub](https://github.com/MobilityData/gbfs)); über MobiData BW für multimodale Routen verknüpfbar
 
 ---
 
@@ -120,7 +140,7 @@ Für ÖPNV-Projekte in Karlsruhe entscheidet die richtige Kombination aus Datenf
 
 {% /table %}
 
-**Praxishinweis zur Lizenzkompatibilität:** CC0-1.0-Fahrplandaten (wie der statische KVV-GTFS-Feed) lassen sich technisch und rechtlich problemlos mit ODbL-Geodaten aus OpenStreetMap kombinieren, solange die finale Veröffentlichung die OSM-Attribution führt und die jeweiligen Datengrundlagen getrennt nachvollziehbar bleiben.
+CC0-1.0-Fahrplandaten wie der statische KVV-GTFS-Feed lassen sich technisch und rechtlich problemlos mit ODbL-Geodaten aus OpenStreetMap kombinieren, solange die finale Veröffentlichung die OSM-Attribution führt und die jeweiligen Datengrundlagen getrennt nachvollziehbar bleiben.
 
 ## Datenquellen, Portale & Referenzkarten
 
@@ -140,13 +160,31 @@ Für ÖPNV-Projekte in Karlsruhe entscheidet die richtige Kombination aus Datenf
 
 - [KVV GTFS-Feed](https://projekte.kvv-efa.de/GTFS/google_transit.zip)
 - Statische KVV-Fahrplandaten im GTFS-Format (`google_transit.zip`)
-- Direktes ZIP-Archiv unter **CC0-1.0**; idealer Ausgangspunkt für eigene Auswertungen und Prototypen
+- Direktes ZIP-Archiv unter **CC0-1.0**, geeignet als Ausgangspunkt für eigene Auswertungen und Prototypen
 
 ---
 
 - [Karlsruher Verkehrsverbund (KVV)](https://www.kvv.de/)
 - Offizieller Verbund mit Liniennetz, Tarifinfos und aktuellen Verkehrsmeldungen
 - Anlaufstelle für Fahrgastinfos und organisatorische Rückfragen zu offenen Schnittstellen
+
+---
+
+- [DB API Marketplace](https://developers.deutschebahn.com/db-api-marketplace/apis/)
+- Offene und registrierungspflichtige APIs der Deutschen Bahn für Fahrpläne, Bahnhöfe und Betriebszustände
+- Zentrale Anlaufstelle für Fern- und Regionalverkehrsdaten ergänzend zum KVV-Netz
+
+---
+
+- [Transitous](https://transitous.org/)
+- Offener, gemeinschaftlich betriebener ÖPNV-Routing-Dienst auf Basis offener Fahrplan- und Echtzeitdaten
+- Dient unter anderem dem [KVV Ausfälle Viewer](/projekte/kvv-ausfaelle) als Gegenprüfung und basiert auf der Routing-Engine MOTIS
+
+---
+
+- [MOTIS](https://motis-project.de/) ([GitHub](https://github.com/motis-project/motis))
+- Leistungsfähige Open-Source-Routing-Engine für multimodale Mobilität (ÖPNV, Fußweg, Rad, Sharing)
+- Technisches Rückgrat von Transitous; gut geeignet für eigene Erreichbarkeitsanalysen und Prototypen
 
 ---
 
@@ -164,7 +202,7 @@ Für ÖPNV-Projekte in Karlsruhe entscheidet die richtige Kombination aus Datenf
 
 - [Mobility Database](https://mobilitydatabase.org/)
 - Internationaler Katalog von GTFS-, GTFS-RT- und GBFS-Feeds
-- Praktisch zum Vergleichen bestehender Feed-URLs und Metadaten außerhalb Deutschlands
+- Hilft beim Vergleichen bestehender Feed-URLs und Metadaten außerhalb Deutschlands
 
 ---
 
@@ -182,7 +220,7 @@ Für ÖPNV-Projekte in Karlsruhe entscheidet die richtige Kombination aus Datenf
 
 - [OpenRailwayMap](https://www.openrailwaymap.org/)
 - Detailkarte der Eisenbahn-Infrastruktur auf Basis von OpenStreetMap (Gleise, Signale, Geschwindigkeiten)
-- Sehr nützlich für Analysen an Verknüpfungspunkten zwischen Stadtbahn- und Eisenbahnnetz
+- Nützlich für Analysen an Verknüpfungspunkten zwischen Stadtbahn- und Eisenbahnnetz
 
 ---
 
@@ -198,9 +236,57 @@ Für ÖPNV-Projekte in Karlsruhe entscheidet die richtige Kombination aus Datenf
 
 {% /table %}
 
+## Sharing-Mobilität & GBFS-Feeds (BW & Karlsruhe)
+
+Wer ÖPNV mit Leihrädern oder Carsharing verknüpfen will, findet über MobiData BW und offene Konverter direkte GBFS-Schnittstellen:
+
+{% table %}
+
+- Quelle / Werkzeug
+- Inhalt
+- Einordnung
+
+---
+
+- [MobiData BW GBFS-Endpunkt](https://api.mobidata-bw.de/sharing/gbfs)
+- Landesweite Sammlung von Sharing-Feeds aus Baden-Württemberg im GBFS-Format
+- Einheitlicher Einstieg für Bike-, Scooter- und Carsharing-Angebote
+
+---
+
+- [GBFS v3 Manifest (MobiData BW)](https://api.mobidata-bw.de/sharing/gbfs/v3/manifest.json)
+- Maschinenlesbares Feed-Verzeichnis (`manifest.json`) nach GBFS v3
+- Ermöglicht den automatisierten Abruf verfügbarer Betreiber-Feeds
+
+---
+
+- [KVV.nextbike](https://www.kvv-nextbike.de/) & [Nextbike Live-JSON](https://api.nextbike.net/maps/nextbike-live.json)
+- Regionales Leihradsystem im KVV-Gebiet samt offen abrufbarer Live-Stationsdaten
+- Direkte Grundlage für Karten, Verfügbarkeitsanalysen und multimodale Wegeketten
+
+---
+
+- [Stadtmobil](https://www.stadtmobil.de/)
+- Regionales Carsharing-Angebot in Karlsruhe und Baden-Württemberg
+- Wichtige Ergänzung zu Tram, Bus und Fahrrad für die letzte Meile
+
+---
+
+- [x2gbfs (MobiData BW)](https://github.com/mobidata-bw/x2gbfs)
+- Open-Source-Konverter der NVBW / MobiData BW zur Umwandlung von Mobilitätsdaten in GBFS
+- Praktisches Werkzeug, wenn Anbieter noch keine standardisierten GBFS-Feeds liefern
+
+---
+
+- [lamassu (Entur)](https://github.com/entur/lamassu) & [GBFS (MobilityData)](https://github.com/MobilityData/gbfs)
+- Open-Source-Tools und offizielle Spezifikation rund um die GBFS-Datenintegration
+- Referenz für eigene Validatoren, Aggregatoren und Routing-Anbindungen
+
+{% /table %}
+
 ## Bestehende Projekte & Demos
 
-Rund um Karlsruhe und die Region gibt es bereits neun im Projektverzeichnis dokumentierte Anwendungen – von Live-Abfahrtstafeln über Ausfall-Analysen bis zu Barrierefreiheit und Datenkunst:
+Rund um Karlsruhe und die Region gibt es bereits neun im Projektverzeichnis dokumentierte Anwendungen, von Live-Abfahrtstafeln über Ausfall-Analysen bis zu Barrierefreiheit und Datenkunst:
 
 {% table %}
 
@@ -268,20 +354,16 @@ Rund um Karlsruhe und die Region gibt es bereits neun im Projektverzeichnis doku
 
 Für eigene Prototypen, Displays oder Smart-Home-Integrationen lohnt sich ein Blick auf erprobte Open-Source-Codebasen:
 
-- **[public-transport-enabler](https://github.com/schildbach/public-transport-enabler):** Verbreitete Java-Bibliothek zur Anbindung zahlreicher ÖPNV-Schnittstellen (u. a. HAFAS- und EFA-basierte Verbünde) in Apps wie Öffi.
+- **[public-transport-enabler](https://github.com/schildbach/public-transport-enabler):** Java-Bibliothek zur Anbindung zahlreicher ÖPNV-Schnittstellen (u. a. HAFAS- und EFA-basierte Verbünde) in Apps wie Öffi.
 - **[kvv-departure-board](https://github.com/spydr06/kvv-departure-board):** Schlankes Open-Source-Projekt für eine eigene KVV-Abfahrtsanzeige (z. B. als Grundlage für lokale Displays).
 - **[kvv_homeassistant](https://github.com/Taglar/kvv_homeassistant):** Community-Integration für KVV-Abfahrtszeiten in Home Assistant.
 
 ## Offene Datenlücken & Projektideen
 
-Für künftige Hackdays, Recherchen und Open-Data-Arbeiten rund um Karlsruhe sind unter anderem diese Fragen offen:
+Für künftige Hackdays, Recherchen und Open-Data-Arbeiten rund um Karlsruhe bleiben mehrere Themen offen. Statt einzelner Momentaufnahmen ließen sich Soll-Fahrpläne (CC0-GTFS) systematisch mit tatsächlich gefahrenen Fahrten und Störungsmeldungen über Monate hinweg vergleichen. Ebenso wertvoll ist ein regelmäßiger Abgleich der Haltestellen-Barrierefreiheit zwischen OSM-Attributen (Bahnsteighöhe, taktile Leitstreifen, Aufzüge), realen Baustellen und Projekten wie [Access Map](/projekte/ka-accessmap).
 
-- **Historische Pünktlichkeit & Ausfälle:** Statt einzelner Momentaufnahmen ließen sich Soll-Fahrpläne (CC0-GTFS) systematisch mit tatsächlich gefahrenen Fahrten und Störungsmeldungen über Monate hinweg vergleichen.
-- **Haltestellen-Barrierefreiheit aktuell halten:** Abgleich zwischen OSM-Attributen (Bahnsteighöhe, taktile Leitstreifen, Aufzüge), realen Baustellen und bestehenden Projekten wie [Access Map](/projekte/ka-accessmap).
-- **Multimodale Umstiege (ÖPNV + Sharing):** Verknüpfung von KVV-GTFS-Daten mit GBFS-Sharing-Feeds über MobiData BW, um Umsteigezeiten zwischen Tram, Leihrad und Fußweg realitätsnah abzubilden.
-- **Offizielle Echtzeit-Doku bündeln:** Nachvollziehbar dokumentieren, welche stabilen, öffentlich nutzbaren Echtzeit-Endpunkte (GTFS-RT / TRIAS) für Karlsruhe dauerhaft ohne Sonderfreigabe abrufbar sind.
-- **Lokale Verlässlichkeit für kleine Displays:** Wartbare Abfahrtstafeln für Vereinsräume, Kulturorte, Schulen oder Wohnprojekte auf Basis von [KARLA](/projekte/karla-kvv), [F.A.R.T.](/projekte/fart-kvv) oder `kvv-departure-board`.
+Im multimodalen Bereich bietet sich die Verknüpfung von KVV-GTFS-Daten mit den GBFS-Sharing-Feeds von MobiData BW und `nextbike-live.json` an, etwa mit [MOTIS](https://motis-project.de/). Zudem fehlt noch eine klare Übersicht, welche stabilen Echtzeit-Endpunkte (GTFS-RT, TRIAS, DB API Marketplace) für Karlsruhe dauerhaft ohne Sonderfreigabe abrufbar sind. Und für Vereinsräume, Kulturorte oder Schulen lassen sich wartbare Abfahrtstafeln auf Basis von [KARLA](/projekte/karla-kvv), [F.A.R.T.](/projekte/fart-kvv) oder `kvv-departure-board` weiterdenken.
 
 ## Mitmachen
 
-Du arbeitest mit GTFS, TRIAS, OpenStreetMap oder Echtzeitdaten – oder möchtest ein eigenes Tool rund um den Karlsruher Nahverkehr vorstellen? Schreib an [info@ok-lab-karlsruhe.de](mailto:info@ok-lab-karlsruhe.de) oder komm zu einem der nächsten [OK Lab Treffen](/events).
+Du arbeitest mit GTFS, TRIAS, GBFS, OpenStreetMap oder Echtzeitdaten oder möchtest ein eigenes Tool rund um den Karlsruher Nahverkehr vorstellen? Schreib an [info@ok-lab-karlsruhe.de](mailto:info@ok-lab-karlsruhe.de) oder komm zu einem der nächsten [OK Lab Treffen](/events).
