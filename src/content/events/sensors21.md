@@ -28,9 +28,9 @@ externalLinks:
 
 Wir planen eine Reihe von Workshops zu verschiedenen Themen im Zusammenhang mit der [Ausstellung **Critical-Zones**](https://critical-zones.zkm.de/). Anmeldung über das ZKM:
 
-- [12.3.2021](https://zkm.de/de/fuehrung-workshop/2021/03/total-gaia-0)
-- [23.4.2021](https://zkm.de/de/fuehrung-workshop/2021/04/total-gaia-digital-2)
-- [14.5.2021](https://zkm.de/de/fuehrung-workshop/2021/05/total-gaia)
+- [12.3.2021](https://zkm.de/de/fuehrung-workshop/2021/03/total-gaia-digital)
+- [23.4.2021](https://zkm.de/de/fuehrung-workshop/2021/04/total-gaia-digital-1)
+- [14.5.2021](https://zkm.de/de/fuehrung-workshop/2021/05/total-gaia-digital)
 
 ### Umgebungssensoren
 
