@@ -1,6 +1,7 @@
 {
   "name": "Stadt Karlsruhe (Amt für Stadtentwicklung)",
   "url": "https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/50-amt-fuer-stadtentwicklung",
+  "description": "Amt der Stadt Karlsruhe für Statistik, Stadtforschung und die Stadtteilprofile.",
   "region": "karlsruhe",
-  "isOpenDataProvider": false
+  "isOpenDataProvider": true
 }

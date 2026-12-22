@@ -1,6 +1,7 @@
 {
   "name": "OpenBikeSensor e.V.",
   "url": "https://www.openbikesensor.org",
+  "description": "Gemeinnütziger Verein hinter dem OpenBikeSensor, einer Open-Source-Hardware zur Messung von Überholabständen im Radverkehr.",
   "region": "deutschland",
   "isOpenDataProvider": false
 }

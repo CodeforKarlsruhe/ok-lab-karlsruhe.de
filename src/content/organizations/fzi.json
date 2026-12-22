@@ -2,6 +2,7 @@
   "name": "FZI Forschungszentrum Informatik",
   "url": "https://www.fzi.de",
   "description": "Karlsruher Forschungsinstitut mit Beiträgen zu Mobilitätsdaten und autonomen Fahren.",
+  "collaboration": "Gemeinsame Ausrichtung der Open Data HackDays (2025–2027) sowie Bereitstellung von Forschungsdatensätzen zu Energie und Mobilität.",
   "region": "karlsruhe",
   "isOpenDataProvider": true
 }

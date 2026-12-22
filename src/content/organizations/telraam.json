@@ -2,5 +2,6 @@
   "name": "Telraam",
   "url": "https://telraam.net",
   "description": "Citizen-Science-Plattform für lokale Verkehrszählung.",
-  "region": "international"
+  "region": "international",
+  "isOpenDataProvider": true
 }
