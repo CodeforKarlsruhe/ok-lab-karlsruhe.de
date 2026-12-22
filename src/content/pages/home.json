@@ -18,7 +18,7 @@
     {
       "title": "Ratsinformationssystem (RIS)",
       "description": "RIS-KI, GemeinderatsRadar und Desinformationssystem bereiten Vorlagen und Protokolle aus dem Karlsruher Gemeinderat auf und machen sie durchsuchbar.",
-      "icon": "landmark",
+      "icon": "decisions",
       "href": "/suche?q=RIS"
     },
     {
@@ -28,10 +28,10 @@
       "href": "/projekte/karlsruhe-event-kalender"
     },
     {
-      "title": "Stadtklima & Umweltdaten",
-      "description": "Offene Umweltsensoren, CO₂-Rechner und der Stadtplan für heiße Tage machen lokale Luftdaten, Klimaschutz und kühle Orte in Karlsruhe sichtbar.",
-      "icon": "leaf",
-      "href": "/projekte?category=Umwelt%20%26%20Klima"
+      "title": "ÖPNV & KVV-Daten",
+      "description": "Soll-Fahrpläne als GTFS-Archiv (CC0), Echtzeit-Schnittstellen wie TRIAS sowie Projekte und Datenquellen rund um den Karlsruher Verkehrsverbund.",
+      "icon": "train",
+      "href": "/suche?q=KVV"
     }
   ],
   "focusThemes": [
