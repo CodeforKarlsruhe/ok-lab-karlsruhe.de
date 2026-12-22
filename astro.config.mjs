@@ -27,7 +27,7 @@ const site =
 export default defineConfig({
   site,
   output: 'static',
-  prefetch: true,
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // Static SFTP builds omit the Netlify adapter so Astro emits HTML redirect files in dist/.
   adapter: isNetlify ? netlify() : isDev ? node({ mode: 'standalone' }) : undefined,
   integrations: [
