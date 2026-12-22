@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { getEventPrimaryDate, parseDateSafe } from './events';
 import { stripMarkdownForSearch, type SearchDoc } from './search';
+import { REGION_LABELS } from './regions';
 
 const normalizeImage = (img?: string | null): string | undefined => {
   if (!img) return undefined;
@@ -198,12 +199,6 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
   });
 
   // 7. Portals
-  const regionNames: Record<string, string> = {
-    karlsruhe: 'Karlsruhe & Umgebung',
-    badenWuerttemberg: 'Land Baden-Württemberg',
-    deutschland: 'Deutschland',
-    international: 'International',
-  };
   const portale = await getCollection('portale');
   portale.forEach((item) => {
     docs.push({
@@ -214,7 +209,7 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
       type: 'portal',
       typeLabel: 'Portal',
       url: `/daten/portale/${item.id}`,
-      category: regionNames[item.data.region] || item.data.region,
+      category: REGION_LABELS[item.data.region] || item.data.region,
       tags: [],
     });
   });
@@ -254,7 +249,7 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
 
   // 8. Organizations
   orgs.forEach((org) => {
-    const regionLabel = regionNames[org.data.region] || org.data.region || '';
+    const regionLabel = REGION_LABELS[org.data.region] || org.data.region || '';
     const descParts = [org.data.description, regionLabel].filter(Boolean);
     docs.push({
       id: `org-${org.id}`,

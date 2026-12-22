@@ -3,10 +3,12 @@ import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/layout/PageHeader.astro';
 import ViewSwitcher from '../../components/ui/ViewSwitcher.astro';
 import FilterableGrid from '../../components/ui/FilterableGrid.astro';
+import FilterDropdown from '../../components/ui/FilterDropdown.astro';
 import DatasetCard from '../../components/cards/DatasetCard.astro';
 import ResourceCard from '../../components/cards/ResourceCard.astro';
 import { getCollection } from 'astro:content';
 import { buildBreadcrumbJsonLd } from '../../utils/seo';
+import { REGION_LABELS } from '../../utils/regions';
 
 const allDatasets = await getCollection('datasets');
 const allPortals = await getCollection('portale');
@@ -68,16 +70,12 @@ const portalsList = allPortals.sort((a, b) => {
   if (pA !== pB) return pA - pB;
   return a.data.title.localeCompare(b.data.title, 'de');
 });
-const orgsList = allOrganizations
-  .filter((org) => org.data.isOpenDataProvider)
-  .sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
+const orgsList = [...allOrganizations].sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
+const openDataOrgCount = orgsList.filter((org) => org.data.isOpenDataProvider).length;
 
 const regionPills = [
   { id: 'all', label: 'Alle', active: true },
-  { id: 'karlsruhe', label: 'Karlsruhe' },
-  { id: 'badenWuerttemberg', label: 'Baden-Württemberg' },
-  { id: 'deutschland', label: 'Deutschland' },
-  { id: 'international', label: 'International' },
+  ...Object.entries(REGION_LABELS).map(([id, label]) => ({ id, label })),
 ];
 
 const dataTabs = [
@@ -179,6 +177,17 @@ const dataTabs = [
           emptyDescription="Passe deine Filtereinstellungen oder Suchbegriffe an."
           emptyResetId="btn-reset-orgs"
         >
+          <FilterDropdown
+            slot="right"
+            id="org-provider"
+            label="Anbieter"
+            options={[
+              { id: 'all', label: `Alle Organisationen (${orgsList.length})` },
+              { id: 'provider', label: `Nur Open-Data-Anbieter (${openDataOrgCount})` },
+            ]}
+            activeValue="all"
+            menuRight={true}
+          />
           {orgsList.map((p) => (
             <ResourceCard resource={p} />
           ))}
@@ -247,20 +256,26 @@ const dataTabs = [
     const noResults = document.getElementById('no-results');
     const btnReset = document.getElementById('btn-reset');
 
-    function applyDropdownUI(groupId: 'topic' | 'format', value: string): string {
+    function applyDropdownUI(groupId: 'topic' | 'format' | 'org-provider', value: string): string {
       const wrap = document.getElementById(`dropdown-wrap-${groupId}`);
       const btn = document.getElementById(`btn-dropdown-${groupId}`);
       const labelSpan = btn?.querySelector('.group-btn-label');
       const selectedSpan = btn?.querySelector('.group-btn-selected');
       const options = wrap?.querySelectorAll<HTMLButtonElement>('.dropdown-option');
-      const defaultLabel = groupId === 'topic' ? 'Thema' : 'Format';
+      const defaultLabels = {
+        topic: 'Thema',
+        format: 'Format',
+        'org-provider': 'Anbieter',
+      };
+      const defaultLabel = defaultLabels[groupId];
+      const resetVal = groupId === 'org-provider' ? 'all' : 'Alle';
 
       const matchedOpt = Array.from(options ?? []).find(
         (opt) => opt.dataset.val?.toLowerCase() === value.toLowerCase()
       );
 
       const resolvedVal = matchedOpt?.dataset.val || value;
-      if (!resolvedVal || resolvedVal === 'Alle') {
+      if (!resolvedVal || resolvedVal === 'Alle' || resolvedVal === 'all') {
         btn?.classList.remove('has-selection');
         if (labelSpan) labelSpan.textContent = defaultLabel;
         if (selectedSpan) {
@@ -271,7 +286,7 @@ const dataTabs = [
           opt.classList.toggle('active', idx === 0);
           opt.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
         });
-        return 'Alle';
+        return resetVal;
       }
 
       btn?.classList.add('has-selection');
@@ -290,6 +305,7 @@ const dataTabs = [
 
     document.addEventListener('filter-change', (e: any) => {
       const { group, value } = e.detail;
+      if (group !== 'topic' && group !== 'format') return;
       if (group === 'topic') currentTopic = value;
       if (group === 'format') currentFormat = value;
       filterDatasets();
@@ -376,10 +392,12 @@ const dataTabs = [
       pillsId: string,
       gridId: string,
       emptyId: string,
-      resetId: string
+      resetId: string,
+      providerDropdownId?: string
     ) {
       let region = 'all';
       let query = '';
+      let providerFilter = 'all';
       const searchEl = document.getElementById(searchId) as HTMLInputElement | null;
       const pills = document.querySelectorAll(`#${pillsId} .filter-pill`);
       const cards = document.querySelectorAll(`#${gridId} .resource-item-card`);
@@ -391,12 +409,14 @@ const dataTabs = [
         cards.forEach((card) => {
           const cardEl = card as HTMLElement;
           const reg = cardEl.dataset.region || '';
+          const isProvider = cardEl.dataset.openData === 'true';
           const searchCorpus = (cardEl.dataset.search || '').toLowerCase();
 
           const matchesRegion = region === 'all' || reg === region;
+          const matchesProvider = providerFilter === 'all' || isProvider;
           const matchesSearch = !query || searchCorpus.includes(query);
 
-          if (matchesRegion && matchesSearch) {
+          if (matchesRegion && matchesProvider && matchesSearch) {
             cardEl.style.display = 'flex';
             visibleCount++;
           } else {
@@ -408,6 +428,15 @@ const dataTabs = [
           noRes.classList.toggle('hidden', visibleCount > 0);
           noRes.style.display = visibleCount === 0 ? 'block' : 'none';
         }
+      }
+
+      if (providerDropdownId) {
+        document.addEventListener('filter-change', (e: any) => {
+          if (e.detail?.group === providerDropdownId) {
+            providerFilter = e.detail.value || 'all';
+            filter();
+          }
+        });
       }
 
       searchEl?.addEventListener('input', (e) => {
@@ -428,6 +457,7 @@ const dataTabs = [
         if (searchEl) searchEl.value = '';
         query = '';
         region = 'all';
+        providerFilter = providerDropdownId ? applyDropdownUI('org-provider', 'all') : 'all';
         pills.forEach((p, idx) => p.classList.toggle('active', idx === 0));
         filter();
       });
@@ -445,7 +475,8 @@ const dataTabs = [
       'org-region-pills',
       'orgs-grid',
       'no-orgs-results',
-      'btn-reset-orgs'
+      'btn-reset-orgs',
+      'org-provider'
     );
   }
 

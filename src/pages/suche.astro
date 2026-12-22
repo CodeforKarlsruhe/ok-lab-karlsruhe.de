@@ -6,6 +6,7 @@ import FilterDropdown from '../components/ui/FilterDropdown.astro';
 import EntityCard from '../components/cards/EntityCard.astro';
 import { getCollection } from 'astro:content';
 import { buildSearchDocs } from '../utils/searchDocs';
+import { REGION_LABELS } from '../utils/regions';
 
 const searchPills = [
   { id: 'all', label: 'Alle', count: 0, active: true },
@@ -23,13 +24,6 @@ const allOrganizations = await getCollection('organizations');
 const sortedOrgs = [...allOrganizations].sort((a, b) =>
   a.data.name.localeCompare(b.data.name, 'de')
 );
-
-const REGION_LABELS: Record<string, string> = {
-  karlsruhe: 'Karlsruhe',
-  badenWuerttemberg: 'Baden-Württemberg',
-  deutschland: 'Deutschland',
-  international: 'International',
-};
 
 const orgsDetailMap = Object.fromEntries(
   sortedOrgs.map((org) => [
@@ -148,7 +142,7 @@ const dropdownConfigs = [
         <div slot="status" class="search-status-bar">
           <section
             id="org-detail-card"
-            class="org-detail-card"
+            class="card org-detail-card"
             data-orgs={JSON.stringify(orgsDetailMap)}
             hidden
             aria-live="polite"
@@ -157,7 +151,7 @@ const dropdownConfigs = [
               <div class="org-detail-title-group">
                 <div class="org-detail-meta">
                   <span id="org-detail-region" class="org-detail-region"></span>
-                  <span id="org-detail-open-data" class="org-detail-badge" hidden>
+                  <span id="org-detail-open-data" class="badge badge-primary" hidden>
                     Open-Data-Anbieter
                   </span>
                 </div>
@@ -166,7 +160,7 @@ const dropdownConfigs = [
               <button
                 type="button"
                 id="org-detail-clear"
-                class="org-detail-clear"
+                class="btn btn-outline btn-sm"
                 aria-label="Organisationsfilter entfernen"
               >
                 Filter entfernen ×
@@ -661,11 +655,8 @@ const dropdownConfigs = [
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+    height: auto;
     padding: var(--space-5) var(--space-6);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-sm);
   }
 
   .org-detail-card[hidden],
@@ -703,43 +694,12 @@ const dropdownConfigs = [
     letter-spacing: var(--tracking-wider);
   }
 
-  .org-detail-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.15rem 0.5rem;
-    border-radius: var(--radius-sm);
-    background: var(--color-primary-light);
-    color: var(--color-primary);
-    border: 1px solid rgba(232, 88, 28, 0.25);
-    font-size: var(--text-2xs);
-    font-weight: var(--font-semibold);
-    line-height: var(--leading-normal);
-  }
-
   .org-detail-name {
     margin: 0;
     font-size: var(--text-xl);
     font-weight: var(--font-bold);
     line-height: var(--leading-snug);
     color: var(--color-text);
-  }
-
-  .org-detail-clear {
-    font-size: var(--text-xs);
-    font-weight: var(--font-medium);
-    color: var(--color-text-secondary);
-    padding: 0.3rem 0.65rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface-sunken);
-    transition:
-      border-color var(--transition-fast),
-      color var(--transition-fast);
-  }
-
-  .org-detail-clear:hover {
-    color: var(--color-text);
-    border-color: var(--color-border-strong);
   }
 
   .org-detail-description,
