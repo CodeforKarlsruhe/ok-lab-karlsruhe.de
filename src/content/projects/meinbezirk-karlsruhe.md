@@ -3,7 +3,7 @@ title: MeinBezirk Karlsruhe
 date: '2026-02-01'
 teaser: >-
   Prototyp für eine bürgernahe Aufbereitung von Karlsruher
-  Gemeinderatsentscheidungen – filterbar nach Lebenslage, Stadtteil und Anlass
+  Gemeinderatsentscheidungen, filterbar nach Lebenslage, Stadtteil und Anlass
   in Alltagssprache.
 image: /assets/images/projects/meinbezirk-karlsruhe/image.webp
 imageAlt: >-
@@ -44,7 +44,7 @@ featured: false
 
 > „Jeden Monat tagt der Gemeinderat und entscheidet über Kitas, Radwege, Schulen, Mieten, Parks. Die Protokolle sind öffentlich — aber wer liest sie schon? MeinBezirk bringt diese Entscheidungen zu den Menschen, für die sie gemacht wurden.“
 
-Die Seite ist ausdrücklich als **„Prototyp, kein offizielles Angebot“** gekennzeichnet (_Ein Bürger:innen-Konzept · 2026_) und versteht sich als anschauliche Demo dafür, wie verständliche Kommunalpolitik ohne Amtsdeutsch funktionieren kann.
+Die Seite ist ausdrücklich als **„Prototyp, kein offizielles Angebot“** gekennzeichnet (_Ein Bürger:innen-Konzept · 2026_) und zeigt an Beispielen, wie Kommunalpolitik ohne Amtsdeutsch lesbar wird.
 
 ## Konzept: In 3 Schritten zu relevanten Beschlüssen
 
@@ -78,13 +78,12 @@ Die Oberfläche bietet drei kombinierbare Filterdimensionen:
 
 ## Inhalte & Funktionen der Demo
 
-- **18 aufbereitete Meldungen:** Jede Karte zeigt Status und Datum des jeweiligen Vorgangs sowie eine kurze Zusammenfassung in Alltagssprache.
-- **Abstimmungsergebnisse auf einen Blick:** Zu Beschlüssen werden die Ergebnisse nach _Ja_, _Nein_ und _Enthaltung_ kompakt ausgewiesen.
-- **Direkte Quellenbindung:** PDF-Links verweisen zurück auf die Originalunterlagen im offiziellen [Sitzungskalender der Stadt Karlsruhe](https://sitzungskalender.karlsruhe.de/db/ratsinformation/start).
-- **E-Mail-Abo-Vorschau:** Ein Vorschau-Bereich skizziert, wie Bürgerinnen und Bürger künftig gezielt Benachrichtigungen für ihre gewählten Themen und Stadtteile abonnieren könnten.
+Der Prototyp umfasst 18 aufbereitete Meldungen. Jede Karte zeigt Status und Datum des Vorgangs, eine kurze Zusammenfassung in Alltagssprache und bei Beschlüssen das Abstimmungsergebnis (_Ja_, _Nein_, _Enthaltung_).
+
+PDF-Links führen direkt zurück zu den Originalunterlagen im offiziellen [Sitzungskalender der Stadt Karlsruhe](https://sitzungskalender.karlsruhe.de/db/ratsinformation/start). Eine E-Mail-Abo-Vorschau skizziert zudem, wie sich Benachrichtigungen für gewählte Themen und Stadtteile abonnieren ließen.
 
 ## Vorbild & verwandte Projekte
 
 Konzeptionell ist MeinBezirk Karlsruhe inspiriert von [MeinBezirk Berlin](https://igorschwarzmann.com/meinbezirk/) von Igor Schwarzmann (Quellcode unter [github.com/igor/meinbezirk](https://github.com/igor/meinbezirk)).
 
-Während sich MeinBezirk auf die bürgernahe **Filterung und Lesbarkeit** konzentriert, decken andere Projekte rund um den Karlsruher Datensatz [ka-ris](/daten/ka-ris) Suche, Analyse und technische Schnittstellen ab – darunter [RIS-KI](/projekte/ris-ki), [GemeinderatsRadar](/projekte/gemeinderats-radar), das [Desinformationssystem](/projekte/desinformationssystem) und die [Neposoft Ratssuche](/projekte/neposoft-ratssuche). Alle Zugänge und Standards bündelt der [RIS-Hub Karlsruhe](/projekte/ris-hub-karlsruhe).
+Während sich MeinBezirk auf die bürgernahe **Filterung und Lesbarkeit** konzentriert, decken andere Projekte rund um den Karlsruher Datensatz [ka-ris](/daten/ka-ris) Suche, Analyse und technische Schnittstellen ab, darunter [RIS-KI](/projekte/ris-ki), [GemeinderatsRadar](/projekte/gemeinderats-radar), das [Desinformationssystem](/projekte/desinformationssystem) und die [Neposoft Ratssuche](/projekte/neposoft-ratssuche). Weitere Zugänge und Standards sammelt der [RIS-Hub Karlsruhe](/projekte/ris-hub-karlsruhe).

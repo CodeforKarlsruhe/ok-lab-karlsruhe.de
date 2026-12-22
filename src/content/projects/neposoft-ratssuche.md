@@ -92,15 +92,13 @@ Auf der Startseite (_Ratssitzungen in verschiedenen Orten_) lassen sich verfügb
 
 ## Funktionen der Oberfläche
 
-- **Kopfbereich & Navigation:** Die feste gelbe Werkzeugleiste bietet Schnellzugriffe auf den Jahresfilter (`Jahr: alle`), `Status`, `Meetings`, `Startseite`, die Systemauswahl (`System KA` für Karlsruhe) sowie das Suchfeld (`Suche ...`). Im oberen Balken ist außerdem ein direkter Kontaktlink (`info@ok-lab-karlsruhe.de`) eingebunden.
-- **Stichwortsuche (`Suche ...`-Overlay):** Volltext- bzw. Stichwortsuche über Tagesordnungspunkte. Als direkte Suchbeispiele schlägt die Oberfläche unter anderem `Kindergarten`, `Neureut` und `Schule` vor.
-- **Sitzungs- & Gremienansicht (`Meetings`):** Strukturierte Übersicht aller erfassten Sitzungen mit:
-  - **Jahrgangsfilter** von `2014` bis `2026` (im Jahr 2026 sind für Karlsruhe 168 Sitzungen verzeichnet),
-  - **Filter über 27 Organisationseinheiten bzw. Gremien** mit ausgewiesenen Sitzungszahlen – darunter _Gemeinderat_, _Haupt- und Finanzausschuss_, _Planungsausschuss_ und _Ortschaftsrat Neureut_.
+Die feste gelbe Werkzeugleiste bietet Schnellzugriffe auf den Jahresfilter (`Jahr: alle`), `Status`, `Meetings`, `Startseite`, die Systemauswahl (`System KA` für Karlsruhe) sowie das Suchfeld (`Suche ...`). Im oberen Balken ist zudem ein Kontaktlink (`info@ok-lab-karlsruhe.de`) eingebunden.
+
+Über das `Suche ...`-Overlay lassen sich Tagesordnungspunkte per Stichwort durchsuchen; die Oberfläche schlägt etwa `Kindergarten`, `Neureut` und `Schule` vor. Die Ansicht `Meetings` listet alle erfassten Sitzungen mit einem Jahrgangsfilter von `2014` bis `2026` (2026 sind für Karlsruhe 168 Sitzungen verzeichnet) sowie einem Filter über 27 Organisationseinheiten und Gremien samt Sitzungszahlen, darunter _Gemeinderat_, _Haupt- und Finanzausschuss_, _Planungsausschuss_ und _Ortschaftsrat Neureut_.
 
 ## Einordnung im Karlsruher RIS-Ökosystem
 
-Die Neposoft Ratssuche konzentriert sich bewusst auf eine schnelle, kompakte Navigation über Sitzungen, Gremien und Tagesordnungspunkte – ohne KI-Zusammenfassungen oder komplexe Graphen. Sie ergänzt damit andere Community-Zugänge zu den Karlsruher Ratsdaten:
+Die Neposoft Ratssuche konzentriert sich auf eine schnelle Navigation über Sitzungen, Gremien und Tagesordnungspunkte, ohne KI-Zusammenfassungen oder komplexe Graphen. Sie ergänzt damit andere Community-Zugänge zu den Karlsruher Ratsdaten:
 
 - [RIS-KI](/projekte/ris-ki) für semantische Suche und Wissensgraph
 - [GemeinderatsRadar](/projekte/gemeinderats-radar) für strukturierte Beratungs- und Tagesordnungsansichten
