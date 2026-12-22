@@ -34,6 +34,7 @@ relatedProjectIds:
   - verwaltungstracker
   - ris-transparency-bot
   - neposoft-ratssuche
+  - meinbezirk-karlsruhe
   - ris-hub-karlsruhe
 externalLinks:
   - name: KA OParl Viewer (Max Liesegang)
