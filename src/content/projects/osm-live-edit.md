@@ -21,6 +21,10 @@ personIds: []
 organizationIds:
   - open-street-maps-karlsruhe-meetup
   - openstreetmap
+relatedProjectIds:
+  - opendata-karlsruhe
+  - karlsruhe-3d
+  - wheelmap
 externalLinks: []
 ---
 

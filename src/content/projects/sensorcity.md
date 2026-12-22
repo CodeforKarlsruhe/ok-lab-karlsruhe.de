@@ -23,6 +23,10 @@ organizationIds:
   - stadt-karlsruhe-liegenschaftsamt
 datasetIds:
   - ka-umweltdaten
+relatedProjectIds:
+  - sensor-community
+  - ka-open-sense
+  - umweltsensor-das-fest-2024
 externalLinks:
   - name: Offizielles SensorCity Dashboard (Geoportal)
     url: https://geoportal.karlsruhe.de/sensorcity/Dashboard/

@@ -28,6 +28,7 @@ datasetIds:
 relatedProjectIds:
   - nachbarschafts-sensor
   - auenlaend
+  - watering
 externalLinks: []
 press: []
 featured: false

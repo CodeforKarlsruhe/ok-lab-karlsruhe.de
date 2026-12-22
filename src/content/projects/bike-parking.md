@@ -24,10 +24,15 @@ datasetIds:
   - ka-mobilitaet
   - ka-nextbike
   - telraam-verkehr
-relatedProjectIds: []
+relatedProjectIds:
+  - rad-qualitaetsindex
+  - bike-accident-map
+  - openbikesensor
 externalLinks: []
 press: []
 featured: false
 ---
 
-Interaktive Kartierung der Karlsruher Fahrradstellplätze basierend auf offenen Geodaten. Die Plattform hilft bei der Routenplanung und visualisiert gleichzeitig infrastrukturelle Ausbaubedarfe in der Stadt.
+Bike Parking Karlsruhe kartiert Fahrradstellplätze im Stadtgebiet auf Basis offener Geodaten. Die interaktive Karte macht bestehende Abstellmöglichkeiten leicht auffindbar und unterstützt damit sowohl den Radalltag als auch die Routenplanung.
+
+Gleichzeitig zeigt die räumliche Übersicht, in welchen Stadtbereichen Abstellanlagen fehlen oder ergänzt werden sollten. Das Projekt steht im Kontext weiterer Karlsruher Mobilitätsdatensätze wie Sharing-Daten (Nextbike) und lokaler Verkehrszählungen (Telraam); Live-Demo und Quellcode liegen auf GitHub.

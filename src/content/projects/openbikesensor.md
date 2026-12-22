@@ -23,6 +23,10 @@ organizationIds:
 datasetIds:
   - ka-fahrradunfaelle
   - ka-mobilitaet
+relatedProjectIds:
+  - rad-qualitaetsindex
+  - cyclesense
+  - bike-accident-map
 externalLinks: []
 ---
 

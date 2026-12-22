@@ -24,6 +24,10 @@ repoUrl: https://github.com/srwi/Abfuhrtermine-KA
 personIds:
   - stephan-srwi
 organizationIds: []
+relatedProjectIds:
+  - ka-kompass
+  - ka-woistmarkt
+  - ka-mietmap
 externalLinks:
   - name: Reddit r/karlsruhe
     url: >-

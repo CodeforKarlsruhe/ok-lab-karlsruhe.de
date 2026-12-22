@@ -23,7 +23,10 @@ organizationIds:
   - okfn-de
 datasetIds:
   - ka-ris
-relatedProjectIds: []
+relatedProjectIds:
+  - fragdenstaat
+  - fragify-meinantrag
+  - ris-transparency-bot
 externalLinks:
   - name: Baden-Württemberg Anfragen
     url: https://kleineanfragen.de/baden-wuerttemberg

@@ -1,11 +1,20 @@
 import type { CollectionEntry } from 'astro:content';
 
-export type RelatedProjectsType = 'explicit' | 'category' | 'fallback';
+export type RelatedProjectsType = 'explicit' | 'tags' | 'category' | 'fallback';
 
 export interface RelatedProjectsResult {
   projects: CollectionEntry<'projects'>[];
   title: string;
   type: RelatedProjectsType;
+}
+
+function normalizeTags(tags?: readonly string[]): Set<string> {
+  const normalized = new Set<string>();
+  for (const tag of tags || []) {
+    const clean = tag.trim().toLowerCase();
+    if (clean) normalized.add(clean);
+  }
+  return normalized;
 }
 
 function extractRefId(pRef: unknown): string | undefined {
@@ -23,8 +32,10 @@ function extractRefId(pRef: unknown): string | undefined {
  * Priority order:
  * 1. Explicitly linked projects via `relatedProjectIds` (bidirectional: outgoing links first,
  *    then incoming backlinks from other projects referencing `currentProject.id`; not capped by `limit`).
- * 2. Projects within the same category (matching scope: idea vs non-idea, capped by `limit`).
- * 3. Global fallback to other projects (matching scope: idea vs non-idea, capped by `limit`).
+ * 2. Projects with overlapping tags (case-insensitive, matching scope: idea vs non-idea,
+ *    ranked by overlap count descending then `id` ascending, capped by `limit`).
+ * 3. Projects within the same category (matching scope: idea vs non-idea, capped by `limit`).
+ * 4. Global fallback to other projects (matching scope: idea vs non-idea, capped by `limit`).
  */
 export function getRelatedProjects(
   currentProject: CollectionEntry<'projects'>,
@@ -67,7 +78,37 @@ export function getRelatedProjects(
     };
   }
 
-  // 2. Same category resolution
+  // 2. Tag-overlap resolution (case-insensitive, deterministic tie-break by id)
+  const currentTags = normalizeTags(currentProject.data.tags);
+  if (currentTags.size > 0) {
+    const tagMatches = allProjects
+      .filter(
+        (p) =>
+          p.id !== currentProject.id && (isIdea ? p.data.scope === 'idea' : p.data.scope !== 'idea')
+      )
+      .map((p) => {
+        const candidateTags = normalizeTags(p.data.tags);
+        let overlap = 0;
+        for (const tag of candidateTags) {
+          if (currentTags.has(tag)) overlap++;
+        }
+        return { project: p, overlap };
+      })
+      .filter((item) => item.overlap > 0)
+      .sort((a, b) => b.overlap - a.overlap || a.project.id.localeCompare(b.project.id))
+      .slice(0, limit)
+      .map((item) => item.project);
+
+    if (tagMatches.length > 0) {
+      return {
+        projects: tagMatches,
+        title: isIdea ? 'Ähnliche Ideen' : 'Ähnliche Projekte',
+        type: 'tags',
+      };
+    }
+  }
+
+  // 3. Same category resolution
   const categoryProjects = allProjects
     .filter((p) => {
       if (p.id === currentProject.id) return false;
@@ -89,7 +130,7 @@ export function getRelatedProjects(
     };
   }
 
-  // 3. Global fallback
+  // 4. Global fallback
   const fallbackProjects = allProjects
     .filter((p) => {
       if (p.id === currentProject.id) return false;

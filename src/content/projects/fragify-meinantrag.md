@@ -20,9 +20,15 @@ projectUrl: https://fragify.project-insanity.org/
 personIds: []
 organizationIds:
   - project-insanity
+relatedProjectIds:
+  - fragdenstaat
+  - kleineanfragen
 externalLinks:
   - name: MeinAntrag (Studentische Anträge)
     url: https://meinantrag.project-insanity.org/
 ---
 
-Fragify generiert intelligente Vorlagen für Anfragen nach dem Informationsfreiheitsgesetz auf FragDenStaat.de. MeinAntrag entbürokratisiert studentische Verwaltungsprozesse (z. B. BAföG-Flexibilitätssemester).
+Unter dem Dach von Project Insanity bündelt dieser Eintrag zwei kompakte Web-Werkzeuge zum Abbau bürokratischer Hürden:
+
+- **Fragify:** Erzeugt vorausgefüllte Anfrage-Links nach dem Informationsfreiheitsgesetz (IFG) für FragDenStaat.de und erleichtert damit den Einstieg in eigene Behördenanfragen.
+- **MeinAntrag:** Unterstützt Studierende beim Ausfüllen wiederkehrender Verwaltungsanträge, etwa für das BAföG-Flexibilitätssemester.

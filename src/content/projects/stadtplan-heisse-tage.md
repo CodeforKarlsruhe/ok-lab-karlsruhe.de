@@ -23,6 +23,10 @@ organizationIds:
 datasetIds:
   - ka-klimadashboard-data
   - ka-umweltdaten
+relatedProjectIds:
+  - klimadashboard
+  - baumkataster
+  - platachat
 externalLinks: []
 ---
 

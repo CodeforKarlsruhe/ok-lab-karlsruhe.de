@@ -25,7 +25,10 @@ organizationIds:
 datasetIds:
   - ka-baumkataster-data
   - zkm-besucherpfade
-relatedProjectIds: []
+relatedProjectIds:
+  - baumkataster
+  - auenlaend
+  - watering
 externalLinks:
   - name: Frag die Platane (RAG Sprach-Interface)
     url: https://llama.ok-lab-karlsruhe.de/ragdemo/

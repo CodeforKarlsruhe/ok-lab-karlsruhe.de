@@ -17,7 +17,10 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-umweltdaten
-relatedProjectIds: []
+relatedProjectIds:
+  - sensor-community
+  - sensorcity
+  - watering
 externalLinks:
   - name: openSenseMap
     url: https://opensensemap.org

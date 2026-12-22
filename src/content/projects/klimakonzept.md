@@ -21,7 +21,10 @@ organizationIds: []
 datasetIds:
   - ka-klimadashboard-data
   - zeozweifrei-publikationen
-relatedProjectIds: []
+relatedProjectIds:
+  - klimadashboard
+  - klimawatch
+  - stadtplan-heisse-tage
 externalLinks: []
 ---
 

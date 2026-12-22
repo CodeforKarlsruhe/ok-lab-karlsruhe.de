@@ -15,7 +15,10 @@ personIds:
   - torf
 organizationIds: []
 datasetIds: []
-relatedProjectIds: []
+relatedProjectIds:
+  - rogl
+  - verwaltungstracker
+  - opendata-karlsruhe
 externalLinks: []
 press: []
 featured: false

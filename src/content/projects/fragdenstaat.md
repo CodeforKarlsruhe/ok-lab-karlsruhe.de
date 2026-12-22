@@ -21,7 +21,10 @@ personIds:
   - alexander-melde
 organizationIds:
   - okfn-de
-relatedProjectIds: []
+relatedProjectIds:
+  - fragify-meinantrag
+  - kleineanfragen
+  - rogl
 externalLinks:
   - name: 'Kampagne: Rettet das IFG!'
     url: >-

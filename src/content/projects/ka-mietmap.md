@@ -17,7 +17,10 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-stadtteilprofile
-relatedProjectIds: []
+relatedProjectIds:
+  - ka-strassennamen
+  - ka-woistmarkt
+  - abfuhrtermine-ka
 externalLinks: []
 ---
 

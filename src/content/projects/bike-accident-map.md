@@ -23,7 +23,13 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-fahrradunfaelle
+relatedProjectIds:
+  - rad-qualitaetsindex
+  - bike-parking
+  - openbikesensor
 externalLinks: []
 ---
 
-Spezialisierte Mapping-Anwendung zur punktgenauen Visualisierung von Fahrradunfällen in Karlsruhe. Das Werkzeug dient der Identifikation urbaner Gefahrenzonen und unterstützt datengetriebene Verkehrspolitik.
+Die Bike Accident Map Karlsruhe stellt Fahrradunfälle im Stadt- und Landkreis Karlsruhe punktgenau auf einer interaktiven Karte dar. Grundlage sind georeferenzierte Unfalldaten aus dem Unfallatlas beziehungsweise Daten des Polizeipräsidiums Karlsruhe (ab 2017, angefragt über FragDenStaat).
+
+Die Visualisierung hilft dabei, wiederkehrende Unfallschwerpunkte und Gefahrenstellen im Radverkehrsnetz zu erkennen. Damit bietet sie eine sachliche Grundlage für Diskussionen rund um Verkehrssicherheit und Radverkehrsplanung; Demo und Quellcode sind öffentlich auf GitHub zugänglich.

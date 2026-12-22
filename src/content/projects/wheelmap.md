@@ -22,6 +22,9 @@ organizationIds:
   - sozialhelden
 datasetIds:
   - ka-barrierefreiheit
+relatedProjectIds:
+  - ka-accessmap
+  - rollirad24
 externalLinks:
   - name: Sozialhelden e.V.
     url: https://sozialhelden.de/

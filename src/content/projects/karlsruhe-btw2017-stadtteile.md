@@ -17,7 +17,9 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-stadtteilprofile
-relatedProjectIds: []
+relatedProjectIds:
+  - wahlkarte-ka
+  - ka-mietmap
 externalLinks: []
 ---
 

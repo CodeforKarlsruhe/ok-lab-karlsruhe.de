@@ -21,7 +21,10 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-barrierefreiheit
-relatedProjectIds: []
+relatedProjectIds:
+  - wheelmap
+  - rollirad24
+  - ka-laufweite
 externalLinks:
   - name: 'Geoportal: Karlsruhe Barrierefrei'
     url: https://geoportal.karlsruhe.de/karlsruhe_barrierefrei

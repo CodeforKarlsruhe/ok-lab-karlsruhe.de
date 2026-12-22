@@ -12,7 +12,9 @@ personIds:
   - katrin-zimmermann
 organizationIds: []
 datasetIds: []
-relatedProjectIds: []
+relatedProjectIds:
+  - ka-accessmap
+  - wheelmap
 externalLinks:
   - name: FabLab Karlsruhe
     url: https://fablab-karlsruhe.de/

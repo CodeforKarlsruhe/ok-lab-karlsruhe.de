@@ -6,7 +6,8 @@ function mockProject(
   id: string,
   category: string,
   scope: 'internal' | 'external' | 'idea' = 'internal',
-  relatedProjectIds: any[] = []
+  relatedProjectIds: any[] = [],
+  tags: string[] = []
 ): CollectionEntry<'projects'> {
   return {
     id,
@@ -17,7 +18,7 @@ function mockProject(
       scope,
       category: category as any,
       relatedProjectIds,
-      tags: [],
+      tags,
       personIds: [],
       organizationIds: [],
       datasetIds: [],
@@ -144,6 +145,63 @@ describe('getRelatedProjects', () => {
 
     expect(result.type).toBe('explicit');
     expect(result.projects.map((p) => p.id)).toEqual(['p2', 'p3', 'p4', 'p5']);
+  });
+
+  it('ranks tag-overlapping projects case-insensitively with deterministic id tie-break', () => {
+    const current = mockProject(
+      'p1',
+      'Politik',
+      'internal',
+      [],
+      ['RIS', 'Open Data', 'Transparenz']
+    );
+    const pLow = mockProject('p-low', 'Civic Tech', 'internal', [], ['open data']);
+    const pHighB = mockProject('p-b', 'Open Data', 'external', [], ['ris', 'open data']);
+    const pHighA = mockProject(
+      'p-a',
+      'Open Data',
+      'internal',
+      [],
+      ['RIS', 'Open Data', 'open data']
+    );
+    const pSameCatNoTag = mockProject('p-cat', 'Politik', 'internal', [], []);
+
+    const result = getRelatedProjects(current, [current, pLow, pHighB, pHighA, pSameCatNoTag], 3);
+
+    expect(result.type).toBe('tags');
+    expect(result.title).toBe('Ähnliche Projekte');
+    expect(result.projects.map((p) => p.id)).toEqual(['p-a', 'p-b', 'p-low']);
+  });
+
+  it('matches scope for tag-overlap tier and returns "Ähnliche Ideen" for ideas', () => {
+    const currentIdea = mockProject('i1', 'Politik', 'idea', [], ['OParl', 'RIS']);
+    const matchingIdea = mockProject('i2', 'Open Data', 'idea', [], ['ris']);
+    const regularProject = mockProject('p1', 'Politik', 'internal', [], ['OParl', 'RIS']);
+
+    const result = getRelatedProjects(currentIdea, [currentIdea, matchingIdea, regularProject]);
+
+    expect(result.type).toBe('tags');
+    expect(result.title).toBe('Ähnliche Ideen');
+    expect(result.projects.map((p) => p.id)).toEqual(['i2']);
+  });
+
+  it('prefers explicit links over tag overlap and caps tag matches by limit', () => {
+    const current = mockProject('p1', 'Politik', 'internal', ['p-exp'], ['RIS', 'OParl']);
+    const pExp = mockProject('p-exp', 'Civic Tech', 'internal', [], []);
+    const pTag = mockProject('p-tag', 'Politik', 'internal', [], ['RIS', 'OParl']);
+
+    const explicitResult = getRelatedProjects(current, [current, pExp, pTag]);
+    expect(explicitResult.type).toBe('explicit');
+    expect(explicitResult.projects.map((p) => p.id)).toEqual(['p-exp']);
+
+    const currentNoExplicit = mockProject('p2', 'Politik', 'internal', [], ['RIS']);
+    const t1 = mockProject('t1', 'Open Data', 'internal', [], ['ris']);
+    const t2 = mockProject('t2', 'Open Data', 'internal', [], ['RIS']);
+    const t3 = mockProject('t3', 'Open Data', 'internal', [], ['ris']);
+
+    const limitedResult = getRelatedProjects(currentNoExplicit, [currentNoExplicit, t3, t1, t2], 2);
+    expect(limitedResult.type).toBe('tags');
+    expect(limitedResult.projects.map((p) => p.id)).toEqual(['t1', 't2']);
   });
 });
 

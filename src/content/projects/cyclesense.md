@@ -26,6 +26,10 @@ organizationIds:
   - cyclesense-initiative
 datasetIds:
   - ka-umweltdaten
+relatedProjectIds:
+  - openbikesensor
+  - rad-qualitaetsindex
+  - sensor-community
 externalLinks: []
 ---
 

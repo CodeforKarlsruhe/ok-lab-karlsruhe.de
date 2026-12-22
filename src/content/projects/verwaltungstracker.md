@@ -23,7 +23,14 @@ organizationIds:
   - ok-lab-karlsruhe
 datasetIds:
   - digitalstrategie-karlsruhe
+relatedProjectIds:
+  - ris-ki
+  - gemeinderats-radar
+  - desinformationssystem
+  - ka-kommunale-haushalte-bw
 externalLinks: []
 ---
 
-Ein zivilgesellschaftliches Kontrollinstrument, das über 60 kommunale Vorhaben in Karlsruhe überwacht. Es dokumentiert Planungsfortschritte und fördert eine gerechte sozial-ökologische Stadtentwicklung.
+Der VerwaltungsTracker Karlsruhe ist ein zivilgesellschaftliches Portal, das über 60 kommunale Vorhaben in der Stadt verfolgt. Es macht Planungsfortschritte sichtbar und unterstützt eine nachvollziehbare Begleitung der sozial-ökologischen Stadtentwicklung.
+
+Im Fokus steht die Auswertung kommunaler Beschlussvorlagen und Anträge, darunter Themen aus dem Umfeld der offiziellen Digitalstrategie der Stadt Karlsruhe. Das Projekt zeigt, wie sich offene Ratsinformationen dauerhaft und strukturiert für Bürgerinnen und Bürger aufbereiten lassen.

@@ -22,7 +22,9 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-stadtteilprofile
-relatedProjectIds: []
+relatedProjectIds:
+  - karlsruhe-btw2017-stadtteile
+  - ka-strassennamen
 externalLinks: []
 press: []
 featured: false

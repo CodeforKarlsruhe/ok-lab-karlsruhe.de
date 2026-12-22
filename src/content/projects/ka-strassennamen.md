@@ -16,7 +16,10 @@ personIds:
   - torf
 organizationIds: []
 datasetIds: []
-relatedProjectIds: []
+relatedProjectIds:
+  - ka-mietmap
+  - ka-woistmarkt
+  - karlsruhe-3d
 externalLinks: []
 press: []
 featured: false

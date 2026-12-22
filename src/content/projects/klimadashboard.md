@@ -20,7 +20,10 @@ organizationIds: []
 datasetIds:
   - ka-klimadashboard-data
   - ka-umweltdaten
-relatedProjectIds: []
+relatedProjectIds:
+  - klimawatch
+  - klimakonzept
+  - stadtplan-heisse-tage
 externalLinks:
   - name: CO₂ runter Rechner (Stadt Karlsruhe)
     url: https://co2runter.karlsruhe.de
