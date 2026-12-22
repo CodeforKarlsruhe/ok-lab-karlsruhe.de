@@ -33,6 +33,8 @@ relatedProjectIds:
   - desinformationssystem
   - verwaltungstracker
   - ris-transparency-bot
+  - neposoft-ratssuche
+  - ris-hub-karlsruhe
 externalLinks:
   - name: KA OParl Viewer (Max Liesegang)
     url: https://maxliesegang.github.io/karlsruhe-oparl-viewer/
