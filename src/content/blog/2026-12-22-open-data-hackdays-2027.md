@@ -5,7 +5,8 @@ image: /assets/images/blog/2026-12-22-open-data-hackdays-2027/image.webp
 imageAlt: >-
   Open Data HackDays 2027 Karlsruhe – Save the Date 6. & 7. März 2027 im FZI
   House of Living Labs (© OK Lab Karlsruhe)
-projectIds: []
+projectIds:
+  - open-unseal
 eventIds:
   - odd27
 datasetIds: []
@@ -26,7 +27,7 @@ Du hast einen Datensatz, eine konkrete Fragestellung oder Lust auf einen kurzen 
 
 Ein paar erste Themen als Inspiration (noch kein festes Programm):
 
-- **Entsiegelungskarte / Open Unseal:** [app.open-unseal.de](https://app.open-unseal.de/) ([Quellcode](https://github.com/severinbro/Unseal)) als Beispiel für eine mögliche Übertragung auf Karlsruhe.
+- **Entsiegelungskarte (OpenUnseal):** Mit [OpenUnseal](/projekte/open-unseal) gibt es bereits eine bundesweit nutzbare Entsiegelungskarte mit ersten Einträgen in Karlsruhe als möglicher Impuls für lokale Daten und Aktionen.
 - **Automatisierung lokaler Veranstaltungskalender:** anknüpfend an [Ein gemeinsamer Kalender für Karlsruhe](/projekte/karlsruhe-event-kalender), um Community-Kalender einfacher zu pflegen.
 - **Talk to Mother Earth AI & Umweltdaten:** [mother-earth.ai](https://mother-earth.ai/) sowie mögliche Impulse zu neuen UDO- und Umweltdaten der LUBW.
 - **Kultur- & Archivdaten:** erste Anfragen rund um offene Bestände des Stadtarchivs.
