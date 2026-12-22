@@ -3,7 +3,7 @@ title: Delphi Tools
 date: '2026-12-22'
 teaser: >-
   Offlinefähige Sammlung aus 92 lokalen Browser-Werkzeugen für Audio, Video,
-  Bild, PDF, Farbe, Text und Entwicklung — ohne Konto, Tracking oder
+  Bild, PDF, Farbe, Text und Entwicklung. Läuft ohne Konto, Tracking und
   Server-Upload.
 image: /assets/images/projects/delphi-tools/image.webp
 imageAlt: 'Screenshot der Startseite von Delphi Tools mit Suchfeld und Werkzeugkategorien (© Ruby Morgan Voigt)'
@@ -25,10 +25,6 @@ datasetIds: []
 relatedProjectIds:
   - desinformationssystem
 externalLinks:
-  - name: delphi.tools
-    url: https://delphi.tools
-  - name: Quellcode auf GitHub
-    url: https://github.com/1612elphi/delphitools
   - name: Ruby Morgan Voigt (rmv.fyi)
     url: https://rmv.fyi/
   - name: CLI (offline)
@@ -51,36 +47,19 @@ Technisch basiert die Anwendung auf **Ember.js** und **Crayon CSS** und ist offl
 
 ## Oberfläche & Bedienung
 
-Die Startseite ist als zweispaltige Oberfläche aufgebaut:
+Die Startseite ist zweispaltig aufgebaut. In der festen linken Navigation liegen die Bereiche `Home`, `Substrata`, `Errata`, `Schemata`, `Workflows` und `Experiments` sowie alle Werkzeugkategorien. Über die Schnellsuche oben links (`Ctrl+K`) lassen sich einzelne Tools direkt anspringen.
 
-- **Feste linke Navigation:** Schneller Zugriff auf `Home`, `Substrata`, `Errata`, `Schemata`, `Workflows` und `Experiments` sowie auf die einzelnen Werkzeugkategorien.
-- **Schnellsuche:** Über das Suchfeld oben links (`Ctrl+K`) lassen sich einzelne Tools direkt anspringen.
-- **Zentrales Drop- und Eingabefeld:** Mit dem Hinweis _„Drop a file, search for a tool, paste in text“_ und den Aktionen _Choose a file_, _Paste from clipboard_ sowie _I'm feeling lucky_ lassen sich Dateien, Text oder direkte Werkzeugsuchen ohne Umwege starten.
-- **Darstellung:** Ein Theme-Umschalter wechselt direkt zwischen Hell- und Dunkelmodus.
+In der Mitte steht ein großes Drop- und Eingabefeld mit dem Hinweis _„Drop a file, search for a tool, paste in text“_ samt den Aktionen _Choose a file_, _Paste from clipboard_ und _I'm feeling lucky_. Ein Umschalter wechselt jederzeit zwischen Hell- und Dunkelmodus.
 
 ## Ökosystem & Plattformen
 
-Rund um die Web-App pflegt **Ruby Morgan Voigt** ([rmv.fyi](https://rmv.fyi/)) mehrere Begleitprojekte für unterschiedliche Arbeitsumgebungen:
-
-- **[delphitools-cli](https://github.com/1612elphi/delphitools-cli):** Kommandozeilen-Version für die Offline-Nutzung im Terminal.
-- **[delphitools-core](https://github.com/1612elphi/delphitools-core):** Gemeinsame Kernlogik für die Werkzeuge.
-- **[delphitools-android](https://github.com/1612elphi/delphitools-android):** Android-Beta für unterwegs.
-- **[delphi-tools-raycast-extension](https://github.com/1612elphi/delphi-tools-raycast-extension):** Raycast-Erweiterung für den Schnellzugriff auf dem Desktop.
-- **[homebrew-delphitools](https://github.com/1612elphi/homebrew-delphitools):** Homebrew-Tap zur einfachen Installation.
-
-In der Live-Oberfläche wird zudem auf eine **iOS-Version** verwiesen.
+Rund um die Web-App pflegt **Ruby Morgan Voigt** ([rmv.fyi](https://rmv.fyi/)) mehrere Begleitprojekte für unterschiedliche Arbeitsumgebungen. Neben der Desktop- und Terminal-Nutzung über das offlinefähige [delphitools-cli](https://github.com/1612elphi/delphitools-cli) (installierbar über den [Homebrew-Tap](https://github.com/1612elphi/homebrew-delphitools)) und die [Raycast-Erweiterung](https://github.com/1612elphi/delphi-tools-raycast-extension) bündelt [delphitools-core](https://github.com/1612elphi/delphitools-core) die gemeinsame Kernlogik. Für unterwegs gibt es eine [Android-Beta](https://github.com/1612elphi/delphitools-android); die Live-Oberfläche verweist außerdem auf eine iOS-Version.
 
 ## Praktische Anwendungsfälle für Vereine, Civic Tech & Presse
 
-Im Alltag ehrenamtlicher Gruppen, Initiativen und Redaktionen lassen sich wiederkehrende Aufgaben ohne Cloud-Zwang erledigen:
+Im Alltag ehrenamtlicher Gruppen, Initiativen und Redaktionen erledigt die Sammlung wiederkehrende Aufgaben ohne Cloud-Zwang. Vor dem Veröffentlichen von Fotos entfernt `Metadata Stripper` Datei-Metadaten wie Kamera- oder Standortinfos, während `SVG Optimiser` Logos und Vektorgrafiken für Websites schlank hält. Bei Dokumenten und Drucksachen verkleinert `PDF Compressor` Protokolle oder Folien für den Versand, `PDF Preflight` prüft Druckdaten vor der Abgabe und `Zine Imposer` ordnet Seiten für Falt-Zines und Infoblätter an.
 
-- **Datenschutz vor dem Veröffentlichen:** `Metadata Stripper` entfernt Metadaten (z. B. Kamera- und Standortinformationen) aus Bildern, bevor sie in Berichte oder Pressemitteilungen wandern.
-- **Dokumente & Drucksachen:** `PDF Compressor` verkleinert Protokolle und Präsentationen für den Versand, `PDF Preflight` prüft Druckdaten vor der Abgabe.
-- **Barrierefreie Gestaltung:** `Contrast Checker` und `Colour Blindness Simulator` helfen dabei, Farbkontraste und Lesbarkeit von Grafiken, Webseiten oder Folien einzuschätzen.
-- **Schlanke Web-Grafiken:** `SVG Optimiser` bereinigt und verkleinert Logos sowie Vektorgrafiken für Websites und Beitragsbilder.
-- **Audio, Video & Vorträge:** `Audio Extractor` trennt Tonspuren aus Mitschnitten, `Auto Subtitle` unterstützt beim Erstellen von Untertiteln für Kurzvideos oder Aufzeichnungen.
-- **Veranstaltungen & Print vor Ort:** `Zine Imposer` ordnet Seiten für kleine Falt-Zines und Infoblätter druckfertig an; `QR Generator` erstellt QR-Codes für Aushänge und Anmeldelinks direkt lokal.
-- **Daten & Textfassungen:** `JSON Formatter` macht API-Antworten und offene Datensätze lesbar, `Text Diff` zeigt Unterschiede zwischen Fassungen von Satzungen, Anträgen oder Protokollen.
+Für barrierefreie Gestaltung helfen `Contrast Checker` und `Colour Blindness Simulator` beim Einschätzen von Kontrasten und Lesbarkeit. Mitschnitte und Vorträge lassen sich mit `Audio Extractor` und `Auto Subtitle` aufbereiten, Aushänge und Anmeldelinks mit dem lokalen `QR Generator` ergänzen. Wer mit offenen Daten oder Textfassungen arbeitet, kann API-Antworten im `JSON Formatter` aufbereiten und Änderungen an Satzungen, Anträgen oder Protokollen per `Text Diff` vergleichen.
 
 ## Funktionskatalog (11 Kategorien, 92 Werkzeuge)
 
@@ -88,44 +67,66 @@ Die Übersicht umfasst **92 einzelne Tools** in elf Kategorien. Kategorien- und 
 
 ### Audio & Video (16)
 
+Werkzeuge zum Aufnehmen, Schneiden und Normalisieren von Ton- und Videospuren, zum Stummschalten, Extrahieren von Audiospuren oder Einzelbildern sowie zum Erzeugen von GIFs und Wellenformen. Dazu kommen Hilfen für Untertitel, Timecode-Berechnungen und Nachschlage-Übersichten für Audio- und Videoformate.
+
 Audio Atlas, Audio Extractor, Audio Normaliser, Audio Trimmer, Auto Subtitle, Frame Extractor, Screen Recorder, Subtitle Converter, Subtitle Studio, Timecode Calculator, Video Atlas, Video Muter, Video to GIF, Video Trimmer, Voice Recorder, Waveform Generator.
 
 ### Calculators (7)
+
+Rechner und Konverter für Algebra, Graphen, wissenschaftliches Rechnen, Zeitspannen, Zahlensysteme und Einheiten. Ergänzt wird die Gruppe durch Werkzeuge zum Kodieren und Dekodieren von Daten (`Encoding Tools`).
 
 Algebra Calculator, Base Converter, Encoding Tools, Graph Calculator, Scientific Calculator, Time Calculator, Unit Converter.
 
 ### Colour (11)
 
+Farbwerkzeuge für Umrechnungen, Verläufe, harmonische Kombinationen, Paletten aus eigenen Vorlagen und Tailwind-Abstufungen sowie ein Pixel-Farbwähler. `Contrast Checker` und `Colour Blindness Simulator` decken die Prüfung von Kontrasten und Farbfehlsichtigkeit ab.
+
 Colour Atlas, Colour Blindness Simulator, Colour Converter, Contrast Checker, Gradient Generator, Harmony Generator, Palette Collection, Palette Extractor, Palette Generator, Pixel Picker, Tailwind Shade Generator.
 
 ### Dev Tools (9)
+
+Alltagshilfen für Webentwicklung und API-Arbeit: JSON formatieren, JWTs dekodieren, reguläre Ausdrücke, Cron-Ausdrücke und HTTP-Anfragen testen sowie Meta-Tags und UUIDs erzeugen. Nachschlage-Werkzeuge zu HTTP-Statuscodes und Tailwind-Klassen runden die Kategorie ab.
 
 Cron Builder, HTTP Status, JSON Formatter, JWT Decoder, Meta Tag Generator, Regex Tester, Request Builder, Tailwind Cheat Sheet, UUID Generator.
 
 ### Images & Assets (16)
 
+Umfasst Bildbearbeitung und -optimierung vom Komprimieren, Umwandeln, Zuschneiden, Aufteilen, Zusammenfügen und Entzerren bis zum Entfernen von Hintergründen und Vektorisieren (`Image Tracer`). Für Web- und Datenschutzaufgaben sind unter anderem `SVG Optimiser`, `Favicon Generator`, `Base64 Image Encoder`, `Metadata Stripper` und `Substrata` dabei.
+
 Artwork Enhancer, Background Remover, Base64 Image Encoder, Favicon Generator, Image Clipper, Image Compressor, Image Converter, Image De-skewer, Image Splitter, Image Stitcher, Image Tracer, Metadata Stripper, Paste Image, Placeholder Generator, Substrata, SVG Optimiser.
 
 ### Other Tools (5)
+
+Kompakte Einzelwerkzeuge außerhalb der Medien- und Dev-Kategorien: QR-Codes und Barcodes erzeugen, Passwörter generieren, Chiffren dekodieren sowie ein simples Notizfeld (`Text Scratchpad`) für schnelle Zwischenablagen.
 
 Barcode Generator, Cipher Decoder, Password Generator, QR Generator, Text Scratchpad.
 
 ### PDF (6)
 
+Grundlegende PDF-Aufgaben direkt lokal im Browser erledigen: Bilder zu einem PDF zusammenfügen, Dateien komprimieren, Seiten neu anordnen, drehen, zuschneiden und nummerieren sowie Druckdaten mit `PDF Preflight` prüfen.
+
 Images to PDF, PDF Compressor, PDF Organiser, PDF Page Numbers, PDF Preflight, PDF Rotate & Crop.
 
 ### Print & Production (2)
+
+Spezialisierte Werkzeuge für das Ausschießen von Seiten für den Druck (`Print Imposer`) und für gefaltete Zines (`Zine Imposer`).
 
 Print Imposer, Zine Imposer.
 
 ### Social Media (4)
 
+Vorbereitung von Bildern für soziale Netzwerke: Zuschneiden auf passende Formate, nahtlose Karussell-Grafiken erstellen, Wasserzeichen setzen und Rahmen bzw. Ränder (`Matte Generator`) ergänzen.
+
 Matte Generator, Seamless Scroll Generator, Social Media Cropper, Watermarker.
 
 ### Originalkategorie „Turbo-nerd Shit“ (5)
 
+Spielerische und spezialisierte Übersetzungs- und Kodierungshilfen zwischen Schriftsystemen und Notationen, darunter Brailleschrift, Lautschrift (IPA), Morsecode, das NATO-Buchstabieralphabet und die Shavian-Schrift.
+
 Braille Converter, IPA Transcription, Morse Code, NATO Phonetic, Shavian Transliterator.
 
 ### Typography & Text (11)
+
+Werkzeuge für Textarbeit und Typografie: Editor, Textvergleich (`Text Diff`), Wortzähler, Großschrift-Anzeige und Dokumentkonvertierung. Für Gestaltung und Layout kommen Schriftdatei-Explorer, Glyphen-Browser, Zeilenhöhen- und Typografie-Rechner, `PX to REM` sowie Papierformate hinzu.
 
 Document Converter, Font File Explorer, Glyph Browser, Large Type, Line Height Calculator, Paper Sizes, PX to REM, Text Diff, Text Editor, Typography Calculator, Word Counter.
