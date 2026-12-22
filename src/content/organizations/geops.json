@@ -1,6 +1,7 @@
 {
   "name": "geOps",
   "url": "https://geops.com",
+  "description": "Unternehmen für Geodaten- und ÖPNV-Software, beteiligt an der Live-Visualisierung TRAVIC.",
   "region": "deutschland",
   "isOpenDataProvider": false
 }

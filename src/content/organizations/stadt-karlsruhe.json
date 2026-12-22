@@ -1,5 +1,7 @@
 {
   "name": "Stadt Karlsruhe",
   "url": "https://karlsruhe.de",
-  "description": "Stadtverwaltung der Fächerstadt Karlsruhe."
+  "description": "Stadtverwaltung der Fächerstadt Karlsruhe.",
+  "collaboration": "Kooperationspartner beim Transparenz.Cafe und beim Projekt „CULT: UNESCO City of Media Arts“.",
+  "isOpenDataProvider": true
 }

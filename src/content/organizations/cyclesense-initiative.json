@@ -1,6 +1,7 @@
 {
   "name": "Forschungsinitiative CycleSense",
   "url": "https://cyclesense.de",
+  "description": "Karlsruher Forschungs- und Citizen-Science-Initiative zur mobilen Messung von Feinstaub- und Umweltdaten auf Fahrrädern.",
   "region": "karlsruhe",
   "isOpenDataProvider": false
 }

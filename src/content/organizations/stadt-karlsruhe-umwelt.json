@@ -2,6 +2,7 @@
   "name": "Stadt Karlsruhe (Umweltamt)",
   "url": "https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/64-umwelt-und-arbeitsschutz",
   "description": "Amt für Umwelt-, Klima- und Naturschutz der Stadt Karlsruhe.",
+  "collaboration": "Partner bei Open Data Day 2023, Open Data HackDays 2026 und beim Projekt „Smarter Friedrichsplatz“.",
   "region": "karlsruhe",
-  "isOpenDataProvider": false
+  "isOpenDataProvider": true
 }

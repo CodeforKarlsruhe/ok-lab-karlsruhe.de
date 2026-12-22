@@ -1,0 +1,8 @@
+{
+  "name": "CorrelAid",
+  "url": "https://correlaid.org/",
+  "description": "Gemeinnütziges Netzwerk für Data Science und Datenprojekte in der Zivilgesellschaft.",
+  "collaboration": "Vortrag auf den Open Data HackDays 2026 in Karlsruhe sowie ein Geodaten-/GIS-Workshop des OK Lab auf der CorrelCon 2026 in Karlsruhe.",
+  "region": "deutschland",
+  "isOpenDataProvider": false
+}

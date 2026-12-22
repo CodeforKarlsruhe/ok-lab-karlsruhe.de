@@ -1,6 +1,7 @@
 {
   "name": "Albert-Ludwigs-Universität Freiburg",
   "url": "https://uni-freiburg.de",
+  "description": "Universität in Baden-Württemberg; beteiligt an der Entwicklung der ÖPNV-Live-Visualisierung TRAVIC.",
   "region": "badenWuerttemberg",
   "isOpenDataProvider": false
 }
