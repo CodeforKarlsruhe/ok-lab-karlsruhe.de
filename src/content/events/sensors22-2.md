@@ -32,10 +32,10 @@ Im September 2022 startet eine neue Reihe Sensor-Workshops am ZKM: _Programmiere
 Termine, jeweils 15:00-18:00 Uhr:
 
 - [23.9.2022](https://zkm.de/de/fuehrung-workshop/2022/09/programmieren-mit-umweltsensoren)
-- [14.10.2022](https://zkm.de/de/fuehrung-workshop/2022/10/programmieren-mit-umweltsensoren-0)
+- [14.10.2022](https://zkm.de/de/fuehrung-workshop/2022/10/programmieren-mit-umweltsensoren)
 - [25.11.2022](https://zkm.de/de/fuehrung-workshop/2022/11/programmieren-mit-umweltsensoren)
 
-Anmeldung über das [ZKM](https://zkm.de/de/search/site?search=programmieren&f%5B0%5D=node%253Afield_event_list_category%3Aworkshop).
+Anmeldung über das [ZKM](https://zkm.de/de/suche?search=programmieren).
 
 ### Umgebungssensoren
 
