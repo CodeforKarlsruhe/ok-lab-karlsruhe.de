@@ -24,14 +24,14 @@
     {
       "title": "Karlsruher Kalender",
       "description": "Konzept für eine offene Datendrehscheibe, die verstreute Veranstaltungskalender in Karlsruhe über Standards wie iCal, RSS und ActivityPub zusammenführt.",
-      "icon": "ical",
+      "icon": "calendar",
       "href": "/projekte/karlsruhe-event-kalender"
     },
     {
       "title": "Stadtklima & Umweltdaten",
       "description": "Offene Umweltsensoren, CO₂-Rechner und der Stadtplan für heiße Tage machen lokale Luftdaten, Klimaschutz und kühle Orte in Karlsruhe sichtbar.",
       "icon": "leaf",
-      "href": "/projekte/klimadashboard"
+      "href": "/projekte?category=Umwelt%20%26%20Klima"
     }
   ],
   "focusThemes": [

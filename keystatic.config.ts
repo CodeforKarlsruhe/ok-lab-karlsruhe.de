@@ -230,10 +230,13 @@ export default config({
             }),
             href: fields.text({
               label: 'Ziel-Link',
+              description:
+                'Relativer Pfad (/projekte/..., /suche?...) oder externe URL (https://...).',
               validation: { isRequired: true },
             }),
             badge: fields.text({
               label: 'Badge (optional)',
+              description: 'Erscheint als Kategorie-Label über dem Kartentitel.',
             }),
           }),
           {
@@ -297,6 +300,7 @@ export default config({
             }),
             trendingTitle: fields.text({
               label: 'Trendthemen Titel',
+              defaultValue: 'Aktuelle Trendthemen',
             }),
             themesTitle: fields.text({
               label: 'Themenschwerpunkte Titel',
