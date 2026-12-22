@@ -69,4 +69,9 @@ describe('stripMarkdown', () => {
     const md = `# Titel\n![Bild](/img.png)\nEin **Test** mit [Link](https://example.org) und \`Code\`.`;
     expect(stripMarkdown(md)).toBe('Ein Test mit Link und Code.');
   });
+
+  it('strips Markdoc tags such as table and video blocks', () => {
+    const md = `Intro\n{% table %}\n* A\n* B\n{% /table %}\n{% video\n  url="https://example.org/v.mp4"\n/%}\nEnde.`;
+    expect(stripMarkdown(md)).toBe('Intro A B Ende.');
+  });
 });

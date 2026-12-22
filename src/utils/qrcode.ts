@@ -279,6 +279,7 @@ export function stripMarkdown(md?: string): string {
   return md
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/\{%[\s\S]*?%\}/g, ' ')
     .replace(/^#{1,6}\s+.*$/gm, '')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
