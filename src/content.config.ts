@@ -149,6 +149,7 @@ export const collections = {
       name: z.string(),
       url: z.string().url().optional().or(z.literal('')),
       description: z.string().optional(),
+      collaboration: z.string().optional(),
       isOpenDataProvider: z.boolean().default(false),
       region: z
         .enum(['karlsruhe', 'badenWuerttemberg', 'deutschland', 'international'])

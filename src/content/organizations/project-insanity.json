@@ -1,6 +1,7 @@
 {
   "name": "project-insanity.org",
   "url": "https://project-insanity.org",
+  "description": "Unabhängiges Webprojekt mit Werkzeugen zur Entbürokratisierung wie Fragify (IFG-Vorlagen für FragDenStaat) und MeinAntrag.",
   "region": "karlsruhe",
   "isOpenDataProvider": false
 }

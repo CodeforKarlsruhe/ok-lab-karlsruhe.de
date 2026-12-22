@@ -40,6 +40,7 @@ organizationIds:
   - stadt-karlsruhe-wissenschaftsbuero
   - stadt-karlsruhe-umwelt
   - fzi
+  - correlaid
 projectIds: []
 datasetIds:
   - ka-3d-model

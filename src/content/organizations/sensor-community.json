@@ -1,6 +1,8 @@
 {
   "name": "Sensor.Community",
   "url": "https://sensor.community",
+  "description": "Weltweites Citizen-Science-Netzwerk für offene Umweltsensoren, insbesondere zur Messung von Feinstaub (AirRohr).",
+  "collaboration": "Technische Basis (AirRohr) für den Umweltsensor beim „Das Fest“ Karlsruhe 2024.",
   "region": "deutschland",
-  "isOpenDataProvider": false
+  "isOpenDataProvider": true
 }

@@ -158,6 +158,8 @@ const extItems = externalLinks?.items || [];
 
     {description && <p class="card-description">{description}</p>}
 
+    <slot name="extra" />
+
     {location && (
       <div class="entity-card-location">
         <svg

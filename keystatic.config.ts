@@ -868,6 +868,7 @@ export default config({
         name: fields.slug({ name: { label: 'Name' } }),
         url: fields.url({ label: 'URL' }),
         description: fields.text({ label: 'Kurzbeschreibung', multiline: true }),
+        collaboration: fields.text({ label: 'Zusammenarbeit / Kooperation', multiline: true }),
         region: fields.select({
           label: 'Region',
           options: [
