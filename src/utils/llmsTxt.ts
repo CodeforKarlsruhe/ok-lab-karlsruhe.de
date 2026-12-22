@@ -200,6 +200,11 @@ export function buildLlmsTxt(
       url('/protokolle'),
       'Öffentliche Protokolle von Treffen und Sitzungen'
     ),
+    formatBullet(
+      'Presse & Design',
+      url('/presse'),
+      'Kurzbeschreibung, Logos, Farben, Typografie und Pressekontakt'
+    ),
     formatBullet('Satzung', url('/satzung'), 'Vereinssatzung von Code for Karlsruhe (i. G.)'),
     formatBullet(
       'Impressum & Datenschutz',

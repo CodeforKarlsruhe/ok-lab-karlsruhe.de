@@ -295,7 +295,7 @@ export const collections = {
   }),
 
   pages: defineCollection({
-    loader: glob({ pattern: '**/*.{md,json}', base: './src/content/pages' }),
+    loader: glob({ pattern: ['**/*.{md,json}', '!presse.json'], base: './src/content/pages' }),
     schema: z
       .object({
         title: z.string().default(''),
@@ -303,6 +303,94 @@ export const collections = {
         lastUpdated: z.string().or(z.date()).optional(),
       })
       .catchall(z.any()),
+  }),
+
+  presse: defineCollection({
+    loader: glob({ pattern: 'presse.json', base: './src/content/pages' }),
+    schema: z.object({
+      title: z.string(),
+      description: z.string(),
+      boilerplate: z.object({
+        heading: z.string(),
+        intro: z.string(),
+        text: z.string(),
+        copyButtonLabel: z.string(),
+        copyLabel: z.string(),
+      }),
+      logos: z.object({
+        heading: z.string(),
+        intro: z.string(),
+        lightCaption: z.string(),
+        darkCaption: z.string(),
+        downloadLabel: z.string(),
+        usageNote: z.string(),
+        items: z.array(
+          z.object({
+            name: z.string(),
+            src: z.string(),
+            downloadName: z.string(),
+            alt: z.string(),
+            note: z.string().optional(),
+          })
+        ),
+      }),
+      colors: z.object({
+        heading: z.string(),
+        intro: z.string(),
+        notice: z.string(),
+        groups: z.array(
+          z.object({
+            heading: z.string(),
+            swatches: z.array(
+              z.object({
+                name: z.string(),
+                token: z.string(),
+                hex: z.string(),
+                usage: z.string(),
+              })
+            ),
+          })
+        ),
+      }),
+      typography: z.object({
+        heading: z.string(),
+        intro: z.string(),
+        badgePrefix: z.string(),
+        fonts: z.array(
+          z.object({
+            name: z.string(),
+            weights: z.string(),
+            usage: z.string(),
+            cssVar: z.string(),
+            sample: z.string(),
+            downloads: z.array(
+              z.object({
+                label: z.string(),
+                url: z.string(),
+                filename: z.string(),
+              })
+            ),
+          })
+        ),
+      }),
+      contact: z.object({
+        heading: z.string(),
+        intro: z.string(),
+        emailHeading: z.string(),
+        email: z.string(),
+        copyButtonLabel: z.string(),
+        copyLabel: z.string(),
+        channelsHeading: z.string(),
+        channels: z.array(
+          z.object({
+            label: z.string(),
+            value: z.string(),
+            href: z.string(),
+            icon: z.string(),
+          })
+        ),
+      }),
+    }),
   }),
 
   'event-series': defineCollection({
