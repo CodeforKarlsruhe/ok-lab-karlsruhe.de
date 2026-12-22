@@ -29,8 +29,8 @@ Analyse der Bundestagswahl 2017 in den Karlsruher Stadtteilen.
 
 ### Ziele & Hintergrund
 
-Jeder Karlsruher Stadtteil bringt eine eigene Struktur mit – wie spiegelt sich das im Wahlergebnis wider? Auf Basis verschiedener Statistiken untersucht dieses Projekt die Ergebnisse der Bundestagswahl 2017 auf Ebene der einzelnen Karlsruher Stadtteile.
+Jeder Karlsruher Stadtteil bringt eine eigene Struktur mit. Wie spiegelt sich das im Wahlergebnis wider? Auf Basis verschiedener Statistiken untersucht dieses Projekt die Ergebnisse der Bundestagswahl 2017 auf Ebene der einzelnen Karlsruher Stadtteile.
 
 ### Datenbasis & Einordnung
 
-Als kontextuelle Grundlage dient der Datensatz _Stadtteilprofile Karlsruhe_, der unter anderem Angaben zu Bevölkerung, Wirtschaft, sozialer Infrastruktur, Kultur und Bildung je Stadtteil bündelt. Die Auswertung entstand im direkten Anschluss an den _Karlsruher Wahlanzeiger 2017_ und ist als statische Seite über GitHub Pages sowie im Repository `codeforkarlsruhe/btw2017-stadtteile` dokumentiert.
+Als Datengrundlage dient der Datensatz _Stadtteilprofile Karlsruhe_, der unter anderem Angaben zu Bevölkerung, Wirtschaft, sozialer Infrastruktur, Kultur und Bildung je Stadtteil enthält. Die Auswertung entstand im direkten Anschluss an den _Karlsruher Wahlanzeiger 2017_ und ist als statische Seite über GitHub Pages sowie im Repository `codeforkarlsruhe/btw2017-stadtteile` dokumentiert.

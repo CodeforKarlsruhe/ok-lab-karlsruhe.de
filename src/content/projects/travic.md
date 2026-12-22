@@ -29,6 +29,8 @@ relatedProjectIds:
 externalLinks: []
 ---
 
-TRAVIC ist eine weltweite Live-Visualisierung des öffentlichen Nahverkehrs, entwickelt von geOps gemeinsam mit der Universität Freiburg. Die Web-Anwendung stellt Busse, Bahnen und weitere Verkehrsmittel in Echtzeitbewegung auf einer interaktiven Karte dar.
+TRAVIC ist eine weltweite Live-Visualisierung des öffentlichen Nahverkehrs von geOps und der Universität Freiburg, basierend auf einem Projekt von Patrick Brosi. Die Web-Anwendung stellt Straßenbahnen, U-Bahnen, Züge, Busse, Fähren und weitere Verkehrsmittel in Bewegung auf einer interaktiven Karte dar.
 
-Technisch verbindet das System statische Fahrplandaten im GTFS-Format mit verfügbaren Echtzeitinformationen. Dadurch lassen sich auch die Linien und Verbindungen im Karlsruher Nahverkehrsnetz anschaulich verfolgen.
+Die Karte bietet Basiskarten (OSM Standard, OSM CH, Bing Luftbilder) und zuschaltbare OpenRailwayMap-Overlays für Infrastruktur, Signale und Höchstgeschwindigkeiten. Unten lassen sich Zeit, Datum, Wiedergabetempo und Verkehrsmittel filtern; die Zahl der sichtbaren Fahrzeuge aktualisiert sich live.
+
+Die Bewegungen beruhen überwiegend auf statischen Fahrplandaten im GTFS-Format, ergänzt um Echtzeitdaten wo verfügbar. Im Raum Karlsruhe werden unter anderem Linien der Albtal-Verkehrs-Gesellschaft (AVG) auf Basis der über `gtfs.de` bereitgestellten Daten von DELFI e.V. angezeigt, inklusive Haltestellenverlauf im Detailfenster.

@@ -36,10 +36,10 @@ Die Oberfläche bündelt mehrere Ansichten für die Recherche im Kommunalparlame
 
 Über einen Direktlink führt die Anwendung jeweils zum entsprechenden Eintrag im offiziellen Ratsinformationssystem (RIS).
 
-![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-47.webp)
+![Start- und Übersichtsseite des Desinformationssystems mit aktuellen und kommenden Sitzungen (© Ruby Morgan Voigt)](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-47.webp)
 
-![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-27.webp)
+![Ansicht des Desinformationssystems zu Gremien, Abstimmungen oder Redebeiträgen (© Ruby Morgan Voigt)](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-03-27.webp)
 
-![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-51.webp)
+![Detailansicht und Volltextsuche im Archiv des Karlsruher Sitzungskalenders (© Ruby Morgan Voigt)](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-51.webp)
 
-![](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-07.webp)
+![Kartenansicht mit georeferenzierten Vorlagen und Themenfilter im Desinformationssystem (© Ruby Morgan Voigt)](/assets/images/projects/desinformationssystem/Screenshot%20From%202026-12-15%2020-02-07.webp)

@@ -11,11 +11,10 @@ status: active
 category: Urban Data
 tags:
   - Stadt-App
-  - Karlsruhe
   - Services
   - Events
   - Abfallwirtschaft
-  - Civic Tech
+  - OParl
 projectUrl: https://karlsruhe-kompass.de
 personIds:
   - moritz-glantz
@@ -30,6 +29,8 @@ press: []
 featured: false
 ---
 
-Karlsruhe Kompass ist ein unabhängiger Prototyp einer Stadt-App für Karlsruhe, entwickelt von Moritz Glantz. Ziel ist es, häufig benötigte Infos und Alltagsfunktionen an einem Ort übersichtlich zugänglich zu machen.
+Karlsruhe Kompass ist ein privater Prototyp einer Stadt-App für Karlsruhe von Moritz Glantz (zweisprachig auf Deutsch und Englisch). Die Web-Anwendung ist ausdrücklich keine offizielle App der Stadt, sondern ein Diskussionsentwurf, der häufig genutzte Alltagsfunktionen unter fünf Bereichen zusammenfasst: Start, Anliegen, Aktuelles, Abfall und Events.
 
-Gebündelt werden unter anderem städtische Services, Termine, Neuigkeiten und die Abfallsammlung. Die Web-Anwendung versteht sich als schlanke Alternative im Umfeld der offiziellen Karlsruhe.App.
+Im Bereich Anliegen führt ein kurzer Fragefluss durch städtische Dienste und nennt freie Termine in den Bürgerbüros; Aktuelles bündelt Warnungen, amtliche Bekanntmachungen, Gemeinderatsthemen und Pressemeldungen. Der Abfallkalender speichert Adresse und Einstellungen nur lokal im Browser und ergänzt Hinweise zu Sperrmüll, Wertstoffstationen und Containern. Dazu kommt ein durchsuchbarer Veranstaltungskalender mit Merkfunktion und Verlinkung auf `kalender.karlsruhe.de`.
+
+Nach Angaben in der Anwendung fließen neun Quellen ein: NINA-Warnungen (BBK), amtliche Bekanntmachungen und Pressemeldungen von `karlsruhe.de`, Gemeinderatsdaten über das Ratsinformationssystem (OParl), der Abfuhrkalender des Team Sauberes Karlsruhe, Container- und Wertstoffstandorte aus dem Stadtplan, ein Prototyp für Altkleidercontainer-Füllstände, der Terminservice der Bürgerbüros sowie der städtische Veranstaltungskalender. Code und Gestaltung stehen nicht unter freier Lizenz auf GitHub; laut Hinweis ist eine Nutzung nur nach Absprache erlaubt.
