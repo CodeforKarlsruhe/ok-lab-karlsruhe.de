@@ -66,7 +66,7 @@ Sind alle Angaben in der Anfrage enthalten, direkt zu Schritt 1 übergehen. Ande
    - Neue Hauptseiten bei Bedarf in `llms.txt` / Sitemap berücksichtigt (Utility-Seiten wie `/suche` & `/tooling` weiter ausgeschlossen)?
    - Kontrast, ARIA/Fokus, sinnvolle Alt-Texte, `decoding="async"` auf Kartenbildern und LCP-Preload beachtet?
 7. **Sprachstil (Humanizer, Deutsch):**
-   - Natürliches, sachliches, aktives Deutsch ohne KI-Floskeln („nicht nur X, sondern Y“), Werbesprech, Gedankenstrich-Flut oder Audit-Debug-Notizen im Lesetext?
+   - Natürliches, sachliches, aktives Deutsch ohne KI-Floskeln („nicht nur X, sondern Y“), Werbesprech, Gedankenstrich-Flut oder Audit-Debug-Notizen im Lesetext (siehe `.agents/skills/humanizer/SKILL.md`)?
 
 ## Schritt 3: Strukturiertes Review-Template
 

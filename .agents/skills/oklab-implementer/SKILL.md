@@ -31,7 +31,7 @@ Vor der ersten Code- oder Inhaltsänderung den Kontext sauber erfassen:
 1. **Repo & Architektur zuerst:**
    - Schemas synchron lesen: `src/content.config.ts` ↔ `keystatic.config.ts` (kein ungeschütztes `process` in `keystatic.config.ts`).
    - Wiederverwendbare Styles prüfen: `src/styles/{card,page-section,detail-section,global,variables}.css`.
-   - Bestehende Komponenten und Helper nutzen: `PageHeader`, `EntityCard`, `ResourceCard`, `SideCard`, `Button`, `Badge`, `TagPill`, `Icon` sowie `src/utils/{seo,llmsTxt,search,projects,events,regions,qrcode}.ts`.
+   - Bestehende Komponenten und Helper nutzen: `PageHeader`, `EntityCard`, `ResourceCard`, `SideCard`, `Button`, `Badge`, `TagPill`, `Icon` sowie `src/utils/{seo,llmsTxt,search,projects,events,qrcode}.ts`.
    - Vorbilder beachten: `src/content/projects/karlsruhe-event-kalender.md` als Maßstab für Themen-Hubs; `src/content/pages/{home,about}.json` als Vorlage für Keystatic-Singletons.
 2. **GitHub abgleichen:**
    - Offene Issues und PRs prüfen (`gh issue list --state open`, `gh pr list --state open`), um Dubletten und unnötige Merge-Konflikte zu vermeiden.
@@ -55,7 +55,7 @@ Vor der ersten Code- oder Inhaltsänderung den Kontext sauber erfassen:
   - Aktuelle Rechtsform beachten: **Code for Karlsruhe (in Gründung / i. G.)**, kein `e. V.` bis zur Registereintragung.
   - `public/robots.txt` (`Disallow: /`) nicht eigenmächtig ändern.
 - **Bilder & Rechte:** Rasterbilder unter `/assets/images/<collection>/<slug>/<datei>.webp` als echtes WebP (`ffmpeg -y -i <input> -c:v libwebp -quality 82 <output>.webp`), maximal `1920×1080 px`. Jedes informative Bild erhält ein sachliches `imageAlt` mit Quelle/Copyright.
-- **Sprachstil (Humanizer, Deutsch):** Aktiv, sachlich, knapp und natürlich ohne KI-Floskeln („nicht nur X, sondern Y“), Werbesprech oder Audit-Notizen im Lesetext.
+- **Sprachstil (Humanizer, Deutsch):** Aktiv, sachlich, knapp und natürlich ohne KI-Floskeln („nicht nur X, sondern Y“), Werbesprech oder Audit-Notizen im Lesetext (siehe `.agents/skills/humanizer/SKILL.md`).
 
 ## Schritt 3: Live-Browser-Validierung & Screenshots (`/browser`)
 
