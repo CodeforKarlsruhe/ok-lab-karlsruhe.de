@@ -1,7 +1,7 @@
 {
   "title": "Fahrradunfalldaten",
   "teaser": "Georeferenzierte Unfalldaten mit Fahrradbeteiligung im Stadt- und Landkreis Karlsruhe ab 2017.",
-  "description": "Georeferenzierte Unfalldaten mit Fahrradbeteiligung. Die Liste der Verkehrsunfälle mit Fahrradbeteiligung in Stadt- und Landkreis Karlsruhe kommt direkt vom Polizeipräsidium Karlsruhe und wurde über Frag den Staat angefragt. Passwort: odd2025",
+  "description": "Georeferenzierte Unfalldaten mit Fahrradbeteiligung. Die Liste der Verkehrsunfälle mit Fahrradbeteiligung in Stadt- und Landkreis Karlsruhe kommt direkt vom Polizeipräsidium Karlsruhe und wurde über Frag den Staat angefragt. Passwort: odd2025. Öffentliche Alternativen sind der Unfallatlas (https://unfallatlas.statistikportal.de/) sowie das Projekt Bike Accident Map Karlsruhe (https://github.com/maxliesegang/ppka-bike-accident-map).",
   "publisherIds": ["polizeipraesidium-karlsruhe"],
   "url": "https://my.hidrive.com/share/7tham.o1ma#$/",
   "tags": ["Verkehrssicherheit", "Geodaten"],

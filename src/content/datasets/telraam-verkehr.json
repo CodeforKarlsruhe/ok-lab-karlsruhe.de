@@ -1,9 +1,9 @@
 {
   "title": "Berlin zählt Mobilität! Und Karlsruhe auch.",
   "teaser": "Verkehrszählungen von dezentralen IoT-Sensoren in Karlsruhe im Rahmen des Telraam-Netzwerks.",
-  "description": "Wir haben verschiedene Sensoren in Karlsruhe aufgestellt, die Verkehrsteilnehmer zählen. Die Raspberry Pi-basierten Sensoren sind Teil des Netzwerks von Telraam und eine Leihgabe des Projekts 'Berlin Zählt Mobilität' / ADFC Berlin. Im Rahmen des Hackathons könnten wir diese Daten auswerten und visualisieren. Passwort: odd2025",
+  "description": "Wir haben verschiedene Sensoren in Karlsruhe aufgestellt, die Verkehrsteilnehmer zählen. Die Raspberry Pi-basierten Sensoren sind Teil des Netzwerks von Telraam und eine Leihgabe des Projekts 'Berlin Zählt Mobilität' / ADFC Berlin. Im Rahmen des Hackathons könnten wir diese Daten auswerten und visualisieren. Öffentliche Verkehrsdaten sind über das Telraam-Portal (https://telraam.net/) verfügbar. Für den Karlsruher Sensor 9000008891 liegen intern Messdaten und Skripte vor, der öffentliche Zugang wird derzeit umgezogen.",
   "publisherIds": ["adfc-berlin", "telraam", "ok-lab-karlsruhe"],
-  "url": "https://my.hidrive.com/#$/oklab-shared/telraam",
+  "url": "https://telraam.net/",
   "tags": ["Mobilität", "IoT"],
   "formats": ["csv", "api"],
   "portalId": "mit-forschen",
