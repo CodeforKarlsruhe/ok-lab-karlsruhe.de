@@ -32,6 +32,7 @@ datasetIds:
 relatedProjectIds:
   - sensor-community
   - nachbarschafts-sensor
+  - sensorcity
 externalLinks:
   - name: 🎬 Installation des Sensors (Reel)
     url: https://www.instagram.com/codeforka/reel/DGCHRLjCJ4O/

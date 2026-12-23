@@ -2,6 +2,7 @@
   "name": "Hochschule Karlsruhe (HKA)",
   "url": "https://www.h-ka.de/",
   "description": "Hochschule für Angewandte Wissenschaften in Karlsruhe, u. a. mit Projekten zu offenen Geodaten und 3D-Stadtmodellen.",
+  "collaboration": "Partner bei den Open Data HackDays 2027.",
   "region": "karlsruhe",
   "isOpenDataProvider": false
 }

@@ -23,7 +23,14 @@ organizationIds:
   - uni-freiburg
 datasetIds:
   - ka-mobilitaet
+relatedProjectIds:
+  - ka-laufweite
+  - ka-accessmap
 externalLinks: []
 ---
 
-Ein technologisches Meisterwerk der Universität Freiburg zur weltweiten Live-Visualisierung des öffentlichen Nahverkehrs. Das System fusioniert statische GTFS-Fahrpläne nahtlos mit dynamischen Echtzeitdaten.
+TRAVIC ist eine weltweite Live-Visualisierung des öffentlichen Nahverkehrs von geOps und der Universität Freiburg, basierend auf einem Projekt von Patrick Brosi. Die Web-Anwendung stellt Straßenbahnen, U-Bahnen, Züge, Busse, Fähren und weitere Verkehrsmittel in Bewegung auf einer interaktiven Karte dar.
+
+Die Karte bietet Basiskarten (OSM Standard, OSM CH, Bing Luftbilder) und zuschaltbare OpenRailwayMap-Overlays für Infrastruktur, Signale und Höchstgeschwindigkeiten. Unten lassen sich Zeit, Datum, Wiedergabetempo und Verkehrsmittel filtern; die Zahl der sichtbaren Fahrzeuge aktualisiert sich live.
+
+Die Bewegungen beruhen überwiegend auf statischen Fahrplandaten im GTFS-Format, ergänzt um Echtzeitdaten wo verfügbar. Im Raum Karlsruhe werden unter anderem Linien der Albtal-Verkehrs-Gesellschaft (AVG) auf Basis der über `gtfs.de` bereitgestellten Daten von DELFI e.V. angezeigt, inklusive Haltestellenverlauf im Detailfenster.

@@ -27,6 +27,10 @@ datasetIds:
   - metadaten-tpka-govdata
   - digitalstrategie-karlsruhe
   - ka-mobilitaet
+relatedProjectIds:
+  - ka-kompass
+  - faecher-app
+  - lokal-app
 externalLinks:
   - name: App Store (iOS)
     url: https://apps.apple.com/de/app/karlsruhe-app/id1588916244

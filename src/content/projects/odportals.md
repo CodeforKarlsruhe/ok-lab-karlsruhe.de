@@ -20,7 +20,9 @@ organizationIds: []
 datasetIds:
   - metadaten-tpka-govdata
   - readi-open-data
-relatedProjectIds: []
+relatedProjectIds:
+  - opendata-karlsruhe
+  - ka-kommunale-haushalte-bw
 externalLinks: []
 press:
   - title: Trendsetter bei digitalem Wandel

@@ -20,7 +20,9 @@ personIds:
   - sebastian-richter
 datasetIds:
   - ka-klimadashboard-data
-relatedProjectIds: []
+relatedProjectIds:
+  - klimadashboard
+  - klimakonzept
 externalLinks:
   - name: Klimawatch Deutschland
     url: https://klimawatch.de/

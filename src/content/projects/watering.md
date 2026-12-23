@@ -23,7 +23,10 @@ organizationIds:
 datasetIds:
   - ka-baumkataster-data
   - ka-umweltdaten
-relatedProjectIds: []
+relatedProjectIds:
+  - baumkataster
+  - platachat
+  - stadtplan-heisse-tage
 press:
   - title: >-
       Smarte Bäume auf dem Friedrichsplatz: Diese Sensoren sollen helfen,

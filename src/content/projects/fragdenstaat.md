@@ -21,7 +21,10 @@ personIds:
   - alexander-melde
 organizationIds:
   - okfn-de
-relatedProjectIds: []
+relatedProjectIds:
+  - fragify-meinantrag
+  - kleineanfragen
+  - rogl
 externalLinks:
   - name: 'Kampagne: Rettet das IFG!'
     url: >-
@@ -32,4 +35,13 @@ press: []
 featured: false
 ---
 
-FragDenStaat erleichtert das Stellen von Anträgen auf Informationsfreiheit an Bundes-, Landes- und Kommunalbehörden. Sowohl die Anfragen als auch die Antworten werden öffentlich und transparent dokumentiert.
+FragDenStaat ist das zentrale Portal für Informationsfreiheit in Deutschland und ein Projekt der Open Knowledge Foundation Deutschland (OKF DE). Es unterstützt Bürger:innen, Journalist:innen und Initiativen dabei, Anträge nach den Informationsfreiheitsgesetzen (IFG) an Bundes-, Landes- und Kommunalbehörden zu stellen. Sowohl die gestellten Anfragen als auch die behördlichen Antworten werden öffentlich dokumentiert und bleiben dauerhaft recherchierbar.
+
+### Nutzung im Karlsruher Kontext
+
+Das OK Lab Karlsruhe greift FragDenStaat regelmäßig auf, wenn kommunale oder staatliche Datensätze nicht von sich aus im Transparenzportal erscheinen:
+
+- **Fahrradunfalldaten:** Die georeferenzierte Liste der Verkehrsunfälle mit Fahrradbeteiligung in Stadt- und Landkreis Karlsruhe stammt vom Polizeipräsidium Karlsruhe und wurde über FragDenStaat angefragt.
+- **Klimadaten:** Wie im Blogbeitrag zu Green IT beschrieben, zeigten bundesweite IFG-Anfragen im Rahmen von Klimawatch.de, dass kommunale Emissionsdaten vielerorts noch unvollständig oder nur als schwer auswertbare PDFs vorliegen.
+
+Damit ergänzt die Plattform Open-Data-Portale dort, wo Daten erst aktiv eingefordert werden müssen.

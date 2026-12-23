@@ -23,6 +23,11 @@ organizationIds:
   - sensor-community
 datasetIds:
   - ka-umweltdaten
+relatedProjectIds:
+  - nachbarschafts-sensor
+  - umweltsensor-das-fest-2024
+  - sensorcity
+  - ka-open-sense
 externalLinks:
   - name: Sensor.Community Webseite
     url: https://sensor.community/

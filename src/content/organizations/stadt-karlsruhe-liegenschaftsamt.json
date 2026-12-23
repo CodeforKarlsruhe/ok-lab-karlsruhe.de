@@ -1,6 +1,7 @@
 {
   "name": "Stadt Karlsruhe (Liegenschaftsamt)",
   "url": "https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/40-liegenschaftsamt",
+  "description": "Amt der Stadt Karlsruhe für Liegenschaften, Vermessung und städtische Geodaten wie das 3D-Stadtmodell und das Baumkataster.",
   "region": "karlsruhe",
-  "isOpenDataProvider": false
+  "isOpenDataProvider": true
 }

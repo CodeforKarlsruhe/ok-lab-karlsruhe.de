@@ -19,6 +19,9 @@ datasetIds:
   - ka-ris
 relatedProjectIds:
   - ris-ki
+  - gemeinderats-radar
+  - desinformationssystem
+  - verwaltungstracker
 ---
 
 Aufbauend auf unserem Projekt 'RIS-KI' und den OParl-Daten soll ein Benachrichtigungs-Bot entstehen, der Bürgerinnen und Initiativen via Mastodon, Matrix oder E-Mail benachrichtigt, sobald Dokumente zu abonnierten Stichworten (z. B. 'Klimaschutz', 'Radverkehr', 'Schulsanierung') im Gemeinderat eingebracht werden.

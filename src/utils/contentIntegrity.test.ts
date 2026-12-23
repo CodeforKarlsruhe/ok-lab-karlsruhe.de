@@ -134,6 +134,12 @@ describe('content integrity', () => {
       check('home', 'focusThemes.icon', theme.icon, 'icons');
       check('home', 'focusThemes.projects', theme.projects, 'projects');
     }
+    for (const topic of home?.trendingTopics ?? []) {
+      check('home', 'trendingTopics.icon', topic.icon, 'icons');
+      if (!/^(\/|https:\/\/)/.test(topic.href)) {
+        broken.push(`home.trendingTopics.href "${topic.href}" must start with "/" or "https://"`);
+      }
+    }
 
     for (const principle of about?.principles ?? []) {
       check('about', 'principles.icon', principle.icon, 'icons');
@@ -226,6 +232,42 @@ describe('content integrity', () => {
     }
 
     expect(invalid).toEqual([]);
+  });
+
+  it('has no case-duplicate tags across projects, events, blog, and datasets', async () => {
+    const [projects, events, blog, datasets] = await Promise.all([
+      reader.collections.projects.all(),
+      reader.collections.events.all(),
+      reader.collections.blog.all(),
+      reader.collections.datasets.all(),
+    ]);
+
+    const seen = new Map<string, Map<string, string[]>>();
+    for (const [col, entries] of [
+      ['projects', projects],
+      ['events', events],
+      ['blog', blog],
+      ['datasets', datasets],
+    ] as const) {
+      for (const { slug, entry } of entries) {
+        for (const tag of entry.tags ?? []) {
+          const key = tag.trim().toLowerCase();
+          if (!key) continue;
+          if (!seen.has(key)) seen.set(key, new Map());
+          const variants = seen.get(key)!;
+          variants.set(tag, [...(variants.get(tag) ?? []), `${col}/${slug}`]);
+        }
+      }
+    }
+
+    const duplicates = [...seen.entries()]
+      .filter(([, variants]) => variants.size > 1)
+      .map(([key, variants]) => ({
+        key,
+        variants: Object.fromEntries(variants.entries()),
+      }));
+
+    expect(duplicates).toEqual([]);
   });
 
   it('evaluates keystatic.config.ts without global process (browser hydration)', async () => {
