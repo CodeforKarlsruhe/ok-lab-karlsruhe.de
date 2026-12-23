@@ -23,7 +23,11 @@ personIds:
 organizationIds: []
 datasetIds:
   - digitalstrategie-karlsruhe
-relatedProjectIds: []
+relatedProjectIds:
+  - ris-ki
+  - gemeinderats-radar
+  - desinformationssystem
+  - ka-kommunale-haushalte-bw
 externalLinks:
   - name: Mastodon-Beiträge
     url: https://gotosocial.project-insanity.org/@verwaltungstracker

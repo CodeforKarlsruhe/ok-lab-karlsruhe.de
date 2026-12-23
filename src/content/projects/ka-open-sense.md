@@ -17,7 +17,10 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-umweltdaten
-relatedProjectIds: []
+relatedProjectIds:
+  - sensor-community
+  - sensorcity
+  - watering
 externalLinks:
   - name: openSenseMap
     url: https://opensensemap.org
@@ -33,4 +36,8 @@ Android App für offene Sensordaten der openSenseMap.
 
 ### Ziele & Hintergrund
 
-- Open Sense stellt Android Sensor-Widgets für das openSenseMap-Projekt (https://opensensemap.org) bereit. Die App ermöglicht es von über 800 Messstationen die offenen Sensordaten wie Temperatur, Emission von Feinstaub oder Luftdruck zu beobachten.
+_Open Sense_ ist eine Android-App aus dem OK Lab Karlsruhe, die Sensor-Widgets für das Citizen-Science-Projekt [openSenseMap](https://opensensemap.org) auf den Homescreen bringt. Nutzer:innen können damit offene Messwerte von über 800 Messstationen direkt auf dem Smartphone verfolgen – darunter Temperatur, Feinstaubbelastung und Luftdruck.
+
+### Einordnung & verwandte Projekte
+
+Die App basiert auf offenem Quellcode im Repository `CodeforKarlsruhe/opensense` und wurde in den offiziellen openSenseMap-Tutorials als Anwendungsbeispiel dokumentiert. Sie knüpft an den Datensatz _Umweltdaten_ an und ergänzt lokale Sensorprojekte wie Sensor.Community, SensorCity Explorer und Watering.

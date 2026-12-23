@@ -27,6 +27,10 @@ organizationIds:
   - kit
 datasetIds:
   - ka-umweltdaten
+relatedProjectIds:
+  - openbikesensor
+  - rad-qualitaetsindex
+  - sensor-community
 externalLinks: []
 ---
 

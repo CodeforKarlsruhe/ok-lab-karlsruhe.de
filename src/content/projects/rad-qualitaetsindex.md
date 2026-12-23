@@ -31,6 +31,7 @@ relatedProjectIds:
   - bike-accident-map
   - bike-parking
   - openbikesensor
+  - cyclesense
 externalLinks:
   - name: 'OSM Verkehrswende: Cycling Quality Index'
     url: https://www.osm-verkehrswende.org/cqi/map/

@@ -21,7 +21,10 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-baumkataster-data
-relatedProjectIds: []
+relatedProjectIds:
+  - platachat
+  - watering
+  - stadtplan-heisse-tage
 externalLinks:
   - name: Offizielles Baumkataster (Geoportal Karlsruhe)
     url: https://geoportal.karlsruhe.de/fachplaene/?page=Baumkataster

@@ -19,7 +19,10 @@ personIds:
 organizationIds: []
 datasetIds:
   - digitalstrategie-karlsruhe
-relatedProjectIds: []
+relatedProjectIds:
+  - fragdenstaat
+  - ka-kommunale-haushalte-bw
+  - verwaltungstracker
 externalLinks: []
 ---
 

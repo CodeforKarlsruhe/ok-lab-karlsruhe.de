@@ -17,7 +17,10 @@ personIds:
   - torf
 organizationIds: []
 datasetIds: []
-relatedProjectIds: []
+relatedProjectIds:
+  - direktvermarkter-karte
+  - abfuhrtermine-ka
+  - ka-mietmap
 externalLinks:
   - name: Wo ist Markt? (Alle Städte)
     url: https://www.wo-ist-markt.de/
