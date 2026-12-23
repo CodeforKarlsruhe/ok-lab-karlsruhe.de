@@ -16,6 +16,7 @@ tags:
   - Karlsruhe
   - Transparenz
   - Ratsinformationssystem
+  - Verwaltung
 projectUrl: https://verwaltungstracker.de/
 personIds:
   - jonas-heinrich
