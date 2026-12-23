@@ -302,6 +302,29 @@ export const collections = {
         title: z.string().default(''),
         description: z.string().optional(),
         lastUpdated: z.string().or(z.date()).optional(),
+        trendingTopics: z
+          .array(
+            z.object({
+              title: z.string(),
+              description: z.string(),
+              icon: z.string(),
+              href: z.string(),
+              badge: z.string().optional(),
+            })
+          )
+          .optional(),
+        sectionTexts: z
+          .object({
+            eventsTitle: z.string(),
+            projectsTitle: z.string(),
+            themesTitle: z.string(),
+            trendingTitle: z.string().optional(),
+            ctaTitle: z.string(),
+            ctaDesc: z.string(),
+            ctaButtonPlenum: z.string(),
+            ctaButtonAbout: z.string(),
+          })
+          .optional(),
       })
       .catchall(z.any()),
   }),

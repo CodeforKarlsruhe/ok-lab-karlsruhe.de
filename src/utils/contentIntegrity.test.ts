@@ -134,6 +134,12 @@ describe('content integrity', () => {
       check('home', 'focusThemes.icon', theme.icon, 'icons');
       check('home', 'focusThemes.projects', theme.projects, 'projects');
     }
+    for (const topic of home?.trendingTopics ?? []) {
+      check('home', 'trendingTopics.icon', topic.icon, 'icons');
+      if (!/^(\/|https:\/\/)/.test(topic.href)) {
+        broken.push(`home.trendingTopics.href "${topic.href}" must start with "/" or "https://"`);
+      }
+    }
 
     for (const principle of about?.principles ?? []) {
       check('about', 'principles.icon', principle.icon, 'icons');

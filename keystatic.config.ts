@@ -212,6 +212,38 @@ export default config({
             itemLabel: (props) => props.value || 'Projekt auswählen',
           }
         ),
+        trendingTopics: fields.array(
+          fields.object({
+            title: fields.text({
+              label: 'Titel des Trendthemas',
+              validation: { isRequired: true },
+            }),
+            description: fields.text({
+              label: 'Beschreibung',
+              multiline: true,
+              validation: { isRequired: true },
+            }),
+            icon: fields.relationship({
+              label: 'Icon',
+              collection: 'icons',
+              validation: { isRequired: true },
+            }),
+            href: fields.text({
+              label: 'Ziel-Link',
+              description:
+                'Relativer Pfad (/projekte/..., /suche?...) oder externe URL (https://...).',
+              validation: { isRequired: true },
+            }),
+            badge: fields.text({
+              label: 'Badge (optional)',
+              description: 'Erscheint als Kategorie-Label über dem Kartentitel.',
+            }),
+          }),
+          {
+            label: 'Aktuelle Trendthemen',
+            itemLabel: (props) => props.fields.title.value,
+          }
+        ),
         focusThemes: fields.array(
           fields.object({
             title: fields.text({
@@ -265,6 +297,10 @@ export default config({
             projectsTitle: fields.text({
               label: 'Projekte Titel',
               validation: { isRequired: true },
+            }),
+            trendingTitle: fields.text({
+              label: 'Trendthemen Titel',
+              defaultValue: 'Aktuelle Trendthemen',
             }),
             themesTitle: fields.text({
               label: 'Themenschwerpunkte Titel',
