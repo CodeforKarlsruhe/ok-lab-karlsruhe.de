@@ -1,6 +1,7 @@
 {
   "name": "OpenStreetMap Community",
   "url": "https://www.openstreetmap.de",
+  "description": "Gemeinschaftsprojekt zur Erstellung und Pflege einer freien, weltweit nutzbaren Karte.",
   "region": "deutschland",
-  "isOpenDataProvider": false
+  "isOpenDataProvider": true
 }

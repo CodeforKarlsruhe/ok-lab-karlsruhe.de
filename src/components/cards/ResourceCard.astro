@@ -1,13 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import EntityCard from './EntityCard.astro';
-
-const REGION_LABELS: Record<string, string> = {
-  karlsruhe: 'Karlsruhe',
-  badenWuerttemberg: 'Baden-Württemberg',
-  deutschland: 'Deutschland',
-  international: 'International',
-};
+import Badge from '../ui/Badge.astro';
+import { REGION_LABELS } from '../../utils/regions';
 
 interface SubItem {
   title: string;
@@ -22,6 +17,7 @@ interface Props {
   description?: string;
   badge?: string;
   subItems?: SubItem[];
+  hasLinkedEntries?: boolean;
   slim?: boolean;
   class?: string;
   [key: string]: any;
@@ -34,6 +30,7 @@ const {
   description: propDescription,
   badge: propBadge,
   subItems: propSubItems,
+  hasLinkedEntries = true,
   slim = false,
   class: className = '',
   ...rest
@@ -46,15 +43,33 @@ const raw = resource
   : {};
 
 const isPortal = Boolean(resource && 'collection' in resource && resource.collection === 'portale');
+const isOrg = Boolean(
+  resource && 'collection' in resource && resource.collection === 'organizations'
+);
 const title = propTitle ?? raw.title ?? raw.name ?? '';
-const url = propUrl ?? (isPortal && raw.id ? `/daten/portale/${raw.id}` : (raw.url ?? '#'));
+const orgSearchUrl =
+  isOrg && raw.id && hasLinkedEntries ? `/suche?org=${encodeURIComponent(raw.id)}` : undefined;
+const externalUrl = isOrg && raw.url ? String(raw.url) : undefined;
+const url =
+  propUrl ??
+  (isPortal && raw.id
+    ? `/daten/portale/${raw.id}`
+    : (externalUrl ?? orgSearchUrl ?? raw.url ?? '#'));
+const actionText = !externalUrl && orgSearchUrl ? 'Einträge ansehen' : undefined;
 const description = propDescription ?? raw.description;
+const collaboration = isOrg ? raw.collaboration : undefined;
+const isOpenDataProvider = Boolean(isOrg && raw.isOpenDataProvider);
 const subItems = propSubItems ?? raw.subItems ?? [];
 const region = raw.region || 'karlsruhe';
 const badge = propBadge ?? REGION_LABELS[region] ?? region;
 
 const searchStr =
-  `${title} ${description || ''} ${badge || ''} ${subItems.map((s: SubItem) => s.title).join(' ')}`.toLowerCase();
+  `${title} ${description || ''} ${collaboration || ''} ${isOpenDataProvider ? 'Open-Data-Anbieter' : ''} ${badge || ''} ${subItems.map((s: SubItem) => s.title).join(' ')}`.toLowerCase();
+
+const links =
+  isOrg && orgSearchUrl && externalUrl
+    ? [{ title: 'Verknüpfte Einträge ansehen', url: orgSearchUrl }]
+    : [];
 
 const externalLinks =
   !isPortal && subItems && subItems.length > 0
@@ -67,14 +82,55 @@ const externalLinks =
 
 <EntityCard
   mode="image"
+  hideImage={true}
   slim={slim}
   title={title}
   url={url}
+  actionText={actionText}
   category={badge}
   description={description}
+  links={links}
   externalLinks={externalLinks}
   class={`resource-item-card ${className}`}
   data-region={rest['data-region'] ?? (resource ? region : undefined)}
+  data-open-data={rest['data-open-data'] ?? (isOrg ? String(isOpenDataProvider) : undefined)}
   data-search={searchStr}
   {...rest}
-/>
+>
+  {(isOpenDataProvider || collaboration) && (
+    <div slot="extra" class="resource-extra">
+      {isOpenDataProvider && (
+        <Badge variant="primary" size="sm">
+          Open-Data-Anbieter
+        </Badge>
+      )}
+      {collaboration && (
+        <p class="resource-collaboration">
+          <strong>Zusammenarbeit:</strong> {collaboration}
+        </p>
+      )}
+    </div>
+  )}
+</EntityCard>
+
+<style>
+  .resource-extra {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-3);
+  }
+
+  .resource-collaboration {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+    margin: 0;
+  }
+
+  .resource-collaboration strong {
+    color: var(--color-text);
+    font-weight: var(--font-semibold);
+  }
+</style>

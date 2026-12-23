@@ -1,6 +1,8 @@
 {
   "name": "Open Knowledge Foundation Deutschland e.V.",
   "url": "https://okfn.de",
+  "description": "Gemeinnütziger Verein für offenes Wissen, Open Data und Informationsfreiheit; Träger von Code for Germany, FragDenStaat und Kleine Anfragen.",
+  "collaboration": "Das OK Lab Karlsruhe ist als lokales Lab Teil der Initiative Code for Germany der Open Knowledge Foundation Deutschland.",
   "region": "deutschland",
   "isOpenDataProvider": false
 }
