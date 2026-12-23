@@ -48,5 +48,3 @@ Mit dem Verwaltungstracker können Sie die Arbeit der Stadtverwaltung Karlsruhe 
 > Wir identifizieren Projekte, die wir für eine gerechte sozial-ökologische Zukunft unserer Stadt für sinnvoll erachten.
 > 
 > In verschiedenen Kategorien sammeln wir die Vorhaben, verlinken die Quellen aus der Lokalpresse oder Gemeinderatsdokumenten und listen chronologisch aktuelle Entwicklungen auf der jeweiligen Unterseite.
-
-\
