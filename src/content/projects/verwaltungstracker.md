@@ -12,7 +12,6 @@ status: active
 category: Politik
 tags:
   - Kommunalpolitik
-  - Verwaltungstracker
   - Bürgerbeteiligung
   - Karlsruhe
   - Transparenz
@@ -24,7 +23,9 @@ organizationIds: []
 datasetIds:
   - digitalstrategie-karlsruhe
 relatedProjectIds: []
-externalLinks: []
+externalLinks:
+  - name: Mastodon-Beiträge
+    url: https://gotosocial.project-insanity.org/@verwaltungstracker
 press: []
 featured: false
 ---
