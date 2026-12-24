@@ -103,11 +103,6 @@ EVENTS.forEach((ev) => {
       start: start,
       ...(end ? { end } : {}),
       url: `/events/${ev.id}`,
-      category: ev.category,
-      organizers: (ev.organizationIds || []).map((id: string) => orgMap.get(id) || id),
-      location: ev.location,
-      time: ev.time,
-      description: ev.teaser || ev.description,
     });
   });
 });
