@@ -136,6 +136,7 @@ describe('buildLlmsTxt', () => {
       expect(u.replace(/^https?:\/\//, '')).not.toContain('//');
     }
 
+    expect(out).toContain('https://ok-lab-karlsruhe.de/presse');
     expect(out).toContain('https://ok-lab-karlsruhe.de/blog/rss.xml');
     expect(out).toContain('https://ok-lab-karlsruhe.de/projects/projectlist.json');
     expect(out).toContain('https://ok-lab-karlsruhe.de/search-index.json');

@@ -1,0 +1,256 @@
+{
+  "title": "Presse & Design",
+  "description": "Materialien für Berichterstattung, Vorträge und Kooperationen: Kurzbeschreibung, Logos, Farben, Typografie und Pressekontakt des OK Lab Karlsruhe.",
+  "boilerplate": {
+    "heading": "Kurzbeschreibung",
+    "intro": "Frei verwendbarer Vorstellungstext für Artikel, Programmhefte und Ankündigungen. Bitte den Hinweis „in Gründung“ beibehalten, solange die Eintragung im Vereinsregister läuft.",
+    "text": "Das OK Lab Karlsruhe ist eine ehrenamtliche Gemeinschaft engagierter Bürgerinnen und Bürger aus Softwareentwicklung, Kartografie, Datenanalyse und Stadtgestaltung. Wir nutzen Technologie und offene Daten, um kommunale Daten aus Karlsruhe und der Region verständlich und nutzbar zu machen. Organisatorisch wird das Lab vom am 8. Dezember 2026 gegründeten gemeinnützigen Verein Code for Karlsruhe (in Gründung) getragen und ist Teil des bundesweiten Netzwerks Code for Germany unter dem Dach der Open Knowledge Foundation Deutschland e.V.",
+    "copyButtonLabel": "Text kopieren",
+    "copyLabel": "Kurzbeschreibung"
+  },
+  "logos": {
+    "heading": "Logos",
+    "intro": "Unsere beiden offiziellen Logovarianten liegen als Vektorgrafik (SVG) vor: das kompakte Sechseck und die neuere quadratische Variante (z. B. für Avatare und Social Media).",
+    "lightCaption": "Auf hellem Hintergrund (#ffffff)",
+    "darkCaption": "Auf dunklem Hintergrund (#12100e)",
+    "downloadLabel": "SVG herunterladen",
+    "usageNote": "Bitte ausreichend Freiraum um das Logo lassen, Proportionen nicht verzerren und die Form oder Farben nicht verändern. Beide Dateien besitzen eine dunkle Sechseckfläche (#0c0c0b) mit weißer Kontur und bleiben dadurch auf hellen wie dunklen Hintergründen lesbar. Eine separate Wortmarke oder ein invertiertes einfarbiges Logo liegt aktuell noch nicht vor.",
+    "items": [
+      {
+        "name": "Sechseck (Hauptlogo)",
+        "src": "/assets/images/okl.svg",
+        "downloadName": "ok-lab-karlsruhe-logo.svg",
+        "alt": "OK Lab Karlsruhe Sechseck-Logo",
+        "note": "Kompakter Beschnitt (167 × 192), Standard-Website-Logo.",
+        "downloads": [
+          {
+            "label": "SVG herunterladen",
+            "url": "/assets/images/okl.svg",
+            "filename": "ok-lab-karlsruhe-logo.svg"
+          }
+        ]
+      },
+      {
+        "name": "Quadratisch (2025)",
+        "src": "/assets/images/presse/okl-rect.svg",
+        "downloadName": "ok-lab-karlsruhe-logo-rect.svg",
+        "alt": "OK Lab Karlsruhe quadratisches Logo",
+        "note": "Quadratische Arbeitsfläche (192 × 192) mit in Pfade umgewandelter Schrift, ideal für Avatare und Druck.",
+        "downloads": [
+          {
+            "label": "SVG herunterladen",
+            "url": "/assets/images/presse/okl-rect.svg",
+            "filename": "ok-lab-karlsruhe-logo-rect.svg"
+          },
+          {
+            "label": "PDF (Druck) herunterladen",
+            "url": "/assets/images/presse/okl-rect.pdf",
+            "filename": "ok-lab-karlsruhe-logo-rect.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "photos": {
+    "heading": "Pressefotos",
+    "intro": "Freigegebene Bilder zur redaktionellen Berichterstattung. Bitte die jeweilige Quellenangabe nennen.",
+    "downloadLabel": "Foto herunterladen",
+    "items": [
+      {
+        "title": "Open Data Hackdays 2026 — Gruppenfoto",
+        "src": "/assets/images/home/hero/image.webp",
+        "downloadName": "ok-lab-karlsruhe-odd26-gruppenfoto.webp",
+        "alt": "OK Lab, Partner und Teilnehmende der Open Data Hackdays 2026",
+        "credit": "© FZI / OK Lab Karlsruhe"
+      }
+    ]
+  },
+  "colors": {
+    "heading": "Farben",
+    "intro": "Aktuelle Farbwerte aus dem Design-System dieser Website (variables.css) für helles und dunkles Farbschema.",
+    "notice": "Unsere Folienvorlage (oklslides) nennt im README/Beispiel derzeit color-accent: \"#007a53\" und Roboto statt #e8581c und Inter. Aktuelle Foliensätze (z. B. 11-OZG, 12-Ehrenamts Campus) setzen Roboto und das OK-Lab-Logo, überschreiben color-accent aber nicht explizit. Eine Angleichung von Website und Präsentationsvorlage steht noch aus.",
+    "groups": [
+      {
+        "heading": "Markenfarbe (Light Mode)",
+        "swatches": [
+          {
+            "name": "Orange (Primär)",
+            "token": "--color-primary-500",
+            "hex": "#e8581c",
+            "usage": "Hauptakzent, Links, primäre Aktionen"
+          },
+          {
+            "name": "Orange (Hover)",
+            "token": "--color-primary-600",
+            "hex": "#d14a12",
+            "usage": "Hover-Zustand für Buttons und Links"
+          },
+          {
+            "name": "Orange (Aktiv / Dunkel)",
+            "token": "--color-primary-700",
+            "hex": "#b83d0d",
+            "usage": "Aktiver Zustand, kontrastreiche Betonung"
+          }
+        ]
+      },
+      {
+        "heading": "Markenfarbe (Dark Mode)",
+        "swatches": [
+          {
+            "name": "Orange (Primär)",
+            "token": "--color-primary-500",
+            "hex": "#f06a32",
+            "usage": "Aufgehellter Hauptakzent auf dunklen Flächen"
+          },
+          {
+            "name": "Orange (Hover)",
+            "token": "--color-primary-600",
+            "hex": "#fa8048",
+            "usage": "Hover-Zustand im dunklen Farbschema"
+          },
+          {
+            "name": "Orange (Aktiv / Dunkel)",
+            "token": "--color-primary-700",
+            "hex": "#e8581c",
+            "usage": "Aktiver Zustand im dunklen Farbschema"
+          }
+        ]
+      },
+      {
+        "heading": "Flächen & Text (Light Mode)",
+        "swatches": [
+          {
+            "name": "Hintergrund",
+            "token": "--color-bg",
+            "hex": "#fdfaf7",
+            "usage": "Hauptfläche der Website"
+          },
+          {
+            "name": "Alternierender Abschnitt",
+            "token": "--color-bg-alt",
+            "hex": "#f8f4f0",
+            "usage": "Abwechselnde Sektionsflächen"
+          },
+          {
+            "name": "Kartenfläche",
+            "token": "--color-surface",
+            "hex": "#ffffff",
+            "usage": "Karten, Dialoge, Dropdowns"
+          },
+          {
+            "name": "Vertiefte Fläche",
+            "token": "--color-surface-sunken",
+            "hex": "#f0eae3",
+            "usage": "Hinweisboxen, Eingabefelder, Code-Hintergrund"
+          },
+          {
+            "name": "Text (Primär)",
+            "token": "--color-text",
+            "hex": "#1a1a1a",
+            "usage": "Fließtext und Überschriften"
+          },
+          {
+            "name": "Text (Sekundär)",
+            "token": "--color-text-secondary",
+            "hex": "#555555",
+            "usage": "Teaser, Beschreibungen, Metatexte"
+          }
+        ]
+      },
+      {
+        "heading": "Flächen & Text (Dark Mode)",
+        "swatches": [
+          {
+            "name": "Hintergrund",
+            "token": "--color-bg",
+            "hex": "#12100e",
+            "usage": "Hauptfläche im dunklen Farbschema"
+          },
+          {
+            "name": "Alternierender Abschnitt",
+            "token": "--color-bg-alt",
+            "hex": "#1a1715",
+            "usage": "Abwechselnde Sektionsflächen im Dark Mode"
+          },
+          {
+            "name": "Kartenfläche",
+            "token": "--color-surface",
+            "hex": "#1e1b18",
+            "usage": "Karten und abgesetzte Container"
+          },
+          {
+            "name": "Vertiefte Fläche",
+            "token": "--color-surface-sunken",
+            "hex": "#171513",
+            "usage": "Hinweisboxen, Eingabefelder, Code-Hintergrund"
+          },
+          {
+            "name": "Text (Primär)",
+            "token": "--color-text",
+            "hex": "#f5efeb",
+            "usage": "Fließtext und Überschriften"
+          },
+          {
+            "name": "Text (Sekundär)",
+            "token": "--color-text-secondary",
+            "hex": "#c8bfb6",
+            "usage": "Teaser, Beschreibungen, Metatexte"
+          }
+        ]
+      }
+    ]
+  },
+  "typography": {
+    "heading": "Typografie",
+    "intro": "Alle Schriftarten liegen lokal auf unserem Server, ohne externe Font-CDNs.",
+    "badgePrefix": "Schnitte",
+    "fonts": [
+      {
+        "name": "Inter",
+        "weights": "400–900",
+        "usage": "UI & Web (Überschriften, Navigation, Fließtext)",
+        "cssVar": "var(--font-family-sans)",
+        "sample": "Offene Daten und Civic Tech für Karlsruhe",
+        "downloads": [
+          {
+            "label": "Latin (WOFF2)",
+            "url": "/fonts/inter/inter-latin.woff2",
+            "filename": "inter-latin.woff2"
+          },
+          {
+            "label": "Latin-Ext (WOFF2)",
+            "url": "/fonts/inter/inter-latin-ext.woff2",
+            "filename": "inter-latin-ext.woff2"
+          }
+        ]
+      },
+      {
+        "name": "Arimo",
+        "weights": "400–700",
+        "usage": "Dokumente & Druck (Satzung, Protokolle, PDF-Ansichten)",
+        "cssVar": "var(--font-family-doc)",
+        "sample": "Code for Karlsruhe (in Gründung)",
+        "downloads": [
+          {
+            "label": "Latin (WOFF2)",
+            "url": "/fonts/arimo/arimo-latin.woff2",
+            "filename": "arimo-latin.woff2"
+          },
+          {
+            "label": "Latin-Ext (WOFF2)",
+            "url": "/fonts/arimo/arimo-latin-ext.woff2",
+            "filename": "arimo-latin-ext.woff2"
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Pressekontakt & Links",
+    "intro": "Für Interviewanfragen, Hintergrundgespräche, Bildfreigaben oder Vorträge erreichst du uns am schnellsten per E-Mail.",
+    "emailHeading": "E-Mail",
+    "copyButtonLabel": "Adresse kopieren",
+    "copyLabel": "E-Mail-Adresse",
+    "channelsHeading": "Kanäle"
+  }
+}

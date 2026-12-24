@@ -41,7 +41,7 @@ export default config({
       Daten: ['datasets', 'portale', 'dataFormats'],
       Blog: ['blog'],
       Orga: ['persons', 'organizations', 'protocols', 'tools'],
-      'Über Uns': ['home', 'about', 'impressum', 'satzung'],
+      'Über Uns': ['home', 'about', 'presse', 'impressum', 'satzung'],
       Konfiguration: ['footer', 'icons'],
     },
   },
@@ -434,6 +434,201 @@ export default config({
             linkText: fields.text({ label: 'Link-Text' }),
           },
           { label: 'Verhaltenskodex' }
+        ),
+      },
+    }),
+
+    presse: singleton({
+      label: '📰 Presse & Design',
+      path: 'src/content/pages/presse',
+      format: 'json',
+      previewUrl: '/presse',
+      schema: {
+        title: fields.text({
+          label: 'Seitentitel',
+          defaultValue: 'Presse & Design',
+          validation: { isRequired: true },
+        }),
+        description: fields.text({
+          label: 'Einleitung & Meta-Beschreibung',
+          multiline: true,
+          validation: { isRequired: true },
+        }),
+        boilerplate: fields.object(
+          {
+            heading: fields.text({ label: 'Überschrift', validation: { isRequired: true } }),
+            intro: fields.text({ label: 'Einleitung', multiline: true }),
+            text: fields.text({
+              label: 'Vorstellungstext (Boilerplate)',
+              multiline: true,
+              validation: { isRequired: true },
+            }),
+            copyButtonLabel: fields.text({
+              label: 'Button-Text',
+              defaultValue: 'Text kopieren',
+            }),
+            copyLabel: fields.text({
+              label: 'Screenreader-Label',
+              defaultValue: 'Kurzbeschreibung',
+            }),
+          },
+          { label: 'Kurzbeschreibung' }
+        ),
+        logos: fields.object(
+          {
+            heading: fields.text({ label: 'Überschrift', validation: { isRequired: true } }),
+            intro: fields.text({ label: 'Einleitung', multiline: true }),
+            lightCaption: fields.text({ label: 'Bildunterschrift (hell)' }),
+            darkCaption: fields.text({ label: 'Bildunterschrift (dunkel)' }),
+            downloadLabel: fields.text({ label: 'Download-Label' }),
+            usageNote: fields.text({ label: 'Verwendungshinweis', multiline: true }),
+            items: fields.array(
+              fields.object({
+                name: fields.text({ label: 'Name', validation: { isRequired: true } }),
+                src: fields.text({
+                  label: 'Pfad unter public/',
+                  description: 'z. B. /assets/images/okl.svg',
+                  validation: { isRequired: true },
+                }),
+                downloadName: fields.text({
+                  label: 'Download-Dateiname',
+                  validation: { isRequired: true },
+                }),
+                alt: fields.text({ label: 'Alternativtext', validation: { isRequired: true } }),
+                note: fields.text({ label: 'Kurzhinweis (optional)', multiline: true }),
+                downloads: fields.array(
+                  fields.object({
+                    label: fields.text({ label: 'Label', validation: { isRequired: true } }),
+                    url: fields.text({
+                      label: 'Pfad unter public/',
+                      validation: { isRequired: true },
+                    }),
+                    filename: fields.text({ label: 'Dateiname', validation: { isRequired: true } }),
+                  }),
+                  {
+                    label: 'Downloads',
+                    itemLabel: (props) => props.fields.label.value,
+                  }
+                ),
+              }),
+              {
+                label: 'Logovarianten',
+                itemLabel: (props) => props.fields.name.value,
+              }
+            ),
+          },
+          { label: 'Logos' }
+        ),
+        photos: fields.object(
+          {
+            heading: fields.text({ label: 'Überschrift', validation: { isRequired: true } }),
+            intro: fields.text({ label: 'Einleitung', multiline: true }),
+            downloadLabel: fields.text({ label: 'Download-Label' }),
+            items: fields.array(
+              fields.object({
+                title: fields.text({ label: 'Titel', validation: { isRequired: true } }),
+                src: fields.text({
+                  label: 'Pfad unter public/',
+                  validation: { isRequired: true },
+                }),
+                downloadName: fields.text({
+                  label: 'Download-Dateiname',
+                  validation: { isRequired: true },
+                }),
+                alt: fields.text({ label: 'Alternativtext', validation: { isRequired: true } }),
+                credit: fields.text({ label: 'Urheberhinweis', validation: { isRequired: true } }),
+              }),
+              {
+                label: 'Pressefotos',
+                itemLabel: (props) => props.fields.title.value,
+              }
+            ),
+          },
+          { label: 'Pressefotos' }
+        ),
+        colors: fields.object(
+          {
+            heading: fields.text({ label: 'Überschrift', validation: { isRequired: true } }),
+            intro: fields.text({ label: 'Einleitung', multiline: true }),
+            notice: fields.text({ label: 'Hinweis zur Folienvorlage', multiline: true }),
+            groups: fields.array(
+              fields.object({
+                heading: fields.text({ label: 'Gruppentitel', validation: { isRequired: true } }),
+                swatches: fields.array(
+                  fields.object({
+                    name: fields.text({ label: 'Name', validation: { isRequired: true } }),
+                    token: fields.text({ label: 'CSS-Token', validation: { isRequired: true } }),
+                    hex: fields.text({ label: 'Hex-Wert', validation: { isRequired: true } }),
+                    usage: fields.text({ label: 'Verwendung', validation: { isRequired: true } }),
+                  }),
+                  {
+                    label: 'Farbfelder',
+                    itemLabel: (props) => `${props.fields.name.value} (${props.fields.hex.value})`,
+                  }
+                ),
+              }),
+              {
+                label: 'Farbgruppen',
+                itemLabel: (props) => props.fields.heading.value,
+              }
+            ),
+          },
+          { label: 'Farben' }
+        ),
+        typography: fields.object(
+          {
+            heading: fields.text({ label: 'Überschrift', validation: { isRequired: true } }),
+            intro: fields.text({ label: 'Einleitung', multiline: true }),
+            badgePrefix: fields.text({ label: 'Badge-Präfix', defaultValue: 'Schnitte' }),
+            fonts: fields.array(
+              fields.object({
+                name: fields.text({ label: 'Schriftname', validation: { isRequired: true } }),
+                weights: fields.text({ label: 'Schnitte', validation: { isRequired: true } }),
+                usage: fields.text({ label: 'Verwendung', validation: { isRequired: true } }),
+                cssVar: fields.text({ label: 'CSS-Variable', validation: { isRequired: true } }),
+                sample: fields.text({ label: 'Mustertext', validation: { isRequired: true } }),
+                downloads: fields.array(
+                  fields.object({
+                    label: fields.text({ label: 'Label', validation: { isRequired: true } }),
+                    url: fields.text({
+                      label: 'Pfad unter public/',
+                      validation: { isRequired: true },
+                    }),
+                    filename: fields.text({ label: 'Dateiname', validation: { isRequired: true } }),
+                  }),
+                  {
+                    label: 'Font-Downloads',
+                    itemLabel: (props) => props.fields.label.value,
+                  }
+                ),
+              }),
+              {
+                label: 'Schriftarten',
+                itemLabel: (props) => props.fields.name.value,
+              }
+            ),
+          },
+          { label: 'Typografie' }
+        ),
+        contact: fields.object(
+          {
+            heading: fields.text({ label: 'Überschrift', validation: { isRequired: true } }),
+            intro: fields.text({ label: 'Einleitung', multiline: true }),
+            emailHeading: fields.text({ label: 'E-Mail Überschrift', defaultValue: 'E-Mail' }),
+            copyButtonLabel: fields.text({
+              label: 'Button-Text',
+              defaultValue: 'Adresse kopieren',
+            }),
+            copyLabel: fields.text({
+              label: 'Screenreader-Label',
+              defaultValue: 'E-Mail-Adresse',
+            }),
+            channelsHeading: fields.text({
+              label: 'Kanäle Überschrift',
+              defaultValue: 'Kanäle',
+            }),
+          },
+          { label: 'Pressekontakt & Links' }
         ),
       },
     }),

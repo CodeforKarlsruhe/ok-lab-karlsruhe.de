@@ -1,0 +1,628 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { FEDIVERSE_DEFAULT_URL } from '../utils/blog';
+import { buildBreadcrumbJsonLd } from '../utils/seo';
+
+const [entry, aboutEntry, footerEntry] = await Promise.all([
+  getEntry('presse', 'presse'),
+  getEntry('pages', 'about'),
+  getEntry('footer', 'footer'),
+]);
+if (!entry) {
+  throw new Error('Presse-Konfiguration (src/content/pages/presse.json) fehlt.');
+}
+const { title, description, boilerplate, logos, photos, colors, typography, contact } = entry.data;
+const contactMail =
+  typeof aboutEntry?.data.contactMail === 'string' && aboutEntry.data.contactMail
+    ? aboutEntry.data.contactMail
+    : 'info@ok-lab-karlsruhe.de';
+
+const displayHost = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const footerChannels = (footerEntry?.data.brand.links ?? [])
+  .filter((link) => !link.url.startsWith('mailto:') && link.icon)
+  .map((link) => ({
+    label: link.name,
+    value: displayHost(link.url),
+    href: link.url,
+    icon: link.icon!,
+  }));
+const channels = [
+  ...footerChannels,
+  {
+    label: 'Feddit',
+    value: displayHost(FEDIVERSE_DEFAULT_URL),
+    href: FEDIVERSE_DEFAULT_URL,
+    icon: 'lemmy',
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: title, path: '/presse' },
+    ],
+    Astro.site
+  )}
+>
+  <main class="presse-page">
+    <PageHeader title={title} description={description} />
+    <div id="copy-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- 1. Kurzbeschreibung -->
+    <section class="page-section" aria-labelledby="section-boilerplate">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 id="section-boilerplate">{boilerplate.heading}</h2>
+          <p class="section-intro">{boilerplate.intro}</p>
+        </div>
+
+        <div class="card boilerplate-card">
+          <div class="card-body">
+            <p id="boilerplate-text" class="card-description">
+              {boilerplate.text}
+            </p>
+            <div class="action-row">
+              <Button
+                variant="primary"
+                size="sm"
+                class="copy-btn"
+                data-copy-target="boilerplate-text"
+                data-copy-label={boilerplate.copyLabel}
+              >
+                <Icon slot="icon-left" name="copy" size={14} strokeWidth={2} />
+                <span class="copy-btn-text">{boilerplate.copyButtonLabel}</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Logos -->
+    <section class="page-section" aria-labelledby="section-logo">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 id="section-logo">{logos.heading}</h2>
+          <p class="section-intro">{logos.intro}</p>
+        </div>
+
+        <div class="logo-variants">
+          {logos.items.map((logo) => (
+            <article class="card">
+              <div class="card-body">
+                <h3 class="card-title">{logo.name}</h3>
+                {logo.note && <p class="card-description">{logo.note}</p>}
+
+                <div class="meetups-grid">
+                  <figure class="logo-figure">
+                    <div class="logo-preview logo-preview--light">
+                      <img src={logo.src} alt={`${logo.alt} auf hellem Hintergrund`} />
+                    </div>
+                    <figcaption>{logos.lightCaption}</figcaption>
+                  </figure>
+
+                  <figure class="logo-figure">
+                    <div class="logo-preview logo-preview--dark">
+                      <img src={logo.src} alt={`${logo.alt} auf dunklem Hintergrund`} />
+                    </div>
+                    <figcaption>{logos.darkCaption}</figcaption>
+                  </figure>
+                </div>
+
+                <div class="action-row">
+                  {(logo.downloads.length > 0
+                    ? logo.downloads
+                    : [{ label: logos.downloadLabel, url: logo.src, filename: logo.downloadName }]
+                  ).map((dl) => (
+                    <Button href={dl.url} download={dl.filename} variant="outline" size="sm">
+                      <Icon slot="icon-left" name="ical" size={14} strokeWidth={2} />
+                      <span>{dl.label}</span>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p class="usage-note">
+          <strong>Verwendung:</strong> {logos.usageNote}
+        </p>
+      </div>
+    </section>
+
+    <!-- 2b. Pressefotos -->
+    {photos && photos.items.length > 0 && (
+      <section class="page-section" aria-labelledby="section-photos">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 id="section-photos">{photos.heading}</h2>
+            <p class="section-intro">{photos.intro}</p>
+          </div>
+
+          <div class="meetups-grid">
+            {photos.items.map((photo) => (
+              <figure class="card photo-card">
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <figcaption class="card-body">
+                  <div class="card-title">{photo.title}</div>
+                  <p class="card-description">{photo.credit}</p>
+                  <div class="action-row">
+                    <Button
+                      href={photo.src}
+                      download={photo.downloadName}
+                      variant="outline"
+                      size="sm"
+                    >
+                      <Icon slot="icon-left" name="ical" size={14} strokeWidth={2} />
+                      <span>{photos.downloadLabel}</span>
+                    </Button>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- 3. Farben -->
+    <section class="page-section" aria-labelledby="section-colors">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 id="section-colors">{colors.heading}</h2>
+          <p class="section-intro">{colors.intro}</p>
+        </div>
+
+        <div class="color-groups">
+          {colors.groups.map((group) => (
+            <div>
+              <h3 class="group-heading">{group.heading}</h3>
+              <div class="cards-grid">
+                {group.swatches.map((swatch) => (
+                  <div class="card swatch-card">
+                    <div
+                      class="swatch-chip"
+                      style={`background-color: ${swatch.hex};`}
+                      aria-hidden="true"
+                    />
+                    <div class="card-body">
+                      <div class="card-title">{swatch.name}</div>
+                      <p class="card-description">{swatch.usage}</p>
+                      <div class="swatch-meta">
+                        <code class="token-code">{swatch.token}</code>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          class="copy-btn hex-btn"
+                          data-copy-text={swatch.hex}
+                          data-copy-label={swatch.hex}
+                          ariaLabel={`Hex-Wert ${swatch.hex} für ${swatch.name} kopieren`}
+                        >
+                          <Icon slot="icon-left" name="copy" size={12} strokeWidth={2} />
+                          <span class="copy-btn-text">{swatch.hex}</span>
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <aside class="usecases-box notice-spacing" aria-label="Hinweis zur Folienvorlage">
+          <p>
+            <strong>Hinweis:</strong> {colors.notice}
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. Typografie -->
+    <section class="page-section" aria-labelledby="section-typography">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 id="section-typography">{typography.heading}</h2>
+          <p class="section-intro">{typography.intro}</p>
+        </div>
+
+        <div class="meetups-grid">
+          {typography.fonts.map((font) => (
+            <div class="card">
+              <div class="card-body">
+                <div class="font-head">
+                  <div>
+                    <h3 class="card-title">{font.name}</h3>
+                    <p class="card-description">{font.usage}</p>
+                  </div>
+                  <Badge variant="neutral">
+                    {typography.badgePrefix} {font.weights}
+                  </Badge>
+                </div>
+
+                <p class="font-specimen" style={`font-family: ${font.cssVar};`}>
+                  {font.sample}
+                </p>
+
+                <div class="action-row">
+                  {font.downloads.map((dl) => (
+                    <Button href={dl.url} download={dl.filename} variant="outline" size="sm">
+                      <Icon slot="icon-left" name="ical" size={14} strokeWidth={2} />
+                      <span>{dl.label}</span>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Pressekontakt & Links -->
+    <section class="page-section" aria-labelledby="section-contact">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 id="section-contact">{contact.heading}</h2>
+          <p class="section-intro">{contact.intro}</p>
+        </div>
+
+        <div class="meetups-grid">
+          <div class="card">
+            <div class="card-body">
+              <div class="contact-head">
+                <Icon name="mail" size={18} strokeWidth={2} />
+                <h3 class="card-title">{contact.emailHeading}</h3>
+              </div>
+              <p class="contact-mail">
+                <a href={`mailto:${contactMail}`} class="link-inline">
+                  {contactMail}
+                </a>
+              </p>
+              <div class="action-row">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  class="copy-btn"
+                  data-copy-text={contactMail}
+                  data-copy-label={contact.copyLabel}
+                >
+                  <Icon slot="icon-left" name="copy" size={14} strokeWidth={2} />
+                  <span class="copy-btn-text">{contact.copyButtonLabel}</span>
+                </Button>
+              </div>
+              <p class="card-description contact-note">
+                Mehr über unsere Arbeit findest du unter{' '}
+                <a href="/about" class="link-inline">
+                  Über uns
+                </a>
+                . Rechtliche Angaben und die Vereinsanschrift stehen im{' '}
+                <a href="/impressum" class="link-inline">
+                  Impressum
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title">{contact.channelsHeading}</h3>
+              <ul class="channel-list">
+                {channels.map((ch) => (
+                  <li>
+                    <a
+                      href={ch.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="channel-link"
+                    >
+                      <Icon name={ch.icon} size={16} strokeWidth={1.75} />
+                      <span class="channel-meta">
+                        <span class="channel-label">{ch.label}</span>
+                        <span class="channel-value">{ch.value}</span>
+                      </span>
+                      <span class="link-arrow" aria-hidden="true"></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const statusEl = document.getElementById('copy-status');
+  const timers = new WeakMap<HTMLButtonElement, number>();
+
+  function setButtonFeedback(btn: HTMLButtonElement, message: string, announce: string) {
+    const labelEl = btn.querySelector('.copy-btn-text');
+    if (!labelEl) return;
+
+    const original = btn.dataset.originalLabel ?? labelEl.textContent ?? '';
+    btn.dataset.originalLabel = original;
+    labelEl.textContent = message;
+    btn.classList.add('is-copied');
+
+    if (statusEl) {
+      statusEl.textContent = '';
+      // Re-assign on next frame so repeated copies re-trigger screen readers.
+      requestAnimationFrame(() => {
+        statusEl.textContent = announce;
+      });
+    }
+
+    const prevTimer = timers.get(btn);
+    if (prevTimer) window.clearTimeout(prevTimer);
+    timers.set(
+      btn,
+      window.setTimeout(() => {
+        labelEl.textContent = original;
+        btn.classList.remove('is-copied');
+      }, 2000)
+    );
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.dataset.copyTarget;
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      const text = targetEl ? (targetEl.textContent?.trim() ?? '') : (btn.dataset.copyText ?? '');
+      const label = btn.dataset.copyLabel ?? 'Text';
+
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        setButtonFeedback(btn, 'Kopiert', `${label} in die Zwischenablage kopiert.`);
+      } catch {
+        setButtonFeedback(btn, 'Fehler', `Kopieren von ${label} fehlgeschlagen.`);
+      }
+    });
+  });
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .section-intro {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    max-width: var(--max-width-prose);
+    margin: var(--space-2) 0 0;
+  }
+
+  .boilerplate-card {
+    max-width: var(--max-width-narrow);
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  /* Logo contrast preview surfaces */
+  .logo-variants {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .logo-figure {
+    margin: 0;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+
+  .logo-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8) var(--space-6);
+    min-height: 180px;
+  }
+
+  .logo-preview img {
+    height: 120px;
+    width: auto;
+  }
+
+  /* Intentional fixed light/dark literals so logo contrast demos ignore active theme */
+  .logo-preview--light {
+    background-color: #ffffff;
+  }
+
+  .logo-preview--dark {
+    background-color: #12100e;
+  }
+
+  .logo-figure figcaption {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .usage-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    max-width: var(--max-width-prose);
+    margin: var(--space-5) 0 0;
+  }
+
+  .photo-card {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Color swatch square */
+  .color-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .group-heading {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--space-3);
+  }
+
+  .swatch-card {
+    overflow: hidden;
+  }
+
+  .swatch-chip {
+    height: 72px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .swatch-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin-top: auto;
+  }
+
+  .token-code {
+    font-family: var(--font-family-mono);
+    font-size: var(--text-2xs);
+    color: var(--color-text);
+  }
+
+  :global(.hex-btn) {
+    font-family: var(--font-family-mono);
+  }
+
+  :global(.copy-btn.is-copied) {
+    border-color: var(--color-status-success-border);
+    background-color: var(--color-status-success-bg);
+    color: var(--color-status-success);
+  }
+
+  .notice-spacing {
+    margin-top: var(--space-8);
+    max-width: var(--max-width-narrow);
+  }
+
+  /* Font specimen sample */
+  .font-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .font-specimen {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+    padding: var(--space-4) 0;
+    margin: 0;
+    border-top: 1px solid var(--color-border-subtle);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  /* Contact & channels */
+  .contact-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .contact-head .card-title {
+    margin-bottom: 0;
+  }
+
+  .contact-mail {
+    font-size: var(--text-lg);
+    margin: 0;
+  }
+
+  .contact-note {
+    margin: var(--space-4) 0 0;
+  }
+
+  .channel-list {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .channel-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text);
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .channel-link:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-hover);
+    color: var(--color-primary);
+  }
+
+  .channel-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .channel-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+  }
+
+  .channel-value {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+  }
+</style>
