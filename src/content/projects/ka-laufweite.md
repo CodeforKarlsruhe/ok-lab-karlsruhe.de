@@ -23,7 +23,13 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-mobilitaet
+relatedProjectIds:
+  - travic
+  - ka-accessmap
+  - rad-qualitaetsindex
 externalLinks: []
 ---
 
-Analysetool zur Berechnung der fußläufigen Erreichbarkeit von ÖPNV-Haltestellen. Durch anpassbare Radien liefert die Karte essenzielle Metriken zur Evaluation der städtischen Verkehrsgerechtigkeit.
+KA Laufweite ist ein interaktives Analysetool zur fußläufigen Erreichbarkeit von ÖPNV-Haltestellen in Karlsruhe. Auf der Karte lassen sich unterschiedliche Gehdistanz-Radien einstellen, um die Abdeckung einzelner Stadtteile und Quartiere direkt zu vergleichen.
+
+So wird sichtbar, wo der öffentliche Nahverkehr gut zu Fuß erreichbar ist und wo längere Wege entstehen. Das Werkzeug stützt sich auf offene Mobilitätsdaten und ist als Live-Demo sowie als Open-Source-Repository auf GitHub verfügbar.

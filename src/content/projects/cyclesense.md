@@ -24,8 +24,13 @@ projectUrl: https://cyclesense.de/
 personIds: []
 organizationIds:
   - cyclesense-initiative
+  - kit
 datasetIds:
   - ka-umweltdaten
+relatedProjectIds:
+  - openbikesensor
+  - rad-qualitaetsindex
+  - sensor-community
 externalLinks: []
 ---
 

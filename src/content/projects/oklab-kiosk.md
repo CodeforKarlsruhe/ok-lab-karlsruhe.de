@@ -25,7 +25,10 @@ personIds:
 organizationIds:
   - ok-lab-karlsruhe
 datasetIds: []
-relatedProjectIds: []
+relatedProjectIds:
+  - karlsruhe-event-kalender
+  - karlsruhe-app
+  - opendata-karlsruhe
 externalLinks: []
 press: []
 featured: false

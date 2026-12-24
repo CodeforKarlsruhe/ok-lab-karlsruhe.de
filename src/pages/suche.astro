@@ -6,6 +6,7 @@ import FilterDropdown from '../components/ui/FilterDropdown.astro';
 import EntityCard from '../components/cards/EntityCard.astro';
 import { getCollection } from 'astro:content';
 import { buildSearchDocs } from '../utils/searchDocs';
+import { REGION_LABELS } from '../utils/regions';
 
 const searchPills = [
   { id: 'all', label: 'Alle', count: 0, active: true },
@@ -22,6 +23,20 @@ const sortedPersons = [...allPersons].sort((a, b) => a.data.name.localeCompare(b
 const allOrganizations = await getCollection('organizations');
 const sortedOrgs = [...allOrganizations].sort((a, b) =>
   a.data.name.localeCompare(b.data.name, 'de')
+);
+
+const orgsDetailMap = Object.fromEntries(
+  sortedOrgs.map((org) => [
+    org.id,
+    {
+      name: org.data.name,
+      url: org.data.url && /^https?:\/\//.test(org.data.url) ? org.data.url : '',
+      description: org.data.description || '',
+      collaboration: org.data.collaboration || '',
+      isOpenDataProvider: Boolean(org.data.isOpenDataProvider),
+      regionLabel: REGION_LABELS[org.data.region] || org.data.region || '',
+    },
+  ])
 );
 
 const allDocs = await buildSearchDocs();
@@ -125,6 +140,48 @@ const dropdownConfigs = [
         </Fragment>
 
         <div slot="status" class="search-status-bar">
+          <section
+            id="org-detail-card"
+            class="card org-detail-card"
+            data-orgs={JSON.stringify(orgsDetailMap)}
+            hidden
+            aria-live="polite"
+          >
+            <div class="org-detail-header">
+              <div class="org-detail-title-group">
+                <div class="org-detail-meta">
+                  <span id="org-detail-region" class="org-detail-region"></span>
+                  <span id="org-detail-open-data" class="badge badge-primary" hidden>
+                    Open-Data-Anbieter
+                  </span>
+                </div>
+                <h2 id="org-detail-name" class="org-detail-name"></h2>
+              </div>
+              <button
+                type="button"
+                id="org-detail-clear"
+                class="btn btn-outline btn-sm"
+                aria-label="Organisationsfilter entfernen"
+              >
+                Filter entfernen ×
+              </button>
+            </div>
+            <p id="org-detail-description" class="org-detail-description" hidden></p>
+            <p id="org-detail-collaboration" class="org-detail-collaboration" hidden>
+              <strong>Zusammenarbeit:</strong> <span id="org-detail-collaboration-text"></span>
+            </p>
+            <a
+              id="org-detail-link"
+              class="link-action org-detail-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <span>Website öffnen</span>
+              <span class="link-arrow"></span>
+            </a>
+          </section>
           <span id="search-status-text" class="status-text">
             Suchindex wird geladen…
           </span>
@@ -164,6 +221,67 @@ const dropdownConfigs = [
     const noResults = document.getElementById('no-results');
     const statusText = document.getElementById('search-status-text');
     const resetBtn = document.getElementById('btn-reset-search');
+
+    const orgDetailCard = document.getElementById('org-detail-card');
+    const orgDetailName = document.getElementById('org-detail-name');
+    const orgDetailRegion = document.getElementById('org-detail-region');
+    const orgDetailOpenData = document.getElementById('org-detail-open-data');
+    const orgDetailDesc = document.getElementById('org-detail-description');
+    const orgDetailCollab = document.getElementById('org-detail-collaboration');
+    const orgDetailCollabText = document.getElementById('org-detail-collaboration-text');
+    const orgDetailLink = document.getElementById('org-detail-link') as HTMLAnchorElement | null;
+    const orgDetailClear = document.getElementById('org-detail-clear');
+
+    type OrgDetail = {
+      name: string;
+      url: string;
+      description: string;
+      collaboration: string;
+      isOpenDataProvider: boolean;
+      regionLabel: string;
+    };
+    let orgsDetailData: Record<string, OrgDetail> = {};
+    try {
+      orgsDetailData = JSON.parse(orgDetailCard?.dataset.orgs || '{}');
+    } catch {
+      orgsDetailData = {};
+    }
+
+    function updateOrgDetailCard(orgId: string) {
+      if (!orgDetailCard || !orgDetailName) return;
+      const org = orgId !== 'all' ? orgsDetailData[orgId] : undefined;
+      if (!org) {
+        orgDetailCard.hidden = true;
+        return;
+      }
+
+      orgDetailName.textContent = org.name;
+      if (orgDetailRegion) {
+        orgDetailRegion.textContent = org.regionLabel;
+        orgDetailRegion.hidden = !org.regionLabel;
+      }
+      if (orgDetailOpenData) {
+        orgDetailOpenData.hidden = !org.isOpenDataProvider;
+      }
+      if (orgDetailDesc) {
+        orgDetailDesc.textContent = org.description;
+        orgDetailDesc.hidden = !org.description;
+      }
+      if (orgDetailCollab && orgDetailCollabText) {
+        orgDetailCollabText.textContent = org.collaboration;
+        orgDetailCollab.hidden = !org.collaboration;
+      }
+      if (orgDetailLink) {
+        if (org.url && /^https?:\/\//.test(org.url)) {
+          orgDetailLink.href = org.url;
+          orgDetailLink.hidden = false;
+        } else {
+          orgDetailLink.removeAttribute('href');
+          orgDetailLink.hidden = true;
+        }
+      }
+      orgDetailCard.hidden = false;
+    }
 
     const countEls: Record<string, HTMLElement | null> = {
       all: document.getElementById('count-all'),
@@ -361,6 +479,7 @@ const dropdownConfigs = [
         }
       }
 
+      updateOrgDetailCard(filterState.org.value);
       updateCounts(matchingPool);
 
       const filteredResults = matchingPool.filter((doc) => matchesPillType(doc.type, activeType));
@@ -500,6 +619,10 @@ const dropdownConfigs = [
       }
     });
 
+    orgDetailClear?.addEventListener('click', () => {
+      setDropdownFilter('org', 'all');
+    });
+
     resetBtn?.addEventListener('click', () => {
       if (input) {
         input.value = '';
@@ -526,3 +649,80 @@ const dropdownConfigs = [
   }
   document.addEventListener('astro:page-load', initSearchPage);
 </script>
+
+<style>
+  .org-detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: auto;
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .org-detail-card[hidden],
+  .org-detail-card [hidden] {
+    display: none;
+  }
+
+  .org-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .org-detail-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+    min-width: 0;
+  }
+
+  .org-detail-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .org-detail-region {
+    font-size: var(--text-2xs);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wider);
+  }
+
+  .org-detail-name {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+  }
+
+  .org-detail-description,
+  .org-detail-collaboration {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    max-width: 72ch;
+  }
+
+  .org-detail-collaboration strong {
+    color: var(--color-text);
+    font-weight: var(--font-semibold);
+  }
+
+  .org-detail-link {
+    margin-top: var(--space-1);
+  }
+
+  @media (max-width: 640px) {
+    .org-detail-card {
+      padding: var(--space-4);
+    }
+  }
+</style>

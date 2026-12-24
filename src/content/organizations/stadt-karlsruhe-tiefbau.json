@@ -1,6 +1,7 @@
 {
   "name": "Stadt Karlsruhe (Tiefbauamt)",
   "url": "https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/aemter-dienststellen/detailseite/43-tiefbauamt",
+  "description": "Amt der Stadt Karlsruhe für Verkehrsinfrastruktur sowie Mobilitätsdaten zu Sharing-Angeboten, Parkhäusern und Baustellen.",
   "region": "karlsruhe",
-  "isOpenDataProvider": false
+  "isOpenDataProvider": true
 }

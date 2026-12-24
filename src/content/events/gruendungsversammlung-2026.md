@@ -32,6 +32,7 @@ personIds:
   - martin-weis
 organizationIds:
   - ok-lab-karlsruhe
+  - kit
 projectIds: []
 datasetIds: []
 externalLinks: []

@@ -21,6 +21,9 @@ const { event, dayStr, monthStr, yearStr, formattedEventDate, availableViews, sh
       src={'/' + event.image.replace(/^\//, '')}
       alt={event.imageAlt || event.title}
       metadata={event.imageAlt && event.imageAlt !== event.title ? event.imageAlt : undefined}
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
       dataFallback="/assets/images/sma.webp"
     />
     <div class="hero-overlay"></div>

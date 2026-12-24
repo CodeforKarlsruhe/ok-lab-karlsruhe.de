@@ -24,7 +24,10 @@ organizationIds:
   - ok-lab-karlsruhe
 datasetIds:
   - ka-umweltdaten
-relatedProjectIds: []
+relatedProjectIds:
+  - sensor-community
+  - umweltsensor-das-fest-2024
+  - kikaefer
 externalLinks: []
 featured: true
 ---

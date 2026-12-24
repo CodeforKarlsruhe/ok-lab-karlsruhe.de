@@ -23,7 +23,10 @@ organizationIds:
   - okfn-de
 datasetIds:
   - ka-ris
-relatedProjectIds: []
+relatedProjectIds:
+  - fragdenstaat
+  - fragify-meinantrag
+  - ris-transparency-bot
 externalLinks:
   - name: Baden-Württemberg Anfragen
     url: https://kleineanfragen.de/baden-wuerttemberg
@@ -31,4 +34,8 @@ press: []
 featured: false
 ---
 
-Kleine Anfragen sind eines der wichtigsten Kontrollinstrumente der parlamentarischen Demokratie. Das Portal sammelt, digitalisiert und indiziert Anfragen und Antworten aus allen deutschen Parlamenten und macht sie im Volltext durchsuchbar.
+Kleine Anfragen gehören zu den wichtigsten parlamentarischen Kontrollinstrumenten. Das von der Open Knowledge Foundation Deutschland unterstützte Archiv _kleineanfragen.de_ sammelt, digitalisiert und indiziert Anfragen und Antworten aus dem Bundestag sowie allen 16 Landesparlamenten – einschließlich einer eigenen Übersicht für [Baden-Württemberg](https://kleineanfragen.de/baden-wuerttemberg).
+
+### Einordnung & Recherchewert
+
+Durch die Volltextsuche werden sonst verstreut abgelegte Parlamentsdrucksachen für Journalist:innen, Initiativen und Interessierte systematisch auswertbar. Das Projekt gilt als abgeschlossen, sein Quellcode bleibt auf GitHub einsehbar. Im Kontext der Plattform ergänzt es thematisch andere Transparenz- und Parlamentsprojekte wie FragDenStaat, Fragify / MeinAntrag und den RIS Transparency Bot sowie den Datensatz _Ratsinformationssystem Karlsruhe_.

@@ -27,6 +27,7 @@ datasetIds:
 relatedProjectIds:
   - odportals
   - karlsruhe-3d
+  - osm-live-edit
 externalLinks: []
 press: []
 featured: false

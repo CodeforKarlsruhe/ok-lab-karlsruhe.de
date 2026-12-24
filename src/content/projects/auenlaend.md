@@ -25,7 +25,10 @@ organizationIds:
   - ki-ideenwerkstatt
 datasetIds:
   - ka-umweltdaten
-relatedProjectIds: []
+relatedProjectIds:
+  - platachat
+  - kikaefer
+  - klimadashboard
 externalLinks: []
 featured: true
 ---

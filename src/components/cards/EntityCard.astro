@@ -105,7 +105,7 @@ const extItems = externalLinks?.items || [];
           aria-hidden="true"
           class="entity-card-img-link"
         >
-          <img src={img} alt={alt} loading="lazy" />
+          <img src={img} alt={alt} loading="lazy" decoding="async" />
         </a>
       )}
       {date && (
@@ -157,6 +157,8 @@ const extItems = externalLinks?.items || [];
     </div>
 
     {description && <p class="card-description">{description}</p>}
+
+    <slot name="extra" />
 
     {location && (
       <div class="entity-card-location">

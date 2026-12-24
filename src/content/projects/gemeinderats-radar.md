@@ -1,15 +1,17 @@
 ---
 title: GemeinderatsRadar
 date: 2025-01-22
-teaser: Insights about local council consultations
+teaser: >-
+  Übersichtliche Aufbereitung Karlsruher Gemeinderatssitzungen, Tagesordnungen
+  und Vorlagen über OParl.
 image: /assets/images/projects/gemeinderats-radar/image.webp
 imageAlt: Screenshot Gemeinderatradar
 scope: external
 status: active
 category: Politik
 tags:
-  - ris
-  - ratsinformationssystem
+  - RIS
+  - Ratsinformationssystem
 projectUrl: https://maxliesegang.github.io/karlsruhe-oparl-viewer/
 repoUrl: https://github.com/maxliesegang/karlsruhe-oparl-viewer
 personIds:
@@ -18,11 +20,14 @@ organizationIds: []
 datasetIds: []
 relatedProjectIds:
   - ris-ki
+  - desinformationssystem
+  - ris-transparency-bot
+  - verwaltungstracker
 externalLinks: []
 press: []
 featured: false
 ---
 
-GemeinderatsRadar is designed to provide insights and structured information about local council agendas, documents, and consultations.
+GemeinderatsRadar bereitet Tagesordnungen, Dokumente und Beratungen des Karlsruher Gemeinderats übersichtlich auf. So lassen sich kommunalpolitische Themen und Sitzungsverläufe einfacher nachvollziehen als in klassischen Verwaltungsportalen.
 
-The application fetches, organizes, and displays data from sources like the OParl standard, making it more accessible to interested citizens.
+Die Anwendung ruft strukturierte Daten über die offene OParl-Schnittstelle ab, ordnet sie nach Sitzungen und Vorlagen und stellt sie direkt im Browser dar. Der Quellcode ist auf GitHub öffentlich verfügbar.

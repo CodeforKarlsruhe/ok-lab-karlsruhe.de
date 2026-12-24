@@ -23,7 +23,7 @@ describe('remarkMarkdocVideo', () => {
     expect(html).toContain('<video src="/assets/videos/projects/demo.mp4"');
     expect(html).toContain('controls');
     expect(html).toContain('playsinline');
-    expect(html).toContain('preload="metadata"');
+    expect(html).toContain('preload="none"');
     expect(html).toContain('<span class="meta-text">Demo • © OK Lab</span>');
   });
 
@@ -34,6 +34,7 @@ describe('remarkMarkdocVideo', () => {
 
     expect(html).toContain('<video src="/assets/videos/projects/loop.webm"');
     expect(html).toContain('autoplay');
+    expect(html).toContain('preload="metadata"');
     expect(html).toContain('loop');
     expect(html).toContain('muted');
     expect(html).not.toContain('controls');

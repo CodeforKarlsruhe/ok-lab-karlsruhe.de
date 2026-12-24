@@ -24,10 +24,18 @@ repoUrl: https://github.com/srwi/Abfuhrtermine-KA
 personIds:
   - stephan-srwi
 organizationIds: []
+relatedProjectIds:
+  - ka-kompass
+  - ka-woistmarkt
+  - ka-mietmap
 externalLinks:
   - name: Reddit r/karlsruhe
     url: >-
       https://www.reddit.com/r/karlsruhe/comments/1u3rham/ich_habe_eine_interaktive_karte_mit_m%C3%BCllabfuhr/
 ---
 
-Ein nützliches Community-Projekt für Karlsruhe: Ursprünglich als Fork von skjerns/Sperrmuell-KA gestartet, bietet die Anwendung eine vollständige Neuimplementierung mit interaktiver Karte aller Abfuhrarten (Sperrmüll, Restmüll, Bioabfall, Wertstoff und Papier). Die Straßen werden je nach gewähltem Abfuhrtag farbig hervorgehoben.
+_Abfuhrtermine Karlsruhe_ ist ein Community-Projekt auf Basis von SvelteKit, das die Karlsruher Abholtermine als interaktive Karte und Kalenderansicht aufbereitet. Ursprünglich als Fork von `skjerns/Sperrmuell-KA` gestartet, wurde die Anwendung vollständig neu umgesetzt und deckt inzwischen sämtliche Abfallarten ab: Sperrmüll, Restmüll, Bioabfall, Wertstoff und Papier.
+
+### Funktionsweise & Offenheit
+
+Je nach gewähltem Abfuhrtag hebt die Karte die betroffenen Straßen farbig hervor, sodass sich Abholtermine ohne umständliche Tabellen- oder Adresssuche direkt auf dem Stadtplan erfassen lassen. Die Live-Anwendung läuft über GitHub Pages, der Quellcode liegt offen unter `srwi/Abfuhrtermine-KA`. Rückmeldungen und Hinweise aus der lokalen Community wurden unter anderem im verlinkten Thread auf Reddit (`r/karlsruhe`) gesammelt. In dieser Sammlung ergänzt das Tool weitere Karlsruher Alltags- und Stadtkarten wie KA Kompass, Wo ist Markt? und die Mietpreiskarte.

@@ -18,7 +18,9 @@ personIds:
   - stefan-grotz
 organizationIds: []
 datasetIds: []
-relatedProjectIds: []
+relatedProjectIds:
+  - ka-woistmarkt
+  - osm-live-edit
 featured: true
 ---
 

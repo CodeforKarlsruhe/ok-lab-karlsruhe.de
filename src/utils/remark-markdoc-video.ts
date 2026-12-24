@@ -46,7 +46,7 @@ function makeVideoNode(rawAttrs: string): MdastNode | null {
 
   const hProperties: Record<string, unknown> = {
     src: attrs.src.trim(),
-    preload: 'metadata',
+    preload: autoplay ? 'metadata' : 'none',
     playsInline: true,
     ...(autoplay ? { autoPlay: true, loop: true, muted: true } : { controls: true }),
     ...(caption ? { dataCaption: caption, ariaLabel: caption } : {}),

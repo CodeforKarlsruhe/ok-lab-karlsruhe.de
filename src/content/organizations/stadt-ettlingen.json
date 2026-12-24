@@ -2,5 +2,6 @@
   "name": "Stadt Ettlingen",
   "url": "https://www.ettlingen.de/",
   "description": "Große Kreisstadt im Landkreis Karlsruhe und Partnerinitiative im regionalen Open-Data-Bereich.",
-  "region": "karlsruhe"
+  "region": "karlsruhe",
+  "isOpenDataProvider": true
 }
