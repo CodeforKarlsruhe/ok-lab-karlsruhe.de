@@ -19,7 +19,7 @@
       "title": "Ratsinformationssystem (RIS)",
       "description": "RIS-KI, GemeinderatsRadar und Desinformationssystem bereiten Vorlagen und Protokolle aus dem Karlsruher Gemeinderat auf und machen sie durchsuchbar.",
       "icon": "decisions",
-      "href": "/suche?q=RIS"
+      "href": "/projekte/ris-hub-karlsruhe"
     },
     {
       "title": "Karlsruher Kalender",
@@ -31,7 +31,7 @@
       "title": "ÖPNV & KVV-Daten",
       "description": "Soll-Fahrpläne als GTFS-Archiv (CC0), Echtzeit-Schnittstellen wie TRIAS sowie Projekte und Datenquellen rund um den Karlsruher Verkehrsverbund.",
       "icon": "train",
-      "href": "/suche?q=KVV"
+      "href": "/projekte/kvv-bahn-hub-karlsruhe"
     }
   ],
   "focusThemes": [

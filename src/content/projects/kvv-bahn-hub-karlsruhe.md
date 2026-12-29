@@ -20,7 +20,8 @@ tags:
   - Open Data
   - Hub
 personIds: []
-organizationIds: []
+organizationIds:
+  - mobidata-bw
 datasetIds:
   - ka-mobilitaet
 relatedProjectIds:
