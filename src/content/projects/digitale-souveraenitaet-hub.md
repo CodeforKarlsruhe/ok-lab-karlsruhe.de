@@ -60,6 +60,12 @@ Auf dieser Seite sammeln wir Initiativen, Umstiegshilfen, öffentliche Open-Sour
 
 ---
 
+- [Exit Chat Control](https://exitchatcontrol.org/de/)
+- Deutschsprachiges Open-Source-Handbuch (28 Kapitel, Einstiegs-Quiz & 14-Schritte-Checkliste, ohne Tracker und auch ohne JavaScript nutzbar) für verschlüsselte Kommunikation und digitale Selbstverteidigung
+- Strukturierte Umstiegshilfe vom Alltag bis Self-Hosting und Quellenschutz; verknüpft politische Initiativen wie [Fight Chat Control](https://fightchatcontrol.eu/) und [EDRi](https://edri.org/)
+
+---
+
 - [End of 10](https://endof10.org/)
 - Initiative für den Umstieg von auslaufendem Windows 10 auf freie Linux-Systeme statt Neukauf
 - Vernetzt auch lokale Reparatur-Cafés, Hackerspaces und Linux-User-Groups
@@ -105,21 +111,21 @@ Statt alles auf einmal zu ersetzen, hilft ein gezielter Blick auf einzelne Kateg
 
 - Messenger
 - WhatsApp, Facebook Messenger
-- **Delta Chat** (über E-Mail) oder [Matrix](https://matrix.org/) (z. B. Element)
+- [Signal](https://signal.org/), [Threema](https://threema.com/), **Delta Chat** (über E-Mail) oder [Matrix](https://matrix.org/) (z. B. Element)
 - Mit einer Gruppe oder dem eigenen Verein testen, bevor alte Chats abgelöst werden
 
 ---
 
 - E-Mail & Kalender
 - Gmail, Outlook.com
-- Europäische Anbieter aus [European Alternatives](https://european-alternatives.eu/) oder eigene Domain bei [Hostsharing](https://www.hostsharing.net/loesungen/email/) / [Uberspace](https://uberspace.de/)
+- [Posteo](https://posteo.de/), [mailbox.org](https://mailbox.org/), [Tuta](https://tuta.com/), [Proton Mail](https://proton.me/mail), weitere Anbieter über [European Alternatives](https://european-alternatives.eu/) oder eigene Domain bei [Hostsharing](https://www.hostsharing.net/loesungen/email/) / [Uberspace](https://uberspace.de/)
 - Weiterleitung einrichten und nach und nach Konten umziehen
 
 ---
 
 - Cloud & Dateien
 - Google Drive, Dropbox, OneDrive
-- [Nextcloud](https://nextcloud.com/) (selbst gehostet oder EU-Hoster)
+- [Nextcloud](https://nextcloud.com/) (selbst gehostet oder EU-Hoster), clientseitige Verschlüsselung mit [Cryptomator](https://cryptomator.org/) sowie Foto-Alternativen [Immich](https://immich.app/) und [Ente](https://ente.io/)
 - Mit geteilten Ordnern und Kalendern starten, Export regelmäßig testen
 
 ---
@@ -133,14 +139,14 @@ Statt alles auf einmal zu ersetzen, hilft ein gezielter Blick auf einzelne Kateg
 
 - Karten & Navigation
 - Google Maps, Apple Karten
-- **OpenStreetMap** (z. B. über spezialisierte OSM-Apps und lokale Kartenprojekte)
+- **OpenStreetMap** (z. B. [Organic Maps](https://organicmaps.app/), [OsmAnd](https://osmand.net/) und lokale Kartenprojekte)
 - Bei Fehlern direkt im [OSM Karlsruhe Wiki](https://wiki.openstreetmap.org/wiki/Karlsruhe) nachschlagen und verbessern
 
 ---
 
 - Browser
 - Google Chrome, Microsoft Edge
-- **Firefox** mit Tracking-Schutz; technische Einordnung über [Privacy Guides](https://www.privacyguides.org/)
+- **Firefox** mit `uBlock Origin` und Tracking-Schutz oder [Mullvad Browser](https://mullvad.net/browser); technische Einordnung über [Privacy Guides](https://www.privacyguides.org/)
 - Lesezeichen und Passwörter exportieren, dann Schritt für Schritt wechseln
 
 ---
@@ -149,6 +155,20 @@ Statt alles auf einmal zu ersetzen, hilft ein gezielter Blick auf einzelne Kateg
 - Microsoft 365, Google Docs
 - **LibreOffice** (offene `ODF`-Formate), [CryptPad](https://cryptpad.org/) oder [HedgeDoc](https://hedgedoc.org/)
 - Neue Protokolle und Vorlagen direkt in offenen Formaten anlegen
+
+---
+
+- Verschlüsseltes DNS
+- ISP-/Konzern-DNS
+- [Quad9](https://quad9.net/) (Schweiz, gemeinnützig) oder [Digitale Gesellschaft DNS](https://www.digitale-gesellschaft.ch/dns/)
+- In wenigen Minuten auf Smartphone, Browser oder Router umstellbar
+
+---
+
+- Konversations-KI
+- Cloud-KI-Dienste großer US-Anbieter
+- Lokale Open-Source-Modelle mit [Ollama](https://ollama.com/) oder datensparsame EU-Angebote wie [Lumo](https://lumo.proton.me/)
+- Sensible Texte und Vereinsdokumente bleiben auf dem eigenen Gerät
 
 ---
 
@@ -217,6 +237,15 @@ Drei überschaubare Einstiege, die sich jeweils an einem Nachmittag umsetzen las
 - **Passwortmanager:** `KeePassXC` (lokal) oder `Bitwarden`/`Vaultwarden` einrichten, ein langes Master-Passwort vergeben, gespeicherte Browser-Passwörter umziehen und bei wichtigen Konten eine 2FA-App (etwa `Aegis` statt SMS) aktivieren.
 - **E-Mail-Wechsel:** Neues EU-Postfach oder eigene Domain einrichten, Weiterleitung setzen, wichtige Konten über den Passwortmanager schrittweise auf die neue Adresse umstellen und das alte Konto erst nach einiger Übergangszeit löschen.
 - **Foto-Export & Backup:** Alle Bilder aus bestehenden Clouds herunterladen, nach Jahr oder Anlass sortieren, mindestens zwei getrennte Kopien anlegen (3-2-1-Backup) und danach den automatischen Upload bei Big-Tech-Diensten abschalten.
+
+## Praxisleitfaden: Exit Chat Control & Schutz privater Kommunikation
+
+Ein kompaktes, komplett trackerfreies Nachschlagewerk auf Deutsch bietet **[Exit Chat Control](https://exitchatcontrol.org/de/)** ([Quellcode auf GitHub](https://github.com/Aurealibe/exitchatcontrol)). Die gesamte Seite funktioniert ohne JavaScript, kommt ohne externe Anfragen aus und lässt sich auch als einzelne Offline-Datei herunterladen.
+
+- **Hintergrund Chatkontrolle:** Der Leitfaden erklärt den Unterschied zwischen der befristeten Ausnahmeregelung („Chatkontrolle 1.0“, freiwilliges Scannen unverschlüsselter Dienste bei ausgenommener Ende-zu-Ende-Verschlüsselung) und den laufenden EU-Verhandlungen zu einer dauerhaften Verordnung („Chatkontrolle 2.0“ / clientseitiges Scannen). Konsequente Ende-zu-Ende-Verschlüsselung und freie Software schützen unabhängig vom politischen Ausgang.
+- **Drei Schutzprofile & 14-Schritte-Plan:** Empfehlungen sind nach Bedarf gegliedert (Alltag/Bürger, pseudonymes Konto, Whistleblower/Quellenschutz). Ein kurzes [Einstiegs-Quiz](https://exitchatcontrol.org/de/quiz) hilft bei der Einordnung; die rein lokal im Browser gespeicherte Checkliste führt von 10-Minuten-Schritten (`uBlock Origin`, Signal, Passwortmanager) bis zu Wochenendprojekten (Linux im Browser testen via [DistroSea](https://distrosea.com/), einfaches Self-Hosting mit [YunoHost](https://yunohost.org/), gehärtetes Android mit [GrapheneOS](https://grapheneos.org/)).
+- **Alltagswerkzeuge für Datenschutz & Metadaten:** E-Mail-Aliase gegen Datensammler ([SimpleLogin](https://simplelogin.io/), [addy.io](https://addy.io/)), Ende-zu-Ende-Verschlüsselung vor dem Cloud-Upload ([Cryptomator](https://cryptomator.org/)) und lokale Laufwerksverschlüsselung ([VeraCrypt](https://veracrypt.jp/)), freie Videokonferenzen ([Jitsi Meet](https://jitsi.org/)) sowie Metadaten-Bereinigung vor dem Teilen mit [mat2](https://0xacab.org/jvoisin/mat2) oder [ExifTool](https://exiftool.org/).
+- **Politische Initiativen zum Weiterlesen:** [Fight Chat Control](https://fightchatcontrol.eu/) und [European Digital Rights (EDRi)](https://edri.org/).
 
 ## Kommunale Praxis: Karlsruher Manifest, `openCode` und `openDesk`
 
