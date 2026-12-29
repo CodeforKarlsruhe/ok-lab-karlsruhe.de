@@ -16,7 +16,8 @@ tags:
   - Useum
   - Umweltschutz
 projectUrl: https://llama.ok-lab-karlsruhe.de/platane/
-personIds: []
+personIds:
+  - martin-weis
 organizationIds:
   - ok-lab-karlsruhe
   - ki-ideenwerkstatt
@@ -64,3 +65,11 @@ Wie man mit einem Umwelt-Chatbot und KI über Stadtgrün und Politik sprechen ka
 
 - **Umwelt-KI:** Prompt-Design und Rollenmodellierung für non-humane Stakeholder.
 - **Bürgerdialog:** Konstruktive Einbindung in kommunale Debatten über Stadtgrün.
+
+### Technik & BfN-Tagung 2026
+
+Die lokale Sprach-Pipeline wandelt gesprochene Fragen per Whisper in Text um, reichert den Prompt mit aktuellen Wetterdaten des Deutschen Wetterdienstes (inklusive Wochen- und Monatsmitteln) an, lässt das Sprachmodell `granite4.1` auf einem kleinen CPU-Server antworten und gibt die Antwort per PiperTTS wieder aus. Im Workshop ergänzt ein RAG-Demonstrator das Modell gezielt um kurzes Fachwissen.
+
+![Architektur des RAG-Demonstrators für die sprechende Platane (© Martin Weis / OK Lab Karlsruhe)](/assets/images/projects/platachat/rag-konzept.webp)
+
+Ein ausführlicher Erfahrungs- und Werkstattbericht lief auf der [BfN-Tagung „Generative KI im Naturschutz“](/events/bfn-ki-naturschutz-2026) auf der Insel Vilm.
