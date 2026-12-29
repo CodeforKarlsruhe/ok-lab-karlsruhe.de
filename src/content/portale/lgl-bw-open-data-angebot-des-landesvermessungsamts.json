@@ -11,6 +11,10 @@
     {
       "title": "Geoportal Baden-Württemberg",
       "url": "https://www.geoportal-bw.de/"
+    },
+    {
+      "title": "OGC API Features (Beta – ALKIS & Basis-DLM)",
+      "url": "https://opengeodata.lgl-bw.de/#/(sidenav:product/oaf)"
     }
   ]
 }

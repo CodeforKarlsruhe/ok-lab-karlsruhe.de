@@ -1,0 +1,7 @@
+{
+  "name": "LGL Baden-Württemberg",
+  "url": "https://www.lgl-bw.de/",
+  "description": "Landesamt für Geoinformation und Landentwicklung Baden-Württemberg; amtliche Geobasisdaten und Open GeoData (u. a. beim Open Data Day 2023 im OK Lab zu Gast).",
+  "region": "badenWuerttemberg",
+  "isOpenDataProvider": true
+}
