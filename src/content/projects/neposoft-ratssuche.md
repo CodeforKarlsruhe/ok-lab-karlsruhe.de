@@ -105,4 +105,4 @@ Die Neposoft Ratssuche konzentriert sich auf eine schnelle Navigation über Sitz
 - [Desinformationssystem](/projekte/desinformationssystem) für aufbereitete Ratsdokumente und MCP-Zugriff
 - [MeinBezirk Karlsruhe](/projekte/meinbezirk-karlsruhe) als alltagssprachliches Prototyp-Konzept nach Lebenslage und Stadtteil
 
-Eine vollständige Übersicht offizieller Schnittstellen, lokaler Werkzeuge und überregionaler Open-Source-Referenzen sammelt der [RIS-Hub Karlsruhe](/projekte/ris-hub-karlsruhe). Der zugrunde liegende nachverarbeitete Karlsruher Datensatz ist unter [Ratsinformationssystem Karlsruhe](/daten/ka-ris) dokumentiert.
+Eine vollständige Übersicht offizieller Schnittstellen, lokaler Werkzeuge und überregionaler Open-Source-Referenzen bietet die [Übersicht RIS-Projekte in Karlsruhe](/projekte/ris-hub-karlsruhe). Der zugrunde liegende nachverarbeitete Karlsruher Datensatz ist unter [Ratsinformationssystem Karlsruhe](/daten/ka-ris) dokumentiert.

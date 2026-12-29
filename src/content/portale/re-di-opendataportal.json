@@ -1,6 +1,50 @@
 {
   "title": "re@di OpenDataPortal",
   "region": "karlsruhe",
-  "url": "https://opendata.readi.de",
-  "description": "Gemeinsames Open-Data-Portal für Baden-Baden, Bretten, Bruchsal, Ettlingen, Rastatt, Rheinstetten und Stutensee."
+  "url": "https://opendata.readi.de/",
+  "description": "Interkommunales CKAN-Portal mit 201 Datensätzen von sieben Städten rund um Karlsruhe und Baden-Baden.",
+  "image": "/assets/images/portale/re-di-opendataportal/image.webp",
+  "imageAlt": "Startseite des interkommunalen re@di OpenDataPortals (© re@di / Stadt Ettlingen)",
+  "tags": ["Open Data", "CKAN", "Open Government", "Karlsruhe", "Baden-Württemberg"],
+  "organizationIds": ["stadt-ettlingen"],
+  "relatedProjectIds": ["odportals", "opendata-karlsruhe"],
+  "subItems": [
+    {
+      "title": "Datensatzkatalog (201 Datensätze)",
+      "url": "https://opendata.readi.de/dataset/"
+    },
+    {
+      "title": "Teilnehmende Organisationen",
+      "url": "https://opendata.readi.de/organization/"
+    },
+    {
+      "title": "Kategorien",
+      "url": "https://opendata.readi.de/group/"
+    },
+    {
+      "title": "CKAN API Status",
+      "url": "https://opendata.readi.de/api/3/action/status_show"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das re@di OpenDataPortal ist die gemeinsame Open-Data-Plattform einer interkommunalen Kooperation, rechtlich und technisch betrieben von der Stadt Ettlingen. Im Dezember 2026 listet das Portal 201 Datensätze in 13 Kategorien aus acht Organisationen.",
+      "items": []
+    },
+    {
+      "heading": "Beteiligte Kommunen",
+      "text": "Daten liefern die folgenden Städte sowie eine übergreifende Sammlung (Anzahl Datensätze Stand 12/2026):",
+      "items": [
+        "Stadt Bretten (80), Stadt Ettlingen (32) und städteübergreifende Daten (23)",
+        "Stadt Rastatt (18), Stadt Baden-Baden (17) und Stadt Bruchsal (16)",
+        "Stadt Rheinstetten (8) und Stadt Stutensee (7)"
+      ]
+    },
+    {
+      "heading": "Technik, Formate und Lizenzen",
+      "text": "Technisch läuft CKAN 2.10.9 mit DCAT-AP.de-Anbindung, DataStore und Action API v3 (/api/3/action/...). Häufige Dateiformate sind HTML, CSV, PDF, XLSX, GeoJSON, Shapefile und GPKG. Die meisten Einträge stehen unter CC BY 4.0 (114), daneben u. a. CC BY-ND 4.0, CC BY-NC 4.0 und Datenlizenz Deutschland – Namensnennung 2.0.",
+      "items": []
+    }
+  ]
 }

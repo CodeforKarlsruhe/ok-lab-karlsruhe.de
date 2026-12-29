@@ -15,6 +15,8 @@ interface Props {
   title?: string;
   url?: string;
   description?: string;
+  image?: string | null;
+  imageAlt?: string;
   badge?: string;
   subItems?: SubItem[];
   hasLinkedEntries?: boolean;
@@ -28,6 +30,8 @@ const {
   title: propTitle,
   url: propUrl,
   description: propDescription,
+  image: propImage,
+  imageAlt: propImageAlt,
   badge: propBadge,
   subItems: propSubItems,
   hasLinkedEntries = true,
@@ -57,6 +61,8 @@ const url =
     : (externalUrl ?? orgSearchUrl ?? raw.url ?? '#'));
 const actionText = !externalUrl && orgSearchUrl ? 'Einträge ansehen' : undefined;
 const description = propDescription ?? raw.description;
+const image = propImage !== undefined ? propImage : isPortal ? raw.image : undefined;
+const imageAlt = propImageAlt ?? raw.imageAlt ?? title;
 const collaboration = isOrg ? raw.collaboration : undefined;
 const isOpenDataProvider = Boolean(isOrg && raw.isOpenDataProvider);
 const subItems = propSubItems ?? raw.subItems ?? [];
@@ -64,7 +70,7 @@ const region = raw.region || 'karlsruhe';
 const badge = propBadge ?? REGION_LABELS[region] ?? region;
 
 const searchStr =
-  `${title} ${description || ''} ${collaboration || ''} ${isOpenDataProvider ? 'Open-Data-Anbieter' : ''} ${badge || ''} ${subItems.map((s: SubItem) => s.title).join(' ')}`.toLowerCase();
+  `${title} ${description || ''} ${collaboration || ''} ${isOpenDataProvider ? 'Open-Data-Anbieter' : ''} ${badge || ''} ${(raw.tags || []).join(' ')} ${subItems.map((s: SubItem) => s.title).join(' ')}`.toLowerCase();
 
 const links =
   isOrg && orgSearchUrl && externalUrl
@@ -82,10 +88,12 @@ const externalLinks =
 
 <EntityCard
   mode="image"
-  hideImage={true}
+  hideImage={!isPortal}
   slim={slim}
   title={title}
   url={url}
+  image={image}
+  imageAlt={imageAlt}
   actionText={actionText}
   category={badge}
   description={description}

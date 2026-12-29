@@ -23,7 +23,9 @@ datasetIds:
 relatedProjectIds:
   - opendata-karlsruhe
   - ka-kommunale-haushalte-bw
-externalLinks: []
+externalLinks:
+  - name: Interaktives Tableau-Dashboard (CKAN-Übersicht)
+    url: https://public.tableau.com/app/profile/michael.riedm.ller/viz/bersichtV2OpenDataPortale/Dashboard1#1
 press:
   - title: Trendsetter bei digitalem Wandel
     outlet: Karlsruhe.de

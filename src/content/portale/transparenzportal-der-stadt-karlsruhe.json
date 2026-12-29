@@ -2,15 +2,51 @@
   "title": "Transparenzportal der Stadt Karlsruhe",
   "region": "karlsruhe",
   "url": "https://transparenz.karlsruhe.de/",
-  "description": "Das zentrale Portal für offene Daten der Stadtverwaltung.",
+  "description": "Offizielles Open-Data-Portal der Stadt Karlsruhe für maschinenlesbare Verwaltungs- und Geodaten (Stand 12/2026: derzeit HTTP 404).",
+  "image": "/assets/images/portale/transparenzportal-der-stadt-karlsruhe/image.webp",
+  "imageAlt": "Info-Bereich zu Open Data und dem Transparenzportal auf karlsruhe.de (© Stadt Karlsruhe)",
+  "tags": ["Open Data", "Open Government", "Transparenzportal", "Karlsruhe", "Verwaltung"],
+  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-it"],
+  "relatedProjectIds": [
+    "opendata-karlsruhe",
+    "odportals",
+    "ka-kommunale-haushalte-bw",
+    "klimadashboard",
+    "baumkataster"
+  ],
   "subItems": [
     {
-      "title": "Liste verwandter Anwendungen und Portale (\"Showcase\")",
-      "url": "https://transparenz.karlsruhe.de/showcase"
+      "title": "Open Data & Geodienste auf karlsruhe.de",
+      "url": "https://www.karlsruhe.de/mobilitaet-stadtbild/bauen-und-immobilien/geoportal-karlsruhe/e-service-und-open-data"
     },
     {
-      "title": "Kennzahlen Dashboard Energie- und Treibhausgasbilanz",
-      "url": "https://web1.karlsruhe.de/transparenz/index.html"
+      "title": "Suchergebnisse zum Transparenzportal auf karlsruhe.de",
+      "url": "https://www.karlsruhe.de/suchergebnisseite?searchTerm=Transparenzportal"
+    },
+    {
+      "title": "Meldung: Trendsetter bei digitalem Wandel (2023)",
+      "url": "https://www.karlsruhe.de/stadt-rathaus/aktuelles/meldungen/trendsetter-bei-digitalem-wandel-transparenzportal-open-data-karlsruhe"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das Transparenzportal der Stadt Karlsruhe ist als zentrale Anlaufstelle für offene, maschinenlesbare Verwaltungs- und Geodaten im Rahmen des Landesinformationsfreiheitsgesetzes und der Karlsruher Open-Government-Strategie gedacht. Stand Dezember 2026 liefert https://transparenz.karlsruhe.de/ (inkl. /dataset und CKAN-API) jedoch HTTP 404 zurück, obwohl städtische Seiten weiterhin darauf verlinken.",
+      "items": []
+    },
+    {
+      "heading": "Datenangebot (laut karlsruhe.de)",
+      "text": "Laut städtischen Fachseiten und Meldungen stellt das Portal unter anderem folgende Bereiche bereit:",
+      "items": [
+        "Open-Data-Katalog der Stadtverwaltung (im Januar 2023 dokumentierter Stand: 127 Datensätze in 14 Kategorien)",
+        "Maschinenlesbare Geodaten sowie Verweise auf Web-Map-Services (WMS) des Liegenschaftsamts",
+        "Umwelt- und Wettersensordaten (u. a. aus Projekten wie CityCLIM) mit Schnittstellen zum automatisierten Abruf"
+      ]
+    },
+    {
+      "heading": "Hinweis zu Lizenz und Erreichbarkeit",
+      "text": "Laut Stadt Karlsruhe trägt jeder Datensatz im Portal eine eigene Lizenz- und Herkunftsangabe. Bis zur Klärung des aktuellen HTTP-404-Status unter transparenz.karlsruhe.de dient die Open-Data-Übersichtsseite auf karlsruhe.de als direkte Anlaufstelle.",
+      "items": []
     }
   ]
 }

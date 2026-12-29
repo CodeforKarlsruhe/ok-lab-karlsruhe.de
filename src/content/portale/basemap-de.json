@@ -1,16 +1,51 @@
 {
-  "title": "Basemap.de",
+  "title": "basemap.de",
   "region": "deutschland",
   "url": "https://basemap.de/",
-  "description": "Amtliche Karten Deutschlands als Vektor-, Raster- und Höhenkarten.",
+  "description": "Amtliche Basiskarten der Länder für Deutschland als Vektor-Tiles, Rasterdienste (WMS/WMTS), 3D-Gebäude und Basis-DLM-Downloads.",
+  "image": "/assets/images/portale/basemap-de/image.webp",
+  "imageAlt": "Startseite von basemap.de mit Übersicht der amtlichen Webkartenprodukte (© AdV / basemap.de)",
+  "tags": ["Geodaten", "Karte", "3D", "Open Data", "GIS"],
+  "organizationIds": [],
+  "relatedProjectIds": ["karlsruhe-3d", "open-unseal"],
   "subItems": [
     {
-      "title": "Basemap Web Viewer",
-      "url": "https://basemap.de/viewer/"
+      "title": "Produkte und Dienste",
+      "url": "https://basemap.de/produkte-und-dienste/"
     },
     {
-      "title": "Open Data auf basemap.de",
+      "title": "basemap.de Web Vektor",
+      "url": "https://basemap.de/produkte-und-dienste/web-vektor/"
+    },
+    {
+      "title": "basemap.de 3D (LoD2 & Gelände)",
+      "url": "https://basemap.de/produkte-und-dienste/3d/"
+    },
+    {
+      "title": "Open Data (Basis-DLM GeoPackage)",
       "url": "https://basemap.de/open-data/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "basemap.de ist das gemeinsame Kartenangebot der Arbeitsgemeinschaft der Vermessungsverwaltungen der Länder (AdV), betrieben über die ZSGT am Bundesamt für Kartographie und Geodäsie (BKG). Die Dienste bauen direkt auf amtlichen ATKIS-Geobasisdaten der Bundesländer auf.",
+      "items": []
+    },
+    {
+      "heading": "Kartenprodukte und Formate",
+      "text": "Das Angebot deckt Webkarten, Druckausgaben, 3D-Szenen und direkte Open-Data-Downloads ab:",
+      "items": [
+        "Web Vektor (monatlich aktualisierte Vector Tiles als .pbf und Style-JSON für MapLibre, Mapbox GL und QGIS) sowie basemap.world Web Vektor",
+        "Web Raster, Schummerung und Slope Beta (WMS/WMTS) sowie druckoptimierte P10-Karten (1:10.000)",
+        "basemap.de 3D: LoD2-Gebäudemodelle (3D Tiles JSON) und 3D-Gelände (Quantized Mesh / Height-RGB)",
+        "Open Data: ATKIS Basis-DLM als GeoPackage (.gpkg, EPSG:4326) für alle 16 Bundesländer"
+      ]
+    },
+    {
+      "heading": "Lizenzen",
+      "text": "Die Basis-DLM-Pakete unter Open Data stehen je nach Bundesland unter Datenlizenz Deutschland – Zero 2.0 (dl-de/zero-2-0) oder Namensnennung 2.0 (dl-de/by-2-0). Details zu den Webdiensten verlinken die jeweiligen Produktseiten.",
+      "items": []
     }
   ]
 }

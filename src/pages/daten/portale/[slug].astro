@@ -4,7 +4,9 @@ import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
 import DetailHeader from '../../../components/layout/DetailHeader.astro';
 import Button from '../../../components/ui/Button.astro';
 import DatasetCard from '../../../components/cards/DatasetCard.astro';
+import ProjectCard from '../../../components/cards/ProjectCard.astro';
 import SideCard from '../../../components/cards/SideCard.astro';
+import TagPill from '../../../components/ui/TagPill.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { buildBreadcrumbJsonLd } from '../../../utils/seo';
 import { REGION_LABELS } from '../../../utils/regions';
@@ -23,14 +25,33 @@ interface Props {
 
 const { portal } = Astro.props;
 
-const [allDatasets, allOrganizations] = await Promise.all([
+const [allDatasets, allOrganizations, allProjects] = await Promise.all([
   getCollection('datasets'),
   getCollection('organizations'),
+  getCollection('projects'),
 ]);
 
 const linkedDatasets = allDatasets.filter((d) => d.data.portalId === portal.id);
+const resolvedOrganizations = (portal.data.organizationIds || [])
+  .map((id: string) => allOrganizations.find((o) => o.id === id))
+  .filter((o): o is CollectionEntry<'organizations'> => Boolean(o));
+const resolvedProjects = (portal.data.relatedProjectIds || [])
+  .map((ref) => {
+    const id = typeof ref === 'string' ? ref : ref.id;
+    return allProjects.find((p) => p.id === id);
+  })
+  .filter((p): p is CollectionEntry<'projects'> => Boolean(p));
+
 const regionLabel = REGION_LABELS[portal.data.region] ?? portal.data.region;
 const subItems = portal.data.subItems || [];
+const tags = portal.data.tags || [];
+const press = portal.data.press || [];
+const sections = portal.data.sections || [];
+const pImg = portal.data.image
+  ? portal.data.image.startsWith('/')
+    ? portal.data.image
+    : `/${portal.data.image}`
+  : null;
 ---
 
 <Layout
@@ -39,6 +60,8 @@ const subItems = portal.data.subItems || [];
     portal.data.description ||
     `Datenportal ${portal.data.title} (${regionLabel}) in der Übersicht des OK Lab Karlsruhe.`
   }
+  image={pImg}
+  imageAlt={portal.data.imageAlt || portal.data.title}
   activeNav="daten"
   jsonLd={buildBreadcrumbJsonLd(
     [
@@ -52,7 +75,12 @@ const subItems = portal.data.subItems || [];
   <div class="dataset-detail-container">
     <Breadcrumb href="/daten#portale" label="Zurück zu allen Datenportalen" />
 
-    <DetailHeader title={portal.data.title}>
+    <DetailHeader
+      title={portal.data.title}
+      subtitle={sections.length > 0 ? portal.data.description : undefined}
+      image={pImg}
+      imageAlt={portal.data.imageAlt || portal.data.title}
+    >
       {portal.data.url && (
         <Button href={portal.data.url} variant="primary" external>
           <svg
@@ -78,11 +106,29 @@ const subItems = portal.data.subItems || [];
 
     <div class="layout-grid">
       <div class="content-col">
-        {portal.data.description && (
+        {sections.length > 0 ? (
           <div class="description-box">
-            <h3 class="box-heading">Beschreibung</h3>
-            <p>{portal.data.description}</p>
+            {sections.map((sec) => (
+              <div class="portal-section">
+                <h3 class="box-heading">{sec.heading}</h3>
+                {sec.text && <p>{sec.text}</p>}
+                {sec.items && sec.items.length > 0 && (
+                  <ul class="portal-section-items">
+                    {sec.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
           </div>
+        ) : (
+          portal.data.description && (
+            <div class="description-box">
+              <h3 class="box-heading">Beschreibung</h3>
+              <p>{portal.data.description}</p>
+            </div>
+          )
         )}
 
         {subItems.length > 0 && (
@@ -111,17 +157,28 @@ const subItems = portal.data.subItems || [];
             </div>
           </div>
         )}
+
+        {resolvedProjects.length > 0 && (
+          <div class="linked-datasets-block">
+            <h2 class="section-title">Verknüpfte Projekte</h2>
+            <div class="linked-datasets-grid">
+              {resolvedProjects.map((p) => (
+                <ProjectCard project={p} slim={true} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <div class="sidebar-col">
         <SideCard title="Fakten">
-          <div class={`fact-row ${portal.data.url ? '' : 'no-border'}`}>
+          <div class={`fact-row ${portal.data.url || tags.length > 0 ? '' : 'no-border'}`}>
             <div class="fact-label">Region</div>
             <div class="fact-value">{regionLabel}</div>
           </div>
 
           {portal.data.url && (
-            <div class="fact-row no-border">
+            <div class={`fact-row ${tags.length > 0 ? '' : 'no-border'}`}>
               <div class="fact-label">Website</div>
               <div class="fact-value">
                 <a
@@ -136,18 +193,82 @@ const subItems = portal.data.subItems || [];
               </div>
             </div>
           )}
+
+          {tags.length > 0 && (
+            <div class="fact-row no-border">
+              <div class="fact-label">Tags</div>
+              <div class="tags-container">
+                {tags.map((t: string) => (
+                  <TagPill variant="tag" href={`/suche?tag=${encodeURIComponent(t)}`}>
+                    {t}
+                  </TagPill>
+                ))}
+              </div>
+            </div>
+          )}
         </SideCard>
+
+        {resolvedOrganizations.length > 0 && (
+          <SideCard title="Anbieter & Organisationen">
+            <ul>
+              {resolvedOrganizations.map((org) => (
+                <li>
+                  {org.data.url ? (
+                    <a
+                      href={org.data.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link-subtle"
+                    >
+                      <span>{org.data.name}</span> <span class="link-arrow"></span>
+                    </a>
+                  ) : (
+                    <span>{org.data.name}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </SideCard>
+        )}
+
+        {press.length > 0 && (
+          <SideCard title="Presse & Meldungen">
+            <ul>
+              {press.map((pr) => (
+                <li>
+                  {pr.url ? (
+                    <a href={pr.url} target="_blank" rel="noopener noreferrer" class="link-subtle">
+                      <span>{pr.title}</span> <span class="link-arrow"></span>
+                    </a>
+                  ) : (
+                    <span>{pr.title}</span>
+                  )}
+                  {(pr.outlet || pr.date) && (
+                    <span class="side-card-sub">
+                      {[pr.outlet, pr.date].filter(Boolean).join(' · ')}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </SideCard>
+        )}
       </div>
     </div>
   </div>
 </Layout>
 
 <style>
-  .portal-subitems {
+  .portal-subitems,
+  .portal-section-items {
     margin: 0;
     padding-left: 1.25rem;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+  }
+
+  .portal-section + .portal-section {
+    margin-top: 1.75rem;
   }
 </style>

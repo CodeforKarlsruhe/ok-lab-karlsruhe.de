@@ -2,5 +2,41 @@
   "title": "Regionalstatistik Deutschland",
   "region": "deutschland",
   "url": "https://www.regionalstatistik.de/genesis/online/",
-  "description": "Detaillierte regionalstatistische Datenreihen für Länder, Kreise und Gemeinden."
+  "description": "Gemeinsame Regionaldatenbank der Statistischen Ämter des Bundes und der Länder bis auf Kreis- und Gemeindeebene (dl-de/by-2-0).",
+  "image": "/assets/images/portale/regionalstatistik-deutschland/image.webp",
+  "imageAlt": "Startseite der Regionaldatenbank Deutschland (© Statistische Ämter des Bundes und der Länder / IT.NRW)",
+  "tags": ["Demografie", "Open Data", "Verwaltung", "Wirtschaft"],
+  "organizationIds": [],
+  "relatedProjectIds": ["opendata-karlsruhe", "karlsruhe-btw2017-stadtteile"],
+  "subItems": [
+    {
+      "title": "GENESIS-Webservice (REST API)",
+      "url": "https://www.regionalstatistik.de/genesis/online?Menu=Webservice"
+    },
+    {
+      "title": "Hilfe & Formate",
+      "url": "https://www.regionalstatistik.de/genesis/online?Menu=Hilfe"
+    },
+    {
+      "title": "Impressum & Lizenz",
+      "url": "https://www.regionalstatistik.de/genesis/online?Menu=Impressum"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die Regionaldatenbank Deutschland (GENESIS V5.0.4) wird von IT.NRW im Auftrag der Statistischen Ämter des Bundes und der Länder betrieben und liefert vergleichbare Regionaldaten für Länder, Regierungsbezirke, Kreise und Gemeinden.",
+      "items": []
+    },
+    {
+      "heading": "Themenbereiche und Exporte",
+      "text": "Die Tabellen gliedern sich in neun EVAS-Themenfelder: Gebiet/Bevölkerung/Arbeitsmarkt/Wahlen, Bildung/Soziales/Gesundheit/Rechtspflege, Wohnen/Umwelt, Wirtschaftsbereiche, Außenhandel/Unternehmen, Preise/Einkommen, öffentliche Finanzen/Steuern, Gesamtrechnungen und Sonderbereiche. Exporte sind als Excel, CSV und XML vorgesehen.",
+      "items": []
+    },
+    {
+      "heading": "API-Zugang und Lizenz",
+      "text": "Die Daten stehen unter Datenlizenz Deutschland – Namensnennung – Version 2.0. Seit den Umstellungen 2025 erfordert der GENESIS-Webservice eine kostenfreie Registrierung; SOAP/XML und REST-GET wurden zugunsten von RESTful-POST-Endpunkten abgeschaltet. Hinweis: Tiefere Themenansichten verlangen aktuell teilweise eine Anmeldung.",
+      "items": []
+    }
+  ]
 }

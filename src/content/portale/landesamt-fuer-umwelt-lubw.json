@@ -2,19 +2,53 @@
   "title": "Umweltportal Baden-Württemberg (LUBW)",
   "region": "badenWuerttemberg",
   "url": "https://www.lubw.baden-wuerttemberg.de/",
-  "description": "Zentrale Anlaufstelle für Naturschutz-, Wasser- und Luftmessdaten in BW.",
+  "description": "Umweltdaten, Pegel- und Luftmesswerte sowie Karten- und OGC-Dienste des Landes Baden-Württemberg (Umweltportal BW und UDO).",
+  "image": "/assets/images/portale/landesamt-fuer-umwelt-lubw/image.webp",
+  "imageAlt": "Interaktive Kartenansicht des Umweltportals Baden-Württemberg (© Umweltministerium BW / LUBW, BKG dl-de/by-2-0)",
+  "tags": ["Umweltdaten", "Naturschutz", "Open Data", "Geodaten", "Baden-Württemberg"],
+  "organizationIds": ["lubw"],
+  "relatedProjectIds": ["auenlaend", "klimakonzept", "klimadashboard", "stadtplan-heisse-tage"],
   "subItems": [
     {
-      "title": "Umweltportal BW",
+      "title": "Umweltportal BW (Karte & Messwerte)",
       "url": "https://umweltportal.baden-wuerttemberg.de/umweltdaten"
     },
     {
-      "title": "Aktuelle Messwerte",
+      "title": "Umweltportal Datendownload",
+      "url": "https://umweltportal.baden-wuerttemberg.de/datendownload"
+    },
+    {
+      "title": "Aktuelle Messwerte (Luft, Pegel, ODL)",
       "url": "https://www.lubw.baden-wuerttemberg.de/aktuelle-messwerte"
     },
     {
       "title": "Daten- und Kartendienst (UDO)",
-      "url": "https://udo.lubw.baden-wuerttemberg.de"
+      "url": "https://udo.lubw.baden-wuerttemberg.de/public/"
+    },
+    {
+      "title": "RIPS-Metadatenkatalog (Open Data)",
+      "url": "https://rips-metadaten.lubw.de/freitextsuche?type=opendata"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das Umweltportal Baden-Württemberg (herausgegeben vom Umweltministerium BW, redaktionell betreut von der LUBW mit Sitz in Karlsruhe) bündelt Messdaten, Schutzgebietskarten und Umweltdaten-Downloads des Landes. Ergänzend stellt die LUBW über den Dienst UDO sowie den Klimaatlas und Energieatlas BW Fachdaten bereit.",
+      "items": []
+    },
+    {
+      "heading": "Datenangebot und Dienste",
+      "text": "Auf der interaktiven Karte und in UDO finden sich unter anderem:",
+      "items": [
+        "Aktuelle Messwerte zu Luftqualität, Flusspegeln, Hochwasservorhersagen, Radioaktivität (ODL) und Verkehrszählungen",
+        "Themenkarten zu Artenfunden, Schutzgebieten, Energie, Hochwasser, Boden, Abfall, Lärm und Stickstoff",
+        "INSPIRE- und OGC-konforme Darstellungs- und Downloaddienste (WMS, WFS) über den RIPS-Metadatenkatalog"
+      ]
+    },
+    {
+      "heading": "Nutzungsbedingungen",
+      "text": "Ausgewählte Downloads sind ausdrücklich als Open Data freigegeben. Für UIS-Daten gilt die RIPS-Nutzungsvereinbarung mit Quellenangabe LUBW; für die kommerzielle Weiterverwendung geschützter Biotope gelten gesonderte Genehmigungen.",
+      "items": []
     }
   ]
 }

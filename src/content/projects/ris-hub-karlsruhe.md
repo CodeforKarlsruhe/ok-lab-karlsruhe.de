@@ -1,5 +1,5 @@
 ---
-title: RIS-Hub Karlsruhe
+title: Übersicht RIS-Projekte in Karlsruhe
 date: '2026-12-22'
 teaser: >-
   Übersicht offizieller Schnittstellen, lokaler Community-Werkzeuge,
@@ -34,21 +34,7 @@ relatedProjectIds:
   - ris-transparency-bot
   - verwaltungstracker
   - fragdenstaat
-externalLinks:
-  - name: Sitzungskalender Karlsruhe (offiziell)
-    url: https://sitzungskalender.karlsruhe.de/db/ratsinformation/start
-  - name: OParl-API Karlsruhe (web2)
-    url: https://web2.karlsruhe.de/ris/oparl/system
-  - name: OParl-API Karlsruhe (web1)
-    url: https://web1.karlsruhe.de/ris/oparl/system
-  - name: GRÜNE/Volt-Antrag zu maschinenlesbaren RIS-Dokumenten (PDF)
-    url: https://web1.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/a/00668231.pdf
-  - name: OParl-Spezifikation (Online-Ansicht)
-    url: https://oparl.org/spezifikation/online-ansicht/
-  - name: riski_munich (Open Source)
-    url: https://it-at-m.github.io/riski/
-  - name: MeinBezirk Berlin (Vorbild)
-    url: https://igorschwarzmann.com/meinbezirk/
+externalLinks: []
 press: []
 featured: false
 ---
@@ -269,7 +255,7 @@ Aus dem praktischen Einsatz in Karlsruhe und anderen OParl-Kommunen zeigen sich 
 
 ## Mitmachen & Ansprechpersonen
 
-Der RIS-Hub lebt von Austausch statt Doppelarbeit. Ob du Parser schreibst, UX-Konzepte testest, kommunale Vorlagen journalistisch auswertest oder einfach einen konkreten Anwendungsfall mitbringst: Es gibt mehrere öffentliche Wege einzusteigen.
+Diese Übersicht lebt von Austausch statt Doppelarbeit. Ob du Parser schreibst, UX-Konzepte testest, kommunale Vorlagen journalistisch auswertest oder einfach einen konkreten Anwendungsfall mitbringst: Es gibt mehrere öffentliche Wege einzusteigen.
 
 - **OK Lab Karlsruhe:** Komm zu einem der regelmäßigen [OK Lab Treffen](/events) oder schreib uns an [info@ok-lab-karlsruhe.de](mailto:info@ok-lab-karlsruhe.de), wenn du weitere Werkzeuge, Erfahrungswerte zur Karlsruher OParl-API oder Korrekturen für diese Übersicht beisteuern möchtest.
 - **Direkt im Code mitwirken:** Viele beteiligte Projekte pflegen ihre Issues und Pull Requests offen auf GitHub, etwa [RIS-KI](https://github.com/digital-codes/riski), [GemeinderatsRadar](https://github.com/maxliesegang/karlsruhe-oparl-viewer) und das [Desinformationssystem](https://github.com/1612elphi/desinformationssystem).

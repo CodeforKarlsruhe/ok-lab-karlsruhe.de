@@ -2,5 +2,49 @@
   "title": "MobiData BW",
   "region": "badenWuerttemberg",
   "url": "https://mobidata-bw.de/dataset",
-  "description": "Zentraler Speicher für mobilitätsrelevante Daten und Services (APIs)."
+  "description": "Open-Data-Plattform für Mobilitätsdaten in Baden-Württemberg mit 141 Datensätzen und offenen APIs (GTFS, GBFS, GraphQL, ParkAPI).",
+  "image": "/assets/images/portale/mobidata-bw/image.webp",
+  "imageAlt": "Datensatzkatalog von MobiData BW mit Filtern und offenen Mobilitätsdaten (© MobiData BW / NVBW)",
+  "tags": ["Mobilität", "ÖPNV", "GTFS", "Open Data", "CKAN", "Baden-Württemberg"],
+  "organizationIds": ["mobidata-bw"],
+  "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "bike-parking", "opendata-karlsruhe"],
+  "subItems": [
+    {
+      "title": "GBFS Sharing-Feeds (Bike-, Scooter- & Carsharing)",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs"
+    },
+    {
+      "title": "GBFS v3 Manifest (manifest.json)",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/manifest.json"
+    },
+    {
+      "title": "CKAN API v3",
+      "url": "https://mobidata-bw.de/api/3"
+    },
+    {
+      "title": "Breaking Changes & API-Hinweise",
+      "url": "https://mobidata-bw.de/pages/breaking-changes"
+    },
+    {
+      "title": "Soll-Fahrplandaten Baden-Württemberg",
+      "url": "https://mobidata-bw.de/dataset/soll-fahrplandaten-baden-wurttemberg"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "MobiData BW wird von der Nahverkehrsgesellschaft Baden-Württemberg (NVBW) im Auftrag des Verkehrsministeriums BW betrieben. Im Dezember 2026 umfasst der Katalog 141 Datensätze aus 27 Organisationen; mit 39 Einträgen zählt die Stadt Karlsruhe zu den größten Datenlieferanten.",
+      "items": []
+    },
+    {
+      "heading": "Themen, APIs und Formate",
+      "text": "Schwerpunkte sind öffentlicher Personenverkehr, Verkehrszähldaten, Parkraum, Fuß- und Radverkehr, Sharing-Angebote, Verkehrsnetze, Barrierefreiheit und E-Mobilität. Neben CSV, GeoJSON, SHP und XLSX bietet das Portal unter anderem GraphQL, GTFS, GTFS-RT, GBFS, ParkAPI, DATEX II, TRIAS-API, WMS/WFS sowie einzelne GeoParquet- und GPKG-Downloads.",
+      "items": []
+    },
+    {
+      "heading": "Technik und Lizenzen",
+      "text": "Der Katalog basiert auf CKAN 2.11.6 mit direktem API-Zugang unter /api/3. Vorherrschende Lizenzen sind CC BY 4.0 (54), Datenlizenz Deutschland – Namensnennung 2.0 (54) und CC0 (16); für einzelne Echtzeitdienste wie TRIAS gelten gesonderte Nutzungsbedingungen.",
+      "items": []
+    }
+  ]
 }

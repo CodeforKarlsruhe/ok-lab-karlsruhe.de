@@ -283,12 +283,37 @@ export const collections = {
       title: z.string(),
       url: z.string().optional(),
       description: z.string().optional(),
+      image: z.string().nullable().optional(),
+      imageAlt: z.string().optional(),
+      tags: z.array(z.string()).default([]),
+      organizationIds: z.array(z.string()).default([]),
+      relatedProjectIds: z.array(reference('projects')).default([]),
       region: z.enum(['karlsruhe', 'badenWuerttemberg', 'deutschland', 'international']),
       subItems: z
         .array(
           z.object({
             title: z.string(),
             url: z.string(),
+          })
+        )
+        .default([]),
+      press: z
+        .array(
+          z.object({
+            title: z.string(),
+            url: z.string().optional(),
+            outlet: z.string().optional(),
+            date: z.string().optional(),
+            teaser: z.string().optional(),
+          })
+        )
+        .default([]),
+      sections: z
+        .array(
+          z.object({
+            heading: z.string(),
+            text: z.string().optional(),
+            items: z.array(z.string()).default([]),
           })
         )
         .default([]),

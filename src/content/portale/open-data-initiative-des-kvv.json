@@ -2,15 +2,55 @@
   "title": "Open Data Initiative des KVV",
   "region": "karlsruhe",
   "url": "https://www.kvv.de/fahrplan/fahrplaene/open-data.html",
-  "description": "Mobilitätsdaten für den Karlsruher Verkehrsverbund.",
+  "description": "Offene Soll-Fahrplandaten (GTFS, CC0) und TRIAS-Echtzeitschnittstelle des Karlsruher Verkehrsverbunds.",
+  "image": "/assets/images/portale/open-data-initiative-des-kvv/image.webp",
+  "imageAlt": "Open-Data-Übersichtsseite des Karlsruher Verkehrsverbunds (© KVV GmbH)",
+  "tags": ["KVV", "ÖPNV", "GTFS", "Echtzeitdaten", "Open Data", "Karlsruhe"],
+  "organizationIds": [],
+  "relatedProjectIds": [
+    "kvv-bahn-hub-karlsruhe",
+    "kvv-ausfaelle",
+    "karla-kvv",
+    "fart-kvv",
+    "strabfahrt",
+    "travic"
+  ],
   "subItems": [
     {
-      "title": "Soll-Fahrplandaten-Archiv (Download GTFS-Archiv, CC0)",
+      "title": "GTFS-Archiv (google_transit.zip, CC0)",
       "url": "https://projekte.kvv-efa.de/GTFS/google_transit.zip"
     },
     {
-      "title": "TRIAS-Schnittstelle: Echtzeit Fahrplanauskunft (Zugang auf Anfrage)",
-      "url": "https://www.kvv.de/fahrplan/fahrplaene/open-data.html"
+      "title": "Nutzungsvereinbarung (PDF)",
+      "url": "https://www.kvv.de/fileadmin/user_upload/OpenData_Nutzungsvereinbarung.pdf"
+    },
+    {
+      "title": "VDV-Schrift 431-2 (TRIAS-Spezifikation)",
+      "url": "https://www.vdv.de/431-2sds-v1.1.pdfx?forced=false"
+    },
+    {
+      "title": "Fahrpläne (Übersichtsseite KVV)",
+      "url": "https://www.kvv.de/fahrplan/fahrplaene.html"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die Karlsruher Verkehrsverbund GmbH (KVV) stellt Fahrplan- und Echtzeitdaten für nicht-kommerzielle Anwendungen, öffentliche Forschung und Lehre sowie interessierte Privatpersonen bereit.",
+      "items": []
+    },
+    {
+      "heading": "Verfügbare Daten und Schnittstellen",
+      "text": "Auf der Seite dokumentiert der KVV zwei Zugangswege:",
+      "items": [
+        "GTFS-Soll-Fahrplandaten (google_transit.zip): Linien, Haltestellen, Verkehrstage sowie bekannte Baustellen und Sonderverkehre, nahezu täglich aktualisiert unter CC0",
+        "TRIAS-API (VDV-Schrift 431-2): direkter Online-Zugriff auf die EFA-Fahrplanauskunft mit Verbindungs-, Tarif- und Haltestellenabfragen inkl. verfügbarer Echtzeitprognosen"
+      ]
+    },
+    {
+      "heading": "Zugang und Lizenz",
+      "text": "Die GTFS-Datei steht direkt als CC0 (Public Domain) zum Download bereit. Für API-Zugangsdaten bittet der KVV um die unterzeichnete OpenData-Nutzungsvereinbarung per E-Mail an fahrplan@kvv.karlsruhe.de.",
+      "items": []
     }
   ]
 }

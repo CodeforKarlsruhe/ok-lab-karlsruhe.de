@@ -2,11 +2,54 @@
   "title": "Geoportal Karlsruhe",
   "region": "karlsruhe",
   "url": "https://www.karlsruhe.de/mobilitaet-stadtbild/bauen-und-immobilien/geoportal-karlsruhe",
-  "description": "Karten und Geodaten der Stadt Karlsruhe.",
+  "description": "Neun städtische Webkarten und Fachanwendungen des Liegenschaftsamts Karlsruhe, vom Stadtplan bis zum 3D-Zwilling.",
+  "image": "/assets/images/portale/geoportal-karlsruhe/image.webp",
+  "imageAlt": "Übersichtsseite des Geoportals Karlsruhe auf karlsruhe.de (© Stadt Karlsruhe, Liegenschaftsamt)",
+  "tags": ["Geodaten", "Karte", "3D", "Karlsruhe", "Stadtplanung"],
+  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-liegenschaftsamt"],
+  "relatedProjectIds": ["karlsruhe-3d", "baumkataster", "stadtplan-heisse-tage", "ka-accessmap"],
   "subItems": [
     {
-      "title": "Hochwassergefahrenkarte ",
-      "url": "https://geoportal.karlsruhe.de/fachplaene/?page=Hochwassergefahrenkarte"
+      "title": "Amtlicher Stadtplan",
+      "url": "https://geoportal.karlsruhe.de/stadtplan"
+    },
+    {
+      "title": "Fachpläne (Umwelt, Bau, Lärm)",
+      "url": "https://geoportal.karlsruhe.de/fachplaene"
+    },
+    {
+      "title": "Bebauungsplan-Auskunft",
+      "url": "https://geoportal.karlsruhe.de/bplan"
+    },
+    {
+      "title": "Bodenrichtwerte-Auskunft",
+      "url": "https://geoportal.karlsruhe.de/brk"
+    },
+    {
+      "title": "eService und Open Data (WMS-Infos)",
+      "url": "https://www.karlsruhe.de/mobilitaet-stadtbild/bauen-und-immobilien/geoportal-karlsruhe/e-service-und-open-data"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das Geoportal wird vom Liegenschaftsamt (LA) der Stadt Karlsruhe betrieben und bündelt neun thematische Kartenanwendungen im Browser. Die Kurz-URL geoportal.karlsruhe.de leitet direkt auf diese Übersichtsseite weiter.",
+      "items": []
+    },
+    {
+      "heading": "Kartenanwendungen im Angebot",
+      "text": "Im Geoportal sind unter anderem folgende Web-Apps frei zugänglich:",
+      "items": [
+        "Stadtplan mit Adress- und Objektsuche, Routing, Messwerkzeugen, historischen Karten und Luftbildern",
+        "Fachpläne für Stadtplanung, Natur und Umwelt (inkl. Baumkataster, Hochwassergefahren- und Lärmkarten)",
+        "Bebauungsplan- und Bodenrichtwerte-Auskunft sowie Karten des Nachbarschaftsverbands Karlsruhe (NVK)",
+        "Karlsruhe barrierefrei, Stadtplan für heiße Tage, Agenda 2030 und Digitaler Zwilling (3D-Stadtmodell)"
+      ]
+    },
+    {
+      "heading": "Schnittstellen und Bezugswege",
+      "text": "Auf der Unterseite eService und Open Data nennt das Liegenschaftsamt WMS-Dienste für Luftbilder und die Regiokarte Karlsruhe (auf Anfrage für interne Nutzung) sowie Bestellformulare für Forschung, Lehre und kommunale Auftragnehmende. Offene, maschinenlesbare Download-Datensätze werden an das Transparenzportal Karlsruhe verwiesen.",
+      "items": []
     }
   ]
 }
