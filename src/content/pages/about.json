@@ -3,7 +3,7 @@
   "hero": {
     "titleLine1": "Werde Stadtentwickler:in! - Civic Tech in",
     "titleHighlight": "Karlsruhe",
-    "lead": "Wir sind das OK Lab Karlsruhe. Als Teil des bundesweiten Netzwerks Code for Germany und der Open Knowledge Foundation Deutschland nutzen wir Technologie und offene Daten, um kommunale Daten nutzbar und verständlich zu machen.",
+    "lead": "Wir sind Code for Karlsruhe e. V. - Bei uns treffen sich Menschen, die mit Technik und offenen Daten ihre Stadt ein Stück besser machen wollen: Entwickler:innen, Datenfans und alle, die einfach neugierig sind. Wir nennen das Civic Tech, also Technik von Bürgerinnen und Bürgern für Bürgerinnen und Bürger. Wann fährt der nächste Bus? Wie sauber ist die Luft in meinem Viertel? Wofür gibt die Stadt Geld aus? Solche Antworten stecken oft in öffentlichen Daten und wir machen sie für alle sichtbar und verständlich.",
     "ctaText": "Nächstes Treffen besuchen",
     "ctaUrl": "#treffen",
     "image": "/assets/images/about/hero/image.webp",
@@ -11,16 +11,16 @@
   },
   "vision": {
     "title": "Wofür wir stehen",
-    "text": "Öffentliche Daten gehören der Öffentlichkeit. Wir setzen uns dafür ein, dass Karlsruher Verwaltungs-, Umwelt- und Geodaten frei zugänglich sind und von allen genutzt werden können. Unsere Softwareprojekte sind ausnahmslos quelloffen und gemeinwohlorientiert.\n\nUnser Leitsatz: \"Werde Stadtentwickler:in für Civic Tech!\"",
+    "text": "Öffentliche Daten gehören allen. Daten aus Verwaltung, Umwelt und Stadtplanung sollen frei zugänglich und für jede und jeden verständlich sein. Unsere Software ist ausnahmslos quelloffen, also für alle einsehbar und frei nutzbar, und dient dem Gemeinwohl.\n\nUnser Leitsatz: \"Werde Stadtentwickler:in für Civic Tech!\"",
     "goals": [
-      "Konkrete Open-Source-Projekte für die Karlsruher Zivilgesellschaft umsetzen",
-      "Stadtverwaltung und Kommunen bei der Bereitstellung maschinenlesbarer Daten unterstützen",
-      "Offene Räume für fachlichen Austausch und Projektarbeit bieten"
+      "Wir entwickeln konkrete, offene Anwendungen für die Menschen in Karlsruhe.",
+      "Wir unterstützen Stadt und Kommunen dabei, ihre Daten so zu veröffentlichen, dass Computer sie direkt weiterverarbeiten können.",
+      "Wir bieten offene Treffen, bei denen alle mitdenken, mitlernen und mitbauen können, ganz ohne Vorkenntnisse."
     ]
   },
   "whoWeAre": {
     "title": "Wer wir sind",
-    "text": "Das OK Lab Karlsruhe ist eine ehrenamtliche Gemeinschaft engagierter Bürgerinnen und Bürger aus Softwareentwicklung, Kartografie, Datenanalyse und Stadtgestaltung. Organisatorisch wird das Lab vom am 8. Dezember 2026 gegründeten gemeinnützigen Verein Code for Karlsruhe (in Gründung) getragen. Gleichzeitig sind wir Teil des bundesweiten Netzwerks Code for Germany unter dem Dach der Open Knowledge Foundation Deutschland e.V. und international mit Code for All vernetzt."
+    "text": "Code for Karlsruhe e. V. ist ein gemeinnütziger Verein, den wir am 8. Dezember 2026 gegründet haben. Er ist aus dem OK Lab Karlsruhe hervorgegangen, einer ehrenamtlichen Gruppe rund um offene Daten. Bei uns engagieren sich Menschen aus Softwareentwicklung, Kartografie, Datenanalyse und Stadtgestaltung, aber auch viele, die einfach Lust auf spannende Projekte haben. Wir sind Teil des bundesweiten Netzwerks Code for Germany der Open Knowledge Foundation Deutschland und international mit Code for All verbunden. Neugierig geworden? Komm vorbei, Programmieren musst du dafür nicht können."
   },
   "principles": [
     {
