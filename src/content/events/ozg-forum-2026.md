@@ -19,7 +19,8 @@ endTime: '15:15'
 location: Ettlingen
 image: /assets/images/events/ozg-forum-2026/image.webp
 imageAlt: >-
-  Programmseite der OZG-Taskforce Konferenz 2026 (© ozg:taskforce)
+  Dr. Andreas Kugel beim Vortrag „Highlight: Fordern“ auf der Bühne der
+  OZG-Taskforce Konferenz 2026 in Ettlingen (© Jens Rentschler, OZG Taskforce)
 featured: false
 pinned: false
 registrationOpen: false
@@ -34,6 +35,11 @@ externalLinks:
     url: https://ozg-taskforce.de/konferenz-2026/programm-agenda-2026/
   - name: OZG-Forum
     url: https://www.ozg-forum.de/
+galleryImages:
+  - image: /assets/images/events/ozg-forum-2026/gruppenbild.webp
+    imageAlt: >-
+      Gruppenbild der Teilnehmenden auf der Bühne der OZG-Taskforce Konferenz
+      2026 in Ettlingen (© Jens Rentschler, OZG Taskforce)
 facts:
   - key: Format
     value: Fachkonferenz & Ausstellermesse

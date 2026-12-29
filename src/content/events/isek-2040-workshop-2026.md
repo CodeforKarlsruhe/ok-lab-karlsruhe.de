@@ -20,8 +20,9 @@ endTime: '21:00'
 location: TRIANGEL Transfer | Kultur | Raum, Kaiserstraße 93, Karlsruhe
 image: /assets/images/events/isek-2040-workshop-2026/image.webp
 imageAlt: >-
-  Übersichtsseite zum Integrierten Stadtentwicklungskonzept Karlsruhe 2040 auf
-  karlsruhe.de (© Stadt Karlsruhe)
+  Beachflag „Karlsruhe 2040 – Integriertes Stadtentwicklungskonzept“ bei einer
+  Werkstatt mit Teilnehmenden und Pinnwänden im Hintergrund (© Stadt Karlsruhe,
+  Boris Burghardt)
 featured: false
 pinned: false
 registrationOpen: false
