@@ -1,6 +1,42 @@
 {
-  "title": "Statistisches Bundesamt GENESIS DeStatis",
+  "title": "Statistisches Bundesamt (GENESIS-Online)",
   "region": "deutschland",
-  "url": "https://genesis.destatis.de/datenbank/online",
-  "description": "Zentrale Datenbank für statistische Erhebungen der Bundesrepublik."
+  "url": "https://genesis.destatis.de/datenbank/online/",
+  "description": "Zentrale Bundesstatistik-Datenbank von Destatis mit kostenfreiem Zugang, CSV/XLSX-Downloads und REST-API (dl-de/by-2-0).",
+  "image": "/assets/images/portale/statistisches-bundesamt-genesis-destatis/image.webp",
+  "imageAlt": "Startseite von GENESIS-Online beim Statistischen Bundesamt (© Destatis)",
+  "tags": ["Open Data", "Demografie", "Wirtschaft", "Verwaltung"],
+  "organizationIds": [],
+  "relatedProjectIds": ["opendata-karlsruhe"],
+  "subItems": [
+    {
+      "title": "Statistiken durchsuchen",
+      "url": "https://genesis.destatis.de/datenbank/online/statistics"
+    },
+    {
+      "title": "Merkmale & Variablen",
+      "url": "https://genesis.destatis.de/datenbank/online/variables"
+    },
+    {
+      "title": "Über GENESIS-Online",
+      "url": "https://genesis.destatis.de/datenbank/online/about"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "GENESIS-Online ist die amtliche Auskunftsdatenbank des Statistischen Bundesamts (Destatis) mit freiem Zugang ohne Registrierung für Tabellenabrufe. Das Angebot reicht von Bevölkerung, Rechtspflege, Wohnen und Umwelt über Energie, Verkehr und Handel bis zu öffentlichen Finanzen und Gesamtrechnungen.",
+      "items": []
+    },
+    {
+      "heading": "Exporte und API",
+      "text": "Tabellen lassen sich direkt als XLSX, CSV oder CSV (Flat) herunterladen (optional mit Qualitätskennzeichen). Für den automatisierten Abruf gibt es eine kostenfreie RESTful/JSON-API (POST-Methoden, Registrierung erforderlich, Dokumentation als PDF und Swagger UI). SOAP/XML und REST-GET wurden zum 15.07.2025 abgeschaltet.",
+      "items": []
+    },
+    {
+      "heading": "Lizenz",
+      "text": "Die Daten stehen unter der Datenlizenz Deutschland – Namensnennung – Version 2.0 zur freien kommerziellen und nicht-kommerziellen Weiterverwendung mit Quellenangabe.",
+      "items": []
+    }
+  ]
 }

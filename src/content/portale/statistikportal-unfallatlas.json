@@ -1,12 +1,50 @@
 {
   "title": "Statistikportal & Unfallatlas",
   "region": "deutschland",
-  "url": "https://www.statistikportal.de",
-  "description": "Gemeinsames Angebot der statistischen Ämter des Bundes und der Länder.",
+  "url": "https://www.statistikportal.de/de",
+  "description": "Gemeinsames Portal der Statistischen Ämter mit interaktiven Atlanten wie dem Unfallatlas (2016–2025, CSV/SHP/WMS).",
+  "image": "/assets/images/portale/statistikportal-unfallatlas/image.webp",
+  "imageAlt": "Kartenansicht des Unfallatlas der Statistischen Ämter des Bundes und der Länder (© GeoBasis-DE/BKG 2026 CC BY 4.0 / Statistische Ämter, dl-de/by-2-0)",
+  "tags": ["Unfallatlas", "Verkehrssicherheit", "Radverkehr", "Geodaten", "Open Data"],
+  "organizationIds": [],
+  "relatedProjectIds": ["bike-accident-map"],
   "subItems": [
     {
-      "title": "Interaktiver Unfallatlas",
+      "title": "Interaktiver Unfallatlas (2016–2025)",
       "url": "https://unfallatlas.statistikportal.de/"
+    },
+    {
+      "title": "Unfallatlas WMS-Dienst (GetCapabilities)",
+      "url": "https://www.wms.nrw.de/wms/unfallatlas?request=GetCapabilities&version=1.3.0&service=wms"
+    },
+    {
+      "title": "Open Data auf statistikportal.de",
+      "url": "https://www.statistikportal.de/de/open-data"
+    },
+    {
+      "title": "Karten & Atlanten",
+      "url": "https://www.statistikportal.de/de/karten"
+    },
+    {
+      "title": "Regionalatlas Deutschland",
+      "url": "https://regionalatlas.statistikportal.de/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "statistikportal.de bündelt Daten, Veröffentlichungen und interaktive Karten der Statistischen Ämter des Bundes und der Länder (Hosting: BITBW). Für Mobilitäts- und Radverkehrsprojekte besonders wertvoll ist der Unfallatlas mit georeferenzierten Verkehrsunfällen mit Personenschaden.",
+      "items": []
+    },
+    {
+      "heading": "Unfallatlas und weitere Angebote",
+      "text": "Der Unfallatlas deckt zehn Jahrgänge von 2016 bis 2025 ab, filterbar nach Bundesland und Unfallbeteiligung (PKW, Güter-KFZ, Kraftrad, Fahrrad, Fußgänger, Getötete). Die Jahresdaten stehen als CSV (ZIP, EPSG:25832), Shapefile (ZIP, EPSG:25832) sowie als WMS-Dienst bereit. Daneben verlinkt das Portal 28 Statistik-Themenfelder, den Regionalatlas, das Gemeindeverzeichnis und GENESIS-Datenbanken.",
+      "items": []
+    },
+    {
+      "heading": "Lizenz",
+      "text": "Wiederverwendbare Statistikdaten sowie die Unfallatlas-Downloads stehen unter Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0); für eingebundene Kartengrundlagen gelten die Hinweise im jeweiligen Impressum.",
+      "items": []
     }
   ]
 }

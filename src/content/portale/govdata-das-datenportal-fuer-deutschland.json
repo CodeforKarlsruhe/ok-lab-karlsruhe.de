@@ -1,16 +1,49 @@
 {
-  "title": "Govdata: Das Datenportal für Deutschland",
+  "title": "GovData: Das Datenportal für Deutschland",
   "region": "deutschland",
   "url": "https://www.govdata.de/",
-  "description": "Das nationale Metadatenportal für Verwaltungsdaten von Bund, Ländern und Kommunen.",
+  "description": "Nationales Metadatenportal für Verwaltungsdaten von Bund, Ländern und Kommunen mit über 175.000 Datensätzen, CKAN- und SPARQL-API.",
+  "image": "/assets/images/portale/govdata-das-datenportal-fuer-deutschland/image.webp",
+  "imageAlt": "Startseite von GovData, dem Datenportal für Deutschland (© FITKO, CC BY 3.0 DE / Hintergrund Unsplash)",
+  "tags": ["Open Data", "Open Government", "CKAN", "Verwaltung"],
+  "organizationIds": [],
+  "relatedProjectIds": ["odportals", "opendata-karlsruhe"],
   "subItems": [
     {
-      "title": "Über Open Government in Deutschland",
-      "url": "https://www.govdata.de/open-government"
+      "title": "Datensatzsuche (175.108 Datensätze)",
+      "url": "https://www.govdata.de/suche?type=dataset"
     },
     {
-      "title": "High Value Datasets (HVD)",
-      "url": "https://www.govdata.de/suche?tags=hvd"
+      "title": "High-Value-Datensätze (HVD)",
+      "url": "https://www.govdata.de/informationen/hochwertige-datensaetze"
+    },
+    {
+      "title": "SPARQL-Assistent & API-Endpunkte",
+      "url": "https://www.govdata.de/sparql-assistent"
+    },
+    {
+      "title": "DCAT-AP.de Metadatenschema",
+      "url": "https://www.govdata.de/informationen/metadatenschema"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "GovData ist das zentrale Metadatenportal für offene Verwaltungsdaten von Bund, Ländern und Kommunen, betrieben von der FITKO (Föderale IT-Kooperation) im Auftrag des IT-Planungsrats. Stand Dezember 2026 sind 175.108 Datensätze, 19.139 High-Value-Datensätze (HVD) und 41 Anwendungen verzeichnet.",
+      "items": []
+    },
+    {
+      "heading": "Standards und Schnittstellen",
+      "text": "GovData nutzt den Austauschstandard DCAT-AP.de (abgeleitet aus dem europäischen DCAT-AP) sowie CKAN und bietet zwei offene Programmierschnittstellen:",
+      "items": [
+        "SPARQL-Endpunkt (https://www.govdata.de/sparql) samt interaktivem SPARQL-Assistenten für Metadaten und Validierungsdaten",
+        "CKAN-API (https://www.govdata.de/ckan/api) für automatisierte Suche und Metadatenabfragen"
+      ]
+    },
+    {
+      "heading": "Lizenzen",
+      "text": "Texte und Grafiken der GovData-Redaktion stehen überwiegend unter CC BY 3.0 DE (Dokumente zu DCAT-AP.de unter CC BY 4.0 DE). Die eigentlichen Datensätze bleiben bei den jeweiligen bereitstellenden Stellen und unterliegen deren Lizenzangaben.",
+      "items": []
     }
   ]
 }

@@ -2,5 +2,45 @@
   "title": "Geoportal.de",
   "region": "deutschland",
   "url": "https://www.geoportal.de/",
-  "description": "Nationaler Zugangspunkt für Geodaten der deutschen Bundes- und Landesverwaltung."
+  "description": "Nationaler 2D/3D-Kartenviewer und Metadatenkatalog der GDI-DE mit über 220.000 Geodatensätzen und INSPIRE-Diensten.",
+  "image": "/assets/images/portale/geoportal-de/image.webp",
+  "imageAlt": "Kartenansicht des Geoportal.de auf Basis von Masterportal (© BKG / GDI-DE, dl-de/by-2-0)",
+  "tags": ["Geodaten", "Karte", "3D", "GIS", "Open Data"],
+  "organizationIds": [],
+  "relatedProjectIds": ["karlsruhe-3d", "open-unseal"],
+  "subItems": [
+    {
+      "title": "Hilfe-Tour",
+      "url": "https://www.geoportal.de/help"
+    },
+    {
+      "title": "Portal-Informationen",
+      "url": "https://www.geoportal.de/info/BFE40B45-CFEF-4F59-9D7D-EB763A52C50C"
+    },
+    {
+      "title": "GDI-DE (Geodateninfrastruktur Deutschland)",
+      "url": "https://gdi-de.org/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Geoportal.de ist der zentrale Zugangspunkt der Geodateninfrastruktur Deutschland (GDI-DE), betrieben vom Bundesamt für Kartographie und Geodäsie (BKG). Technisch setzt das Portal auf das Open-Source-Masterportal (Version 3.28.2).",
+      "items": []
+    },
+    {
+      "heading": "Funktionen und Datenbestand",
+      "text": "Über den interaktiven Viewer lassen sich über 220.000 Metadatensätze von Bund, Ländern, Kommunen, Wirtschaft und Wissenschaft durchsuchen und kombinieren:",
+      "items": [
+        "Interaktiver 2D- und 3D-Kartenviewer mit Themenkarten, Teilen- und Druckfunktion",
+        "Katalogsuche nach Karten, Downloads, WMS-Darstellungs- und Geodatendiensten",
+        "Eigener Bereich für EU-Geodaten (INSPIRE Annex I–III), u. a. Schutzgebiete, Verkehrsnetze, Gewässernetz, Flurstücke und Adressen"
+      ]
+    },
+    {
+      "heading": "Lizenz",
+      "text": "Die Standard-Basiskarte (TopPlusOpen) steht unter Datenlizenz Deutschland – Namensnennung 2.0 (dl-de/by-2-0). Für eingebundene Fachdaten und Dienste gelten die Nutzungsbedingungen der jeweiligen Datenanbieter.",
+      "items": []
+    }
+  ]
 }

@@ -1,6 +1,50 @@
 {
-  "title": "digital LÄND",
+  "title": "digital.LÄND",
   "region": "badenWuerttemberg",
   "url": "https://digital-laend.de/",
-  "description": "Übersicht der Digitalisierungsstrategie, Breitbandausbau und Mobilfunkberichte."
+  "description": "Informationsportal des Innenministeriums BW zur Digitalisierungsstrategie, Breitband- und Mobilfunkberichten sowie dem Gigabitatlas.",
+  "image": "/assets/images/portale/digital-laend/image.webp",
+  "imageAlt": "Startseite von digital.LÄND (© Ministerium des Inneren, für Digitalisierung und Europa BW)",
+  "tags": ["Digitalisierung", "Verwaltung", "Baden-Württemberg"],
+  "organizationIds": [],
+  "relatedProjectIds": ["opendata-karlsruhe"],
+  "subItems": [
+    {
+      "title": "Digitalisierungsstrategie",
+      "url": "https://digital-laend.de/digitalisierungsstrategie/"
+    },
+    {
+      "title": "Breitband & Gigabitatlas BW",
+      "url": "https://digital-laend.de/breitband/"
+    },
+    {
+      "title": "Mobilfunk & 5G",
+      "url": "https://digital-laend.de/mobilfunk/"
+    },
+    {
+      "title": "Publikationen & Berichte",
+      "url": "https://digital-laend.de/publikationen/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "digital.LÄND ist das Strategie- und Informationsportal des Ministeriums des Inneren, für Digitalisierung und Europa Baden-Württemberg. Es ist kein eigener Rohdatenkatalog, bündelt aber Berichte, Kartenanwendungen und Verweise auf daten.bw sowie die Landes-Datenstrategie.",
+      "items": []
+    },
+    {
+      "heading": "Berichte und Karten",
+      "text": "Zu den veröffentlichten Dokumenten und Anwendungen gehören:",
+      "items": [
+        "Digitalisierungsstrategien (digital.LÄND 2022, digital IM 2024) sowie der 1. bis 4. Digitalisierungsbericht",
+        "Breitbandberichte (2020, 2023, 2025), Gigabit-Studien (2022, 2024) und Verlinkung zum Gigabitatlas BW",
+        "Mobilfunk-Kompass und Standorterfassungstool sowie Strategiepapiere zu Cybersicherheit, KI und föderaler Datenagenda"
+      ]
+    },
+    {
+      "heading": "Hinweis zu Rechten",
+      "text": "Layout, Grafiken und Bilder der Website unterliegen laut Impressum dem Urheberrecht (Nutzung grundsätzlich nur privat); offene Datensätze selbst verlinkt das Portal weiter auf daten.bw und kommunale Portale.",
+      "items": []
+    }
+  ]
 }

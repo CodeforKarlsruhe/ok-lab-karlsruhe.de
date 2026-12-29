@@ -2,5 +2,55 @@
   "title": "Statistikatlas Karlsruhe",
   "region": "karlsruhe",
   "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/atlas/",
-  "description": "Visualisierte Statistiken zu Demografie, Wirtschaft und Stadtteilen."
+  "description": "Interaktive Stadtteilkarten und Zeitreihen (2007–2025) der Statistikstelle Karlsruhe zu Bevölkerung, Wohnen, Arbeit und Bildung.",
+  "image": "/assets/images/portale/statistikatlas-karlsruhe/image.webp",
+  "imageAlt": "Karten- und Tabellenansicht des Karlsruher Statistikatlas (© Stadt Karlsruhe, Amt für Stadtentwicklung / OpenStreetMap-Mitwirkende)",
+  "tags": ["Demografie", "Stadtteile", "Karlsruhe", "Visualisierung", "Open Data"],
+  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-stadtentwicklung"],
+  "relatedProjectIds": [
+    "opendata-karlsruhe",
+    "karlsruhe-btw2017-stadtteile",
+    "wahlkarte-ka",
+    "ka-mietmap"
+  ],
+  "subItems": [
+    {
+      "title": "Bevölkerungspyramide Karlsruhe",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/gizeh/index.html?indicator=i202&select=Karlsruhe"
+    },
+    {
+      "title": "Statistik und Zensus (Übersicht)",
+      "url": "https://www.karlsruhe.de/mobilitaet-stadtbild/stadtentwicklung/statistik-und-zensus"
+    },
+    {
+      "title": "Statistikatlas Nachbarschaftsverband (NVK)",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/nvk/"
+    },
+    {
+      "title": "Wahlatlas Landtagswahl 2026",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/wahlatlas-lt/?select=Karlsruhe"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die Statistikstelle im Amt für Stadtentwicklung der Stadt Karlsruhe bereitet kommunalstatistische Kennzahlen für die Gesamtstadt und alle 27 Stadtteile in einer interaktiven Choroplethenkarte auf. Die Darstellung ist für Breitbild-Monitore (16:9) ausgelegt und umfasst jährliche Zeitreihen von 2007 bis 2025.",
+      "items": []
+    },
+    {
+      "heading": "Themen und Funktionen",
+      "text": "Über die Themenauswahl stehen unter anderem folgende Indikatoren mit sortierbaren Tabellen, Balkendiagrammen und Zeitreihen bereit:",
+      "items": [
+        "Wohnberechtigte Bevölkerung, Altersstruktur, Migration, Bevölkerungsbewegungen und Haushalte",
+        "Arbeitslose, SGB-II-Leistungsbeziehende und statistisches Unternehmensregister",
+        "Gebäude, Wohnungsgrößen, Sozialmietwohnungen und Wohnungseigentumswechsel",
+        "Kriminalität, Kraftfahrzeuge, Schulen, Spielflächenversorgung und registrierte Hunde"
+      ]
+    },
+    {
+      "heading": "Export und Lizenz",
+      "text": "Die Oberfläche bietet derzeit keinen direkten CSV-, XLSX- oder GeoJSON-Export (die Hilfe verweist auf Screenshots). Die Daten stehen unter der Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0) mit Quellenangabe Stadt Karlsruhe – Amt für Stadtentwicklung; die Basiskarte nutzt OpenStreetMap.",
+      "items": []
+    }
+  ]
 }

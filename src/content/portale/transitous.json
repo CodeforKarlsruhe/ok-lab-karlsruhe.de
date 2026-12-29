@@ -2,5 +2,45 @@
   "title": "Transitous",
   "region": "international",
   "url": "https://transitous.org/",
-  "description": "Offener, gemeinschaftlich betriebener ÖPNV-Routing-Dienst auf Basis von MOTIS und offenen Fahrplandaten."
+  "description": "Gemeinschaftlich betriebener Open-Source-ÖPNV-Routing-Dienst auf Basis von MOTIS 2, offenen GTFS-Feeds und OpenStreetMap.",
+  "image": "/assets/images/portale/transitous/image.webp",
+  "imageAlt": "Startseite von Transitous mit ÖPNV-Verbindungssuche (© Transitous / MOTIS)",
+  "tags": ["ÖPNV", "GTFS", "OpenStreetMap", "Open Source", "Mobilität", "Open Data"],
+  "organizationIds": ["openstreetmap"],
+  "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "travic"],
+  "subItems": [
+    {
+      "title": "MOTIS 2 API-Dokumentation",
+      "url": "https://transitous.org/api/"
+    },
+    {
+      "title": "Verwendete Datenquellen (/sources)",
+      "url": "https://transitous.org/sources/"
+    },
+    {
+      "title": "Region ergänzen (Doku)",
+      "url": "https://transitous.org/doc/#adding-a-region"
+    },
+    {
+      "title": "Projekt unterstützen (via FOSSGIS e.V.)",
+      "url": "https://transitous.org/donate/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Transitous ist ein anbieterneutraler, grenzüberschreitender Routing-Dienst für den öffentlichen Verkehr, der ehrenamtlich von der Community betrieben wird (Spendenabwicklung über FOSSGIS e.V.). Genutzt wird er unter anderem von Apps wie KDE Itinerary, KTrip, Railway, GNOME Maps, Öffi NG, Träwelling und travelynx.",
+      "items": []
+    },
+    {
+      "heading": "Technik und Datenquellen",
+      "text": "Als Routing-Engine läuft MOTIS bzw. MOTIS 2. Das Netz kombiniert öffentliche GTFS-Fahrplandaten aus vielen Ländern mit OpenStreetMap (Fuß-/Straßenrouting, Geocoding, Kartenkacheln), Mapterhorn (Schummerung) und SRTM-Höhendaten.",
+      "items": []
+    },
+    {
+      "heading": "API und Bedingungen",
+      "text": "Die MOTIS-2-API steht kostenfrei (Best Effort) für nicht-kommerzielle Open-Source-Projekte mit Kontaktangabe im User-Agent/Referer und Quellenangabe bereit; bei mehr als rund 720 Routing-Anfragen pro 24 Stunden bittet das Team um vorherige Abstimmung.",
+      "items": []
+    }
+  ]
 }

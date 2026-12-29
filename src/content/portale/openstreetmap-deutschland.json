@@ -2,5 +2,45 @@
   "title": "OpenStreetMap Deutschland",
   "region": "deutschland",
   "url": "https://openstreetmap.de/",
-  "description": "Freie Karte der Welt, gepflegt von Tausenden Freiwilligen."
+  "description": "Deutschsprachiger Einstieg zu OpenStreetMap: freie Weltkarte, Rohdaten-Downloads, Anleitungen und Community (FOSSGIS e.V.).",
+  "image": "/assets/images/portale/openstreetmap-deutschland/image.webp",
+  "imageAlt": "Startseite von OpenStreetMap Deutschland (© FOSSGIS e.V., CC BY-SA 4.0 / Kartendaten © OpenStreetMap-Mitwirkende, ODbL)",
+  "tags": ["OpenStreetMap", "Geodaten", "Open Data", "Karte", "Open Source"],
+  "organizationIds": ["openstreetmap"],
+  "relatedProjectIds": ["osm-live-edit", "open-unseal", "wheelmap", "bike-parking", "ka-accessmap"],
+  "subItems": [
+    {
+      "title": "OSM nutzen (Dienste & Daten)",
+      "url": "https://openstreetmap.de/nutzen/"
+    },
+    {
+      "title": "Mitmachen & Editoren (iD, JOSM, Apps)",
+      "url": "https://openstreetmap.de/beitragen/"
+    },
+    {
+      "title": "Community & Veranstaltungen",
+      "url": "https://openstreetmap.de/community/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "openstreetmap.de ist das deutschsprachige Informationsportal zu OpenStreetMap (OSM), betrieben vom FOSSGIS e.V. Es richtet sich an Einsteigerinnen, Kartierende und Entwickler, die freie Geodaten nutzen oder selbst beitragen möchten.",
+      "items": []
+    },
+    {
+      "heading": "Angebote",
+      "text": "Die Website bündelt Praxisguides und den Zugang zu Community-Diensten:",
+      "items": [
+        "Zugang zur Webkarte, Hinweise zur mobilen Nutzung, Navigation und Druckkarten (MyOSMatic)",
+        "Einstieg zu Rohdaten-Exports und Update-Diffs, Switch2OSM-Anleitungen und FOSSGIS-Dienstleisterliste",
+        "Onboarding für Beitragende mit iD, JOSM, StreetComplete und Every Door sowie Forum und Wochennotiz"
+      ]
+    },
+    {
+      "heading": "Lizenzen",
+      "text": "Die Kartendaten von OpenStreetMap stehen unter der Open Database License (ODbL) mit Quellenangabe © OpenStreetMap-Mitwirkende. Die Texte der Website stehen unter CC BY-SA 4.0.",
+      "items": []
+    }
+  ]
 }

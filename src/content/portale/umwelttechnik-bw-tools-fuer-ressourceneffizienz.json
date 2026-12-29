@@ -1,6 +1,50 @@
 {
-  "title": "Umwelttechnik BW: Tools für Ressourceneffizienz",
+  "title": "Umwelttechnik BW: Digitale Tools",
   "region": "badenWuerttemberg",
-  "url": "https://www.umwelttechnik-bw.de/de/inhalte/tools",
-  "description": "Praktische Werkzeuge und Datentools zur Einsparung von Ressourcen."
+  "url": "https://www.umwelttechnik-bw.de/de/services/tools",
+  "description": "Acht Online-Rechner und Analysetools der Landesagentur Umwelttechnik BW für Energieeffizienz, CO2-Bilanzierung und Kläranlagen.",
+  "image": "/assets/images/portale/umwelttechnik-bw-tools-fuer-ressourceneffizienz/image.webp",
+  "imageAlt": "Übersicht der digitalen Tools von Umwelttechnik BW (© Umwelttechnik BW GmbH)",
+  "tags": ["Energie", "Umwelt", "Nachhaltigkeit", "Klimaschutz", "Baden-Württemberg"],
+  "organizationIds": [],
+  "relatedProjectIds": ["klimadashboard", "klimakonzept"],
+  "subItems": [
+    {
+      "title": "CO2-Recyclingtool BW",
+      "url": "https://www.umwelttechnik-bw.de/de/services/tools/co2-recyclingtool-bw"
+    },
+    {
+      "title": "BWIHK-ecocockpit",
+      "url": "https://www.umwelttechnik-bw.de/de/services/tools/bwihk-ecocockpit"
+    },
+    {
+      "title": "KA4H2-Tool",
+      "url": "https://www.umwelttechnik-bw.de/de/services/tools/ka4h2-tool"
+    },
+    {
+      "title": "KlicK-Tool",
+      "url": "https://www.umwelttechnik-bw.de/de/services/tools/klick-tool"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die Umwelttechnik BW GmbH (Landesagentur für Umwelttechnik und Ressourceneffizienz Baden-Württemberg) bündelt unter Services acht digitale Berechnungswerkzeuge für Unternehmen, Innovationsteams und Kläranlagenbetreiber.",
+      "items": []
+    },
+    {
+      "heading": "Enthaltene Werkzeuge",
+      "text": "Die Übersicht deckt Energieeffizienz, Rohstoffeffizienz, Wassermanagement und Carbon Management ab:",
+      "items": [
+        "CO2-Recyclingtool BW, BWIHK-ecocockpit und Energiebuch E-Tool zur Energie- und CO2-Bilanzierung",
+        "ESTEM-Berechnungstool (Materialeffizienz) und Quick-Check-Tool Abwärmenutzung",
+        "KA4H2-Tool (Wasserstoff-Potenzial) und KlicK-Tool (Treibhausgasbilanz für Kläranlagen) sowie Green Check Your Idea"
+      ]
+    },
+    {
+      "heading": "Hinweis zu Lizenzen",
+      "text": "Die Seite ist eine Werkzeugsammlung ohne Open-Data-Downloads; laut Impressum sind Texte, Grafiken und Daten urheberrechtlich geschützt.",
+      "items": []
+    }
+  ]
 }

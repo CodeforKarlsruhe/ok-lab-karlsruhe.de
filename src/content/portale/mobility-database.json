@@ -2,5 +2,41 @@
   "title": "Mobility Database",
   "region": "international",
   "url": "https://mobilitydatabase.org/",
-  "description": "Internationaler Katalog für GTFS-, GTFS-RT- und GBFS-Feeds samt Metadaten."
+  "description": "Weltweiter Katalog von MobilityData für über 6.000 GTFS-, GTFS-Realtime- und GBFS-Feeds aus mehr als 100 Ländern.",
+  "image": "/assets/images/portale/mobility-database/image.webp",
+  "imageAlt": "Startseite der Mobility Database mit globaler Feed-Übersicht (© MobilityData / OpenStreetMap-Mitwirkende)",
+  "tags": ["GTFS", "ÖPNV", "Mobilität", "Echtzeitdaten", "Open Data"],
+  "organizationIds": [],
+  "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "travic"],
+  "subItems": [
+    {
+      "title": "Feed-Katalog (6.000+ Feeds)",
+      "url": "https://mobilitydatabase.org/feeds"
+    },
+    {
+      "title": "GTFS Feature Tracker",
+      "url": "https://mobilitydatabase.org/gtfs-feature-tracker"
+    },
+    {
+      "title": "Über die Mobility Database",
+      "url": "https://mobilitydatabase.org/about"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die Mobility Database wird von der gemeinnützigen Organisation MobilityData betrieben und verzeichnet weltweit über 6.000 ÖPNV- und Sharing-Feeds aus mehr als 100 Ländern (Stand Oktober 2026).",
+      "items": []
+    },
+    {
+      "heading": "Standards und Werkzeuge",
+      "text": "Erfasst werden GTFS Schedule, GTFS Realtime (GTFS-RT) und GBFS samt Lizenzfilter (u. a. CC-BY-4.0, CC0-1.0, ODbL-1.0). Dazu kommen eine REST-API (mit Registrierung), interaktive GTFS-Kartenansichten, gespiegelte Fahrplanarchive, ein GTFS Feature Tracker und Links zu offiziellen Validatoren.",
+      "items": []
+    },
+    {
+      "heading": "Nutzungshinweis",
+      "text": "Die Plattform selbst führt die Metadaten als Katalog; für die Nutzung einzelner Fahrplan- oder Sharing-Feeds gelten die jeweiligen Lizenzen der Verkehrsbetriebe.",
+      "items": []
+    }
+  ]
 }

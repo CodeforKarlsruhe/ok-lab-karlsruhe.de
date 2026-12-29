@@ -2,5 +2,41 @@
   "title": "daten.bw: Open Data für Baden-Württemberg",
   "region": "badenWuerttemberg",
   "url": "https://www.daten-bw.de/",
-  "description": "Das offizielle und zentrale Open-Government-Datenportal des Landes."
+  "description": "Zentrales Open-Government-Metadatenportal des Landes Baden-Württemberg mit über 2.100 Datensätzen via CKAN und DCAT-AP.de.",
+  "image": "/assets/images/portale/daten-bw-open-data-fuer-baden-wuerttemberg/image.webp",
+  "imageAlt": "Startseite von daten.bw, dem Open-Data-Portal des Landes Baden-Württemberg (© Innenministerium BW)",
+  "tags": ["Open Data", "Open Government", "CKAN", "Baden-Württemberg"],
+  "organizationIds": [],
+  "relatedProjectIds": ["opendata-karlsruhe", "odportals"],
+  "subItems": [
+    {
+      "title": "Datensatzsuche (2.131 Datensätze)",
+      "url": "https://www.daten-bw.de/daten"
+    },
+    {
+      "title": "Erweiterte Suche",
+      "url": "https://www.daten-bw.de/erweitertesuche"
+    },
+    {
+      "title": "FAQ (CKAN, DCAT-AP.de & API)",
+      "url": "https://www.daten-bw.de/informationen/faq"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "daten.bw wird vom Ministerium des Inneren, für Digitalisierung und Europa Baden-Württemberg betrieben (Hosting: BITBW) und führt Metadaten offener Verwaltungsdaten aus Land und Kommunen zusammen. Stand Dezember 2026 sind 2.131 Datensätze aus 16 Datenbereitstellern indexiert, darunter 52 High-Value-Datensätze (HVD).",
+      "items": []
+    },
+    {
+      "heading": "Größte Datenlieferanten und Formate",
+      "text": "Besonders viele Einträge stammen vom Geoportal Baden-Württemberg (1.456), MobiData BW (145), der Stadt Stuttgart (141), re@di (95) und der Stadt Freiburg (63). Zu den häufigsten Formaten zählen WMS- und WFS-Dienste, PDF, ZIP, CSV, TIFF, GML, JSON, XLSX und GeoJSON.",
+      "items": []
+    },
+    {
+      "heading": "Schnittstellen und Lizenzen",
+      "text": "Die Metadaten folgen dem Standard DCAT-AP.de, werden in CKAN verwaltet und lassen sich ohne Login über eine API abfragen. Da daten.bw selbst nur Metadaten indexiert, gelten die Lizenzen der jeweiligen Datenbereitsteller (häufig Datenlizenz Deutschland – Namensnennung 2.0, CC BY 4.0 oder CC0).",
+      "items": []
+    }
+  ]
 }

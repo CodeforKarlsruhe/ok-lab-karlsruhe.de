@@ -1,6 +1,64 @@
 {
-  "title": "Ratsinformationssystem mit Sitzungsprotokollen aus dem Gemeinderat",
+  "title": "Ratsinformationssystem Karlsruhe",
   "region": "karlsruhe",
   "url": "https://sitzungskalender.karlsruhe.de/db/ratsinformation/start",
-  "description": "Sitzungsprotokolle und Beschlussvorlagen aus dem Gemeinderat."
+  "description": "Öffentlicher Sitzungskalender, Gremien, Mandate, Recherche und Livestream aus dem Karlsruher Gemeinderat.",
+  "image": "/assets/images/portale/ratsinformationssystem-mit-sitzungsprotokollen-aus-dem-gemeinderat/image.webp",
+  "imageAlt": "Startseite des Ratsinformationssystems der Stadt Karlsruhe mit Sitzungskalender, Gremien und Recherche (© Stadt Karlsruhe)",
+  "tags": [
+    "Ratsinformationssystem",
+    "RIS",
+    "Stadtrat",
+    "Kommunalpolitik",
+    "Karlsruhe",
+    "Transparenz"
+  ],
+  "organizationIds": ["stadt-karlsruhe"],
+  "relatedProjectIds": [
+    "ris-hub-karlsruhe",
+    "ris-ki",
+    "ris-transparency-bot",
+    "gemeinderats-radar",
+    "verwaltungstracker",
+    "neposoft-ratssuche"
+  ],
+  "subItems": [
+    {
+      "title": "Sitzungskalender",
+      "url": "https://sitzungskalender.karlsruhe.de/db/ratsinformation/termine"
+    },
+    {
+      "title": "Gremien",
+      "url": "https://sitzungskalender.karlsruhe.de/db/ratsinformation/gremien"
+    },
+    {
+      "title": "Mandate",
+      "url": "https://sitzungskalender.karlsruhe.de/db/ratsinformation/mandate"
+    },
+    {
+      "title": "Recherche",
+      "url": "https://sitzungskalender.karlsruhe.de/db/ratsinformation/suche"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das Ratsinformationssystem (RIS) der Stadt Karlsruhe ist der offizielle Zugang zu öffentlichen Sitzungen, Ergebnissen und Gremien des Karlsruher Gemeinderats sowie der Ortschaftsräte.",
+      "items": []
+    },
+    {
+      "heading": "Bereiche auf der Plattform",
+      "text": "Über die Startseite lassen sich alle zentralen Ansichten direkt aufrufen:",
+      "items": [
+        "Kalender mit anstehenden und vergangenen öffentlichen sowie nicht-öffentlichen Sitzungsterminen",
+        "Übersichten zu Gremien, Ortschaftsräten und aktuellen Mandaten",
+        "Volltext-Recherche nach Sitzungen und Ergebnissen sowie Zugang zum Gemeinderats-Livestream"
+      ]
+    },
+    {
+      "heading": "Weiterführende Projekte",
+      "text": "Die Weboberfläche selbst weist auf der Startseite keine direkte OParl-Schnittstelle aus. Im OK Lab Karlsruhe und im Umfeld sammeln mehrere Werkzeuge die Daten maschinell und machen sie besser durchsuchbar, gebündelt in der Übersicht RIS-Projekte in Karlsruhe.",
+      "items": []
+    }
+  ]
 }

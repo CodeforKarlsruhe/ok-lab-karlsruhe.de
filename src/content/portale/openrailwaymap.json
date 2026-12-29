@@ -2,5 +2,41 @@
   "title": "OpenRailwayMap",
   "region": "international",
   "url": "https://www.openrailwaymap.org/",
-  "description": "Detailkarte der Eisenbahn-Infrastruktur (Gleise, Signale, Geschwindigkeiten) auf OpenStreetMap-Basis."
+  "description": "Weltweite Fachkarte für Eisenbahn-Infrastruktur, Höchstgeschwindigkeiten, Signale, Elektrifizierung und Spurweiten aus OSM.",
+  "image": "/assets/images/portale/openrailwaymap/image.webp",
+  "imageAlt": "OpenRailwayMap-Ansicht des Bahnnetzes rund um Karlsruhe (© OpenRailwayMap / OpenStreetMap-Mitwirkende, ODbL)",
+  "tags": ["OpenStreetMap", "ÖPNV", "Verkehr", "Karte", "Open Data"],
+  "organizationIds": ["openstreetmap"],
+  "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "osm-live-edit"],
+  "subItems": [
+    {
+      "title": "Kartenansicht Karlsruhe",
+      "url": "https://www.openrailwaymap.org/?style=standard&lat=49.0069&lon=8.4037&zoom=12"
+    },
+    {
+      "title": "Dokumentation im OSM-Wiki",
+      "url": "https://wiki.openstreetmap.org/wiki/OpenRailwayMap"
+    },
+    {
+      "title": "OpenRailwayMap-Blog",
+      "url": "https://blog.openrailwaymap.org/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "OpenRailwayMap bereitet weltweite Bahninfrastrukturdaten aus OpenStreetMap in spezialisierten Kartenstilen auf und hilft sowohl bei Recherchen zu Bahn- und Stadtbahnnetzen als auch beim Pflegen von OSM-Daten.",
+      "items": []
+    },
+    {
+      "heading": "Verfügbare Kartenebenen",
+      "text": "Über die Themenauswahl stehen fünf Ansichten bereit: Infrastruktur (Standard), Höchstgeschwindigkeiten, Signale und Sicherungssysteme, Elektrifizierung sowie Spurweiten.",
+      "items": []
+    },
+    {
+      "heading": "Datenquelle",
+      "text": "Die Kartendaten stammen von OpenStreetMap-Mitwirkenden (ODbL). Hinweis: Die Unterseite /imprint liefert aktuell HTTP 404.",
+      "items": []
+    }
+  ]
 }
