@@ -1,0 +1,15 @@
+{
+  "title": "Klimaanpassung Monitoringbericht Karlsruhe 2025",
+  "teaser": "56-seitiger Monitoringbericht der Stadt Karlsruhe mit Indikatoren, Maßnahmensteckbriefen und Umsetzungsstand.",
+  "description": "Öffentlicher Monitoringbericht des Umwelt- und Arbeitsschutzes Karlsruhe zur kommunalen Klimaanpassungsstrategie (56 Seiten, PDF). Enthält State-, Impact- und Response-Indikatoren (u. a. Temperatur, Niederschlag, Grundwasserstände, Extremwetterschäden, Baumpflanzungen, Begrünungsstandards in Bebauungsplänen) sowie Steckbriefe aller Maßnahmen über 16 Handlungsfelder und eine Übersichtstabelle zum Umsetzungsstand.",
+  "publisherIds": ["stadt-karlsruhe-umwelt"],
+  "url": "https://www.karlsruhe.de/fileadmin/user_upload/03_Umwelt_Klima/031_Klimaschutz_und_Klimawandel/Klimaanpassung/Klimaanpassung_Monitoringbericht_2025.pdf",
+  "portalId": null,
+  "tags": ["Klimaanpassung", "Klima", "Umwelt", "Karlsruhe", "Verwaltung"],
+  "formats": ["pdf"],
+  "size": "1,8 MB (56 Seiten)",
+  "personIds": [],
+  "useCases": "Auswertung von Klimaanpassungsmaßnahmen, Abgleich mit dem Klimadashboard und dem Stadtplan für heiße Tage",
+  "image": "/assets/images/datasets/ka-klimaanpassung-monitoring-2025/image.webp",
+  "imageAlt": "Übersichtsseite zur Klimaanpassung auf karlsruhe.de (© Stadt Karlsruhe)"
+}

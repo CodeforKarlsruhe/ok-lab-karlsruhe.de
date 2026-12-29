@@ -1,0 +1,35 @@
+{
+  "title": "umwelt.info",
+  "url": "https://umwelt.info/",
+  "description": "Nationales Such- und Metadatenportal für Umwelt- und Naturschutzdaten mit rund 1,36 Mio. Einträgen, FAIR-Bewertung und API.",
+  "image": "/assets/images/portale/umwelt-info/image.webp",
+  "imageAlt": "Startseite des nationalen Umwelt- und Naturschutzportals umwelt.info (© Umweltbundesamt / umwelt.info)",
+  "tags": ["Umwelt", "Umweltdaten", "Naturschutz", "Open Data", "Portale"],
+  "organizationIds": [],
+  "relatedProjectIds": ["opendata-karlsruhe"],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "Suche auf umwelt.info",
+      "url": "https://umwelt.info/de/suche/"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Betrieben vom Nationalen Zentrum für Umwelt- und Naturschutzinformationen (Außenstelle des Umweltbundesamtes in Merseburg), bündelt umwelt.info Metadaten von rund 250 Quellen und 200 Anbietern. Der Datenbestand umfasst etwa 1,36 Millionen durchsuchbare Einträge in sechs Themenbereichen: Mensch und Umwelt, Lebewesen und Lebensräume, Wasser, Boden, Luft und Weitere.",
+      "items": []
+    },
+    {
+      "heading": "Funktionen & Schnittstellen",
+      "text": "Das Portal richtet sich an Fachleute, Verwaltung und Öffentlichkeit gleichermaßen:",
+      "items": [
+        "Facetten- und Kartensuche mit Filtern nach Zeitraum, Lizenz, Organisation, Typ, Ressourcentyp, Sprache und Thema",
+        "Direkte FAIR-Indikatoren je Datensatz sowie Kennzeichnung von EU-High-Value-Datasets",
+        "Schaltfläche „API-URL kopieren“ für die Weiterverarbeitung sowie Hinweise auf R- und Python-Pakete",
+        "Quellcode offen verfügbar (Verlinkung zu openCode)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "data.europa.eu",
+  "url": "https://data.europa.eu/",
+  "description": "Offizielles Datenportal der Europäischen Union mit knapp 1,9 Mio. Datensätzen aus 216 Katalogen und 36 Ländern.",
+  "image": "/assets/images/portale/data-europa-eu/image.webp",
+  "imageAlt": "Startseite des offiziellen europäischen Datenportals data.europa.eu (© Europäische Union)",
+  "tags": ["Open Data", "International", "Portale", "Datensätze"],
+  "organizationIds": [],
+  "relatedProjectIds": ["odportals"],
+  "region": "international",
+  "subItems": [
+    {
+      "title": "Datensatzkatalog",
+      "url": "https://data.europa.eu/data/datasets?locale=de"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "data.europa.eu wird vom Amt für Veröffentlichungen der Europäischen Union betrieben und führt nationale, regionale und EU-weite Open-Data-Kataloge zusammen. Zum Zeitpunkt des Abrufs Ende 2026 verzeichnet das Portal 1.894.069 Datensätze aus 216 Katalogen in 36 Ländern, ergänzt um Publikationen, Datenstories und Lernmaterialien.",
+      "items": []
+    },
+    {
+      "heading": "Standards & Filter",
+      "text": "Die Katalogsuche baut auf DCAT-AP auf und erlaubt neben Volltext- und Formatfiltern gezielte Suchen nach:",
+      "items": [
+        "EU-High-Value-Datasets (HVD-Kategorien)",
+        "Daten-Services und Datensatzreihen",
+        "Geodaten und Metadaten-Qualitätsbewertungen",
+        "Direkt abrufbaren API-Requests pro Suchabfrage"
+      ]
+    }
+  ]
+}

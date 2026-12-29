@@ -38,7 +38,7 @@ featured: false
 
 ## Offene Geobasisdaten direkt in QGIS und QField nutzen
 
-Das Repository **[LTZ-Digitalisierung/odbw](https://codeberg.org/LTZ-Digitalisierung/odbw)** wird von der AG Digitalisierung des LTZ Augustenberg gepflegt (Committer: Martin Weis). Es bündelt fertige QGIS- und QField-Vorlagen, XML-Dienstdefinitionen, Stile und Hilfsskripte, um die als EU-High-Value-Datasets freigegebenen offenen Geodaten von [LGL-BW](https://opengeodata.lgl-bw.de/) und LUBW ohne langwieriges Einzel-Einrichten zu verwenden.
+Das Repository **[LTZ-Digitalisierung/odbw](https://codeberg.org/LTZ-Digitalisierung/odbw)** wird von der AG Digitalisierung des LTZ Augustenberg gepflegt (Committer: Martin Weis). Es bündelt fertige QGIS- und QField-Vorlagen, XML-Dienstdefinitionen, Stile und Hilfsskripte, um die als EU-High-Value-Datasets freigegebenen offenen Geodaten aus dem [LGL BW: Open GeoData Portal](/daten/portale/lgl-bw-open-data-angebot-des-landesvermessungsamts) ([opengeodata.lgl-bw.de](https://opengeodata.lgl-bw.de/)) und der LUBW ohne langwieriges Einzel-Einrichten zu verwenden.
 
 ### Enthaltenes Material
 

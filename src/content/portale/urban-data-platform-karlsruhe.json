@@ -1,0 +1,43 @@
+{
+  "title": "Urban Data Platform Karlsruhe (ArcGIS Hub)",
+  "url": "https://urbandataplatform-karlsruhe.hub.arcgis.com/",
+  "description": "ArcGIS-Hub-Portal des Liegenschaftsamts Karlsruhe mit Kartenanwendungen und einem Metadatenkatalog über 173 Dokument-Links.",
+  "image": "/assets/images/portale/urban-data-platform-karlsruhe/image.webp",
+  "imageAlt": "Startseite der Karlsruhe Urban Data Platform auf Basis von Esri ArcGIS Hub (© Stadt Karlsruhe, Liegenschaftsamt)",
+  "tags": ["Open Data", "Urban Data", "Geodaten", "Karlsruhe", "Verwaltung", "Portale"],
+  "organizationIds": ["stadt-karlsruhe-liegenschaftsamt", "stadt-karlsruhe"],
+  "relatedProjectIds": [
+    "opendata-karlsruhe",
+    "sensorcity",
+    "stadtplan-heisse-tage",
+    "ka-accessmap"
+  ],
+  "region": "karlsruhe",
+  "subItems": [
+    {
+      "title": "Metadatenkatalog (173 Einträge)",
+      "url": "https://urbandataplatform-karlsruhe.hub.arcgis.com/search"
+    },
+    {
+      "title": "Geoportal Karlsruhe",
+      "url": "https://geoportal.karlsruhe.de/"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die Urban Data Platform der Stadt Karlsruhe wird vom Liegenschaftsamt auf Basis von Esri ArcGIS Hub (Karlsruhe.maps.arcgis.com) betrieben. Sie bündelt städtische Karten- und Informationsangebote über eine eingebettete Themenauswahl (u. a. Stadtplan Karlsruhe, B-Plan Auskunft, Karlsruhe barrierefrei, Stadtplan für heiße Tage, Transparenzportal und Sensor City) und steht eigenständig neben dem neueren Open-Source-Portal DATEN:RAUM:KARLSRUHE (piveau).",
+      "items": []
+    },
+    {
+      "heading": "Metadatenkatalog & Lizenzen",
+      "text": "Der integrierte Katalog unter /search listet Ende 2026 insgesamt 173 Einträge vom Typ Dokument-Link über 16 Kategorien:",
+      "items": [
+        "Quellen: 163× Liegenschaftsamt Stadt Karlsruhe, 5× Liegenschaftsamt, 2× Amt für IT und Digitalisierung, 2× Umwelt- und Arbeitsschutz, 1× Amt für Stadtentwicklung",
+        "Häufige Schlagworte: Datenbw-harvest (53), Mobilitat (34), Geodaten (24), Motorisierter Verkehr (21), Parken (14)",
+        "Lizenzangaben: 163 Einträge ohne ausgewiesene Lizenz, 10 mit benutzerdefinierter Lizenz"
+      ]
+    }
+  ]
+}

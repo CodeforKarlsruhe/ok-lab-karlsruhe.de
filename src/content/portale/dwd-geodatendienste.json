@@ -1,0 +1,40 @@
+{
+  "title": "DWD Geodatendienste (WMS/WFS)",
+  "url": "https://www.dwd.de/DE/leistungen/geodienste/geodienste.html",
+  "description": "Offene, OGC-konforme Wetter-, Warn- und Klimakarten des Deutschen Wetterdienstes (WMS 1.3 / WFS 2.0, CC BY 4.0).",
+  "image": "/assets/images/portale/dwd-geodatendienste/image.webp",
+  "imageAlt": "Übersichtsseite der Geodienste (WMS/WFS) des Deutschen Wetterdienstes (© DWD)",
+  "tags": ["Geodaten", "Umweltdaten", "Klima", "OGC API", "Open Data", "Portale"],
+  "organizationIds": [],
+  "relatedProjectIds": ["sensorcity", "platachat", "stadtplan-heisse-tage"],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "DWD Open Data Server",
+      "url": "https://opendata.dwd.de/"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Der Deutsche Wetterdienst (DWD) stellt Wetterwarnungen, Radarbilder und Klimadaten über standardisierte OGC-Geodienste (WMS 1.3 als Darstellungsdienst und WFS 2.0 als Downloaddienst) bereit. Sie lassen sich direkt in QGIS oder Webkarten einbinden.",
+      "items": []
+    },
+    {
+      "heading": "Vier Dienst-Endpunkte",
+      "text": "Auf der Übersichtsseite sind folgende Dienste samt Layer-Vorschau und Capabilities-Links aufgeführt:",
+      "items": [
+        "DWD-GeoServer (WMS/WFS): Radarbilder, Warnungen und Klimakarten",
+        "CDC-GeoServer (WMS/WFS): Klimadaten und -karten des Climate Data Center",
+        "DWD-MapProxy Warnungen (WMS): vorgerenderte aktuelle Warnkarten",
+        "DWD-MapProxy Sonstige (WMS): Radarbild sowie medizinmeteorologische Produkte (u. a. Pollen, Biowetter)"
+      ]
+    },
+    {
+      "heading": "Lizenz",
+      "text": "Alle frei zugänglichen Geodaten, Geodatendienste und High-Value-Datasets des DWD stehen laut rechtlichen Hinweisen unter CC BY 4.0 mit Quellenangabe.",
+      "items": []
+    }
+  ]
+}

@@ -21,6 +21,7 @@ personIds:
 organizationIds: []
 datasetIds:
   - ka-baumkataster-data
+  - heigit-einzelbaeume-bw
 relatedProjectIds:
   - platachat
   - watering

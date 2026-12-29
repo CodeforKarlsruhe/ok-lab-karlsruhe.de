@@ -7,7 +7,13 @@
   "imageAlt": "Startansicht des Open GeoData Portals des LGL Baden-Württemberg mit Produktauswahl (u. a. OGC API Features, ALKIS, DOP 20) und Landeskarte (© LGL, www.lgl-bw.de, dl-de/by-2-0)",
   "tags": ["Geodaten", "Open Data", "OGC API", "ALKIS", "GIS", "Baden-Württemberg"],
   "organizationIds": ["lgl-bw"],
-  "relatedProjectIds": ["karlsruhe-3d", "open-unseal", "opendata-karlsruhe", "osm-live-edit"],
+  "relatedProjectIds": [
+    "karlsruhe-3d",
+    "open-unseal",
+    "opendata-karlsruhe",
+    "osm-live-edit",
+    "odbw-geobasisdaten"
+  ],
   "subItems": [
     {
       "title": "OGC API Features im Portal (Beta)",
