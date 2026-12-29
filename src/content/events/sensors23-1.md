@@ -34,7 +34,7 @@ Termine, jeweils 15:00-18:00 Uhr:
 - [21.4.2023](https://zkm.de/de/fuehrung-workshop/2023/04/programmieren-mit-umweltsensoren)
 - [12.5.2023](https://zkm.de/de/fuehrung-workshop/2023/05/programmieren-mit-umweltsensoren)
 
-Anmeldung über das [ZKM](https://zkm.de/de/search/site?search=programmieren&f%5B0%5D=node%253Afield_event_list_category%3Aworkshop).
+Anmeldung über das [ZKM](https://zkm.de/de/suche?search=programmieren).
 
 ### Umgebungssensoren
 
