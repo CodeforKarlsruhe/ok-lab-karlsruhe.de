@@ -1,0 +1,72 @@
+{
+  "title": "DATEN:RAUM:KARLSRUHE (piveau Hub-UI)",
+  "url": "https://piveau.datenraum-dev.karlsruhe.de/datasets?locale=de",
+  "description": "Im Aufbau befindliche urbane Open-Source-Datenplattform der Stadt Karlsruhe auf Basis von piveau (DCAT-AP), Apache Airflow, Trino und Apache Superset.",
+  "image": "/assets/images/portale/datenraum-karlsruhe/image.webp",
+  "imageAlt": "Übersichtsseite der Datensätze im DATEN:RAUM:KARLSRUHE auf Basis von piveau Hub-UI (© Stadt Karlsruhe)",
+  "tags": ["Open Data", "Geodaten", "Karlsruhe", "Verwaltung", "Portale"],
+  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-it", "stadt-karlsruhe-stadtentwicklung"],
+  "relatedProjectIds": ["sensorcity", "opendata-karlsruhe", "odportals"],
+  "region": "karlsruhe",
+  "subItems": [
+    {
+      "title": "Datensatzkatalog (158 Datensätze)",
+      "url": "https://piveau.datenraum-dev.karlsruhe.de/datasets?locale=de"
+    },
+    {
+      "title": "Beispiel-Datensatz: KA-Feedback Meldungen",
+      "url": "https://piveau.datenraum-dev.karlsruhe.de/datasets/ka-feedback-meldungen?locale=de"
+    },
+    {
+      "title": "Sensorik-Dashboard (Apache Superset)",
+      "url": "https://usecases.datenraum-dev.karlsruhe.de/sensorikdashboard"
+    }
+  ],
+  "press": [
+    {
+      "title": "DATEN:RAUM:KARLSRUHE (D:R:K) – Von urbanen Daten zum interaktiven Informationsangebot",
+      "outlet": "Stadt Karlsruhe / Amt für Stadtentwicklung (KORIS-Forum)",
+      "date": "30.11.2026",
+      "teaser": "25-seitige Präsentation zu Projektgeschichte, Open-Source-Architektur (piveau, Airflow, Trino, Apache Superset), ersten Dashboards und Ausblick.",
+      "url": "https://www.staedtestatistik.de/fileadmin/media/Kosis/KORIS/Foren/2026_Karlsruhe/KORIS_Praesentation_Datenraum-Karlsruhe.pdf"
+    },
+    {
+      "title": "Smart City Karlsruhe stellt sich vor: Daten:Raum Karlsruhe",
+      "outlet": "karlsruhe.digital Mediathek",
+      "date": "22.09.2026",
+      "teaser": "Vierminütiges Kurzporträt (04:05 Min.) zum Daten:Raum Karlsruhe aus der Videoreihe von Smart City Karlsruhe.",
+      "url": "https://media.karlsruhe.digital/mediathek/video/smart-city-karlsruhe-stellt-sich-vor-datenraum-karlsruhe/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Projekt & Hintergrund",
+      "text": "Das Projekt startete 2024 als IQ-Projekt „Urbane Datenplattform“ unter Projektleitung des Amts für Informationstechnik und Digitalisierung (Stabsstelle Strategie und Smart City) mit stellvertretender Projektleitung durch die Statistikstelle im Amt für Stadtentwicklung sowie weiteren Stellen wie Liegenschaftsamt und Stadtwerken Karlsruhe. Seit Mai 2025 wird die Plattform als DATEN:RAUM:KARLSRUHE (D:R:K) aufgebaut und erprobt dabei die Übertragbarkeit der modularen Open-Source-Architektur des MPSC-geförderten DATEN:RAUM:FREIBURG – perspektivisch offen für weitere Kommunen (D:R:X).",
+      "items": []
+    },
+    {
+      "heading": "Technischer Aufbau",
+      "text": "Um Abhängigkeiten von einzelnen Herstellern zu vermeiden, setzt D:R:K auf eine mandantenfähige Open-Source-Architektur (derzeit noch unter der Entwicklungsdomain *.datenraum-dev.karlsruhe.de, Version 0.6):",
+      "items": [
+        "Datenquellen: Fachverfahren, DUVA (inkl. DUVA-API und DCAT), ESRI, RIS sowie Elements-IoT-Sensoren",
+        "Integration & Abfrage: Apache Airflow für Workflows, Trino als SQL-Abfrageengine",
+        "Metadatenkatalog: piveau Hub-UI (DCAT-AP) mit Facettenfiltern nach Format, Katalog, Schlüsselwort und Metadaten-Qualität",
+        "Visualisierung: Apache Superset für interaktive Dashboards sowie ein eingebetteter Digitaler Zwilling"
+      ]
+    },
+    {
+      "heading": "Katalog, Dashboards & Anwendungsfälle",
+      "text": "Ende 2026 umfasst der DCAT-AP-Geodatenkatalog 158 Datensätze in Formaten wie GeoJSON, CSV, SHP, CityGML, GTFS, JSON, GML, XML, PDF und GraphQL.",
+      "items": [
+        "Beispiel KA-Feedback Meldungen (Amt für IT und Digitalisierung, CSV): Bürgermeldungen zu Schlaglöchern oder defekten Straßenlaternen (Spalten u. a. Vorgangsnummer, Kategorie, Ort, Zustand, Erstellungs- und Bearbeitungsdatum, Eingangskanal MOBILE/WEB/CALL_115).",
+        "Interaktive Stadtteilprofile: Weiterentwicklung der Jahrbuch-Profile mit Bevölkerung, Migration, Haushaltsstrukturen, Stadtteilwappen und Wetterdaten.",
+        "Sensorik-Anwendungsfälle: rund 100 Umweltsensoren, 39 Füllstandsensoren an Altkleidercontainern (Perspektive Routenplanung) und Parkraumüberwachung."
+      ]
+    },
+    {
+      "heading": "Lizenzen, Hürden & Ausblick",
+      "text": "Die Lizenzen sind je Datensatz ausgewiesen und reichen von der Datenlizenz Deutschland (Namensnennung 2.0) über Open-License-Varianten bis hin zu noch fehlenden Lizenzangaben (etwa bei ka-feedback-meldungen). Laut KORIS-Präsentation vom November 2026 liegen die Herausforderungen unter anderem in statistischer Geheimhaltung, heterogenen Quellen und der Layout-Anpassung in Apache Superset. Geplant sind weitere Dashboards (Maßnahmenmonitoring ISEK 2040, Stadtteilmonitoring, Sozialplanungsboard), die Einbindung in karlsruhe.de sowie die Prüfung eines Inhouse-Betriebs.",
+      "items": []
+    }
+  ]
+}

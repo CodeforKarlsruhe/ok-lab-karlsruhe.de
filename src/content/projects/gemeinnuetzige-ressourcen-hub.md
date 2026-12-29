@@ -344,8 +344,20 @@ Förderfristen wechseln jährlich; die folgende Übersicht ordnet die dauerhafte
 ---
 
 - Baden-Württemberg
-- [Allianz für Beteiligung](https://allianz-fuer-beteiligung.de/) (_Beteiligungstaler_)
-- Zuschüsse bis 2.000 € für Sachkosten in lokalen Beteiligungs- und Nachbarschaftsprojekten
+- [Allianz für Beteiligung](https://allianz-fuer-beteiligung.de/) ([Förderbaukasten](https://allianz-fuer-beteiligung.de/foerderprogramme/foerderbaukasten/))
+- Verschiedene Bausteinprogramme für Gruppen mit und ohne eingetragenen Verein: [Beteiligungstaler](https://allianz-fuer-beteiligung.de/foerderprogramme/beteiligungstaler/) (bis 2.000 € Sachkosten), [Kickstart Klima](https://allianz-fuer-beteiligung.de/foerderprogramme/kickstart-klima/) (konkrete Klimaschutz-Umsetzung), [Quartiersimpulse](https://allianz-fuer-beteiligung.de/foerderprogramme/foerderprogramm-quartiersimpulse/) und [Gut Beraten!](https://allianz-fuer-beteiligung.de/foerderprogramme/gut-beraten/)
+
+---
+
+- Bund
+- [Prototype Fund](https://www.prototypefund.de/)
+- Förderung für freie, gemeinwohlorientierte Open-Source-Softwareprojekte (Civic Tech, Data Literacy, IT-Sicherheit)
+
+---
+
+- Bund
+- [Deutsche Bundesstiftung Umwelt (DBU)](https://www.dbu.de/)
+- Förderung von Umwelt-, Klima-, Naturschutz- und digitalen Umweltbildungsprojekten
 
 ---
 
@@ -390,6 +402,10 @@ Aus Umstiegen von Microsoft 365, Google Workspace oder WhatsApp auf offene Verei
 - **Onboarding mit Kurzanleitungen begleiten:** Bei Matrix sind Begriffe wie Server-Adresse und Wiederherstellungsschlüssel für viele Mitglieder neu; eine einseitige Anleitung mit Screenshots senkt die Hürde spürbar.
 - **Rollenkonten statt Sammelpasswort:** Klare Gruppenordner in Nextcloud und dokumentierte Zugänge verhindern, dass Wissen bei einem Vorstandswechsel verloren geht.
 - **Verbindungs- und Update-Puffer:** Größere Nextcloud-Updates nicht unmittelbar vor einer Mitgliederversammlung einspielen.
+
+### Weiterführender Vortrag zur Vereinsgründung
+
+Praktische Erfahrungen zu Satzung, Gemeinnützigkeit und Vereinsalltag im offenen Tech-Umfeld liefert der CCC-Vortrag [„Vereine gründen für das Fediverse“ (2024)](https://media.ccc.de/v/2024-375-vereine-grnden-fr-das-fediverse).
 
 ## Mitmachen
 

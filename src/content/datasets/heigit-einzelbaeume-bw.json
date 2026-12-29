@@ -1,0 +1,15 @@
+{
+  "title": "Einzelbaum-Datensatz Baden-Württemberg (HeiGIT / heiDATA)",
+  "teaser": "16,3 Mio. kartierte Einzelbäume außerhalb von Wäldern in Baden-Württemberg mit Gattungsklassifikation (CC BY 4.0).",
+  "description": "Wissenschaftlicher Datensatz (Version 2.0, 2026) von Yulia Grinblat, Heike Tost, Anastasja Benedyc, Andreas Meyer Lindenberg, Somidh Saha (ITAS/KIT), Alexander Zipf und Nir Fulman. Auf 35.700 km² außerhalb von Wäldern werden 16.330.519 Einzelbäume in 10 Gattungsklassen abgebildet (GeoPackage, ca. 4,6 GB; Gesamtpaket inkl. Bildkacheln und YOLO11-Modellen rund 8,47 GB unter CC BY 4.0). Begleitartikel: https://heigit.org/new-paper-a-genus-labeled-dataset-of-individual-trees-in-baden-wurttemberg-germany/ · Paper DOI: 10.1038/s41597-026-08400-y · Code (AGPL-3.0): https://github.com/GIScience/tree-genera-mapping",
+  "publisherIds": ["heigit"],
+  "url": "https://doi.org/10.11588/DATA/MKZPUY",
+  "portalId": null,
+  "tags": ["Stadtgrün", "Geodaten", "Laserscan", "KI", "BW", "Open Data"],
+  "formats": ["gpkg", "csv"],
+  "size": "8,47 GB (16,3 Mio. Bäume)",
+  "personIds": [],
+  "useCases": "Vergleich mit kommunalen Baumkatastern, Hitze- und Schattenanalysen, Stadtklimamodelle, Baumartenverteilung in BW",
+  "image": "/assets/images/datasets/heigit-einzelbaeume-bw/image.webp",
+  "imageAlt": "Artikel des HeiGIT zum gattungsklassifizierten Einzelbaum-Datensatz für Baden-Württemberg (© HeiGIT)"
+}

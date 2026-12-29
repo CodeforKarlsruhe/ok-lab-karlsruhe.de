@@ -1,0 +1,39 @@
+{
+  "title": "bund.dev",
+  "url": "https://bund.dev/",
+  "description": "Zivilgesellschaftlich kuratiertes Verzeichnis mit 47 dokumentierten APIs deutscher Bundes- und Landesbehörden (OpenAPI / GitHub).",
+  "image": "/assets/images/portale/bund-dev/image.webp",
+  "imageAlt": "Startseite der API-Übersicht bund.dev (© bund.dev / Zivilgesellschaft)",
+  "tags": ["Open Data", "Open Government", "Verwaltung", "Civic Tech", "Portale"],
+  "organizationIds": [],
+  "relatedProjectIds": ["ris-hub-karlsruhe", "opendata-karlsruhe"],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "Alle dokumentierten APIs",
+      "url": "https://bund.dev/apis"
+    },
+    {
+      "title": "GitHub-Organisation bundesAPI",
+      "url": "https://github.com/bundesAPI"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "bund.dev ist ein zivilgesellschaftliches Dokumentationsportal rund um Programmierschnittstellen der öffentlichen Verwaltung in Deutschland. Unter bund.dev/apis sind 47 Schnittstellen gelistet, davon 35 mit eigener OpenAPI-/Swagger-Dokumentation und alle 47 mit zugehörigem GitHub-Repository unter github.com/bundesAPI.",
+      "items": []
+    },
+    {
+      "heading": "Abgedeckte Themenbereiche",
+      "text": "Das Verzeichnis reicht von Mobilität über Umwelt bis hin zu Parlament und Wirtschaft:",
+      "items": [
+        "Mobilität & Infrastruktur: Autobahn App, Ladesäulenregister, Pegel-Online, VAG, Eco-Visio",
+        "Wetter, Umwelt & Warnungen: DWD, Luftqualität, MUDAB, Hochwasserzentralen, NINA, ODL-Info",
+        "Parlament, Recht & Finanzen: Bundestag DIP, Lobbyregister, Bundeshaushalt, Handelsregister, Marktstammdatenregister",
+        "Statistik & Arbeit: Destatis, Dashboard Deutschland, Regionalatlas, BA Jobsuche, SMARD, FIT-Connect"
+      ]
+    }
+  ]
+}

@@ -16,6 +16,7 @@ tags:
   - Useum
   - Umweltschutz
 projectUrl: https://llama.ok-lab-karlsruhe.de/platane/
+repoUrl: https://github.com/digital-codes/platanapp
 personIds:
   - martin-weis
   - andreas-kugel
@@ -34,6 +35,12 @@ relatedProjectIds:
 externalLinks:
   - name: Frag die Platane (RAG Sprach-Interface)
     url: https://llama.ok-lab-karlsruhe.de/ragdemo/
+  - name: Platanen-Timeline
+    url: https://llama.ok-lab-karlsruhe.de/platane/#timeline
+  - name: Quellcode RAG-Demonstrator (GitHub)
+    url: https://github.com/digital-codes/rag_demo/
+  - name: 'Vorbild: Sprechende Platane Berlin (kiwilab)'
+    url: https://kiwilab.de/platane.html
   - name: KI-Ideenwerkstatt für Umweltschutz (ZUG)
     url: >-
       https://www.z-u-g.org/strategische-aufgaben/ki-ideenwerkstatt-umweltschutz/
@@ -75,4 +82,4 @@ Die lokale Sprach-Pipeline wandelt gesprochene Fragen per Whisper in Text um, re
 
 ![Martin Weis vor dem Poster „Dialog mit einer Platane“ auf der BfN-Tagung 2026 (© OK Lab Karlsruhe)](/assets/images/projects/platachat/bfn-poster.webp)
 
-Ein ausführlicher Erfahrungs- und Werkstattbericht lief auf der [BfN-Tagung „Generative KI im Naturschutz“](/events/bfn-ki-naturschutz-2026) auf der Insel Vilm.
+Ein ausführlicher Erfahrungs- und Werkstattbericht lief auf der [BfN-Tagung „Generative KI im Naturschutz“](/events/bfn-ki-naturschutz-2026) auf der Insel Vilm. Der Quellcode der Anwendung ([platanapp](https://github.com/digital-codes/platanapp)) und des [RAG-Demonstrators](https://github.com/digital-codes/rag_demo/) liegt offen auf GitHub; den Projektverlauf dokumentiert die [Platanen-Timeline](https://llama.ok-lab-karlsruhe.de/platane/#timeline). Als frühes Vorbild diente die [sprechende Platane des kiwilab in Berlin](https://kiwilab.de/platane.html).
