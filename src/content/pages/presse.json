@@ -95,7 +95,7 @@
   },
   "colors": {
     "heading": "Farben",
-    "intro": "Aktuelle Farbwerte aus dem Design-System dieser Website (variables.css) für helles und dunkles Farbschema.",
+    "intro": "Farbwerte aus dem Design-System dieser Website (variables.css), den Code-for-Netzwerklogos sowie der Visitenkarte (2025).",
     "notice": "Unsere Folienvorlage (oklslides) nennt im README/Beispiel derzeit color-accent: \"#007a53\" und Roboto statt #e8581c und Inter. Aktuelle Foliensätze (z. B. 11-OZG, 12-Ehrenamts Campus) setzen Roboto und das OK-Lab-Logo, überschreiben color-accent aber nicht explizit. Eine Angleichung von Website und Präsentationsvorlage steht noch aus.",
     "groups": [
       {
@@ -264,6 +264,35 @@
             "token": "oklslides color-accent",
             "hex": "#007a53",
             "usage": "Akzentfarbe der aktuellen Präsentationsvorlage"
+          }
+        ]
+      },
+      {
+        "heading": "Visitenkarte OK Lab (Print 2025)",
+        "swatches": [
+          {
+            "name": "Visitenkarte Blau",
+            "token": "Visitenkarte 2025",
+            "hex": "#0f9ed5",
+            "usage": "QR-Code und blaue Akzente auf der Visitenkarte"
+          },
+          {
+            "name": "Visitenkarte Orange",
+            "token": "Visitenkarte 2025",
+            "hex": "#e97132",
+            "usage": "Schlagwörter und orangefarbene Kreise auf der Visitenkarte"
+          },
+          {
+            "name": "Visitenkarte Grün",
+            "token": "Visitenkarte 2025",
+            "hex": "#4ea72e",
+            "usage": "Schlagwörter und Rahmen auf der Visitenkarte"
+          },
+          {
+            "name": "Visitenkarte Violett",
+            "token": "Visitenkarte 2025",
+            "hex": "#a02b93",
+            "usage": "Sprechblase, Unterstreichung und Kreis auf der Visitenkarte"
           }
         ]
       }
