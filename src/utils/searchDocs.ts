@@ -201,22 +201,32 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
   // 7. Portals
   const portale = await getCollection('portale');
   portale.forEach((item) => {
+    const { organizationIds, organizationNames } = resolveOrgs(item.data.organizationIds || []);
+    const bodyText = (item.data.sections || [])
+      .flatMap((sec) => [sec.heading, sec.text, ...(sec.items || [])])
+      .filter(Boolean)
+      .join(' ');
     docs.push({
       id: `portal-${item.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
       slug: item.id,
       title: item.data.title,
       description: item.data.description || '',
+      body: bodyText || undefined,
       type: 'portal',
       typeLabel: 'Portal',
       url: `/daten/portale/${item.id}`,
       category: REGION_LABELS[item.data.region] || item.data.region,
-      tags: [],
+      tags: item.data.tags || [],
+      image: normalizeImage(item.data.image),
+      imageAlt: item.data.imageAlt || item.data.title,
+      organizationIds,
+      organizationNames,
     });
   });
 
-  // 8. Distinct Tags across projects, events, datasets, blog
+  // 8. Distinct Tags across projects, events, datasets, blog, portale
   const tagCounts = new Map<string, { label: string; count: number }>();
-  [...projects, ...events, ...datasets, ...blogPosts].forEach((entry) => {
+  [...projects, ...events, ...datasets, ...blogPosts, ...portale].forEach((entry) => {
     const seen = new Set<string>();
     (entry.data.tags || []).forEach((rawTag) => {
       const trimmed = rawTag.trim();
