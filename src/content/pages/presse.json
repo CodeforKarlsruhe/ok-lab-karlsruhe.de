@@ -10,11 +10,11 @@
   },
   "logos": {
     "heading": "Logos",
-    "intro": "Unsere beiden offiziellen Logovarianten liegen als Vektorgrafik (SVG) vor: das kompakte Sechseck und die neuere quadratische Variante (z. B. für Avatare und Social Media).",
+    "intro": "Offizielle Logovarianten als Vektorgrafik (SVG): die beiden OK-Lab-Karlsruhe-Logos sowie die Netzwerk-Logos von Code for Karlsruhe und Code for Germany.",
     "lightCaption": "Auf hellem Hintergrund (#ffffff)",
     "darkCaption": "Auf dunklem Hintergrund (#12100e)",
     "downloadLabel": "SVG herunterladen",
-    "usageNote": "Bitte ausreichend Freiraum um das Logo lassen, Proportionen nicht verzerren und die Form oder Farben nicht verändern. Beide Dateien besitzen eine dunkle Sechseckfläche (#0c0c0b) mit weißer Kontur und bleiben dadurch auf hellen wie dunklen Hintergründen lesbar. Eine separate Wortmarke oder ein invertiertes einfarbiges Logo liegt aktuell noch nicht vor.",
+    "usageNote": "Bitte ausreichend Freiraum um die Logos lassen, Proportionen nicht verzerren und Formen oder Farben nicht verändern. Die beiden OK-Lab-Karlsruhe-Logos besitzen eine dunkle Sechseckfläche (#0c0c0b) mit weißer Kontur und bleiben dadurch auf hellen wie dunklen Hintergründen lesbar. Das Code-for-Karlsruhe-Hexagon und das Code-for-Germany-Logo stammen direkt von codefor.de.",
     "items": [
       {
         "name": "Sechseck (Hauptlogo)",
@@ -46,6 +46,34 @@
             "label": "PDF (Druck) herunterladen",
             "url": "/assets/images/presse/okl-rect.pdf",
             "filename": "ok-lab-karlsruhe-logo-rect.pdf"
+          }
+        ]
+      },
+      {
+        "name": "Code for Karlsruhe (Netzwerk-Hexagon)",
+        "src": "/assets/images/presse/codefor-karlsruhe.svg",
+        "downloadName": "code-for-karlsruhe-logo.svg",
+        "alt": "Code for Karlsruhe Sechseck-Logo (grüner Akzent)",
+        "note": "Offizielle Netzwerk-Variante von codefor.de mit grünem Akzent (#b6c948).",
+        "downloads": [
+          {
+            "label": "SVG herunterladen",
+            "url": "/assets/images/presse/codefor-karlsruhe.svg",
+            "filename": "code-for-karlsruhe-logo.svg"
+          }
+        ]
+      },
+      {
+        "name": "Code for Germany (Netzwerk-Logo)",
+        "src": "/assets/images/presse/codefor-germany.svg",
+        "downloadName": "code-for-germany-logo.svg",
+        "alt": "Code for Germany Netzwerk-Logo",
+        "note": "Dachmarke des bundesweiten Netzwerks (Open Knowledge Foundation Deutschland e.V.).",
+        "downloads": [
+          {
+            "label": "SVG herunterladen",
+            "url": "/assets/images/presse/codefor-germany.svg",
+            "filename": "code-for-germany-logo.svg"
           }
         ]
       }
@@ -195,6 +223,47 @@
             "token": "--color-text-secondary",
             "hex": "#c8bfb6",
             "usage": "Teaser, Beschreibungen, Metatexte"
+          }
+        ]
+      },
+      {
+        "heading": "Code for Germany & Print-Akzente",
+        "swatches": [
+          {
+            "name": "Code for Blau",
+            "token": "codefor.de --primary",
+            "hex": "#00a9fa",
+            "usage": "Primärfarbe im Code-for-Germany-Netzwerk"
+          },
+          {
+            "name": "Code for Rot",
+            "token": "codefor.de --danger",
+            "hex": "#ff645f",
+            "usage": "Korallrot-Akzent im Code-for-Germany-Logo"
+          },
+          {
+            "name": "Code for Grün",
+            "token": "codefor.de logo",
+            "hex": "#00b451",
+            "usage": "Grün-Akzent im Code-for-Germany-Logo"
+          },
+          {
+            "name": "Code for Türkis",
+            "token": "codefor.de logo",
+            "hex": "#00a9a7",
+            "usage": "Türkis-Akzent im Code-for-Germany-Logo"
+          },
+          {
+            "name": "Karlsruhe Hexagon-Grün",
+            "token": "CodeFor-karlsruhe.svg",
+            "hex": "#b6c948",
+            "usage": "Grüner Akzent im Code-for-Karlsruhe-Hexagon"
+          },
+          {
+            "name": "Folien-Grün (oklslides)",
+            "token": "oklslides color-accent",
+            "hex": "#007a53",
+            "usage": "Akzentfarbe der aktuellen Präsentationsvorlage"
           }
         ]
       }
