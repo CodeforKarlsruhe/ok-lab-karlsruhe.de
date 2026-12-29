@@ -14,13 +14,22 @@ dates:
   - '2026-11-13'
   - '2026-11-14'
   - '2026-11-15'
-location: Karlsruhe
+location: TRIANGEL Open Space, Kaiserstraße 93, Karlsruhe
+image: /assets/images/events/correlcon-2026/image.webp
+imageAlt: >-
+  Banner CorrelCon 2026 – Das Data4Good Community-Event am 13.–15. November im
+  TRIANGEL Karlsruhe (© CorrelAid / karlsruhe.digital)
 registrationOpen: false
 personIds:
   - martin-weis
 organizationIds:
   - correlaid
 externalLinks:
+  - name: CorrelCon 2026 (CorrelAid)
+    url: https://correlaid.org/veranstaltungen/correlcon-26
+  - name: Artikel „Daten, die etwas bewegen“ (karlsruhe.digital)
+    url: >-
+      https://karlsruhe.digital/2026/11/daten-die-etwas-bewegen-correlcon-2026-in-karlsruhe/
   - name: CorrelCon 2026 (Pretix)
     url: https://pretix.eu/correlaid/correlcon-2026/
 ---
