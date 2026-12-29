@@ -79,7 +79,11 @@ const scope =
       : 'internal');
 
 const statusText = propStatusBadge || raw.statusBadge || getProjectStatusLabel(status, scope);
-const topRight = scope === 'internal' ? statusText : undefined;
+const topRight =
+  scope === 'internal' ||
+  (scope === 'external' && (status === 'completed' || status === 'archived'))
+    ? statusText
+    : undefined;
 const searchCorpus = `${title} ${teaser} ${tags.join(' ')} ${category || ''}`.toLowerCase();
 ---
 

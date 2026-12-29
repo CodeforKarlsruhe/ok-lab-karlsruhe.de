@@ -26,20 +26,7 @@ export function getFocusThemeForCategory(category: string): string {
   }
 }
 
-export function getProjectStatusLabel(status?: string, scope?: string): string {
-  if (scope === 'external') return 'Empfehlung';
-  switch (status) {
-    case 'completed':
-      return 'Abgeschlossen';
-    case 'idea':
-      return 'Ideenschmiede';
-    case 'archived':
-      return 'Archiviert';
-    case 'active':
-    default:
-      return 'Aktiv';
-  }
-}
+export { getProjectStatusLabel } from './utils/projects';
 
 export const collections = {
   projects: defineCollection({
