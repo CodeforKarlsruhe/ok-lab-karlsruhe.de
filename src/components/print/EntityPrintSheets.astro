@@ -42,10 +42,27 @@ const normalizeAssetUrl = (url: string) =>
   url.startsWith('/') || url.startsWith('http://') || url.startsWith('https://') ? url : `/${url}`;
 
 const heroImage = image ? normalizeAssetUrl(image) : null;
-const cleanGallery = galleryImages.filter(Boolean).map(normalizeAssetUrl).slice(0, 3);
+const cleanGallery = [...new Set(galleryImages.filter(Boolean).map(normalizeAssetUrl))]
+  .filter((u) => u !== heroImage)
+  .slice(0, 3);
+const hasGallery = cleanGallery.length > 0;
 const visibleTopMeta = topMeta.filter((m) => m.value && m.value.trim().length > 0);
 const visibleBottomMeta = bottomMeta.filter((m) => m.value && m.value.trim().length > 0);
 const visibleBadges = badges.filter(Boolean).slice(0, 5);
+
+const flyerMeta = visibleTopMeta.filter((m) => m.label.toLowerCase() !== 'status');
+const themenItem = flyerMeta.find((m) => m.label.toLowerCase() === 'themen');
+const flyerPrimaryMeta = flyerMeta.filter((m) => m.label.toLowerCase() !== 'themen').slice(0, 3);
+const flyerTags = [
+  ...new Set(
+    themenItem
+      ? themenItem.value
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean)
+      : visibleBadges
+  ),
+].slice(0, 5);
 
 const steckbriefText = description.trim() || teaser.trim();
 const flyerTeaser = teaser.trim() || description.trim();
@@ -103,64 +120,134 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
     </footer>
   </section>
 
-  <!-- Mode 2: A4 Landscape Visual Flyer -->
-  <section class="print-flyer-sheet" style={`background-color: ${accentColor};`}>
-    <div class="flyer-top-grid">
-      <div class="flyer-hero-frame">
-        {heroImage ? (
-          <img src={heroImage} alt="" />
-        ) : (
-          <div class="flyer-hero-placeholder">
-            <span class="flyer-placeholder-kicker">{typeLabel}</span>
-            <span class="flyer-placeholder-title">{title}</span>
+  <!-- Mode 2: A4 Landscape Visual Flyer (modeled after 2024 Projektflyer_OKLab.pdf) -->
+  <section
+    class:list={['print-flyer-sheet', { 'has-gallery': hasGallery, 'no-gallery': !hasGallery }]}
+    style={`background-color: ${accentColor};`}
+  >
+    {hasGallery ? (
+      <div class="flyer-columns">
+        <div class="flyer-left-col">
+          <div class="flyer-hero-frame">
+            {heroImage ? (
+              <img src={heroImage} alt="" />
+            ) : (
+              <div class="flyer-hero-placeholder">
+                <span class="flyer-placeholder-kicker">{typeLabel}</span>
+                <span class="flyer-placeholder-title">{title}</span>
+              </div>
+            )}
           </div>
-        )}
-      </div>
 
-      <div class="flyer-side-col">
-        {cleanGallery.length > 0
-          ? cleanGallery.map((imgUrl) => (
+          <div class="flyer-info-card">
+            <div class="flyer-info-text">
+              <div class="flyer-url">{displayUrl}</div>
+              <h1 class="flyer-title">{title}</h1>
+              {flyerTeaser && <p class="flyer-teaser">{flyerTeaser}</p>}
+            </div>
+
+            <div class="flyer-card-footer">
+              <div class="flyer-item-qr" set:html={itemQrSvg} />
+              {(flyerPrimaryMeta.length > 0 || flyerTags.length > 0) && (
+                <div class="flyer-meta-col">
+                  {flyerPrimaryMeta.length > 0 && (
+                    <dl class="flyer-meta-list">
+                      {flyerPrimaryMeta.map((item) => (
+                        <div class="flyer-meta-row">
+                          <dt>{item.label}:</dt>
+                          <dd>{item.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  {flyerTags.length > 0 && (
+                    <div class="flyer-badges">
+                      {flyerTags.map((tag) => (
+                        <span class="flyer-badge">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div class="flyer-right-col">
+          <div class="flyer-gallery-stack">
+            {cleanGallery.map((imgUrl) => (
               <div class="flyer-thumb-frame">
                 <img src={imgUrl} alt="" />
               </div>
-            ))
-          : visibleTopMeta.slice(0, 3).map((item) => (
-              <div class="flyer-fact-card">
-                <div class="flyer-fact-label">{item.label}</div>
-                <div class="flyer-fact-value">{item.value}</div>
-              </div>
             ))}
-      </div>
-    </div>
+          </div>
 
-    <div class="flyer-bottom-grid">
-      <div class="flyer-info-card">
-        <div class="flyer-info-text">
-          <div class="flyer-url">{displayUrl}</div>
-          <h1 class="flyer-title">{title}</h1>
-          {flyerTeaser && <p class="flyer-teaser">{flyerTeaser}</p>}
+          <div class="flyer-brand-card">
+            <div class="flyer-lab-id">
+              <img src="/assets/images/okl.svg" alt="" class="flyer-lab-logo" />
+              <span class="flyer-lab-url">ok-lab-karlsruhe.de</span>
+            </div>
+            <div class="flyer-lab-qr" set:html={labQrSvg} />
+          </div>
         </div>
-
-        <div class="flyer-card-footer">
-          <div class="flyer-item-qr" set:html={itemQrSvg} />
-          {visibleBadges.length > 0 && (
-            <div class="flyer-badges">
-              {visibleBadges.map((badge) => (
-                <span class="flyer-badge">{badge}</span>
-              ))}
+      </div>
+    ) : (
+      <div class="flyer-stacked">
+        <div class="flyer-hero-frame">
+          {heroImage ? (
+            <img src={heroImage} alt="" />
+          ) : (
+            <div class="flyer-hero-placeholder">
+              <span class="flyer-placeholder-kicker">{typeLabel}</span>
+              <span class="flyer-placeholder-title">{title}</span>
             </div>
           )}
         </div>
-      </div>
 
-      <div class="flyer-brand-col">
-        <div class="flyer-lab-id">
-          <img src="/assets/images/okl.svg" alt="" class="flyer-lab-logo" />
-          <span class="flyer-lab-url">ok-lab-karlsruhe.de</span>
+        <div class="flyer-bottom-row">
+          <div class="flyer-info-card">
+            <div class="flyer-info-text">
+              <div class="flyer-url">{displayUrl}</div>
+              <h1 class="flyer-title">{title}</h1>
+              {flyerTeaser && <p class="flyer-teaser">{flyerTeaser}</p>}
+            </div>
+
+            <div class="flyer-card-footer">
+              <div class="flyer-item-qr" set:html={itemQrSvg} />
+              {(flyerPrimaryMeta.length > 0 || flyerTags.length > 0) && (
+                <div class="flyer-meta-col">
+                  {flyerPrimaryMeta.length > 0 && (
+                    <dl class="flyer-meta-list">
+                      {flyerPrimaryMeta.map((item) => (
+                        <div class="flyer-meta-row">
+                          <dt>{item.label}:</dt>
+                          <dd>{item.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  {flyerTags.length > 0 && (
+                    <div class="flyer-badges">
+                      {flyerTags.map((tag) => (
+                        <span class="flyer-badge">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div class="flyer-brand-card">
+            <div class="flyer-lab-id">
+              <img src="/assets/images/okl.svg" alt="" class="flyer-lab-logo" />
+              <span class="flyer-lab-url">ok-lab-karlsruhe.de</span>
+            </div>
+            <div class="flyer-lab-qr" set:html={labQrSvg} />
+          </div>
         </div>
-        <div class="flyer-lab-qr" set:html={labQrSvg} />
       </div>
-    </div>
+    )}
   </section>
 </div>
 
@@ -172,7 +259,23 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
   @media print {
     @page {
       size: A4 portrait;
-      margin: 1.3cm 1.5cm;
+      margin: 0;
+    }
+
+    @page steckbrief {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @page flyer {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    :global(html),
+    :global(body) {
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     .entity-print-sheets {
@@ -184,11 +287,21 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
 
     /* Default mode: Steckbrief (A4 Portrait) */
     .print-steckbrief-sheet {
+      page: steckbrief;
       display: flex;
       flex-direction: column;
-      min-height: 26.4cm;
-      max-height: 26.7cm;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100vh;
+      max-height: 100vh;
+      padding: 1.3cm 1.5cm 1.2cm;
       overflow: hidden;
+    }
+
+    .print-steckbrief-sheet :global(.cfk-color-rule) {
+      width: calc(100% + 3cm);
+      margin-left: -1.5cm;
+      margin-right: -1.5cm;
     }
 
     .print-flyer-sheet {
@@ -201,14 +314,13 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
     }
 
     :global(html[data-print-mode='flyer']) .print-flyer-sheet {
-      display: flex !important;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.45cm;
-      height: 18.6cm;
+      display: block !important;
+      page: flyer;
+      box-sizing: border-box;
+      height: 100vh;
       width: 100%;
-      padding: 0.65cm;
-      border-radius: 6px;
+      padding: 0.6cm;
+      border-radius: 0;
       overflow: hidden;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -336,20 +448,62 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
       color: #4b5563 !important;
     }
 
-    /* --- Landscape Flyer Styles --- */
-    .flyer-top-grid {
+    /* --- Landscape Flyer Styles (2024 Projektflyer_OKLab.pdf) --- */
+    .flyer-columns {
       display: grid;
-      grid-template-columns: 2.35fr 1fr;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 0.45cm;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .flyer-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45cm;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .flyer-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35cm;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .flyer-gallery-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35cm;
+      flex: 1 1 0;
+      min-height: 0;
+    }
+
+    .flyer-stacked {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45cm;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .flyer-bottom-row {
+      display: grid;
+      grid-template-columns: 2.15fr 1fr;
       gap: 0.45cm;
       flex: 1 1 0;
       min-height: 0;
     }
 
     .flyer-hero-frame {
+      flex: 1.45 1 0;
+      min-height: 0;
+      width: 100%;
       background: #ffffff !important;
-      border-radius: 4px;
+      border-radius: 0;
       overflow: hidden;
-      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -359,6 +513,7 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       display: block;
     }
 
@@ -381,22 +536,14 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
     .flyer-placeholder-title {
       font-size: 20pt;
       font-weight: 700;
-      color: #1a1a1a !important;
-    }
-
-    .flyer-side-col {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35cm;
-      height: 100%;
-      min-height: 0;
+      color: #111111 !important;
     }
 
     .flyer-thumb-frame {
       flex: 1 1 0;
       min-height: 0;
       background: #ffffff !important;
-      border-radius: 4px;
+      border-radius: 0;
       overflow: hidden;
     }
 
@@ -407,78 +554,40 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
       display: block;
     }
 
-    .flyer-fact-card {
+    .flyer-info-card {
       flex: 1 1 0;
       min-height: 0;
-      background: rgba(255, 255, 255, 0.88) !important;
-      border-radius: 4px;
-      padding: 0.3cm 0.4cm;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 0.08cm;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    .flyer-fact-label {
-      font-size: 7.5pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #4b5563 !important;
-    }
-
-    .flyer-fact-value {
-      font-size: 9.5pt;
-      font-weight: 600;
-      color: #1a1a1a !important;
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .flyer-bottom-grid {
-      display: grid;
-      grid-template-columns: 2.35fr 1fr;
-      gap: 0.45cm;
-      height: 7.2cm;
-      flex-shrink: 0;
-    }
-
-    .flyer-info-card {
-      background: rgba(255, 255, 255, 0.94) !important;
-      border-radius: 4px;
-      padding: 0.45cm 0.55cm;
+      background: #ffffff !important;
+      border-radius: 0;
+      padding: 0.5cm 0.6cm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.3cm;
+      gap: 0.35cm;
+      overflow: hidden;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
     .flyer-url {
-      font-size: 9pt;
+      font-size: 10pt;
       font-weight: 700;
-      color: #1a1a1a !important;
+      color: #111111 !important;
       margin-bottom: 0.08cm;
     }
 
     .flyer-title {
-      font-size: 15.5pt;
-      font-weight: 700;
-      line-height: 1.15;
-      color: #1a1a1a !important;
+      font-size: 17.5pt;
+      font-weight: 600;
+      line-height: 1.14;
+      color: #111111 !important;
       margin: 0 0 0.14cm 0;
     }
 
     .flyer-teaser {
-      font-size: 9.5pt;
+      font-size: 10pt;
       line-height: 1.35;
-      color: #374151 !important;
+      color: #1f2937 !important;
       margin: 0;
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -490,71 +599,115 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 0.45cm;
+      gap: 0.5cm;
+      min-height: 0;
     }
 
     .flyer-item-qr {
-      width: 2.35cm;
-      height: 2.35cm;
+      width: 2.7cm;
+      height: 2.7cm;
       background: #ffffff !important;
-      padding: 2pt;
-      border-radius: 2px;
+      padding: 0;
       flex-shrink: 0;
+    }
+
+    .flyer-meta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 0.18cm;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .flyer-meta-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.06cm;
+      font-size: 8.5pt;
+      line-height: 1.28;
+      text-align: right;
+      color: #1f2937 !important;
+    }
+
+    .flyer-meta-row dt {
+      display: inline;
+      font-weight: 700;
+      color: #111111 !important;
+      margin-right: 0.3em;
+    }
+
+    .flyer-meta-row dd {
+      display: inline;
+      margin: 0;
+      color: #374151 !important;
     }
 
     .flyer-badges {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 0.16cm;
+      gap: 0.14cm;
     }
 
     .flyer-badge {
-      font-size: 8pt;
+      font-size: 7.8pt;
       font-weight: 600;
       color: #374151 !important;
       background: #f3f4f6 !important;
       border: 0.5pt solid #d1d5db;
-      padding: 0.08cm 0.22cm;
-      border-radius: 3px;
+      padding: 0.06cm 0.2cm;
+      border-radius: 2px;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
-    .flyer-brand-col {
+    .flyer-brand-card {
+      background: #ffffff !important;
+      border-radius: 0;
+      padding: 0.35cm 0.4cm;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.35cm;
-      padding: 0.25cm;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .flyer-right-col .flyer-brand-card {
+      height: 4.1cm;
+      flex-shrink: 0;
     }
 
     .flyer-lab-id {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.15cm;
+      gap: 0.14cm;
+      min-width: 0;
     }
 
     .flyer-lab-logo {
-      width: 1.85cm;
+      width: 2.05cm;
       height: auto;
       display: block;
     }
 
     .flyer-lab-url {
-      font-size: 7.8pt;
+      font-size: 8.5pt;
       font-weight: 700;
-      color: #1a1a1a !important;
+      color: #111111 !important;
       white-space: nowrap;
     }
 
     .flyer-lab-qr {
-      width: 2.4cm;
-      height: 2.4cm;
+      width: 2.6cm;
+      height: 2.6cm;
       background: #ffffff !important;
-      padding: 2pt;
-      border-radius: 2px;
+      padding: 0;
       flex-shrink: 0;
     }
   }

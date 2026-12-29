@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildQrMatrix, generateQrSvg, stripMarkdown } from './qrcode';
+import { buildQrMatrix, extractMarkdownImages, generateQrSvg, stripMarkdown } from './qrcode';
 
 describe('buildQrMatrix', () => {
   it('selects appropriate matrix sizes across QR Versions 1 to 6', () => {
@@ -73,5 +73,32 @@ describe('stripMarkdown', () => {
   it('strips Markdoc tags such as table and video blocks', () => {
     const md = `Intro\n{% table %}\n* A\n* B\n{% /table %}\n{% video\n  url="https://example.org/v.mp4"\n/%}\nEnde.`;
     expect(stripMarkdown(md)).toBe('Intro A B Ende.');
+  });
+});
+
+describe('extractMarkdownImages', () => {
+  it('extracts unique image URLs, excludes hero image, and ignores comments/code blocks', () => {
+    const md = [
+      '![Hero](assets/images/projects/demo/hero.webp)',
+      '![One](/assets/images/projects/demo/one.webp "Title 1")',
+      '![One duplicate](/assets/images/projects/demo/one.webp)',
+      '![Two](</assets/images/projects/demo/two.webp> "Title 2")',
+      '<!-- ![Commented](/assets/images/projects/demo/comment.webp) -->',
+      '```md',
+      '![Code](/assets/images/projects/demo/code.webp)',
+      '```',
+      '![External](https://example.org/shot.png)',
+    ].join('\n');
+
+    expect(extractMarkdownImages(md, '/assets/images/projects/demo/hero.webp')).toEqual([
+      '/assets/images/projects/demo/one.webp',
+      '/assets/images/projects/demo/two.webp',
+      'https://example.org/shot.png',
+    ]);
+  });
+
+  it('returns empty array for missing or image-free markdown', () => {
+    expect(extractMarkdownImages()).toEqual([]);
+    expect(extractMarkdownImages('Plain text with [link](/foo)')).toEqual([]);
   });
 });

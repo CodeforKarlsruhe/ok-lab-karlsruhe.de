@@ -287,3 +287,26 @@ export function stripMarkdown(md?: string): string {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+const normalizeAssetPath = (url: string): string =>
+  url.startsWith('/') || url.startsWith('http://') || url.startsWith('https://') ? url : `/${url}`;
+
+/** Extract unique image URLs from Markdown content, excluding an optional hero image URL. */
+export function extractMarkdownImages(md?: string, exclude?: string | null): string[] {
+  if (!md) return [];
+  const cleaned = md.replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '');
+  const excluded = exclude ? normalizeAssetPath(exclude.trim()) : null;
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const match of cleaned.matchAll(/!\[[^\]]*\]\(\s*(?:<([^>]+)>|([^\s")]+))[^)]*\)/g)) {
+    const raw = (match[1] ?? match[2] ?? '').trim();
+    if (!raw || raw.startsWith('data:')) continue;
+    const normalized = normalizeAssetPath(raw);
+    if (normalized === excluded || seen.has(normalized)) continue;
+    seen.add(normalized);
+    result.push(normalized);
+  }
+
+  return result;
+}
