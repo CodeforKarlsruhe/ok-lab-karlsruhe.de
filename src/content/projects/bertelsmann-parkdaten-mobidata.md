@@ -25,7 +25,6 @@ organizationIds:
   - mobidata-bw
 datasetIds: []
 relatedProjectIds:
-  - rostock-trafficsign-recognition
   - bike-parking
   - opendata-karlsruhe
 externalLinks: []

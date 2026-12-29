@@ -25,7 +25,6 @@ organizationIds: []
 datasetIds: []
 relatedProjectIds:
   - openpv
-  - rostock-trafficsign-recognition
 externalLinks: []
 press: []
 featured: false

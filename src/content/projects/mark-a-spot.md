@@ -23,7 +23,6 @@ organizationIds: []
 datasetIds: []
 relatedProjectIds:
   - ris-hub-karlsruhe
-  - rostock-datenwerft
 externalLinks:
   - name: Projektwebsite mark-a-spot.com
     url: https://www.mark-a-spot.com/

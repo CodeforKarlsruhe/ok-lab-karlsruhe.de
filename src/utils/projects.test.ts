@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getRelatedProjects, getLighthouseProjects } from './projects';
+import { getRelatedProjects, getLighthouseProjects, getProjectStatusLabel } from './projects';
 import type { CollectionEntry } from 'astro:content';
 
 function mockProject(
@@ -224,5 +224,20 @@ describe('getLighthouseProjects', () => {
 
     const selected = getLighthouseProjects(pool, ['picked', 'missing']);
     expect(selected.map((p) => p.id)).toEqual(['picked', 'b', 'a']);
+  });
+});
+
+describe('getProjectStatusLabel', () => {
+  it('returns status labels for internal and idea projects', () => {
+    expect(getProjectStatusLabel('active', 'internal')).toBe('Aktiv');
+    expect(getProjectStatusLabel('completed', 'internal')).toBe('Abgeschlossen');
+    expect(getProjectStatusLabel('archived', 'internal')).toBe('Archiviert');
+    expect(getProjectStatusLabel('idea', 'idea')).toBe('Ideenschmiede');
+  });
+
+  it('shows completed and archived labels for external recommended projects', () => {
+    expect(getProjectStatusLabel('active', 'external')).toBe('Empfehlung');
+    expect(getProjectStatusLabel('completed', 'external')).toBe('Abgeschlossen');
+    expect(getProjectStatusLabel('archived', 'external')).toBe('Archiviert');
   });
 });

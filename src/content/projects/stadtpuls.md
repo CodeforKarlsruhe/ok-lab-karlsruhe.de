@@ -9,7 +9,7 @@ imageAlt: >-
   Startseite der archivierten Berliner Sensorplattform Stadtpuls (©
   Technologiestiftung Berlin / CityLAB Berlin)
 scope: external
-status: archived
+status: completed
 category: Urban Data
 tags:
   - Sensoren

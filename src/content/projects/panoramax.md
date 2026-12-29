@@ -25,7 +25,6 @@ organizationIds:
   - openstreetmap
 datasetIds: []
 relatedProjectIds:
-  - rostock-trafficsign-recognition
   - osmand-heatmap
   - osm-live-edit
 externalLinks:
