@@ -1,5 +1,19 @@
 import type { CollectionEntry } from 'astro:content';
 
+export function getProjectStatusLabel(status?: string, scope?: string): string {
+  switch (status) {
+    case 'completed':
+      return 'Abgeschlossen';
+    case 'idea':
+      return 'Ideenschmiede';
+    case 'archived':
+      return 'Archiviert';
+    case 'active':
+    default:
+      return scope === 'external' ? 'Empfehlung' : 'Aktiv';
+  }
+}
+
 export type RelatedProjectsType = 'explicit' | 'tags' | 'category' | 'fallback';
 
 export interface RelatedProjectsResult {
