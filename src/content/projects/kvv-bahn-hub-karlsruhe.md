@@ -1,5 +1,5 @@
 ---
-title: KVV & Bahn Hub Karlsruhe
+title: Übersicht KVV/Bahn Projekte Karlsruhe
 date: '2026-12-22'
 teaser: >-
   Übersicht über offene ÖPNV-Datenquellen, technische Standards wie GTFS, TRIAS
@@ -33,55 +33,7 @@ relatedProjectIds:
   - ka-laufweite
   - ka-accessmap
   - rollirad24
-externalLinks:
-  - name: MobiData BW (NVBW)
-    url: https://mobidata-bw.de/
-  - name: KVV GTFS-Feed (CC0-1.0, ZIP)
-    url: https://projekte.kvv-efa.de/GTFS/google_transit.zip
-  - name: Karlsruher Verkehrsverbund (KVV)
-    url: https://www.kvv.de/
-  - name: DB API Marketplace (Open Data & APIs)
-    url: https://developers.deutschebahn.com/db-api-marketplace/apis/
-  - name: Transitous
-    url: https://transitous.org/
-  - name: MOTIS Routing Engine
-    url: https://motis-project.de/
-  - name: MobiData BW GBFS v3 Manifest
-    url: https://api.mobidata-bw.de/sharing/gbfs/v3/manifest.json
-  - name: KVV.nextbike
-    url: https://www.kvv-nextbike.de/
-  - name: Stadtmobil
-    url: https://www.stadtmobil.de/
-  - name: Mobilithek (Bundesportal)
-    url: https://mobilithek.info/
-  - name: bwegt (Nahverkehr BW)
-    url: https://www.bwegt.de/
-  - name: bahn.expert
-    url: https://bahn.expert/
-  - name: Zugfinder
-    url: https://www.zugfinder.net/en/start
-  - name: OpenRailwayMap
-    url: https://www.openrailwaymap.org/
-  - name: ÖPNVKarte
-    url: https://xn--pnvkarte-m4a.de/
-  - name: Mobility Database
-    url: https://mobilitydatabase.org/
-  - name: OpenStreetMap Karlsruhe Wiki
-    url: https://wiki.openstreetmap.org/wiki/Karlsruhe
-  - name: MOTIS (GitHub)
-    url: https://github.com/motis-project/motis
-  - name: x2gbfs (MobiData BW, GitHub)
-    url: https://github.com/mobidata-bw/x2gbfs
-  - name: GBFS Spezifikation (MobilityData, GitHub)
-    url: https://github.com/MobilityData/gbfs
-  - name: lamassu (Entur, GitHub)
-    url: https://github.com/entur/lamassu
-  - name: public-transport-enabler (GitHub)
-    url: https://github.com/schildbach/public-transport-enabler
-  - name: kvv-departure-board (GitHub)
-    url: https://github.com/spydr06/kvv-departure-board
-  - name: kvv_homeassistant (GitHub)
-    url: https://github.com/Taglar/kvv_homeassistant
+externalLinks: []
 press: []
 featured: false
 ---
@@ -170,8 +122,8 @@ CC0-1.0-Fahrplandaten wie der statische KVV-GTFS-Feed lassen sich technisch und 
 
 ---
 
-- [DB API Marketplace](https://developers.deutschebahn.com/db-api-marketplace/apis/)
-- Offene und registrierungspflichtige APIs der Deutschen Bahn für Fahrpläne, Bahnhöfe und Betriebszustände
+- [DB Open Data](https://data.deutschebahn.com/opendata)
+- Offene Datenangebote der Deutschen Bahn zu Bahnhöfen, Streckennetz und Betrieb (ergänzend zum DB API Marketplace)
 - Zentrale Anlaufstelle für Fern- und Regionalverkehrsdaten ergänzend zum KVV-Netz
 
 ---

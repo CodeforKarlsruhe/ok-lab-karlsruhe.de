@@ -1,5 +1,5 @@
 ---
-title: Digitale Souveränität & DI.DAY
+title: Tipps für digitale Souveränität
 date: '2026-12-22'
 teaser: >-
   Anlaufstellen für digitale Souveränität, europäische Software-Alternativen,
@@ -21,41 +21,7 @@ organizationIds: []
 datasetIds: []
 relatedProjectIds:
   - gemeinnuetzige-ressourcen-hub
-externalLinks:
-  - name: Digital Independence Day (di.day)
-    url: https://di.day/
-  - name: DI.DAY (diday.org)
-    url: https://diday.org/
-  - name: Entropia e.V. – Digital Independence Day
-    url: https://entropia.de/Digital_Independence_Day
-  - name: Karlsruher Manifest Digitale Souveränität
-    url: https://karlsruhe.digital/digitalsouveraen/manifest-karlsruhe-digitale-souveraenitaet/
-  - name: karlsruhe.digital
-    url: https://www.karlsruhe.digital/
-  - name: ZKM Karlsruhe
-    url: https://zkm.de/
-  - name: TRIANGEL Open Space
-    url: https://www.triangel.space/
-  - name: Stadtbibliothek Karlsruhe
-    url: https://stadtbibliothek.karlsruhe.de/
-  - name: End of 10 (Linux-Umstiegshilfe)
-    url: https://endof10.org/
-  - name: Privacy Guides
-    url: https://www.privacyguides.org/
-  - name: European Alternatives
-    url: https://european-alternatives.eu/
-  - name: FSFE – Public Money? Public Code!
-    url: https://publiccode.eu/
-  - name: openCode (ZenDiS)
-    url: https://opencode.de/
-  - name: openDesk (ZenDiS)
-    url: https://opendesk.eu/
-  - name: Entropia e.V. (CCC Karlsruhe)
-    url: https://entropia.de
-  - name: OK Lab Karlsruhe auf Mastodon
-    url: https://karlsruhe-social.de/@OKLabKA
-  - name: OK Lab Karlsruhe auf Feddit
-    url: https://feddit.org/c/opendata_ka
+externalLinks: []
 press: []
 featured: false
 ---
@@ -120,13 +86,7 @@ Auf dieser Seite sammeln wir Initiativen, Umstiegshilfen, öffentliche Open-Sour
 
 ## Digital Independence Day (DI.DAY) in Karlsruhe
 
-Der **Digital Independence Day** setzt auf kleine, alltagstaugliche Wechsel statt Überforderung. Typischerweise am ersten Sonntag im Monat steht ein konkreter Schritt im Mittelpunkt, begleitet von offenen Sprechstunden und gemeinsamen Install-Parties.
-
-Eckdaten der Kampagnenseite [di.day](https://di.day/) (Stand Dezember 2026):
-
-- Nächster Aktionstag: Sonntag, **3. Januar 2027**
-- Verbreitung: aktiv in **6 Ländern** mit **81 gelisteten Events**
-- Umstiegshilfen: kurze Schritt-für-Schritt-Anleitungen für den Wechsel zu offenen Alltagsprogrammen wie **LibreOffice** (Office-Suite), **Firefox** (Browser) und **Delta Chat** (dezentraler Messenger über E-Mail-Infrastruktur)
+Der **Digital Independence Day** setzt auf kleine, alltagstaugliche Wechsel statt Überforderung. Typischerweise am ersten Sonntag im Monat steht ein konkreter Schritt im Mittelpunkt, begleitet von offenen Sprechstunden und gemeinsamen Install-Parties. Auf [di.day](https://di.day/) gibt es kurze Schritt-für-Schritt-Anleitungen für offene Alltagsprogramme wie **LibreOffice** (Office-Suite), **Firefox** (Browser) und **Delta Chat** (dezentraler Messenger über E-Mail-Infrastruktur).
 
 In Karlsruhe koordiniert [Entropia e.V.](https://entropia.de/Digital_Independence_Day) (CCC Karlsruhe) den Digital Independence Day. Lokale Ausgaben wurden unter anderem in Zusammenarbeit mit dem [TRIANGEL](https://www.triangel.space/), der Medialounge des [ZKM](https://zkm.de/) und der [Stadtbibliothek Karlsruhe](https://stadtbibliothek.karlsruhe.de/) ausgerichtet.
 
@@ -233,8 +193,6 @@ Statt alles auf einmal zu ersetzen, hilft ein gezielter Blick auf einzelne Kateg
 
 {% /table %}
 
-Hinweis zu früheren OK-Lab-Instanzen: Eine in älteren Sitzungsnotizen erwähnte Consul-Democracy-Testinstanz (`consul.ok-lab-karlsruhe.de`) war beim letzten Check nicht erreichbar und wird hier deshalb nicht verlinkt. Auch die frühere Subdomain `souveraen.karlsruhe.digital` leitet aktuell auf die Hauptseite von [karlsruhe.digital](https://www.karlsruhe.digital/) weiter.
-
 ## Konkrete Umstiegsthemen für den 1. Sonntag im Monat
 
 Für einen lokalen DI.DAY, eine Repair-Café-Sprechstunde oder einen Workshop mit Einsteigerinnen und Einsteigern funktionieren überschaubare Einzelthemen am besten:
@@ -243,9 +201,28 @@ Browser, Office und Alltag lassen sich oft in einer Stunde umstellen: Firefox mi
 
 Bei älterer Hardware lohnt sich ein gemeinsamer Linux-Check mithilfe der Leitfäden von [End of 10](https://endof10.org/), statt funktionsfähige Laptops vorschnell zu entsorgen. Und wer digitale Souveränität im eigenen Verein anpacken will, findet Hosting-, Mitglieder- und Förderangebote im verknüpften Hub [Gemeinnützige Ressourcen & Vereins-IT](/projekte/gemeinnuetzige-ressourcen-hub).
 
-## Offene Fragen & nächste Schritte
+## Regelmäßige Treffen & Linux-Hilfe in Karlsruhe und Umgebung
 
-Hilfreich für die Region wären eine gepflegte Übersicht regelmäßiger Linux-Sprechstunden und Crypto-Partys in Karlsruhe, kurze deutschsprachige Ein-Seiten-Checklisten für häufige Umstiege (Mail-Weiterleitung, Foto-Export, Passwortmanager) sowie eine Einordnung, welche Bausteine aus dem Karlsruher Manifest, `openCode` und `openDesk` in der kommunalen Praxis tatsächlich erprobt werden.
+Wer nicht allein umsteigen möchte, findet im Raum Karlsruhe regelmäßige offene Anlaufstellen (konkrete Orte und Uhrzeiten vor dem Besuch jeweils auf der verlinkten Seite prüfen):
+
+- **[KaLUG – Karlsruhe Linux User Group](https://kalug.de/):** Offener Stammtisch am letzten Montag im Monat (19:00 Uhr) rund um Linux und freie Software.
+- **[Entropia e.V.](https://entropia.de):** Karlsruher CCC-Erfa-Kreis mit offenem Abend jeden Samstag ab 19:30 Uhr, öffentlichem Plenum am ersten Sonntag im Monat und lokaler DI.DAY-Koordination.
+- **[Computertruhe e.V.](https://computertruhe.de/):** Bereitet ausgemusterte Hardware auf und gibt sie mit freien Betriebssystemen weiter.
+- **Nachbarregion:** [LUG Albtal](https://lug-albtal.de/) (in der Regel zweiter Freitag im Monat) und [LUG Bruchsal](https://lugbruchsal.de/).
+
+## Kurze Umstiegschecklisten für den Alltag
+
+Drei überschaubare Einstiege, die sich jeweils an einem Nachmittag umsetzen lassen (vertiefende deutschsprachige Leitfäden bieten der [Kuketz-Blog](https://www.kuketz-blog.de/) aus der Region Karlsruhe und [Digitalcourage](https://digitalcourage.de/)):
+
+- **Passwortmanager:** `KeePassXC` (lokal) oder `Bitwarden`/`Vaultwarden` einrichten, ein langes Master-Passwort vergeben, gespeicherte Browser-Passwörter umziehen und bei wichtigen Konten eine 2FA-App (etwa `Aegis` statt SMS) aktivieren.
+- **E-Mail-Wechsel:** Neues EU-Postfach oder eigene Domain einrichten, Weiterleitung setzen, wichtige Konten über den Passwortmanager schrittweise auf die neue Adresse umstellen und das alte Konto erst nach einiger Übergangszeit löschen.
+- **Foto-Export & Backup:** Alle Bilder aus bestehenden Clouds herunterladen, nach Jahr oder Anlass sortieren, mindestens zwei getrennte Kopien anlegen (3-2-1-Backup) und danach den automatischen Upload bei Big-Tech-Diensten abschalten.
+
+## Kommunale Praxis: Karlsruher Manifest, `openCode` und `openDesk`
+
+Das von [karlsruhe.digital](https://www.karlsruhe.digital/) vorgestellte [Karlsruher Manifest Digitale Souveränität](https://karlsruhe.digital/digitalsouveraen/manifest-karlsruhe-digitale-souveraenitaet/) fasst zwölf Handlungsfelder zwischen Stadtverwaltung, Wissenschaft (u. a. KIT, FZI), Kultur (u. a. ZKM) und Wirtschaft zusammen und betont neben der Forschung ausdrücklich Beschaffung und Erprobung in der Praxis.
+
+Auf Verwaltungsseite bündelt das Zentrum für Digitale Souveränität ([ZenDiS](https://www.zendis.de/)) die Entwicklung von [openCode](https://opencode.de/) (mit starker Beteiligung von Baden-Württemberg) und der offenen Arbeitsplatzsuite [openDesk](https://opendesk.eu/). Im Land begleitet [Komm.ONE](https://www.komm.one/) (mit Standort u. a. in Karlsruhe) die kommunale IT bei offenen Standards und digitaler Resilienz. Konkrete Praxiseinsätze von `openDesk` in Baden-Württemberg finden sich bereits im Bildungsbereich (_SCHULE@BW_, Digitaler Arbeitsplatz für Lehrkräfte) sowie bei kommunalen Ablöseprojekten wie in der Stadt Oberkirch.
 
 ## Mitmachen
 

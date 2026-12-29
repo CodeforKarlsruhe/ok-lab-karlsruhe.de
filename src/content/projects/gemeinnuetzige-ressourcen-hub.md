@@ -22,69 +22,7 @@ organizationIds: []
 datasetIds: []
 relatedProjectIds:
   - digitale-souveraenitaet-hub
-externalLinks:
-  - name: DSEE – Deutsche Stiftung für Engagement und Ehrenamt
-    url: https://www.deutsche-stiftung-engagement-und-ehrenamt.de/
-  - name: DSEE Mikroförderprogramm
-    url: https://www.deutsche-stiftung-engagement-und-ehrenamt.de/mikrofoerderprogramm/
-  - name: DSEE 100xDigital
-    url: https://www.deutsche-stiftung-engagement-und-ehrenamt.de/100xdigital/
-  - name: Haus des Stiftens – IT für Non-Profits
-    url: https://www.hausdesstiftens.org/non-profits/it/
-  - name: Stifter-helfen
-    url: https://www.stifter-helfen.de/
-  - name: betterplace.org
-    url: https://www.betterplace.org/
-  - name: LfDI Baden-Württemberg (Datenschutz)
-    url: https://www.baden-wuerttemberg.datenschutz.de/
-  - name: AfB social & green IT
-    url: https://www.afb-group.de/
-  - name: Google for Nonprofits
-    url: https://www.google.com/nonprofits/
-  - name: Microsoft for Nonprofits
-    url: https://nonprofit.microsoft.com/
-  - name: Slack for Nonprofits
-    url: https://slack.com/help/articles/204368833
-  - name: Hostsharing eG – E-Mail & Managed Hosting
-    url: https://www.hostsharing.net/loesungen/email/
-  - name: Uberspace
-    url: https://uberspace.de/
-  - name: Nextcloud
-    url: https://nextcloud.com/
-  - name: HedgeDoc
-    url: https://hedgedoc.org/
-  - name: CryptPad
-    url: https://cryptpad.org/
-  - name: JVerein
-    url: https://jverein.de/
-  - name: OpenJVerein
-    url: https://openjverein.github.io/
-  - name: OpenJVerein (GitHub)
-    url: https://github.com/openjverein/jverein
-  - name: OpenVerein (GitHub)
-    url: https://github.com/KI-Klub-Werder-e-V/openverein
-  - name: Admidio
-    url: https://www.admidio.org/
-  - name: Dolibarr (Open-Source ERP/CRM)
-    url: https://www.dolibarr.org/
-  - name: CiviCRM
-    url: https://civicrm.org/
-  - name: LibreOffice
-    url: https://www.libreoffice.org/
-  - name: Pretix (Open-Source Ticketing)
-    url: https://pretix.eu/
-  - name: Pretalx (Konferenz & CfP)
-    url: https://pretalx.com/
-  - name: Mobilizon (Föderierte Events)
-    url: https://mobilizon.org/
-  - name: BigBlueButton
-    url: https://bigbluebutton.org/
-  - name: Matrix
-    url: https://matrix.org/
-  - name: OpenProject
-    url: https://www.openproject.org/
-  - name: Matomo
-    url: https://matomo.org/
+externalLinks: []
 press: []
 featured: false
 ---
@@ -335,11 +273,123 @@ Vergünstigte Lizenzen großer US-Plattformanbieter senken anfangs die Ausgaben,
 
 Auch die Vorstandsübergabe spielt eine große Rolle. Selbsthosting spart Lizenzkosten, braucht aber jemanden für Updates und Backups. Bei häufig wechselndem Ehrenamt ist eine betreute Instanz bei einer deutschen Genossenschaft oder einem spezialisierten EU-Anbieter meist die robustere Wahl. Und ganz grundsätzlich gehören Vereinsakten nie in private Cloud-Ordner einzelner Mitglieder, sondern in Rollenkonten mit klarer Rechtevergabe.
 
-Praktische Einstiege, lokale Initiativen und monatliche Umstiegsschritte sammelt der verknüpfte Hub [Digitale Souveränität & DI.DAY](/projekte/digitale-souveraenitaet-hub).
+Praktische Einstiege, lokale Initiativen und monatliche Umstiegsschritte sammelt der verknüpfte Hub [Tipps für digitale Souveränität](/projekte/digitale-souveraenitaet-hub).
 
-## Offene Fragen & nächste Schritte
+## Managed-Hosting & IT-Anbieter für Vereine (Region & DE)
 
-Offen sind noch eine Übersicht regionaler IT-Dienstleister und Hoster rund um Karlsruhe mit fairen Managed-Paketen für Vereinssoftware, ein kompakter Förderkalender (DSEE, Landesprogramme BW, lokale Stiftungen) sowie kurze Erfahrungsberichte von Vereinen, die von kommerziellen Suiten auf Nextcloud, OpenJVerein oder Matrix umgestiegen sind.
+Viele Vereine scheitern beim Eigenbetrieb an Updates, Backups und fehlender Nachfolge im Vorstand. Betreute Angebote aus Karlsruhe und Deutschland nehmen diese Betriebsarbeit ab:
+
+{% table %}
+
+- Anbieter
+- Schwerpunkt
+- Hinweis für Vereine
+
+---
+
+- [ionas](https://www.ionas.com/)
+- IT-Dienstleister mit Sitz in Karlsruhe, betreute Server- und Cloud-Lösungen
+- Regionale Ansprechperson für kleine Organisationen, die einen unkomplizierten Einstieg suchen
+
+---
+
+- [Hostsharing eG](https://www.hostsharing.net/loesungen/email/)
+- Deutsche IT-Genossenschaft für E-Mail, Domains und Managed Hosting
+- Gute Wahl für Vereine, die genossenschaftliche Trägerschaft und volle Datenkontrolle schätzen
+
+---
+
+- [WECHANGE eG](https://wechange.coop/)
+- Plattform-Genossenschaft für Zivilgesellschaft, Initiativen und Verbände
+- Bündelt Nextcloud, Chat und Videokonferenzen fertig für Gruppenarbeit in der EU
+
+---
+
+- [Hetzner Storage Share](https://www.hetzner.com/storage/storage-share/)
+- Günstige Managed Nextcloud in deutschen/EU-Rechenzentren
+- Abrechnung nach Speicher statt Nutzerzahl; App-Auswahl auf geprüften Katalog begrenzt
+
+---
+
+- [Wolkesicher](https://www.wolkesicher.de/)
+- Dedizierte Managed-Nextcloud-Instanzen in ISO-27001-zertifiziertem Rechenzentrum (DE)
+- Feste Ressourcen und unbegrenzte Benutzerkonten für Vereine
+
+---
+
+- [Uberspace](https://uberspace.de/)
+- Flexibles Hosting aus Deutschland nach Pay-what-you-want-Prinzip
+- Gut für kleine Websites, Skripte und eigene Web-Apps mit technischer Grundkenntnis
+
+{% /table %}
+
+Vor Vertragsabschluss sollten Vereine immer einen Auftragsverarbeitungsvertrag (AVV nach Art. 28 DSGVO) abschließen, auf nutzerunabhängige Speichertarife achten (wichtig bei vielen passiven Mitgliedern) und Admin-Zugänge auf mindestens zwei Köpfe aufteilen.
+
+## Kompakter Förderkalender (Bund, BW & Karlsruhe)
+
+Förderfristen wechseln jährlich; die folgende Übersicht ordnet die dauerhaften Anlaufstellen nach Ebene ein:
+
+{% table %}
+
+- Ebene
+- Programm / Anlaufstelle
+- Typischer Turnus & Rahmen
+
+---
+
+- Bund
+- [DSEE Förderdatenbank](https://foerderdatenbank.d-s-e-e.de/)
+- Laufende Runden für Mikroförderung (`action!`) sowie Digitalisierungsprogramme wie `100xDigital`
+
+---
+
+- Baden-Württemberg
+- [Allianz für Beteiligung](https://allianz-fuer-beteiligung.de/) (_Beteiligungstaler_)
+- Zuschüsse bis 2.000 € für Sachkosten in lokalen Beteiligungs- und Nachbarschaftsprojekten
+
+---
+
+- Baden-Württemberg
+- Landesprogramm _Gemeinsam engagiert in BW_
+- Jährlicher Zyklus (Frist typischerweise im Herbst), bis zu 10.000 € für Engagementprojekte
+
+---
+
+- Baden-Württemberg
+- [KEA-BW](https://www.kea-bw.de/)
+- Fördersuche mit eigenem Filter für Vereine bei Klima- und Energiethemen
+
+---
+
+- Karlsruhe
+- [Bürgerstiftung Karlsruhe](https://www.buergerstiftung-karlsruhe.de/) (_Nachbarschaftsfonds_)
+- Bis 500 € für unbürokratische Sach- und Umsetzungskosten in Karlsruher Stadtteilen
+
+---
+
+- Region Karlsruhe
+- [Stiftungen der Sparkasse Karlsruhe](https://sparkassenstiftungen-ka.de/)
+- Förderung über Jugend-, Kultur-, Umwelt- und _GUTES TUN_-Stiftung für gemeinnützige Vorhaben
+
+---
+
+- Region
+- [Haus des Engagements](https://haus-des-engagements.de/)
+- Vernetzung, Beratung und Hinweise auf aktuelle Ausschreibungen und Tools für Engagierte
+
+{% /table %}
+
+Zwei Grundregeln ersparen Ärger: Projekte erst **nach** Bewilligung beginnen und bei Landesprogrammen eine eventuell erforderliche Stellungnahme der Heimatkommune frühzeitig vor Fristende anfragen.
+
+## Praxiserfahrungen beim Umstieg (Nextcloud, OpenJVerein, Matrix)
+
+Aus Umstiegen von Microsoft 365, Google Workspace oder WhatsApp auf offene Vereinswerkzeuge wiederholen sich einige klare Lehren:
+
+- **Schrittweise umstellen:** Erst die Dateiablage in Nextcloud für den Vorstand einführen, danach Matrix für die laufende Kommunikation aufbauen und erst im dritten Schritt Buchhaltung und Mitglieder nach OpenJVerein oder OpenVerein überführen.
+- **Altdaten vor dem Import bereinigen:** Der Wechsel von verstreuten Excel-Tabellen auf OpenJVerein scheitert selten an der Software, sondern an Dubletten und uneinheitlichen Datumsformaten.
+- **Onboarding mit Kurzanleitungen begleiten:** Bei Matrix sind Begriffe wie Server-Adresse und Wiederherstellungsschlüssel für viele Mitglieder neu; eine einseitige Anleitung mit Screenshots senkt die Hürde spürbar.
+- **Rollenkonten statt Sammelpasswort:** Klare Gruppenordner in Nextcloud und dokumentierte Zugänge verhindern, dass Wissen bei einem Vorstandswechsel verloren geht.
+- **Verbindungs- und Update-Puffer:** Größere Nextcloud-Updates nicht unmittelbar vor einer Mitgliederversammlung einspielen.
 
 ## Mitmachen
 
