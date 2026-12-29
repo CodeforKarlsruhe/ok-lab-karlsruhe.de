@@ -259,12 +259,23 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
   @media print {
     @page {
       size: A4 portrait;
-      margin: 1.3cm 1.5cm;
+      margin: 0;
+    }
+
+    @page steckbrief {
+      size: A4 portrait;
+      margin: 0;
     }
 
     @page flyer {
       size: A4 landscape;
-      margin: 0.8cm;
+      margin: 0;
+    }
+
+    :global(html),
+    :global(body) {
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     .entity-print-sheets {
@@ -276,11 +287,21 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
 
     /* Default mode: Steckbrief (A4 Portrait) */
     .print-steckbrief-sheet {
+      page: steckbrief;
       display: flex;
       flex-direction: column;
-      min-height: 26.4cm;
-      max-height: 26.7cm;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100vh;
+      max-height: 100vh;
+      padding: 1.3cm 1.5cm 1.2cm;
       overflow: hidden;
+    }
+
+    .print-steckbrief-sheet :global(.cfk-color-rule) {
+      width: calc(100% + 3cm);
+      margin-left: -1.5cm;
+      margin-right: -1.5cm;
     }
 
     .print-flyer-sheet {
@@ -296,9 +317,9 @@ const labQrSvg = generateQrSvg('https://ok-lab-karlsruhe.de', { margin: 1 });
       display: block !important;
       page: flyer;
       box-sizing: border-box;
-      height: 19.2cm;
+      height: 100vh;
       width: 100%;
-      padding: 0.55cm;
+      padding: 0.6cm;
       border-radius: 0;
       overflow: hidden;
       -webkit-print-color-adjust: exact;
