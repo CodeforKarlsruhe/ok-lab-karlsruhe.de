@@ -1,0 +1,15 @@
+{
+  "title": "ICOS ATC NRT CO2 Growing Time Series",
+  "teaser": "Standardisierte Atmosphären-CO₂-Zeitreihen (Level 1, Near-Real-Time) europäischer Messstationen unter ICOS CC BY 4.0.",
+  "description": "Datensatzspezifikation des Integrated Carbon Observation System (ICOS RI, Atmosphere Thematic Centre) für kontinuierlich wachsende CO₂-Messreihen an Atmosphärenstationen in Europa (Level 1, Near-Real-Time). Verknüpft rund 500 einzelne Stations-Datenobjekte als ZIP-verpackte Zeitreihen unter der ICOS CCBY4 Data Licence; dient unter anderem als Vergleichsdatenquelle für urbane CO₂-Analysen.",
+  "publisherIds": [],
+  "url": "https://meta.icos-cp.eu/resources/cpmeta/atcCo2NrtGrowingDataObject",
+  "portalId": null,
+  "tags": ["CO2", "Klima", "Umweltdaten", "Open Data", "International"],
+  "formats": ["csv", "json"],
+  "size": "ca. 500 Datenobjekte",
+  "personIds": [],
+  "useCases": "Referenzzeitreihen für städtische Emissions- und Luftqualitätsanalysen, Vergleiche mit ICOS-Cities-Ansätzen",
+  "image": "/assets/images/datasets/icos-cities-co2/image.webp",
+  "imageAlt": "Metadatenseite der ICOS ATC NRT CO2 growing time series im ICOS Carbon Portal (© ICOS RI)"
+}

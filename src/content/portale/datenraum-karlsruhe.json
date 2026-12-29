@@ -1,0 +1,47 @@
+{
+  "title": "DATEN:RAUM:KARLSRUHE (piveau Hub-UI)",
+  "url": "https://piveau.datenraum-dev.karlsruhe.de/datasets?locale=de",
+  "description": "Im Aufbau befindliches Open-Data- und Geodatenportal der Stadt Karlsruhe auf Basis von piveau (DCAT-AP). Derzeit unter einer dev-Domain erreichbar.",
+  "image": "/assets/images/portale/datenraum-karlsruhe/image.webp",
+  "imageAlt": "Übersichtsseite der Datensätze im DATEN:RAUM:KARLSRUHE auf Basis von piveau Hub-UI (© Stadt Karlsruhe)",
+  "tags": ["Open Data", "Geodaten", "Karlsruhe", "Verwaltung", "Portale"],
+  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-it"],
+  "relatedProjectIds": ["sensorcity", "opendata-karlsruhe", "odportals"],
+  "region": "karlsruhe",
+  "subItems": [
+    {
+      "title": "Datensatzkatalog (alle 158 Datensätze)",
+      "url": "https://piveau.datenraum-dev.karlsruhe.de/datasets?locale=de"
+    },
+    {
+      "title": "Beispiel-Datensatz: KA-Feedback Meldungen",
+      "url": "https://piveau.datenraum-dev.karlsruhe.de/datasets/ka-feedback-meldungen?locale=de"
+    },
+    {
+      "title": "Sensorik-Dashboard (Apache Superset)",
+      "url": "https://usecases.datenraum-dev.karlsruhe.de/sensorikdashboard"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Der DATEN:RAUM:KARLSRUHE (Version 0.6, Stand 2026) basiert auf piveau Hub-UI und setzt auf den europäischen Metadatenstandard DCAT-AP. Da das Portal derzeit noch unter einer Entwicklungsdomain (*.datenraum-dev.karlsruhe.de) läuft, befindet sich der Katalog sichtbar im Aufbau.",
+      "items": []
+    },
+    {
+      "heading": "Katalog & Beispiel-Datensatz",
+      "text": "Ende 2026 listet der DCAT-AP-Geodatenkatalog 158 Datensätze mit Facettenfiltern nach Format, Katalog, Schlüsselwort und Metadaten-Qualität (Excellent, Gut, Ausreichend). Zu den unterstützten Formaten gehören unter anderem GeoJSON, CSV, SHP, CityGML, GTFS, JSON, GML, XML, PDF und GraphQL.",
+      "items": [
+        "Beispiel KA-Feedback Meldungen (Amt für IT und Digitalisierung, CSV): Bürgermeldungen zu Schlaglöchern oder defekten Straßenlaternen mit Spalten wie Vorgangsnummer, Kategorie, Ort, Zustand, Erstellungs- und Bearbeitungsdatum sowie Eingangskanal (MOBILE, WEB, CALL_115).",
+        "Verfügbare Bereiche im Portal: Datensätze, Kataloge, Datensatzfeed, Use Cases und Digitale Zwillinge.",
+        "Ergänzend dazu stellt usecases.datenraum-dev.karlsruhe.de/sensorikdashboard manuelle Exporte von SensorCity-Daten bereit."
+      ]
+    },
+    {
+      "heading": "Lizenzen & Schnittstellen",
+      "text": "Die Lizenzen sind pro Datensatz ausgewiesen und reichen von der Datenlizenz Deutschland (Namensnennung 2.0) über Open-License-Varianten bis hin zu noch fehlenden Lizenzangaben (z. B. bei ka-feedback-meldungen). Jeder Eintrag besitzt eine eigene RDF-/URI-Referenz.",
+      "items": []
+    }
+  ]
+}

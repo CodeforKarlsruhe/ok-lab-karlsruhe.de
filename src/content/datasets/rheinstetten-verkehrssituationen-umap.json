@@ -1,0 +1,15 @@
+{
+  "title": "Verkehrssituationen Rheinstetten (uMap)",
+  "teaser": "Kollaborative Karte des Arbeitskreises Mobilität und Verkehr Rheinstetten mit 69 Bürgerhinweisen und 381 Unfallatlas-Einträgen.",
+  "description": "Öffentliche uMap-Karte (erstellt im April 2026, zuletzt aktualisiert im Dezember 2026) mit zwei Ebenen und insgesamt 450 Einträgen: 69 Hinweise aus der Bürgerschaft zu Gefahrenstellen, Rad- und Fußverkehr sowie 381 Unfallpunkte aus dem DESTATIS-Unfallatlas 2018–2023 (dl-de/by-2-0). Die Karte lässt sich direkt als GeoJSON, GPX, KML, CSV oder WKT exportieren.",
+  "publisherIds": [],
+  "url": "https://umap.openstreetmap.de/en/map/verkehrssituationen-rheinstetten_133151",
+  "portalId": null,
+  "tags": ["Verkehr", "Verkehrssicherheit", "Radverkehr", "OpenStreetMap", "Unfallatlas"],
+  "formats": ["osm", "geojson", "csv"],
+  "size": "450 Einträge",
+  "personIds": [],
+  "useCases": "Regionale Gefahrenstellenanalyse, Vergleich mit dem Unfallatlas, Mobilitätsplanung in Rheinstetten und Umgebung",
+  "image": "/assets/images/datasets/rheinstetten-verkehrssituationen-umap/image.webp",
+  "imageAlt": "Ausschnitt der uMap-Karte Verkehrssituationen Rheinstetten mit Unfall- und Gefahrenstellenmarkierungen (© OpenStreetMap / uMap)"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Ratsinformationssystem Stadt Rheinstetten",
+  "url": "https://rheinstetten.ris-portal.de/",
+  "description": "Öffentliches Ratsinformationsportal der Nachbarstadt Rheinstetten mit Sitzungen, Gremien, Fraktionen und öffentlichen Unterlagen.",
+  "image": "/assets/images/portale/ris-rheinstetten/image.webp",
+  "imageAlt": "Startseite des Ratsinformationssystems der Stadt Rheinstetten (© Stadt Rheinstetten / regisafe)",
+  "tags": ["RIS", "Ratsinformationssystem", "Kommunalpolitik", "Verwaltung", "Portale"],
+  "organizationIds": [],
+  "relatedProjectIds": ["ris-hub-karlsruhe"],
+  "region": "karlsruhe",
+  "subItems": [],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das Ratsinformationssystem der Stadt Rheinstetten (betrieben mit regisafe/OBIS) macht Sitzungen des Gemeinderats, der Ortschaftsräte und der Ausschüsse sowie zugehörige Gremien, Fraktionen, Personen und weitere Unterlagen öffentlich durchsuchbar.",
+      "items": []
+    },
+    {
+      "heading": "Hinweise für die Datenanalyse",
+      "text": "Auf der Startseite werden aktuelle und vergangene Sitzungstermine sowie eine Volltextsuche angeboten. Ein eigener Open-Data-Massenexport oder eine offen lizenzierte OParl-Schnittstelle ist auf der Startseite nicht ausgewiesen.",
+      "items": []
+    }
+  ]
+}
