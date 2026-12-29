@@ -24,8 +24,8 @@ projectIds:
   - umweltsensor-das-fest-2024
 datasetIds: []
 externalLinks:
-  - name: Luftdaten.info
-    url: https://luftdaten.info/
+  - name: Sensor.Community (ehemals Luftdaten.info)
+    url: https://sensor.community/
 galleryImages: []
 facts: []
 schedule: []
