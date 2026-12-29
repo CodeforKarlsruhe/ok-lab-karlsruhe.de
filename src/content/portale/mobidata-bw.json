@@ -2,5 +2,15 @@
   "title": "MobiData BW",
   "region": "badenWuerttemberg",
   "url": "https://mobidata-bw.de/dataset",
-  "description": "Zentraler Speicher für mobilitätsrelevante Daten und Services (APIs)."
+  "description": "Zentraler Speicher für mobilitätsrelevante Daten und Services (APIs).",
+  "subItems": [
+    {
+      "title": "GBFS Sharing-Feeds (Bike-, Scooter- & Carsharing)",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs"
+    },
+    {
+      "title": "GBFS v3 Manifest (manifest.json)",
+      "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/manifest.json"
+    }
+  ]
 }
