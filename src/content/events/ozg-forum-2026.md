@@ -45,7 +45,7 @@ Auf der **OZG-Taskforce Konferenz 2026** in Ettlingen (Tagesprogramm von 08:30 b
 
 ### Schwerpunkte des OK-Lab-Beitrags
 
-In den eigenen Vortragsfolien (`ozgSlides.pdf`) stellte das OK Lab Karlsruhe die Arbeit der Open Knowledge Foundation und des bundesweiten Code-for-Germany-Netzwerks seit 2014 vor und beleuchtete vier Handlungsfelder vor Ort:
+In seinem Vortrag stellte Dr. Andreas Kugel für das OK Lab Karlsruhe die Arbeit der Open Knowledge Foundation und des bundesweiten Code-for-Germany-Netzwerks seit 2014 vor und beleuchtete vier Handlungsfelder vor Ort:
 
 - **Informieren, Vormachen, Unterstützen, Fordern:** von Workshops und Prototypen bis zu offenen Lizenzen und _Public Money – Public Code_.
 - **Praxisbeispiele aus Karlsruhe:** Code Week BW im ZKM, Klimadashboard (`dashboard.daten.city`) sowie das aktuelle Projekt [RIS-KI](/projekte/ris-ki) (Stand Oktober 2026: rund 53.000 Dateien, 19.000 Tagesordnungspunkte, 2.750 Sitzungen sowie 2.400 Anträge und Abstimmungen).
