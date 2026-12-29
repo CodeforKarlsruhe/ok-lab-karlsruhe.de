@@ -11,7 +11,6 @@ interface Props {
   isUpcoming?: boolean;
   nextSeriesEvent?: any;
   factsList: { key: string; value: string }[];
-  resolvedProjects: CollectionEntry<'projects'>[];
   resolvedOrganizations: CollectionEntry<'organizations'>[];
   resolvedPersons: CollectionEntry<'persons'>[];
   relatedProtocols?: CollectionEntry<'protocols'>[];
@@ -22,7 +21,6 @@ const {
   isUpcoming = true,
   nextSeriesEvent = null,
   factsList,
-  resolvedProjects,
   resolvedOrganizations,
   resolvedPersons,
   relatedProtocols = [],
@@ -109,20 +107,6 @@ const {
           </div>
         </div>
       )}
-    </SideCard>
-  )}
-
-  {resolvedProjects.length > 0 && (
-    <SideCard title="Zugehörige Projekte">
-      <ul>
-        {resolvedProjects.map((proj) => (
-          <li>
-            <a href={`/projekte/${proj.id}`} class="link-subtle">
-              {proj.data.title}
-            </a>
-          </li>
-        ))}
-      </ul>
     </SideCard>
   )}
 

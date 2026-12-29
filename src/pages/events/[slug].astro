@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 import DatasetCard from '../../components/cards/DatasetCard.astro';
 import EventCard from '../../components/cards/EventCard.astro';
+import ProjectCard from '../../components/cards/ProjectCard.astro';
+import ArrowRight from '../../components/ui/ArrowRight.astro';
 import EventDetailHeader from '../../components/events/EventDetailHeader.astro';
 import EventDatesSection from '../../components/events/EventDatesSection.astro';
 import EventGallery from '../../components/events/EventGallery.astro';
@@ -267,12 +269,29 @@ const eventTimeText =
         isUpcoming={isUpcoming}
         nextSeriesEvent={nextSeriesEvent}
         factsList={factsList}
-        resolvedProjects={resolvedProjects}
         resolvedOrganizations={resolvedOrganizations}
         resolvedPersons={resolvedPersons}
         relatedProtocols={relatedProtocols}
       />
     </div>
+
+    {resolvedProjects.length > 0 && (
+      <section class="related-section" aria-labelledby="event-related-projects-heading">
+        <div class="related-header">
+          <h2 id="event-related-projects-heading">Zugehörige Projekte</h2>
+          <a href="/projekte" class="link-action">
+            <span>Alle Projekte</span>
+            <ArrowRight />
+          </a>
+        </div>
+
+        <div class="related-grid">
+          {resolvedProjects.map((proj) => (
+            <ProjectCard project={proj} slim={true} />
+          ))}
+        </div>
+      </section>
+    )}
 
     <EntityPrintSheets
       typeLabel={event.category || 'Termin-Steckbrief'}
