@@ -22,7 +22,7 @@ import {
   parseDateSafe,
   type ParsedEventDate,
 } from '../../utils/events';
-import { stripMarkdown } from '../../utils/qrcode';
+import { extractMarkdownImages, stripMarkdown } from '../../utils/qrcode';
 import { buildBreadcrumbJsonLd, buildEventJsonLd } from '../../utils/seo';
 
 export async function getStaticPaths() {
@@ -146,9 +146,19 @@ const pastDates = parsedDates
 
 const factsList = (event.facts || []).filter((f: any) => Boolean(f.value));
 const eImg = event.image ? (event.image.startsWith('/') ? event.image : `/${event.image}`) : null;
-const eventGalleryUrls: string[] = (event.galleryImages || [])
-  .map((img: { image: string }) => img.image)
-  .filter(Boolean);
+const eventGalleryUrls: string[] = [
+  ...new Set([
+    ...(event.galleryImages || [])
+      .map((img: { image: string }) => img.image)
+      .filter(Boolean)
+      .map((url: string) =>
+        url.startsWith('/') || url.startsWith('http://') || url.startsWith('https://')
+          ? url
+          : `/${url}`
+      ),
+    ...extractMarkdownImages(eventEntry.body, eImg),
+  ]),
+].filter((url) => url !== eImg);
 const eventTimeText =
   [formattedEventDate, event.time !== 'TBA' ? event.time : ''].filter(Boolean).join(', ') ||
   event.rhythm ||

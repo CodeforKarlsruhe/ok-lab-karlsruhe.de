@@ -487,7 +487,10 @@ input[type='search']::-webkit-search-decoration {
   .site-footer,
   .spotlight-overlay,
   .detail-toolbar,
-  .theme-toggle-btn {
+  .theme-toggle-btn,
+  [data-netlify-deploy-id],
+  [data-netlify-site-id] {
     display: none !important;
+    visibility: hidden !important;
   }
 }
