@@ -1,0 +1,35 @@
+{
+  "title": "UrbanGreenEye (LUP Umwelt)",
+  "url": "https://urbangreeneye.lup-umwelt.de/",
+  "description": "Interaktives Web-GIS zu Stadtgrün, Oberflächentemperaturen, Versiegelung, Baumvitalität und Hitzebetroffenheit in Deutschland.",
+  "image": "/assets/images/portale/urbangreeneye/image.webp",
+  "imageAlt": "Interaktive Kartenansicht von UrbanGreenEye mit Themenebenen zu Hitze und Stadtgrün (© LUP GmbH / GeoBasis-DE / BKG)",
+  "tags": ["Stadtgrün", "Hitze", "Klimaanpassung", "Geodaten", "Karte", "Portale"],
+  "organizationIds": [],
+  "relatedProjectIds": ["stadtplan-heisse-tage", "baumkataster", "klimadashboard"],
+  "region": "deutschland",
+  "subItems": [],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "UrbanGreenEye ist ein interaktives Web-GIS der LUP GmbH für deutschlandweite Fernerkundungsindikatoren rund um Stadtgrün, Oberflächenklima und Hitzebelastung. Die Plattform bietet 16 auswählbare Kartenebenen, einen Transparenzregler, zwei Hintergrundkarten (BKG farbig, Satellite RGB 2020) sowie eine punktbezogene Zeitreihenanalyse der Oberflächentemperatur.",
+      "items": []
+    },
+    {
+      "heading": "Wichtige Kartenebenen",
+      "text": "Unter anderem stehen folgende Layer bereit:",
+      "items": [
+        "Tages-Oberflächentemperatur (Median Sommer 2022–2026) und Nacht-Oberflächentemperatur (2021–2025)",
+        "Oberflächentemperaturveränderung seit 1985 und Albedo (2024)",
+        "Vegetationshöhe (2025), Beschirmungsgrad (2018, 2025, 2026 samt Änderung) und Grünvolumen (2025)",
+        "Baumvitalität (Sommer 2025), Hitzebetroffenheit (gesamt und Wohngebiete), Versiegelung (2025) und Bodenfeuchte"
+      ]
+    },
+    {
+      "heading": "Hinweis zu Quellen & Nutzung",
+      "text": "Daten: © LUP GmbH; Hintergrundkarte: © GeoBasis-DE / BKG (2026); Zeitreihen: © Google Earth Engine; Satelliten-RGB: © BKG / Europäische Union. Rohdatei-Downloads sind nicht direkt in der Weboberfläche freigeschaltet; es gelten die Nutzungsbedingungen der LUP GmbH.",
+      "items": []
+    }
+  ]
+}

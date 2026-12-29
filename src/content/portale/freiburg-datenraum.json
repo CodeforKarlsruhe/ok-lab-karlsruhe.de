@@ -1,0 +1,30 @@
+{
+  "title": "DATEN:RAUM:FREIBURG (Anwendungsfälle)",
+  "url": "https://www.freiburg.de/pb/datenraum/daten_raum_freiburg/anwendungsfaelle.html",
+  "description": "Smart-City-Anwendungsfallkatalog der Stadt Freiburg mit 21 kommunalen Datenprojekten von Stadtklima bis Verkehrssensorik.",
+  "image": "/assets/images/portale/freiburg-datenraum/image.webp",
+  "imageAlt": "Übersichtsseite der 21 Anwendungsfälle im DATEN:RAUM:FREIBURG (© Stadt Freiburg im Breisgau)",
+  "tags": ["Smart City", "Urban Data", "BW", "Open Data", "Portale"],
+  "organizationIds": [],
+  "relatedProjectIds": ["sensorcity", "klimadashboard"],
+  "region": "badenWuerttemberg",
+  "subItems": [],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die Stadt Freiburg stellt im Rahmen ihres Smart-City-Projekts DATEN:RAUM:FREIBURG einen öffentlichen Katalog mit 21 Anwendungsfällen bereit, gegliedert nach Projektstatus („Überprüfung der Idee“, „In der Umsetzung“ und „Umgesetzt“). Für Karlsruhe liefert der Katalog einen direkten Vergleich, wie andere Städte in Baden-Württemberg kommunale Datenprojekte transparent nachverfolgen.",
+      "items": []
+    },
+    {
+      "heading": "Beispiele aus dem Katalog",
+      "text": "Aufgeführt sind unter anderem:",
+      "items": [
+        "Stadtklimasimulation und „Grün in der Stadt“",
+        "Mobilitätsmonitor, Verkehrssensorik und Frelo-Dashboard",
+        "Waldbrandfrüherkennung und Auslastungssimulationen sozialer Infrastrukturen",
+        "Steuerungskennzahlen Bürgerservice Dashboard und Fortschrittsportal"
+      ]
+    }
+  ]
+}
