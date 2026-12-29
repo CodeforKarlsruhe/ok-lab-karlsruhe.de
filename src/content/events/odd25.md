@@ -70,6 +70,8 @@ externalLinks:
     url: https://zkm.de/de/2025/05/datencafe-useum-0
   - name: Anmeldung DatenCafe
     url: https://pretix.eu/digital-codes/datencafe-useum/
+  - name: Datensatz- & Workshop-Steckbriefe (GitHub)
+    url: https://github.com/CodeforKarlsruhe/odd25-dataset-profiles
 galleryImages:
   - image: /assets/images/events/odd25/galleryImages/0/image.webp
   - image: /assets/images/events/odd25/galleryImages/1/image.webp
@@ -208,4 +210,4 @@ Neben diesen Portalen, die speziell auf die Bereitstellung von Daten ausgerichte
 - [ZKM Besucherbewegungen](/daten/zkm-besucherpfade) – Mobilitätsdaten aus der Ausstellung _Renaissance 3.0_ am ZKM.
 - [Klimaschutzkonzept & Klimadashboard](/daten/ka-klimadashboard-data) – Daten zu den geplanten Maßnahmen inkl. [Prototyp](https://dashboard.daten.city/).
 
-**Alle vorbereiteten Datensätze (inkl. Fahrradunfalldaten, Telraam-Verkehrszählung, Baumkataster, InXR und Stadtteilprofile) sind direkt als verknüpfte Datensätze mit Steckbriefen und Download-Links hinterlegt.**
+**Alle vorbereiteten Datensätze (inkl. Fahrradunfalldaten, Telraam-Verkehrszählung, Baumkataster, InXR und Stadtteilprofile) sind direkt als verknüpfte Datensätze mit Steckbriefen und Download-Links hinterlegt.** Die zugehörigen druckbaren Steckbriefe sowie die Quelldateien (`datasets.json`, `workshops.json`) liegen im Repository [CodeforKarlsruhe/odd25-dataset-profiles](https://github.com/CodeforKarlsruhe/odd25-dataset-profiles).
