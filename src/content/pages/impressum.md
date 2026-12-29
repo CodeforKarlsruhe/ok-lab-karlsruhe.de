@@ -37,6 +37,17 @@ Der Verein wurde am 8. Dezember 2026 in Karlsruhe gegründet und befindet sich d
 
 Alexander Melde, Alte Friedrichstraße 104, 76149 Karlsruhe
 
+### Gültigkeit für Social-Media-Präsenzen
+
+Dieses Impressum gilt auch für folgende Social-Media-Profile des Vereins:
+
+- **Instagram:** [https://www.instagram.com/codeforka/](https://www.instagram.com/codeforka/)
+- **Mastodon (Fediverse):** [https://karlsruhe-social.de/@OKLabKA](https://karlsruhe-social.de/@OKLabKA)
+- **Feddit (Fediverse):** [https://feddit.org/u/codeforka](https://feddit.org/u/codeforka) sowie Community [https://feddit.org/c/opendata_ka](https://feddit.org/c/opendata_ka)
+- **YouTube:** [https://www.youtube.com/@ok-lab-karlsruhe](https://www.youtube.com/@ok-lab-karlsruhe)
+- **GitHub:** [https://github.com/CodeforKarlsruhe](https://github.com/CodeforKarlsruhe)
+- **X (ehemals Twitter):** [https://x.com/Code4Karlsruhe](https://x.com/Code4Karlsruhe)
+
 ### Verbraucherstreitbeilegung (§ 36 VSBG)
 
 Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
@@ -95,7 +106,7 @@ Erst wenn du den ausgefüllten und unterschriebenen Antrag per E-Mail oder Post 
 
 ### 8. Externe Links (YouTube, GitHub, Fediverse u. a.)
 
-Auf unserer Website verlinken wir auf externe Angebote (z. B. GitHub, YouTube, Mastodon, Feddit, Pretix oder unsere Nextcloud). Dabei handelt es sich um reine Hyperlinks und keine automatischen Einbettungen; beim Besuch unserer Website werden daher keine Daten an diese Dienste übertragen. Erst wenn du einen externen Link anklickst, verlässt du unsere Website und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
+Auf unserer Website verlinken wir auf externe Angebote (z. B. GitHub, Instagram, YouTube, Mastodon, Feddit, Pretix oder unsere Nextcloud). Dabei handelt es sich um reine Hyperlinks und keine automatischen Einbettungen; beim Besuch unserer Website werden daher keine Daten an diese Dienste übertragen. Erst wenn du einen externen Link anklickst, verlässt du unsere Website und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
 
 ### 9. Automatisierte Entscheidungsfindung
 

@@ -15,6 +15,11 @@
         "icon": "github"
       },
       {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/codeforka/",
+        "icon": "instagram"
+      },
+      {
         "name": "Mastodon",
         "url": "https://karlsruhe-social.de/@OKLabKA",
         "icon": "mastodon"
