@@ -13,13 +13,17 @@ tags:
 repoUrl: https://github.com/CodeforKarlsruhe/kommunale-haushalte-bw
 personIds:
   - torf
+  - josef-attmann
 organizationIds: []
 datasetIds: []
 relatedProjectIds:
   - rogl
   - verwaltungstracker
   - opendata-karlsruhe
-externalLinks: []
+externalLinks:
+  - name: Städtevergleich Haushaltspläne (Tableau Public, Josef Attmann)
+    url: >-
+      https://public.tableau.com/app/profile/josef.attmann/viz/KommunaleHaushaltsplne/Main?publish=yes
 press: []
 featured: false
 ---
@@ -39,7 +43,7 @@ Die Daten liegen als JSON, CSV und ODS vor und erleichtern Vergleiche, Auswertun
 
 ### Weiterführende Arbeiten im OK Lab
 
-Aufbauend auf derselben Fragestellung entstand im Lab später eine separate Aufbereitung des Karlsruher Doppelhaushalts 2019/2020 (Ergebnis- und Finanzrechnung `ikvs_ergrech`/`ikvs_finrech`, Teilhaushalte und Dezernatsverteilungsplan) als Power-BI-Anwendung samt erklärender Unterlagen. Ziel war es, Haushaltsdaten auch ohne Programmierkenntnisse auswertbar zu machen. Die Erfahrungen daraus wurden beim [rC3-Vortrag „Offene Daten für Viele zugänglich machen“ (2020)](https://media.ccc.de/v/rc3-2020-157-offene-daten-fr-viele-nutzbar-machen) vorgestellt.
+Aufbauend auf derselben Fragestellung entstand im Lab später eine separate Aufbereitung des Karlsruher Doppelhaushalts 2019/2020 (Ergebnis- und Finanzrechnung `ikvs_ergrech`/`ikvs_finrech`, Teilhaushalte und Dezernatsverteilungsplan) als Power-BI-Anwendung samt erklärender Unterlagen. Ziel war es, Haushaltsdaten auch ohne Programmierkenntnisse auswertbar zu machen. Die Erfahrungen daraus wurden beim [rC3-Vortrag „Offene Daten für Viele zugänglich machen“ (2020)](https://media.ccc.de/v/rc3-2020-157-offene-daten-fr-viele-nutzbar-machen) vorgestellt. Ergänzend dazu vergleicht ein öffentliches [Tableau-Dashboard von Josef Attmann](https://public.tableau.com/app/profile/josef.attmann/viz/KommunaleHaushaltsplne/Main?publish=yes) kommunale Haushaltspläne über mehrere Städte hinweg (u. a. Karlsruhe, Münster und Potsdam).
 
 ### Screenshots
 

@@ -220,9 +220,18 @@ Drei überschaubare Einstiege, die sich jeweils an einem Nachmittag umsetzen las
 
 ## Kommunale Praxis: Karlsruher Manifest, `openCode` und `openDesk`
 
-Das von [karlsruhe.digital](https://www.karlsruhe.digital/) vorgestellte [Karlsruher Manifest Digitale Souveränität](https://karlsruhe.digital/digitalsouveraen/manifest-karlsruhe-digitale-souveraenitaet/) fasst zwölf Handlungsfelder zwischen Stadtverwaltung, Wissenschaft (u. a. KIT, FZI), Kultur (u. a. ZKM) und Wirtschaft zusammen und betont neben der Forschung ausdrücklich Beschaffung und Erprobung in der Praxis.
+Das von [karlsruhe.digital](https://www.karlsruhe.digital/) vorgestellte [Karlsruher Manifest Digitale Souveränität](https://karlsruhe.digital/digitalsouveraen/manifest-karlsruhe-digitale-souveraenitaet/) ([Begleitartikel vom Oktober 2026](https://karlsruhe.digital/2026/10/karlsruhe-digitale-souveraenitaet-manifest/)) fasst zwölf Handlungsfelder zwischen Stadtverwaltung, Wissenschaft (u. a. KIT, FZI), Kultur (u. a. ZKM) und Wirtschaft zusammen und betont neben der Forschung ausdrücklich Beschaffung und Erprobung in der Praxis.
 
 Auf Verwaltungsseite bündelt das Zentrum für Digitale Souveränität ([ZenDiS](https://www.zendis.de/)) die Entwicklung von [openCode](https://opencode.de/) (mit starker Beteiligung von Baden-Württemberg) und der offenen Arbeitsplatzsuite [openDesk](https://opendesk.eu/). Im Land begleitet [Komm.ONE](https://www.komm.one/) (mit Standort u. a. in Karlsruhe) die kommunale IT bei offenen Standards und digitaler Resilienz. Konkrete Praxiseinsätze von `openDesk` in Baden-Württemberg finden sich bereits im Bildungsbereich (_SCHULE@BW_, Digitaler Arbeitsplatz für Lehrkräfte) sowie bei kommunalen Ablöseprojekten wie in der Stadt Oberkirch.
+
+## Offene Werkzeuge für Daten, Dokumente & Medien
+
+Für die tägliche Arbeit mit PDFs, Erhebungen, Visualisierungen und eigenen Fotos gibt es freie oder lokal ausführbare Alternativen, die sich im OK Lab bewährt haben oder in den Treffen diskutiert wurden:
+
+- **PDF-Aufbereitung & OCR:** [Apache Tika](https://tika.apache.org/) extrahiert Text und Metadaten aus zahlreichen Dokumentformaten; [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) versieht gescannte PDFs lokal mit einer durchsuchbaren Textebene.
+- **Datenerhebung & Gegenkartierung:** [KoboToolbox](https://www.kobotoolbox.org/) unterstützt mobile Fragebögen und Felderhebungen (Open Source). Ideen für kollaboratives, kritisches Kartieren versammelt [Not an Atlas](https://notanatlas.org/).
+- **Datenvisualisierung:** [Datawrapper](https://www.datawrapper.de/) (aus Deutschland, Karten und Diagramme für Redaktionen und Initiativen) und [Observable](https://observablehq.com/) für interaktive Daten-Notebooks.
+- **Lokale, unsichtbare Wasserzeichen für eigene Bilder:** Für gelegentliche Nutzung mit grafischer Oberfläche bietet sich [OpenStego](https://www.openstego.com/) (Java, GPL-2.0) oder das GIMP-Plugin [G'MIC](https://gmic.eu/) an. Auf der Kommandozeile arbeiten [Imagewmark](https://github.com/tim-janik/imagewmark) (verschlüsselte Signaturen) sowie [Veilmark](https://github.com/khoichon/veilmark) (lokal, ohne Telemetrie, mit Ed25519-signierten Herkunftsnachweisen).
 
 ## Mitmachen
 
