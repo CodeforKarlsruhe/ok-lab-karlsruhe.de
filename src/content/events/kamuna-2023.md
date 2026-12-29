@@ -20,7 +20,8 @@ endTime: '24:00'
 location: ZKM | Zentrum für Kunst und Medien, Karlsruhe
 image: /assets/images/events/kamuna-2023/image.webp
 imageAlt: >-
-  Offizielle Website der Karlsruher Museumsnacht KAMUNA (© KAMUNA Karlsruhe)
+  Abendlicher Blick in den beleuchteten Lichthof des ZKM Karlsruhe mit
+  Besucherinnen und Besuchern während der KAMUNA (© KAMUNA, Foto: Bruno Kelze)
 featured: false
 pinned: false
 registrationOpen: false
