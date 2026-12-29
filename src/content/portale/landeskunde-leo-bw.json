@@ -2,5 +2,49 @@
   "title": "Landeskunde LEO-BW",
   "region": "badenWuerttemberg",
   "url": "https://www.leo-bw.de/",
-  "description": "Landeskundliches Informationssystem mit historischen Quellen und Karten."
+  "description": "Landeskundliches Informationssystem des Landesarchivs BW mit Ortslexikon, historischen Karten und Archivbeständen.",
+  "image": "/assets/images/portale/landeskunde-leo-bw/image.webp",
+  "imageAlt": "Startseite von LEO-BW, dem landeskundlichen Informationssystem für Baden-Württemberg (© Landesarchiv Baden-Württemberg)",
+  "tags": ["Kultur", "Karte", "Geodaten", "Baden-Württemberg"],
+  "organizationIds": [],
+  "relatedProjectIds": ["ka-strassennamen"],
+  "subItems": [
+    {
+      "title": "Kartenbasierte Suche",
+      "url": "https://www.leo-bw.de/web/guest/kartenbasierte-suche"
+    },
+    {
+      "title": "Historischer Atlas von Baden-Württemberg",
+      "url": "https://www.leo-bw.de/themen/historischer-atlas-von-baden-wurttemberg"
+    },
+    {
+      "title": "Virtuelles Kartenangebot",
+      "url": "https://www.leo-bw.de/themen/virtuelles-kartenangebot"
+    },
+    {
+      "title": "Hilfe & Sucheinstellungen",
+      "url": "https://www.leo-bw.de/web/guest/hilfe"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "LEO-BW ist das landeskundliche Informationssystem des Landesarchivs Baden-Württemberg. Es führt geprüfte Informationen zu Orten, Personen, Ereignissen und Archivquellen im Südwesten über eine Volltext- und eine kartenbasierte Suche zusammen.",
+      "items": []
+    },
+    {
+      "heading": "Karten und Sammlungen",
+      "text": "Besonders hilfreich für Heimatforschung, Geodaten- und Kulturprojekte sind:",
+      "items": [
+        "Kartenvergleich (z. B. historische Luftbilder von 1968 neben heutigen Karten), historische Flurkarten (Württemberg) und Gemarkungspläne (Baden)",
+        "Digitalisierter Historischer Atlas von Baden-Württemberg (120 Karten inkl. Beiworten und GIS-Ebenen)",
+        "Ortslexikon, Biografien, Urkunden, Oberamtsbeschreibungen, historische Zeitungen, Denkmäler, Gemeindewappen und 3D-Galerie"
+      ]
+    },
+    {
+      "heading": "Schnittstellen und Rechtliches",
+      "text": "Öffentliche REST- oder OGC-APIs weist die Startseite nicht aus; im Impressum stehen jedoch GND-verknüpfte BEACON-Dateien für Biografien, Personen und Orte zum Download bereit. Inhalte sind urheberrechtlich geschützt und grundsätzlich nur für den privaten, nicht-kommerziellen Gebrauch freigegeben.",
+      "items": []
+    }
+  ]
 }

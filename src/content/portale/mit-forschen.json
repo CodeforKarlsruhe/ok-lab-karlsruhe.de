@@ -1,6 +1,42 @@
 {
-  "title": "mit:forschen",
+  "title": "mit:forschen!",
   "region": "deutschland",
   "url": "https://www.mitforschen.org/projekte",
-  "description": "Zentrale Plattform für Citizen-Science (Bürgerforschung) in Deutschland."
+  "description": "Deutsche Citizen-Science-Plattform mit 170 aktiven Mitforsch-Projekten aus Natur, Klima, Stadt, Gesellschaft und Technik.",
+  "image": "/assets/images/portale/mit-forschen/image.webp",
+  "imageAlt": "Projektübersicht von mit:forschen! (© Wissenschaft im Dialog / Museum für Naturkunde Berlin)",
+  "tags": ["Citizen Science", "Open Data", "Umwelt", "Klima"],
+  "organizationIds": [],
+  "relatedProjectIds": ["sensor-community", "openbikesensor", "cyclesense", "open-unseal"],
+  "subItems": [
+    {
+      "title": "Projektarchiv",
+      "url": "https://www.mitforschen.org/projektarchiv"
+    },
+    {
+      "title": "Projekt hinzufügen",
+      "url": "https://www.mitforschen.org/projekt-hinzuf%C3%BCgen"
+    },
+    {
+      "title": "Informationen auf Englisch",
+      "url": "https://www.mitforschen.org/en"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "mit:forschen! ist ein Gemeinschaftsprojekt von Wissenschaft im Dialog gGmbH und dem Museum für Naturkunde Berlin. Die Plattform dient als zentrales Verzeichnis für Citizen-Science-Projekte (Bürgerforschung) in Deutschland.",
+      "items": []
+    },
+    {
+      "heading": "Projektverzeichnis und Filter",
+      "text": "Im Dezember 2026 sind 170 aktive Projekte über 15 Katalogseiten verzeichnet. Sie lassen sich nach 16 Themen (u. a. Klima, Gewässer, Stadt, Landnutzung, Tiere, Pflanzen, Wetter, Gesellschaft, Gesundheit und Technik), Projektort sowie nach Online-Teilnahme und Kindereignung filtern.",
+      "items": []
+    },
+    {
+      "heading": "Hinweis zu Inhalten",
+      "text": "Verantwortlich für Daten, Zugänglichkeit und Lizenzen der einzelnen Forschungsprojekte sind jeweils die angegebenen Projektträger.",
+      "items": []
+    }
+  ]
 }

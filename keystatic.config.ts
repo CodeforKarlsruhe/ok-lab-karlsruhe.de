@@ -1111,12 +1111,18 @@ export default config({
       slugField: 'title',
       path: 'src/content/portale/*',
       format: 'json',
-      previewUrl: '/daten#portale',
+      previewUrl: '/daten/portale/{slug}',
       columns: ['title', 'region'],
       schema: {
         title: fields.slug({ name: { label: 'Name' } }),
         url: fields.url({ label: 'URL' }),
         description: fields.text({ label: 'Beschreibung', multiline: true }),
+        image: fields.image({
+          label: 'Vorschaubild',
+          directory: 'public/assets/images/portale',
+          publicPath: '/assets/images/portale',
+        }),
+        imageAlt: fields.text({ label: 'Bildbeschreibung & -Copyright' }),
         region: fields.select({
           label: 'Region',
           options: [
@@ -1127,6 +1133,38 @@ export default config({
           ],
           defaultValue: 'karlsruhe',
         }),
+        tags: fields.array(
+          fields.text({
+            label: 'Tag',
+            validation: { isRequired: true },
+          }),
+          {
+            label: 'Schlagwörter',
+            itemLabel: (props) => props.value,
+          }
+        ),
+        organizationIds: fields.array(
+          fields.relationship({
+            label: 'Organisation',
+            collection: 'organizations',
+            validation: { isRequired: true },
+          }),
+          {
+            label: 'Anbieter / Organisationen',
+            itemLabel: (props) => props.value ?? '',
+          }
+        ),
+        relatedProjectIds: fields.array(
+          fields.relationship({
+            label: 'Projekt',
+            collection: 'projects',
+            validation: { isRequired: true },
+          }),
+          {
+            label: 'Verknüpfte Projekte',
+            itemLabel: (props) => props.value ?? '',
+          }
+        ),
         subItems: fields.array(
           fields.object({
             title: fields.text({
@@ -1141,6 +1179,48 @@ export default config({
           {
             label: 'Unterlinks',
             itemLabel: (props) => props.fields.title.value,
+          }
+        ),
+        press: fields.array(
+          fields.object({
+            title: fields.text({
+              label: 'Titel',
+              validation: { isRequired: true },
+            }),
+            url: fields.url({
+              label: 'URL',
+              validation: { isRequired: true },
+            }),
+            outlet: fields.text({ label: 'Medium / Quelle (z.B. LGL BW)' }),
+            date: fields.text({ label: 'Datum' }),
+            teaser: fields.text({ label: 'Teaser / Zitat', multiline: true }),
+          }),
+          {
+            label: 'Presseberichte & Meldungen',
+            itemLabel: (props) => props.fields.title.value,
+          }
+        ),
+        sections: fields.array(
+          fields.object({
+            heading: fields.text({
+              label: 'Überschrift',
+              validation: { isRequired: true },
+            }),
+            text: fields.text({ label: 'Absatz', multiline: true }),
+            items: fields.array(
+              fields.text({
+                label: 'Listenpunkt',
+                validation: { isRequired: true },
+              }),
+              {
+                label: 'Aufzählungspunkte',
+                itemLabel: (props) => props.value,
+              }
+            ),
+          }),
+          {
+            label: 'Inhaltsabschnitte',
+            itemLabel: (props) => props.fields.heading.value,
           }
         ),
       },

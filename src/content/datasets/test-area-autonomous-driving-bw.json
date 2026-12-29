@@ -1,0 +1,15 @@
+{
+  "title": "Test Area Autonomous Driving BW – Beispiel-Datensatz (FZI)",
+  "teaser": "Beispielhafte Kreuzungs-Trajektorien und Lanelet2-HD-Karten von zwei Karlsruher Kreuzungen (K729, K733) für Forschung und Lehre.",
+  "description": "Das GitHub-Repository des FZI Forschungszentrum Informatik stellt exemplarische Verkehrsdaten aus dem Testfeld Autonomes Fahren Baden-Württemberg (TAF-BW) an zwei Karlsruher Kreuzungen bereit (K729: Ostring / Rintheimer Str. / Mannheimer Str. mit 25 kurzen Trajektoriensequenzen aus 2022 sowie K733: Ostring / Durlacher Allee aus 2018 und 2020). Enthalten sind Trajektorien als CSV im INTERACTION-Schema samt Metadaten, hochauflösende Lanelet2-Karten (.osm) sowie KML-Hinweise zur Zuordnung von Lichtsignalanlagen (SPaT). Die Daten stehen unter CC BY-NC-SA 4.0 ausschließlich für nicht-kommerzielle Forschung und Lehre zur Verfügung (letztes Repository-Update: 23.10.2022). Hinweis: Dies ist das öffentliche GitHub-Beispieldatenset und getrennt vom ODD2025-Datensatz taf-bw-intersection.",
+  "publisherIds": ["fzi"],
+  "url": "https://github.com/fzi-forschungszentrum-informatik/test-area-autonomous-driving-dataset",
+  "portalId": null,
+  "tags": ["Autonomes Fahren", "Mobilitätsforschung", "Open Data", "Karlsruhe"],
+  "formats": ["csv", "osm", "sonstige"],
+  "size": "GitHub-Repository (2 Kreuzungen, v0.3)",
+  "personIds": [],
+  "useCases": "Trajektorienanalyse, Verkehrsflussmodellierung, Simulation und Forschung zu autonomem Fahren mit Lanelet2-Karten.",
+  "image": "/assets/images/datasets/test-area-autonomous-driving-bw/image.webp",
+  "imageAlt": "GitHub-Repository des FZI zum Test Area Autonomous Driving Baden-Württemberg Dataset (© FZI Forschungszentrum Informatik, CC BY-NC-SA 4.0)"
+}

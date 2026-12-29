@@ -1,6 +1,50 @@
 {
-  "title": "DB Open Data",
+  "title": "DB Open Data & API Marketplace",
   "region": "deutschland",
   "url": "https://data.deutschebahn.com/opendata",
-  "description": "Offene Datenangebote der Deutschen Bahn zu Bahnhöfen, Streckennetz und Betrieb (ergänzt den DB API Marketplace)."
+  "description": "Überblick zu offenen Bahndaten der Deutschen Bahn: offene Datensätze auf Mobilithek/GovData sowie Timetables-, StaDa- und FaSta-APIs.",
+  "image": "/assets/images/portale/db-open-data/image.webp",
+  "imageAlt": "Infoseite DB Open Data der Deutschen Bahn (© Deutsche Bahn AG)",
+  "tags": ["Mobilität", "ÖPNV", "Echtzeitdaten", "Open Data"],
+  "organizationIds": [],
+  "relatedProjectIds": ["kvv-bahn-hub-karlsruhe"],
+  "subItems": [
+    {
+      "title": "Timetables-API (Fahrpläne & Abweichungen)",
+      "url": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/timetables"
+    },
+    {
+      "title": "StaDa-API (Bahnhofsdaten)",
+      "url": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/stada"
+    },
+    {
+      "title": "FaSta-API (Aufzüge & Fahrtreppen)",
+      "url": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/fasta"
+    },
+    {
+      "title": "Veranstaltungen & Hackathons der DB",
+      "url": "https://data.deutschebahn.com/opendata/Veranstaltungen"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die Deutsche Bahn migriert ihr früheres Open-Data-Portal seit März 2024: Offene Datensätze erscheinen gebündelt auf Mobilithek, GovData und Opendata-ÖPNV, während Programmierschnittstellen weiterhin über den DB API Marketplace bereitstehen.",
+      "items": []
+    },
+    {
+      "heading": "Aufgeführte DB-InfraGO-APIs",
+      "text": "Die Infoseite hebt drei Schnittstellen zur freien Nutzung hervor:",
+      "items": [
+        "Timetables-API: Soll-Fahrpläne, aktuelle Verkehrslage und Abweichungen vom Fahrplan",
+        "StaDa-API: Bahnhofsinformationen, Geokoordinaten, Öffnungszeiten, Kontakte und Ausstattung (u. a. Barrierefreiheit, Fahrradparken, WLAN)",
+        "FaSta-API: Standorte und Live-Betriebsstatus von Aufzügen und Fahrtreppen an Bahnhöfen"
+      ]
+    },
+    {
+      "heading": "Hinweis zu Lizenz und Open Source",
+      "text": "Die Übersichtsseite spricht allgemein von freier Nutzung, ohne ein festes Lizenzkürzel zu nennen; verbindliche Bedingungen finden sich direkt beim jeweiligen API-Produkt im DB API Marketplace. Ergänzend betreibt die DB ein eigenes Open-Source-Portal (opensource.deutschebahn.com).",
+      "items": []
+    }
+  ]
 }

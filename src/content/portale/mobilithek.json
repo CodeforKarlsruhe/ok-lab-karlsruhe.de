@@ -2,5 +2,45 @@
   "title": "Mobilithek",
   "region": "deutschland",
   "url": "https://mobilithek.info/",
-  "description": "Bundesweite Mobilitätsdatenplattform für ÖPNV, Straßenverkehr und Echtzeitdaten."
+  "description": "Nationaler Zugangspunkt des BMV für Mobilitätsdaten in Deutschland mit knapp 13.000 Angeboten (DATEX II, GTFS, SIRI, NeTEx).",
+  "image": "/assets/images/portale/mobilithek/image.webp",
+  "imageAlt": "Startseite der Mobilithek des Bundesministeriums für Verkehr (© BMV)",
+  "tags": ["Mobilität", "ÖPNV", "GTFS", "Echtzeitdaten", "Verkehr", "Open Data"],
+  "organizationIds": [],
+  "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "bike-parking"],
+  "subItems": [
+    {
+      "title": "Datenkatalog (12.963 Angebote)",
+      "url": "https://mobilithek.info/offers"
+    },
+    {
+      "title": "Alle Themengebiete",
+      "url": "https://mobilithek.info/all-categories"
+    },
+    {
+      "title": "Über die Mobilithek",
+      "url": "https://mobilithek.info/about"
+    },
+    {
+      "title": "Daten suchen und nutzen",
+      "url": "https://mobilithek.info/search-and-use-data"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die Mobilithek ist die nationale Mobilitätsdatenplattform des Bundesministeriums für Verkehr (BMV, technischer Betrieb: T-Systems). Stand Dezember 2026 sind 12.963 Datenangebote gelistet (davon 12.397 direkt abrufbar und 566 gebrokert), mit Verknüpfung u. a. zu GovData.",
+      "items": []
+    },
+    {
+      "heading": "Themen und Datenmodelle",
+      "text": "Die 24 Themengebiete reichen von Wasserstraßen und Wetter über Parkplätze, Straßenverkehr, ÖPNV, Sharing und Radverkehrsnetze bis zur Bahn. Im Katalog dominieren neben allgemeinen Downloads vor allem die Standards INSPIRE (561), DATEX II v2/v3 (480), GML (245), GTFS (53), SIRI (30) und NeTEx (19).",
+      "items": []
+    },
+    {
+      "heading": "Nutzungsbedingungen",
+      "text": "Der Großteil der Einträge ist als freie Nutzung/Open Data (12.097) oder lizenzfrei (521) gekennzeichnet; einzelne Angebote unterliegen eingeschränkten oder kostenpflichtigen Vertragsbedingungen.",
+      "items": []
+    }
+  ]
 }

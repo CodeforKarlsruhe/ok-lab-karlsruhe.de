@@ -2,6 +2,49 @@
   "title": "BKG Geodatenzentrum (Open Data)",
   "region": "deutschland",
   "url": "https://gdz.bkg.bund.de/",
-  "description": "Open-Data-Downloadportal des Bundesamts für Kartographie und Geodäsie (BKG) für amtliche Geobasisdaten Deutschlands.",
-  "subItems": []
+  "description": "Downloadportal und OGC-Dienste des Bundesamts für Kartographie und Geodäsie für Verwaltungsgebiete, Karten und Höhendaten.",
+  "image": "/assets/images/portale/bkg-geodatenzentrum/image.webp",
+  "imageAlt": "Startseite des Geodatenzentrums des Bundesamts für Kartographie und Geodäsie (© BKG)",
+  "tags": ["Geodaten", "Open Data", "GIS", "Karte"],
+  "organizationIds": [],
+  "relatedProjectIds": ["open-unseal", "karlsruhe-3d"],
+  "subItems": [
+    {
+      "title": "Open-Data-Produkte",
+      "url": "https://gdz.bkg.bund.de/index.php/default/open-data.html"
+    },
+    {
+      "title": "Webdienste (WMS, WMTS, WFS, WCS)",
+      "url": "https://gdz.bkg.bund.de/index.php/default/webdienste.html"
+    },
+    {
+      "title": "Digitale Geodaten",
+      "url": "https://gdz.bkg.bund.de/index.php/default/digitale-geodaten.html"
+    },
+    {
+      "title": "INSPIRE-Daten und Dienste",
+      "url": "https://gdz.bkg.bund.de/index.php/default/inspire.html"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das Geodatenzentrum des Bundesamts für Kartographie und Geodäsie (BKG) ist die zentrale Bezugsquelle für bundesweite Geobasisdaten. Als Zentrale Stelle Geotopographie (ZSGT) vertreibt das BKG zusätzlich länderübergreifende Geobasisdaten im Auftrag der AdV.",
+      "items": []
+    },
+    {
+      "heading": "Datensätze und Dienste",
+      "text": "Zum Bestand gehören Vektor- und Rasterdaten sowie funktionale Webdienste:",
+      "items": [
+        "Verwaltungsgebiete (VG25 bis VG5000, VG Hist, NUTS), Geographische Namen (GN250), TopPlusOpen und Behördenzuständigkeitsbereiche Open (BZB-Open)",
+        "Digitale Landschafts- und Geländemodelle (DLM250, DLM1000, DGM), Orthophotos (DOP20), Sentinel-2-Mosaike, DTK100–1000 und CORINE Land Cover (CLC5)",
+        "OGC-Dienste (WMS, WMTS, WFS, WCS), INSPIRE-Dienste, GeocoderPlus und Koordinatentransformation"
+      ]
+    },
+    {
+      "heading": "Lizenzhinweise",
+      "text": "Kleinmaßstäbige BKG-Geodaten sind nach dem Geodatenzugangsgesetz kostenfrei nutzbar. Für großmaßstäbige Länderdaten über die ZSGT verweist das BKG auf die AdV-Gebührenrichtlinie (laut Startseite erlaubt die Fassung 4.1 ab 1. Januar 2027 offene Lizenzen wie dl-de/by-2-0 oder CC BY 4.0).",
+      "items": []
+    }
+  ]
 }

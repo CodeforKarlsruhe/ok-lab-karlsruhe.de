@@ -120,6 +120,11 @@ describe('content integrity', () => {
       check(`blog/${slug}`, 'datasetIds', entry.datasetIds, 'datasets');
     }
 
+    for (const { slug, entry } of portale) {
+      check(`portale/${slug}`, 'organizationIds', entry.organizationIds, 'organizations');
+      check(`portale/${slug}`, 'relatedProjectIds', entry.relatedProjectIds, 'projects');
+    }
+
     for (const { slug, entry } of tools) {
       check(`tools/${slug}`, 'icon', entry.icon, 'icons');
     }
@@ -149,12 +154,13 @@ describe('content integrity', () => {
   });
 
   it('stores all Keystatic images on disk and under each collection entry slug directory', async () => {
-    const [projects, datasets, persons, events, blog, home, about] = await Promise.all([
+    const [projects, datasets, persons, events, blog, portale, home, about] = await Promise.all([
       reader.collections.projects.all(),
       reader.collections.datasets.all(),
       reader.collections.persons.all(),
       reader.collections.events.all(),
       reader.collections.blog.all(),
+      reader.collections.portale.all(),
       reader.singletons.home.read(),
       reader.singletons.about.read(),
     ]);
@@ -192,6 +198,9 @@ describe('content integrity', () => {
     }
     for (const { slug, entry } of blog) {
       checkImage(`blog/${slug}.image`, entry.image, `/assets/images/blog/${slug}/`);
+    }
+    for (const { slug, entry } of portale) {
+      checkImage(`portale/${slug}.image`, entry.image, `/assets/images/portale/${slug}/`);
     }
     checkImage('home.hero.image', home?.hero.image, '/assets/images/home/');
     checkImage('about.hero.image', about?.hero.image, '/assets/images/about/');
@@ -234,12 +243,13 @@ describe('content integrity', () => {
     expect(invalid).toEqual([]);
   });
 
-  it('has no case-duplicate tags across projects, events, blog, and datasets', async () => {
-    const [projects, events, blog, datasets] = await Promise.all([
+  it('has no case-duplicate tags across projects, events, blog, datasets, and portale', async () => {
+    const [projects, events, blog, datasets, portale] = await Promise.all([
       reader.collections.projects.all(),
       reader.collections.events.all(),
       reader.collections.blog.all(),
       reader.collections.datasets.all(),
+      reader.collections.portale.all(),
     ]);
 
     const seen = new Map<string, Map<string, string[]>>();
@@ -248,6 +258,7 @@ describe('content integrity', () => {
       ['events', events],
       ['blog', blog],
       ['datasets', datasets],
+      ['portale', portale],
     ] as const) {
       for (const { slug, entry } of entries) {
         for (const tag of entry.tags ?? []) {

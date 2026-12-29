@@ -2,5 +2,33 @@
   "title": "ÖPNVKarte",
   "region": "international",
   "url": "https://xn--pnvkarte-m4a.de/",
-  "description": "Weltweite ÖPNV-Linienkarte auf OpenStreetMap-Basis zur Kontrolle von Linien, Haltestellen und Bussteigen."
+  "description": "Weltweite ÖPNV-Linien- und Haltestellenkarte auf OpenStreetMap-Basis zur Kontrolle von Zug-, S-Bahn-, Tram- und Busnetzen.",
+  "image": "/assets/images/portale/oepnvkarte/image.webp",
+  "imageAlt": "ÖPNVKarte mit dem Nahverkehrsnetz rund um Karlsruhe (© MeMoMaps, CC BY-SA 2.0 / Daten © OpenStreetMap-Mitwirkende, ODbL)",
+  "tags": ["ÖPNV", "Nahverkehr", "OpenStreetMap", "Karte", "Open Data"],
+  "organizationIds": ["openstreetmap"],
+  "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "osm-live-edit", "travic"],
+  "subItems": [
+    {
+      "title": "Kartenansicht Karlsruhe",
+      "url": "https://xn--pnvkarte-m4a.de/#8.4037;49.0069;14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die ÖPNVKarte (betrieben von MeMoMaps, Melchior Moos) ist eine weltweite Vektorkarte auf Basis von MapLibre GL, die den öffentlichen Nahverkehr aus OpenStreetMap übersichtlich darstellt und per Klick Details zu Linien und Haltestellen anzeigt.",
+      "items": []
+    },
+    {
+      "heading": "Funktionen",
+      "text": "Maßstabsabhängig zeigt die Karte Gleise, Zug-, S-Bahn-, Tram-, U-Bahn-, Fähr-, Trolleybus- und Buslinien mit Liniennummern sowie Haltestellen, Flughäfen und Taxistände. Sie eignet sich gut zum Prüfen und Korrigieren von OSM-ÖPNV-Daten samt Direktlink zum Bearbeiten des Ausschnitts.",
+      "items": []
+    },
+    {
+      "heading": "Lizenzen",
+      "text": "Die zugrunde liegenden Geodaten stammen von OpenStreetMap (ODbL); die Kartendarstellung bzw. Tiles von MeMoMaps stehen unter CC BY-SA 2.0.",
+      "items": []
+    }
+  ]
 }

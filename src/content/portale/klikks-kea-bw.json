@@ -2,11 +2,49 @@
   "title": "KEA-BW (Klimaschutz- und Energieagentur)",
   "region": "badenWuerttemberg",
   "url": "https://www.kea-bw.de/",
-  "description": "Landesenergieagentur Baden-Württemberg mit Förderprogrammen, Fachinformationen und kommunalen Klimaschutz-Netzwerken.",
+  "description": "Landesenergieagentur BW in Karlsruhe mit Förderdatenbank (248 Programme), Klimaschutzland-Karte und kommunalen Werkzeugen.",
+  "image": "/assets/images/portale/klikks-kea-bw/image.webp",
+  "imageAlt": "Startseite der KEA Klimaschutz- und Energieagentur Baden-Württemberg GmbH (© KEA-BW)",
+  "tags": ["Klimaschutz", "Energie", "Nachhaltigkeit", "Baden-Württemberg"],
+  "organizationIds": [],
+  "relatedProjectIds": ["klimadashboard", "klimakonzept", "klimawatch"],
   "subItems": [
     {
-      "title": "KEA-BW Förderprogrammsuche",
+      "title": "Förderprogrammsuche (248 Programme)",
       "url": "https://www.kea-bw.de/foerderprogrammsuche"
+    },
+    {
+      "title": "Karte Klimaschutzland BW",
+      "url": "https://www.kea-bw.de/klimaschutzland-bw"
+    },
+    {
+      "title": "Kommunaler Klimaschutz",
+      "url": "https://www.kea-bw.de/kommunaler-klimaschutz"
+    },
+    {
+      "title": "Förderberatung",
+      "url": "https://www.kea-bw.de/beratung/foerderberatung"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die KEA Klimaschutz- und Energieagentur Baden-Württemberg GmbH mit Sitz in Karlsruhe berät Kommunen, Unternehmen und Privatpersonen zu Wärmewende, Erneuerbaren Energien, Energiemanagement, Contracting und nachhaltiger Mobilität.",
+      "items": []
+    },
+    {
+      "heading": "Datenbanken und Werkzeuge",
+      "text": "Für Analysen und lokale Klimaschutzprojekte bietet die KEA-BW unter anderem:",
+      "items": [
+        "Förderdatenbank mit 248 Programmen und Wettbewerben, filterbar nach Thema, Zielgruppe und aktuellem Status",
+        "Interaktive Karte Klimaschutzland BW mit über 700 Best-Practice-, Fachstellen- und Netzwerk-Einträgen",
+        "Statusbericht kommunaler Klimaschutz (mit Hinweisen zum Datenabruf), CO2-Bilanzierung, Wärmepreisrechner, Kom.EMS sowie Energieverbrauchskennwerte von Nichtwohngebäuden in BW"
+      ]
+    },
+    {
+      "heading": "Hinweis zu Lizenzen",
+      "text": "Das Angebot ist kein klassisches Open-Data-Portal; Inhalte der Website stehen unter dem Urheberrecht der KEA-BW GmbH.",
+      "items": []
     }
   ]
 }
