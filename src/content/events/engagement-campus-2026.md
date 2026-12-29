@@ -13,7 +13,14 @@ tags:
 dates:
   - '2026-12-05'
 location: Engagement-Campus Karlsruhe, Zähringerstraße 61
+image: /assets/images/events/engagement-campus-2026/image.webp
+imageAlt: >-
+  1. Engagement-Campus Karlsruhe – Engagement stärkt Demokratie (©
+  stock.adobe.com-artbesouro, kichigin19, Basic-UI, Stadt Karlsruhe-Cindy
+  Streeck, AfSta)
 registrationOpen: false
+registrationUrl: >-
+  https://www.karlsruhe.de/stadt-rathaus/beteiligung-engagement/bbe/engagement-campus-2026
 personIds:
   - joachim-olma
   - jasmin-kunchiwala
@@ -27,6 +34,13 @@ projectIds:
   - ris-hub-karlsruhe
 datasetIds:
   - ka-ris
+externalLinks:
+  - name: Anmeldung & weitere Infos (Stadt Karlsruhe)
+    url: >-
+      https://www.karlsruhe.de/stadt-rathaus/beteiligung-engagement/bbe/engagement-campus-2026
+  - name: Programmübersicht Samstag (PDF, Stadt Karlsruhe)
+    url: >-
+      https://www.karlsruhe.de/fileadmin/user_upload/01_Stadt_Rathaus/016_Beteiligung_und_Engagement/BME_Dateien/BBE_Veranstaltungen/Engagement-Campus_2026-Timetable_Samstag.pdf
 ---
 
 Beim 1. Engagement-Campus Karlsruhe leitete das OK Lab Karlsruhe den interaktiven Workshop **„RIS-KI Workshop: Kommunalpolitik verstehen“**.
