@@ -51,7 +51,7 @@ schedule:
     desc: Danke für euren Besuch!
 ---
 
-Wenn sich am letzten Juli-Wochenende die Günther-Klotz-Anlage wieder in Süddeutschlands größte Festivalmeile verwandelt, ist auch geballtes digitales Bürgerengagement mit von der Partie. Am **Sonntag, den 26. Juli 2026**, präsentiert sich das **OK Lab Karlsruhe** im Kinder- und Kulturbereich von **DAS FEST**. Mit Sensoren zum Anfassen, interaktiven Projekten und einem spannenden Vortrag auf dem KlimaPodium zeigen wir, wie aus „trockenen“ Daten lebendige Stadtgestaltung wird.
+Am letzten Juli-Wochenende verwandelt sich die Günther-Klotz-Anlage wieder in Süddeutschlands größte Festivalmeile. Am **Sonntag, den 26. Juli 2026**, ist das **OK Lab Karlsruhe** im Kinder- und Kulturbereich von **DAS FEST** dabei. Mit Sensoren zum Anfassen, laufenden Projekten und einem Vortrag auf dem KlimaPodium zeigen wir, wie offene Daten in der Stadtplanung und im Alltag helfen.
 
 ### Open Data zum Anfassen: Unser Pavillon in der Klima-Akademie
 
@@ -60,14 +60,14 @@ Im Herzen des Kinder- und Kulturbereichs, als Teil der **Klima-Akademie**, schla
 Besucherinnen und Besucher erwartet ein buntes Programm:
 
 - **Sensor-Safari live:** Erlebe die Hardware hinter der „Smart City“. Wir zeigen Feinstaub- und Umweltsensoren, die jede:r mit einfachen Mitteln selbst bauen kann.
-- **Interaktive Projekte:** Von der „plaudernden Platane“ (einem KI-Umwelt-Chatbot) bis hin zum digitalen Baumkataster – entdecke, wie Karlsruhe digital atmet.
+- **Projekte zum Ausprobieren:** Von der „plaudernden Platane“ (einem lokalen Umwelt-Chatbot) bis zum digitalen Baumkataster – einfach selbst testen.
 - **Mitmachangebote:** Wir stehen bereit, um Fragen zu Open Data, Transparenz und Bürgerbeteiligung zu beantworten. Alle unsere Projekte sind Open Source und laden zum Nachahmen und Mitmachen ein.
 
 ### Highlight auf dem KlimaPodium: Daten-Detektive auf Sensor-Safari
 
 Um die Mittagszeit (genaue Uhrzeit folgt) wird es auf der Bühne des **KlimaPodiums** konkret. Unter dem Titel **„Daten-Detektive auf Sensor-Safari: Was Wetterdaten über dein Viertel verraten“** geben wir exklusive Einblicke in das Karlsruher Echtzeit-Sensor-Netzwerk „Sensor-City“.
 
-Frei nach dem Motto _„Die Stadt gehört dir – und ihre Daten auch!“_ zeigen wir, wie das Mikroklima in der eigenen Nachbarschaft aussieht und wie diese Daten dabei helfen, Karlsruhe smarter und lebenswerter zu machen. Bring deine Fragen mit und entdecke neue Perspektiven auf dein Viertel!
+Frei nach dem Motto _„Die Stadt gehört dir – und ihre Daten auch!“_ zeigen wir, wie das Mikroklima in der eigenen Nachbarschaft aussieht und wie offene Messwerte bei der Stadtplanung helfen. Bring deine Fragen mit und schau dir dein Viertel in den Daten an.
 
 ---
 
@@ -77,4 +77,4 @@ Das **OK Lab Karlsruhe** (auch bekannt als **Code for KA**) ist eine Gruppe von 
 
 Wir sind die Bürger, die aufs Transparenzportal schauen und überlegen: Was fangen wir jetzt mit diesen Daten an? Es geht uns darum, technisches Know-how für soziale und ökologische Ziele in unserer Heimatstadt einzusetzen.
 
-**Komm vorbei, informiere dich und werde Teil unserer Community! Wir freuen uns auf spannende Gespräche.**
+**Komm vorbei, stell Fragen und lern uns kennen. Wir freuen uns auf den Austausch.**

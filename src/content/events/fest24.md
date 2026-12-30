@@ -50,7 +50,7 @@ schedule:
 ---
 
 Am Sonntag, 21. Juli 2024 sind wir mit einem Stand auf Süddeutschlands größtem
-Familien- und Musikfestival vertreten, um über offene Daten und unsere spannenden Projekte
+Familien- und Musikfestival vertreten, um über offene Daten und unsere Projekte
 zu informieren und aufzuzeigen, wie mit freiem Wissen positiv zum Klimawandel beigetragen
 werden kann.
 
@@ -81,10 +81,10 @@ Möglichkeiten, um mit der Stadtverwaltung in den Austausch zu kommen an.
 Das OK Lab Karlsruhe ist Teil der Initiative Code for Germany und setzt sich für die Nutzung und
 Verbreitung offener Daten ein. Unsere Mission ist es, durch digitale Werkzeuge Transparenz,
 Partizipation und Kollaboration in der Stadtentwicklung zu fördern. Wir arbeiten ehrenamtlich
-und in enger Zusammenarbeit mit der Verwaltung, um innovative Lösungen für lokale
+und in enger Zusammenarbeit mit der Verwaltung, um praktische Lösungen für lokale
 Herausforderungen zu entwickeln.
 Besucht uns!
 
 Ihr findet uns im Kinder- und Kulturbereich von DAS FEST bei der Klima-Akademie. Kommt
 vorbei, informiert euch und werdet Teil unserer Community!
-Wir freuen uns auf spannende Gespräche und darauf, euch unsere Projekte vorzustellen.
+Wir freuen uns auf den Austausch und darauf, euch unsere Projekte vorzustellen.

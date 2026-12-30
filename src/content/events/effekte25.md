@@ -30,10 +30,10 @@ externalLinks:
     url: https://www.instagram.com/visitkarlsruhe/reel/DJwY-TiM5Mw/
 ---
 
-Daten prägen unseren Alltag und liefern wertvolle Erkenntnisse zu Stromverbrauch, Mietpreisen, Luftbelastung, Ernteerträgen und vielen weiteren Bereichen unseres Lebens. Durch moderne digitale Werkzeuge können wir heute mehr Daten schneller erheben und auswerten als je zuvor.
+Daten prägen unseren Alltag und liefern konkrete Einblicke zu Stromverbrauch, Mietpreisen, Luftbelastung, Ernteerträgen und vielen weiteren Bereichen. Mit freien digitalen Werkzeugen lassen sich diese Daten heute einfacher erheben und auswerten als je zuvor.
 
-Die Expertinnen und Experten des OK Lab Karlsruhe setzen sich dafür ein, dass dieses wertvolle Wissen allen zugänglich ist.
+Die Engagierten des OK Lab Karlsruhe setzen sich dafür ein, dass dieses Wissen für alle zugänglich ist.
 
-In spannenden Kurzvorträgen und interaktiven Demonstrationen zeigen sie, welche Datenquellen existieren, welche digitalen Werkzeuge verfügbar sind und welche Fertigkeiten ihr benötigt, um selbst mit Daten zu arbeiten.
+In Kurzvorträgen und Live-Demos zeigen wir, welche offenen Datenquellen es gibt, welche Werkzeuge sich dafür eignen und wie ihr selbst mit Daten arbeiten könnt.
 
-Kommt vorbei und entdeckt die faszinierende Welt der Daten mit uns!
+Kommt vorbei und probiert die Projekte direkt aus.
