@@ -41,7 +41,7 @@ export default config({
       Daten: ['datasets', 'portale', 'dataFormats'],
       Blog: ['blog'],
       Orga: ['persons', 'organizations', 'protocols', 'tools'],
-      'Über Uns': ['home', 'about', 'impressum', 'satzung'],
+      'Über Uns': ['home', 'about', 'civic-tech-guide', 'impressum', 'satzung'],
       Konfiguration: ['footer', 'icons'],
     },
   },
@@ -463,6 +463,26 @@ export default config({
       entryLayout: 'content',
       schema: {
         title: fields.text({ label: 'Titel', defaultValue: 'Satzung' }),
+        description: fields.text({ label: 'Kurzbeschreibung / Meta-Description' }),
+        lastUpdated: fields.text({ label: 'Zuletzt aktualisiert' }),
+        content: fields.markdoc({
+          label: 'Inhalt (Markdown / WYSIWYG)',
+          extension: 'md',
+        }),
+      },
+    }),
+
+    'civic-tech-guide': singleton({
+      label: '🧭 Civic-Tech-Leitfaden',
+      path: 'src/content/pages/civic-tech-guide',
+      format: { contentField: 'content' },
+      previewUrl: '/civic-tech-guide',
+      entryLayout: 'content',
+      schema: {
+        title: fields.text({
+          label: 'Titel',
+          defaultValue: 'Leitfaden für gute Civic-Tech-Projekte',
+        }),
         description: fields.text({ label: 'Kurzbeschreibung / Meta-Description' }),
         lastUpdated: fields.text({ label: 'Zuletzt aktualisiert' }),
         content: fields.markdoc({
