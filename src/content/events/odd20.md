@@ -14,6 +14,7 @@ startTime: '13:00'
 endTime: '18:00'
 location: ZKM Medialounge
 image: /assets/images/events/odd20/image.webp
+imageAlt: 'Veranstaltungsbild zum Open Data Day 2020 in Karlsruhe'
 featured: false
 pinned: false
 registrationOpen: false

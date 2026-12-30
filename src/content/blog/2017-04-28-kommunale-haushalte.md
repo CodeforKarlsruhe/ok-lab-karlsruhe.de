@@ -2,6 +2,7 @@
 title: 💡 Kommunale Haushalte – jetzt maschinenlesbar!
 date: '2017-04-28'
 image: /assets/images/blog/2017-04-28-kommunale-haushalte/image.webp
+imageAlt: 'Beitragsbild zum Blogpost über maschinenlesbare kommunale Haushalte (© OK Lab Karlsruhe)'
 projectIds:
   - ka-kommunale-haushalte-bw
 eventIds: []

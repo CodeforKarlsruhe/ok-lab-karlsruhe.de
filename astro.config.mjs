@@ -16,7 +16,14 @@ const isDev =
 const isNetlify = Boolean(process.env.NETLIFY);
 const useKeystatic = isDev || isNetlify;
 
-const excludedSitemapPaths = new Set(['/suche', '/suche/', '/tooling', '/tooling/']);
+const excludedSitemapPaths = new Set([
+  '/suche',
+  '/suche/',
+  '/tooling',
+  '/tooling/',
+  '/404',
+  '/404/',
+]);
 
 const site =
   process.env.SITE_URL ||

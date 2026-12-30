@@ -281,6 +281,31 @@ describe('content integrity', () => {
     expect(duplicates).toEqual([]);
   });
 
+  it('defines non-empty imageAlt for every project, event, and blog entry with an image', async () => {
+    const [projects, events, blog] = await Promise.all([
+      reader.collections.projects.all(),
+      reader.collections.events.all(),
+      reader.collections.blog.all(),
+    ]);
+
+    const missing: string[] = [];
+    for (const [col, entries] of [
+      ['projects', projects],
+      ['events', events],
+      ['blog', blog],
+    ] as const) {
+      for (const { slug, entry } of entries) {
+        const img = typeof entry.image === 'string' ? entry.image.trim() : '';
+        const alt = typeof entry.imageAlt === 'string' ? entry.imageAlt.trim() : '';
+        if (img && !alt) {
+          missing.push(`${col}/${slug}`);
+        }
+      }
+    }
+
+    expect(missing).toEqual([]);
+  });
+
   it('evaluates keystatic.config.ts without global process (browser hydration)', async () => {
     vi.stubGlobal('process', undefined);
     try {
