@@ -1,7 +1,7 @@
 {
   "title": "Trajektoriendaten auf eine Forschungskreuzung – TAF-BW Datensatz",
   "teaser": "Trajektorien- und Objektlistendaten einer vernetzten Forschungskreuzung für Mobilitätsanalysen.",
-  "description": "Im Rahmen des Testfeldes Autonomes Fahren - BW (TAF) erfolgt die Erhebung von Daten an, mit Kameras ausgestatteten Straßenkreuzungen, um den Verkehrsfluss und das Verhalten der Verkehrsteilnehmer zu analysieren. Der Datensatz wurde nach dem Tracking-Prozess entnommen und es wurden noch keine besonderen Optimierungs- und Post-Processing-Schritte durchgeführt. Die Daten eröffnen die Möglichkeit der Glättung und einer darauf aufbauenden Analyse der Verhaltensprofile einzelner Verkehrsteilnehmer. Der Datensatz besteht aus Zeitstempeln, Geschwindigkeitsvektoren, Art, Größe und Position des Verkehrsteilnehmers. Es gibt bereits eine Visualisierung. Passwort: odd2025",
+  "description": "Im Rahmen des Testfeldes Autonomes Fahren - BW (TAF) erfolgt die Erhebung von Daten an mit Kameras ausgestatteten Straßenkreuzungen, um den Verkehrsfluss und das Verhalten der Verkehrsteilnehmer zu analysieren. Der Datensatz wurde direkt nach dem Tracking-Prozess entnommen (ohne weitere Optimierung oder Post-Processing) und umfasst Zeitstempel, Geschwindigkeitsvektoren sowie Art, Größe und Position der Verkehrsteilnehmer. Hinweis: Die frühere ODD2025-Archivfreigabe ist derzeit nicht mehr erreichbar und wird neu bereitgestellt (Anfragen gerne an info@ok-lab-karlsruhe.de). Ein öffentliches GitHub-Beispieldatenset des FZI ist separat unter test-area-autonomous-driving-bw verlinkt.",
   "publisherIds": ["fzi"],
   "url": "https://my.hidrive.com/share/7tham.o1ma#$/fzi/taf_data",
   "tags": ["Autonomes Fahren", "Mobilitätsforschung"],

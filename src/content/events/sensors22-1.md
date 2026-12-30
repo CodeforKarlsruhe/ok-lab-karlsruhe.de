@@ -14,6 +14,7 @@ dates:
   - '2022-01-14'
 location: ZKM
 image: /assets/images/events/sensors22-1/image.webp
+imageAlt: 'Veranstaltungsbild zum Sensor Workshop 2022-1 in Karlsruhe'
 registrationOpen: false
 personIds:
   - andreas-kugel

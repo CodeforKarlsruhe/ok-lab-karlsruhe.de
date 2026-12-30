@@ -6,6 +6,7 @@ teaser: >-
   (Hofläden, Verkaufsautomaten, Wochenmärkte, Imker) in der Region auf Basis von
   OpenStreetMap-Daten.
 image: /assets/images/projects/direktvermarkter-karte/image.webp
+imageAlt: 'Kartenausschnitt der Direktvermarkter-Karte farmshops.eu für regionale Hofläden und Automaten'
 scope: internal
 status: active
 category: Umwelt & Klima
