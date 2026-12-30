@@ -14,6 +14,7 @@ endTime: '18:00'
 location: Triangel, Kaiserstraße 93, am Kronenplatz
 locationUrl: https://www.openstreetmap.org/node/524555510
 image: /assets/images/events/odd26followup/image.webp
+imageAlt: 'Veranstaltungsbild zum HackDays Follow-Up 2026 in Karlsruhe'
 registrationOpen: false
 registrationTitle: Komm vorbei!
 registrationText: Eine Anmeldung ist nicht erforderlich.

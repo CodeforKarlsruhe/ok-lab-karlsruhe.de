@@ -21,6 +21,7 @@ startTime: '13:00'
 endTime: '15:00'
 location: ImpactHub Karlsruhe, Kaiserstr 97
 image: /assets/images/events/datencafe/image.svg
+imageAlt: 'Grafik zur Veranstaltungsreihe Daten.Cafe des OK Lab Karlsruhe (© OK Lab Karlsruhe)'
 featured: true
 registrationOpen: false
 registrationTitle: Einfach vorbei kommen!

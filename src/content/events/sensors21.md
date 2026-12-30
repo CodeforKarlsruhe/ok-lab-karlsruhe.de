@@ -12,6 +12,7 @@ dates:
   - '2021-03-12'
 location: ZKM
 image: /assets/images/events/sensors21/image.webp
+imageAlt: 'Veranstaltungsbild zum Critical Sensors Workshop 2021 in Karlsruhe'
 registrationOpen: false
 personIds:
   - andreas-kugel
