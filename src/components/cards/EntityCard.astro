@@ -91,6 +91,9 @@ const actionText = propActionText || (isExternal ? 'Website öffnen' : 'Details 
 const img = image ? (/^(\/|http)/.test(image) ? image : `/${image}`) : null;
 const alt = imageAlt || title;
 const extItems = externalLinks?.items || [];
+const titleSplitIdx = isExternal ? title.lastIndexOf(' ') : -1;
+const titlePrefix = titleSplitIdx >= 0 ? title.slice(0, titleSplitIdx) : '';
+const titleTail = titleSplitIdx >= 0 ? title.slice(titleSplitIdx + 1) : title;
 ---
 
 <article class:list={['card', 'entity-card', `mode-${mode}`, { slim }, className]} {...rest}>
@@ -150,7 +153,18 @@ const extItems = externalLinks?.items || [];
         )}
         <h3 class="card-title">
           <a href={url} target={target} rel={rel}>
-            {title}
+            {isExternal ? (
+              <>
+                {titlePrefix}
+                {titlePrefix && ' '}
+                <span class="card-title-tail">
+                  {titleTail}
+                  <span class="link-arrow"></span>
+                </span>
+              </>
+            ) : (
+              title
+            )}
           </a>
         </h3>
       </div>
@@ -435,6 +449,10 @@ const extItems = externalLinks?.items || [];
 
   .slim .card-title {
     font-size: var(--text-base, 1rem);
+  }
+
+  .card-title-tail {
+    white-space: nowrap;
   }
 
   .card-title a {

@@ -24,20 +24,15 @@ const { dataset, publisherString, resolvedPublishers, linkedPortal, resolvedPers
       <div class="fact-value">
         {resolvedPublishers.length > 0 ? (
           <div style="display: flex; flex-direction: column; gap: 0.25rem;">
-            {resolvedPublishers.map((org) =>
-              org.data.url ? (
-                <a
-                  href={org.data.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-inline"
-                >
-                  <span>{org.data.name}</span> <span class="link-arrow"></span>
-                </a>
-              ) : (
+            {resolvedPublishers.map((org) => (
+              <a
+                href={`/suche?org=${encodeURIComponent(org.id)}`}
+                class="link-inline"
+                title={`Alle Einträge zu ${org.data.name} anzeigen`}
+              >
                 <span>{org.data.name}</span>
-              )
-            )}
+              </a>
+            ))}
           </div>
         ) : (
           publisherString
