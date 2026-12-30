@@ -22,6 +22,7 @@ personIds:
   - andreas-kugel
 organizationIds:
   - ok-lab-karlsruhe
+  - kme-karlsruhe
 projectIds:
   - oklab-kiosk
 externalLinks:

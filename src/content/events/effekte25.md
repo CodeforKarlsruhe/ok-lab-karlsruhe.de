@@ -23,6 +23,7 @@ personIds:
   - josef-attmann
 organizationIds:
   - ok-lab-karlsruhe
+  - stadt-karlsruhe-wissenschaftsbuero
 projectIds: []
 externalLinks:
   - name: Effekte Karlsruhe

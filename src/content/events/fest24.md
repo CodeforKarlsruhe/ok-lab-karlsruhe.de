@@ -24,6 +24,7 @@ personIds:
   - andreas-kugel
 organizationIds:
   - ok-lab-karlsruhe
+  - kme-karlsruhe
 projectIds:
   - oklab-kiosk
   - umweltsensor-das-fest-2024
