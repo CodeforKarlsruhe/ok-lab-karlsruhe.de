@@ -11,8 +11,7 @@ tags:
   - Klimaschutz
   - Konzept
   - Karlsruhe
-projectUrl: >-
-  https://presse.karlsruhe.de/db/stadtzeitung/jahr2019/woche30/klimaschutzkonzept_2030_gehandelt_wird_bereits_jetzt.html
+projectUrl: https://beteiligung.karlsruhe.de/content/bbv/details/90
 personIds:
   - johannes-eickhold
   - andreas-kugel
@@ -31,11 +30,9 @@ externalLinks: []
 
 ## Gemeinsam für das Klima 2030
 
-Begleitung des Klimaschutzkonzepts 2030 der Stadt Karlsruhe.
-
 ### Ziele & Hintergrund
 
-Die Stadt Karlsruhe hat den Entwurf des Klimaschutzkonzepts 2030 in einem [Beteiligungsverfahren](https://beteiligung.karlsruhe.de/content/bbv/details/90/) der Bevölkerung vorgelegt. Das OK Lab Karlsruhe begleitete die zugehörigen Berechnungsmodelle und den Maßnahmenfortschritt in einem offenen Prozess – unter anderem im Programmpunkt _„Klimadaten und Klimakonzept“_ beim Open Data Day 2020 im ZKM.
+Die Stadt Karlsruhe hat den Entwurf des Klimaschutzkonzepts 2030 in einem Beteiligungsverfahren der Bevölkerung vorgelegt. Das OK Lab Karlsruhe begleitete die zugehörigen Berechnungsmodelle und den Maßnahmenfortschritt in einem offenen Prozess – unter anderem im Programmpunkt _„Klimadaten und Klimakonzept“_ beim Open Data Day 2020 im ZKM.
 
 ### Aufbereitete Unterlagen & Prototyp
 

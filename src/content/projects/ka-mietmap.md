@@ -11,7 +11,7 @@ tags:
   - Mietpreise
   - Visualisierung
   - Map
-projectUrl: http://codeforkarlsruhe.github.io/mietmap
+projectUrl: https://codeforkarlsruhe.github.io/mietmap
 repoUrl: https://github.com/CodeforKarlsruhe/mietmap
 personIds:
   - torf

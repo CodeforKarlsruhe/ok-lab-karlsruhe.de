@@ -33,7 +33,7 @@ Im April und Mai 2023 finden wieder Sensor-Workshops statt am ZKM: _Programmiere
 Termine, jeweils 15:00-18:00 Uhr:
 
 - [21.4.2023](https://zkm.de/de/fuehrung-workshop/2023/04/programmieren-mit-umweltsensoren)
-- [12.5.2023](https://zkm.de/de/fuehrung-workshop/2023/05/programmieren-mit-umweltsensoren)
+- 12.5.2023 (ZKM-Seite nicht mehr verfügbar)
 
 Anmeldung über das [ZKM](https://zkm.de/de/suche?search=programmieren).
 
