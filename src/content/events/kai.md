@@ -15,6 +15,7 @@ dates:
   - '2024-03-16'
 location: ImpactHub Karlsruhe
 image: /assets/images/events/kai/image.webp
+imageAlt: 'Veranstaltungsbild zu CoDaKaI – Coding, Daten und Ka-I'
 featured: false
 pinned: false
 registrationOpen: false

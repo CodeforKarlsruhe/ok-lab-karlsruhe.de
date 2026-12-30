@@ -13,6 +13,7 @@ startTime: '14:00'
 endTime: '17:00'
 location: Online
 image: /assets/images/events/odd22/image.svg
+imageAlt: 'Grafik zum Open Data Day 2022 des OK Lab Karlsruhe (© OK Lab Karlsruhe)'
 registrationOpen: false
 personIds: []
 organizationIds:

@@ -3,6 +3,7 @@ title: Karlsruher Wahlanzeiger 2017
 date: '2017-09-24'
 teaser: Visualisierung der Karlsruher Wahldaten zur Bundestagswahl 2017.
 image: /assets/images/projects/wahlkarte-ka/image.webp
+imageAlt: 'Interaktive Wahlkarte des Karlsruher Wahlanzeigers 2017 (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
 category: Politik

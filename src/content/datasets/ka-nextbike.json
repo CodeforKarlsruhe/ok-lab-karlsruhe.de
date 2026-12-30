@@ -10,5 +10,6 @@
   "size": "2.5 TB (3 Jahre, 5-Min-Intervalle)",
   "personIds": [],
   "useCases": "Bike-Sharing Analysen",
-  "image": "/assets/images/datasets/ka-nextbike/image.webp"
+  "image": "/assets/images/datasets/ka-nextbike/image.webp",
+  "imageAlt": "Heatmap von Nextbike-Standorten und -Nutzungen im Berliner Zentrum auf einer Straßenkarte"
 }

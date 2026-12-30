@@ -138,7 +138,7 @@ const {
           await navigator.clipboard.writeText(textToCopy);
           if (btnText) {
             const originalText = btnText.textContent;
-            btnText.textContent = 'Kopiert!';
+            btnText.textContent = 'Kopiert';
             setTimeout(() => {
               btnText.textContent = originalText;
             }, 2000);

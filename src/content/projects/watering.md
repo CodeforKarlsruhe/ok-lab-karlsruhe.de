@@ -3,6 +3,7 @@ title: Smarter Friedrichsplatz
 date: '2021-09-17'
 teaser: Intelligente Bewässerung am Friedrichsplatz mit offenen Daten.
 image: /assets/images/projects/watering/image.webp
+imageAlt: 'Ansicht des Baumbewässerungs-Projekts Smarter Friedrichsplatz (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
 category: Umwelt & Klima

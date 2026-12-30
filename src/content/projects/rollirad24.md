@@ -3,10 +3,15 @@ title: RolliRad
 date: '2024-08-01'
 teaser: Leichter Rollstuhlantrieb zum Selbstbau
 image: /assets/images/projects/rollirad24/image.webp
+imageAlt: 'Prototyp des Open-Source-Rollstuhlantriebs RolliRad (© OK Lab Karlsruhe)'
 scope: internal
 status: active
 category: Barrierefreiheit
-tags: []
+tags:
+  - Barrierefreiheit
+  - Mobilität
+  - Open Hardware
+  - Karlsruhe
 personIds:
   - andreas-kugel
   - katrin-zimmermann

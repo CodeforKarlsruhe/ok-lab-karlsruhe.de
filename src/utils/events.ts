@@ -1,3 +1,55 @@
+import type { CollectionEntry } from 'astro:content';
+
+export type EventDateValue = string | Date;
+
+export interface EventDataLike {
+  id?: string;
+  slug?: string;
+  title?: string;
+  teaser?: string;
+  description?: string;
+  body?: string;
+  series?: string;
+  rhythm?: string;
+  date?: EventDateValue | null;
+  dates?: EventDateValue[] | null;
+  startTime?: string | null;
+  endTime?: string | null;
+  location?: string;
+}
+
+export type EventLike =
+  | EventDataLike
+  | {
+      id?: string;
+      slug?: string;
+      body?: string;
+      data: EventDataLike;
+    };
+
+export type NormalizedEvent = CollectionEntry<'events'>['data'] & {
+  id: string;
+  slug: string;
+  description?: string;
+};
+
+export interface CalendarEvent {
+  id: string;
+  title: string;
+  start: string;
+  end?: string;
+  url: string;
+}
+
+function unwrapEventData(ev: EventLike | null | undefined): EventDataLike | undefined {
+  if (!ev) return undefined;
+  return 'data' in ev && ev.data ? ev.data : (ev as EventDataLike);
+}
+
+function getEventId(ev: EventLike): string {
+  return ev.id || ev.slug || '';
+}
+
 export interface SeriesInfo {
   editionNumber: number | null;
   years: number[];
@@ -45,8 +97,9 @@ export function parseDateSafe(d: string | Date | unknown): Date {
  * Resolves the primary date for an event (YYYY-MM-DD):
  * Uses the first date in `dates` array, or fallback to single `date`.
  */
-export function getEventPrimaryDate(ev: any): string | null {
-  const dates = ev?.dates || ev?.data?.dates;
+export function getEventPrimaryDate(ev: EventLike | null | undefined): string | null {
+  const data = unwrapEventData(ev);
+  const dates = (ev as EventDataLike | null | undefined)?.dates || data?.dates;
   if (Array.isArray(dates) && dates.length > 0) {
     const first = dates[0];
     return typeof first === 'string'
@@ -55,7 +108,7 @@ export function getEventPrimaryDate(ev: any): string | null {
         ? first.toISOString().split('T')[0]
         : String(first).split('T')[0];
   }
-  const single = ev?.date || ev?.data?.date;
+  const single = (ev as EventDataLike | null | undefined)?.date || data?.date;
   if (single) {
     return typeof single === 'string'
       ? single.split('T')[0]
@@ -71,8 +124,12 @@ export function getEventPrimaryDate(ev: any): string | null {
  * For recurring events or series with upcoming dates, finds the nearest upcoming date (>= today).
  * Otherwise falls back to the primary (first) date or latest date.
  */
-export function getEffectiveEventDate(ev: any, now: Date = new Date()): string | null {
-  const dates = ev?.dates || ev?.data?.dates;
+export function getEffectiveEventDate(
+  ev: EventLike | null | undefined,
+  now: Date = new Date()
+): string | null {
+  const data = unwrapEventData(ev);
+  const dates = (ev as EventDataLike | null | undefined)?.dates || data?.dates;
   if (Array.isArray(dates) && dates.length > 0) {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
     const sorted = [...dates]
@@ -96,7 +153,7 @@ export function getEffectiveEventDate(ev: any, now: Date = new Date()): string |
  * - month: "MÄR" or "TERM"
  */
 export function getEventDayMonth(
-  ev: any,
+  ev: EventLike | null | undefined,
   now: Date = new Date()
 ): { day: string; month: string; year?: string } {
   const dateStr = getEffectiveEventDate(ev, now) || getEventPrimaryDate(ev);
@@ -112,7 +169,7 @@ export function getEventDayMonth(
 /**
  * Checks whether an event has an effective date today or in the future.
  */
-export function isEventUpcoming(ev: any, now: Date = new Date()): boolean {
+export function isEventUpcoming(ev: EventLike | null | undefined, now: Date = new Date()): boolean {
   if (!ev) return false;
   const eff = getEffectiveEventDate(ev, now);
   if (!eff) return false;
@@ -124,7 +181,7 @@ export function isEventUpcoming(ev: any, now: Date = new Date()): boolean {
 /**
  * Splits events into upcoming (sorted soonest first) and past (sorted newest first).
  */
-export function splitUpcomingAndPastEvents<T>(
+export function splitUpcomingAndPastEvents<T extends EventLike>(
   events: T[],
   now: Date = new Date()
 ): { upcoming: T[]; past: T[] } {
@@ -156,7 +213,7 @@ export function splitUpcomingAndPastEvents<T>(
  * Slot 1 always shows the earliest upcoming regular meeting (or falls back in input order),
  * and Slot 2 shows an active upcoming highlight event or the other regular meeting.
  */
-export function selectHomeMeetupEvents<T>(
+export function selectHomeMeetupEvents<T extends EventLike>(
   regularEvents: Array<T | undefined>,
   highlight?: T,
   now: Date = new Date()
@@ -192,16 +249,17 @@ export function selectHomeMeetupEvents<T>(
  * - Recurring with rhythm: "Jeden 2. Dienstag im Monat ab 19:00 Uhr"
  * - Empty: fallback or "Termin folgt"
  */
-export function formatEventDates(ev: any, fallback?: string): string {
-  const dates = ev?.dates || ev?.data?.dates;
-  const rhythm = ev?.rhythm || ev?.data?.rhythm;
+export function formatEventDates(ev: EventLike | null | undefined, fallback?: string): string {
+  const data = unwrapEventData(ev);
+  const dates = (ev as EventDataLike | null | undefined)?.dates || data?.dates;
+  const rhythm = (ev as EventDataLike | null | undefined)?.rhythm || data?.rhythm;
 
   if (!dates || !Array.isArray(dates) || dates.length === 0) {
     return rhythm || fallback || 'Termin folgt';
   }
 
   const parsed = dates
-    .map((d: any) => parseDateSafe(d))
+    .map((d) => parseDateSafe(d))
     .filter((d: Date) => !isNaN(d.getTime()))
     .sort((a: Date, b: Date) => a.getTime() - b.getTime());
 
@@ -382,27 +440,29 @@ export function createIcsDownload(
 /**
  * Parses upcoming & past dates with calendar links for recurring event cards or detail pages.
  */
-export function parseEventDatesList(ev: any): ParsedEventDate[] {
+export function parseEventDatesList(ev: EventLike | null | undefined): ParsedEventDate[] {
   if (!ev) return [];
-  const rawList =
-    Array.isArray(ev.dates) && ev.dates.length > 0
-      ? ev.dates
-      : Array.isArray(ev.data?.dates) && ev.data.dates.length > 0
-        ? ev.data.dates
-        : ev.date || ev.data?.date
-          ? [ev.date || ev.data?.date]
+  const data = unwrapEventData(ev);
+  const flat = ev as EventDataLike;
+  const rawList: EventDateValue[] =
+    Array.isArray(flat.dates) && flat.dates.length > 0
+      ? flat.dates
+      : Array.isArray(data?.dates) && data.dates.length > 0
+        ? data.dates
+        : flat.date || data?.date
+          ? [(flat.date || data?.date)!]
           : [];
 
   const now = new Date();
   const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const title = ev.title || ev.data?.title || 'Event';
-  const desc = ev.teaser || ev.data?.teaser || ev.description || ev.body || '';
-  const location = ev.location || ev.data?.location || '';
-  const startTime = ev.startTime ?? ev.data?.startTime;
-  const endTime = ev.endTime ?? ev.data?.endTime;
+  const title = flat.title || data?.title || 'Event';
+  const desc = flat.teaser || data?.teaser || flat.description || ev.body || '';
+  const location = flat.location || data?.location || '';
+  const startTime = flat.startTime ?? data?.startTime;
+  const endTime = flat.endTime ?? data?.endTime;
   const time = formatEventTime(startTime, endTime);
 
-  return rawList.map((d: any) => {
+  return rawList.map((d) => {
     const dStr =
       typeof d === 'string'
         ? d.split('T')[0]
@@ -429,7 +489,7 @@ export function parseEventDatesList(ev: any): ParsedEventDate[] {
       formatted,
       time,
       isUpcoming: timestamp >= todayMidnight,
-      icsUrl: createIcsDownload(title, desc, location, dStr, startTime, endTime),
+      icsUrl: createIcsDownload(title, desc, location, dStr, startTime ?? undefined, endTime),
     };
   });
 }
@@ -437,16 +497,16 @@ export function parseEventDatesList(ev: any): ParsedEventDate[] {
 /**
  * Utility to get series metadata for an event from a list of events.
  */
-export function getSeriesInfo(eventId: string, allEvents: any[]): SeriesInfo | null {
-  const event = allEvents.find((e) => (e.id || e.slug) === eventId);
+export function getSeriesInfo(eventId: string, allEvents: EventLike[]): SeriesInfo | null {
+  const event = allEvents.find((e) => getEventId(e) === eventId);
   if (!event) return null;
 
-  const seriesKey = event.series || event.data?.series;
+  const seriesKey = unwrapEventData(event)?.series;
   if (!seriesKey) return null;
 
   const seriesEvents = allEvents
     .filter((e) => {
-      const s = e.series || e.data?.series;
+      const s = unwrapEventData(e)?.series;
       const d = getEventPrimaryDate(e);
       return s === seriesKey && d;
     })
@@ -458,7 +518,7 @@ export function getSeriesInfo(eventId: string, allEvents: any[]): SeriesInfo | n
 
   if (seriesEvents.length === 0) return null;
 
-  const currentIndex = seriesEvents.findIndex((e) => (e.id || e.slug) === eventId);
+  const currentIndex = seriesEvents.findIndex((e) => getEventId(e) === eventId);
   if (currentIndex === -1) return null;
 
   const years = [
@@ -469,12 +529,15 @@ export function getSeriesInfo(eventId: string, allEvents: any[]): SeriesInfo | n
   return {
     editionNumber: editionNumber > 0 ? editionNumber : null,
     years: years,
-    seriesEvents: seriesEvents.map((e) => ({
-      id: e.slug || e.id,
-      title: e.title || e.data?.title,
-      date: getEventPrimaryDate(e),
-      series: e.series || e.data?.series,
-    })),
+    seriesEvents: seriesEvents.map((e) => {
+      const data = unwrapEventData(e);
+      return {
+        id: e.slug || e.id || '',
+        title: data?.title || '',
+        date: getEventPrimaryDate(e),
+        series: data?.series,
+      };
+    }),
   };
 }
 
@@ -483,14 +546,14 @@ export function getSeriesInfo(eventId: string, allEvents: any[]): SeriesInfo | n
  * (nearest upcoming event, or latest past event) for series display.
  */
 export function computeSeriesGrouped(
-  allEvents: any[]
+  allEvents: EventLike[]
 ): Map<string, { id: string; moreCount: number }> {
   const now = new Date();
   now.setHours(0, 0, 0, 0);
-  const grouped = new Map<string, any[]>();
+  const grouped = new Map<string, EventLike[]>();
 
   allEvents.forEach((e) => {
-    const s = e.series || e.data?.series;
+    const s = unwrapEventData(e)?.series;
     if (s) {
       if (!grouped.has(s)) {
         grouped.set(s, []);
@@ -502,9 +565,8 @@ export function computeSeriesGrouped(
   const representativeMap = new Map<string, { id: string; moreCount: number }>();
 
   grouped.forEach((seriesEvents, seriesKey) => {
-    const getEvId = (e: any) => e.id || e.slug;
     if (seriesEvents.length === 1) {
-      representativeMap.set(seriesKey, { id: getEvId(seriesEvents[0]), moreCount: 0 });
+      representativeMap.set(seriesKey, { id: getEventId(seriesEvents[0]), moreCount: 0 });
       return;
     }
 
@@ -514,7 +576,7 @@ export function computeSeriesGrouped(
       return d.getTime() >= now.getTime();
     });
 
-    let selected: any = null;
+    let selected: EventLike | null = null;
     if (upcoming.length > 0) {
       upcoming.sort(
         (a, b) =>
@@ -532,7 +594,7 @@ export function computeSeriesGrouped(
     }
 
     representativeMap.set(seriesKey, {
-      id: getEvId(selected),
+      id: getEventId(selected),
       moreCount: seriesEvents.length - 1,
     });
   });

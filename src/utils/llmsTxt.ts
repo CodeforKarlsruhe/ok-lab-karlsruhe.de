@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { FEDIVERSE_DEFAULT_URL, MASTODON_PROFILE_URL } from './blog';
 import { formatEventDates, getEffectiveEventDate, isEventUpcoming } from './events';
+import { toAbsoluteUrl as toAbsoluteSeoUrl } from './seo';
 import { stripMarkdown } from './qrcode';
 
 export const DEFAULT_BASE_URL = 'https://ok-lab-karlsruhe.de';
@@ -18,11 +19,6 @@ export interface LlmsTxtInput {
 function normalizeBaseUrl(baseUrl: string): string {
   const trimmed = baseUrl.trim().replace(/\/+$/, '');
   return trimmed || DEFAULT_BASE_URL;
-}
-
-function toAbsoluteUrl(base: string, path: string): string {
-  const cleanPath = path.replace(/^\/+/, '');
-  return cleanPath ? `${base}/${cleanPath}` : `${base}/`;
 }
 
 function cleanText(input?: string, maxLength = 180): string {
@@ -66,7 +62,7 @@ export function buildLlmsTxt(
   now = new Date()
 ): string {
   const base = normalizeBaseUrl(baseUrl);
-  const url = (path: string) => toAbsoluteUrl(base, path);
+  const url = (path: string) => toAbsoluteSeoUrl(path, base);
 
   const rawLead =
     typeof input.home?.data?.hero?.lead === 'string' ? input.home.data.hero.lead : undefined;

@@ -10,5 +10,6 @@
   "size": "Unbekannt",
   "personIds": ["andreas-kugel"],
   "useCases": "Klimamonitoring, Klimadashboard, Heatmaps, OSM-Synchronisation",
-  "image": "/assets/images/datasets/ka-klimadashboard-data/image.webp"
+  "image": "/assets/images/datasets/ka-klimadashboard-data/image.webp",
+  "imageAlt": "Screenshot des Prototyps „Klima Karlsruhe – Städtischer Klimaschutz“ mit Handlungsfeldern und Meilenstein-Zeitachse für Maßnahme A1.1 Energieleitplan"
 }

@@ -10,5 +10,6 @@
   "size": "Jahresdatensatz",
   "personIds": ["stefan-jergentz"],
   "useCases": "Mobilitätsanalyse Radverkehr",
-  "image": "/assets/images/datasets/ka-stadtradeln/image.webp"
+  "image": "/assets/images/datasets/ka-stadtradeln/image.webp",
+  "imageAlt": "Stadtkarte des Karlsruher Schlossplatzes mit rot markierten GPS-Messpunkten aus dem Stadtradeln-Datensatz"
 }

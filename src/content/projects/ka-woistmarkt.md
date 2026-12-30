@@ -5,6 +5,7 @@ teaser: >-
   Interaktive Karte von Wochenmärkten mit Infos und Öffnungszeiten periodischer
   Märkte (auch Flohmärkte) in Karlsruhe und weiteren ausgewählten Städten.
 image: /assets/images/projects/ka-woistmarkt/image.webp
+imageAlt: 'Übersichtskarte der Wochenmärkte in Karlsruhe im Projekt Wo ist Markt? (© OK Lab Karlsruhe)'
 scope: internal
 status: active
 category: Urban Data

@@ -4,9 +4,9 @@ import type { CollectionEntry } from 'astro:content';
 
 function mockProject(
   id: string,
-  category: string,
+  category: CollectionEntry<'projects'>['data']['category'],
   scope: 'internal' | 'external' | 'idea' = 'internal',
-  relatedProjectIds: any[] = [],
+  relatedProjectIds: Array<string | { id: string; collection: 'projects' }> = [],
   tags: string[] = []
 ): CollectionEntry<'projects'> {
   return {
@@ -16,8 +16,9 @@ function mockProject(
       title: `Project ${id}`,
       teaser: `Teaser for ${id}`,
       scope,
-      category: category as any,
-      relatedProjectIds,
+      category,
+      relatedProjectIds:
+        relatedProjectIds as unknown as CollectionEntry<'projects'>['data']['relatedProjectIds'],
       tags,
       personIds: [],
       organizationIds: [],

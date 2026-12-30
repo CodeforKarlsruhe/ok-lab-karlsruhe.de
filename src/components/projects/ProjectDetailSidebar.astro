@@ -121,7 +121,7 @@ const isExternal = project.data.scope === 'external';
   {project.data.press && project.data.press.length > 0 && (
     <SideCard title="Presse & Referenzen">
       <ul>
-        {project.data.press.map((pr: any) => (
+        {project.data.press.map((pr) => (
           <li>
             {pr.url ? (
               <a href={pr.url} target="_blank" rel="noopener noreferrer" class="link-subtle">

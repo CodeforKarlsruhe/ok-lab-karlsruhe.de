@@ -15,6 +15,7 @@ startTime: '17:00'
 endTime: '20:00'
 location: Triangel Space
 image: /assets/images/events/odd24/image.webp
+imageAlt: 'Veranstaltungsbild zu den Open Data HackDays 2024 in Karlsruhe'
 featured: false
 pinned: false
 registrationOpen: false
