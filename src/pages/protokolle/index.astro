@@ -30,6 +30,7 @@ const protocolTypes = [
   title="Protokolle"
   description="Alle öffentlichen Treffen, Beschlüsse und Arbeitsergebnisse des OK Lab Karlsruhe transparent dokumentiert."
   activeNav="protokolle"
+  noindex={sortedProtocols.length === 0}
   jsonLd={buildBreadcrumbJsonLd(
     [
       { name: 'Startseite', path: '/' },

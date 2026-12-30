@@ -1,7 +1,11 @@
 import type { CollectionEntry } from 'astro:content';
-import { FEDIVERSE_DEFAULT_URL, MASTODON_PROFILE_URL } from './blog';
-import { formatEventDates, getEffectiveEventDate, isEventUpcoming } from './events';
-import { toAbsoluteUrl as toAbsoluteSeoUrl } from './seo';
+import { FEDIVERSE_DEFAULT_URL, MASTODON_PROFILE_URL, formatBlogDate } from './blog';
+import { formatEventDates, getEffectiveEventDate, isEventUpcoming, parseDateSafe } from './events';
+import {
+  INSTAGRAM_PROFILE_URL,
+  YOUTUBE_CHANNEL_URL,
+  toAbsoluteUrl as toAbsoluteSeoUrl,
+} from './seo';
 import { stripMarkdown } from './qrcode';
 
 export const DEFAULT_BASE_URL = 'https://ok-lab-karlsruhe.de';
@@ -14,6 +18,8 @@ export interface LlmsTxtInput {
   projects: CollectionEntry<'projects'>[];
   events: CollectionEntry<'events'>[];
   datasets: CollectionEntry<'datasets'>[];
+  portals?: CollectionEntry<'portale'>[];
+  blog?: CollectionEntry<'blog'>[];
 }
 
 function normalizeBaseUrl(baseUrl: string): string {
@@ -89,6 +95,7 @@ export function buildLlmsTxt(
     ...pickProjects((p) => p.data.featured && p.data.scope !== 'external'),
     ...pickProjects((p) => p.data.scope === 'internal' && p.data.status === 'active'),
     ...pickProjects((p) => p.data.scope === 'idea'),
+    ...pickProjects((p) => p.data.scope === 'internal' && p.data.status !== 'active'),
   ];
 
   const projectLines: string[] = [];
@@ -107,8 +114,14 @@ export function buildLlmsTxt(
   for (const project of orderedProjects) {
     const teaser = cleanText(project.data.teaser, 160);
     const label =
-      project.data.scope === 'idea' ? `${project.data.title} (Idee)` : project.data.title;
-    projectLines.push(formatBullet(label, url(`/projekte/${project.id}`), teaser));
+      project.data.scope === 'idea'
+        ? `${project.data.title} (Idee)`
+        : project.data.status === 'completed'
+          ? `${project.data.title} (abgeschlossen)`
+          : project.data.status === 'archived'
+            ? `${project.data.title} (archiviert)`
+            : project.data.title;
+    projectLines.push(formatBullet(label, url(`/projekte/${project.id}/`), teaser));
   }
 
   const externalProjectLines: string[] = [];
@@ -121,7 +134,7 @@ export function buildLlmsTxt(
       externalProjectLines.push(
         formatBullet(
           project.data.title,
-          url(`/projekte/${project.id}`),
+          url(`/projekte/${project.id}/`),
           cleanText(project.data.teaser, 160)
         )
       );
@@ -151,21 +164,45 @@ export function buildLlmsTxt(
     const rhythm = cleanText(ev.data.rhythm, 120) || formatEventDates(ev.data);
     const teaser = cleanText(ev.data.teaser, 140);
     const detail = teaser ? `${rhythm} – ${teaser}` : rhythm;
-    eventLines.push(formatBullet(ev.data.title, url(`/events/${ev.id}`), detail));
+    eventLines.push(formatBullet(ev.data.title, url(`/events/${ev.id}/`), detail));
   }
   for (const ev of upcomingEvents) {
     const dateLabel = formatEventDates(ev.data);
     const teaser = cleanText(ev.data.teaser, 140);
     const detail = teaser ? `${dateLabel} – ${teaser}` : dateLabel;
-    eventLines.push(formatBullet(ev.data.title, url(`/events/${ev.id}`), detail));
+    eventLines.push(formatBullet(ev.data.title, url(`/events/${ev.id}/`), detail));
   }
+
+  // Portals: sorted alphabetically in German.
+  const portals = dedupeById(input.portals || []).sort(byTitleDe);
+  const portalLines = portals.map((portal) =>
+    formatBullet(
+      portal.data.title,
+      url(`/daten/portale/${portal.id}/`),
+      cleanText(portal.data.description, 160)
+    )
+  );
+
+  // Blog: latest 10 posts sorted newest first.
+  const blogPosts = dedupeById(input.blog || [])
+    .sort((a, b) => parseDateSafe(b.data.date).getTime() - parseDateSafe(a.data.date).getTime())
+    .slice(0, 10);
+  const blogLines = blogPosts.map((post) => {
+    const explicitTitle = post.data.title?.trim();
+    const title =
+      explicitTitle ||
+      cleanText(post.body, 70) ||
+      `Blog-Beitrag vom ${formatBlogDate(post.data.date)}`;
+    const dateLabel = formatBlogDate(post.data.date);
+    return formatBullet(title, url(`/blog/${post.id}/`), dateLabel);
+  });
 
   // Datasets: sorted alphabetically in German.
   const datasets = dedupeById(input.datasets).sort(byTitleDe);
   const datasetLines = datasets.map((ds) =>
     formatBullet(
       ds.data.title,
-      url(`/daten/${ds.id}`),
+      url(`/daten/${ds.id}/`),
       cleanText(ds.data.teaser || ds.data.description, 160)
     )
   );
@@ -235,11 +272,15 @@ export function buildLlmsTxt(
     '## Offene Datensätze',
     '',
     ...(datasetLines.length > 0 ? datasetLines : ['Aktuell sind keine Datensätze hinterlegt.']),
+    ...(portalLines.length > 0 ? ['', '## Datenportale', '', ...portalLines] : []),
+    ...(blogLines.length > 0 ? ['', '## Aktuelle Blog-Beiträge', '', ...blogLines] : []),
     '',
     '## Kontakt & Kanäle',
     '',
     formatBullet('E-Mail', 'mailto:info@ok-lab-karlsruhe.de', 'info@ok-lab-karlsruhe.de'),
     formatBullet('GitHub', 'https://github.com/CodeforKarlsruhe', 'Quellcode und Issue-Tracker'),
+    formatBullet('Instagram', INSTAGRAM_PROFILE_URL, 'Einblicke, Reels und Veranstaltungshinweise'),
+    formatBullet('YouTube', YOUTUBE_CHANNEL_URL, 'Vorträge, Rückblicke und Projektvideos'),
     formatBullet('Mastodon', MASTODON_PROFILE_URL, 'Neuigkeiten im Fediverse'),
     formatBullet('Feddit', FEDIVERSE_DEFAULT_URL, 'Community-Austausch zu Open Data in Karlsruhe'),
     '',

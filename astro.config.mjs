@@ -16,6 +16,7 @@ const isDev =
 const isNetlify = Boolean(process.env.NETLIFY);
 const useKeystatic = isDev || isNetlify;
 
+// Exclude non-indexable pages; remove /protokolle once public protocols exist.
 const excludedSitemapPaths = new Set([
   '/suche',
   '/suche/',
@@ -23,6 +24,8 @@ const excludedSitemapPaths = new Set([
   '/tooling/',
   '/404',
   '/404/',
+  '/protokolle',
+  '/protokolle/',
 ]);
 
 const site =
