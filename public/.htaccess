@@ -1,5 +1,7 @@
 # STRATO Apache 2.4 configuration for OK Lab Karlsruhe
 
+ErrorDocument 404 /404.html
+
 <IfModule mod_dir.c>
   DirectoryIndex index.html
 </IfModule>
