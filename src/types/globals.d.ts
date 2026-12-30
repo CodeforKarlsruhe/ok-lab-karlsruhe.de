@@ -22,6 +22,7 @@ export interface FullCalendarOptions {
     list: string;
   };
   events: CalendarEvent[];
+  eventDisplay?: 'auto' | 'block' | 'list-item' | 'background' | 'inverse-background' | 'none';
   eventColor: string;
   eventClick: (info: FullCalendarEventClickInfo) => void;
 }
