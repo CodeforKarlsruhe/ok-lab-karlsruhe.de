@@ -13,6 +13,7 @@ startTime: '15:00'
 endTime: '18:00'
 location: ZKM
 image: /assets/images/events/sensors22-2/image.webp
+imageAlt: 'Veranstaltungsbild zum Sensor Workshop 2022-2 in Karlsruhe'
 registrationOpen: false
 personIds:
   - andreas-kugel

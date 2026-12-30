@@ -5,6 +5,7 @@ import {
   highlightHtml,
   stripMarkdownForSearch,
   SEARCH_FUSE_OPTIONS,
+  extractNotFoundQuery,
   typeIcons,
   type SearchDoc,
 } from './search';
@@ -298,6 +299,80 @@ describe('search utils', () => {
       // "project" must not match all docs via their prefixed `project-*` id
       const prefixProbe = fuse.search('project-ris');
       expect(prefixProbe.every((r) => r.item.slug !== 'ka-open-sense')).toBe(true);
+    });
+  });
+
+  describe('extractNotFoundQuery', () => {
+    it('extracts normalized query from the last path segment', () => {
+      expect(extractNotFoundQuery('/projekte/ris-ki')).toBe('ris ki');
+      expect(extractNotFoundQuery('/alt/baumkataster')).toBe('baumkataster');
+      expect(extractNotFoundQuery('/projekte/ris-ki/')).toBe('ris ki');
+      expect(extractNotFoundQuery('///foo/bar///')).toBe('bar');
+      expect(extractNotFoundQuery('/events/open_data-day')).toBe('open data day');
+    });
+
+    it('strips common static extensions and decodes German umlauts safely', () => {
+      expect(extractNotFoundQuery('/events/odd-2025.html')).toBe('odd 2025');
+      expect(extractNotFoundQuery('/old/page.php')).toBe('page');
+      expect(extractNotFoundQuery('/themen/mobilit%C3%A4t')).toBe('mobilität');
+      expect(() => extractNotFoundQuery('/bad/%E0%A4%A')).not.toThrow();
+    });
+
+    it('returns empty string for root, 404, index, and single-char segments', () => {
+      expect(extractNotFoundQuery('/')).toBe('');
+      expect(extractNotFoundQuery('/404')).toBe('');
+      expect(extractNotFoundQuery('/404.html')).toBe('');
+      expect(extractNotFoundQuery('/index.html')).toBe('');
+      expect(extractNotFoundQuery('/a')).toBe('');
+    });
+
+    it('finds relevant top-3 matches when paired with Fuse.js', async () => {
+      const Fuse = (await import('fuse.js')).default;
+      const docs: SearchDoc[] = [
+        {
+          id: 'project-ris-ki',
+          slug: 'ris-ki',
+          title: 'RIS-KI',
+          description: 'Stadtratsvorlagen analysieren',
+          type: 'project',
+          typeLabel: 'Lab-Projekt',
+          url: '/projekte/ris-ki',
+        },
+        {
+          id: 'project-ris-hub',
+          slug: 'ris-hub-karlsruhe',
+          title: 'RIS Hub Karlsruhe',
+          description: 'Sammlung rund um Ratsinformationssysteme',
+          type: 'idea',
+          typeLabel: 'Idee',
+          url: '/projekte/ris-hub-karlsruhe',
+        },
+        {
+          id: 'event-odd25',
+          slug: 'odd-2025',
+          title: 'Open Data Day 2025',
+          description: 'Hackathon 2025',
+          type: 'event',
+          typeLabel: 'Event',
+          url: '/events/odd-2025',
+        },
+        {
+          id: 'project-unrelated',
+          slug: 'baumkataster',
+          title: 'Baumkataster',
+          description: 'Bäume in Karlsruhe',
+          type: 'project',
+          typeLabel: 'Lab-Projekt',
+          url: '/projekte/baumkataster',
+        },
+      ];
+
+      const query = extractNotFoundQuery('/alt/ris-ki-2025/');
+      expect(query).toBe('ris ki 2025');
+      const fuse = new Fuse(docs, SEARCH_FUSE_OPTIONS);
+      const direct = fuse.search(extractNotFoundQuery('/alt/ris-ki/'));
+      expect(direct[0]?.item.slug).toBe('ris-ki');
+      expect(direct.some((r) => r.item.slug === 'baumkataster')).toBe(false);
     });
   });
 });

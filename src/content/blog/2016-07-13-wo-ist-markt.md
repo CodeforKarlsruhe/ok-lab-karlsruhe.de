@@ -2,6 +2,7 @@
 title: Nie wieder planlos zum Wochenmarkt! 🍅🥦
 date: '2016-07-13'
 image: /assets/images/blog/2016-07-13-wo-ist-markt/image.webp
+imageAlt: 'Beitragsbild zum Blogpost über Wochenmärkte in Karlsruhe (© OK Lab Karlsruhe)'
 projectIds:
   - ka-woistmarkt
 eventIds: []

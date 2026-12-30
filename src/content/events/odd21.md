@@ -11,6 +11,7 @@ dates:
   - '2021-03-06'
 location: Online
 image: /assets/images/events/odd21/image.svg
+imageAlt: 'Grafik zum Open Data Day 2021 des OK Lab Karlsruhe (© OK Lab Karlsruhe)'
 registrationOpen: false
 personIds:
   - andreas-kugel

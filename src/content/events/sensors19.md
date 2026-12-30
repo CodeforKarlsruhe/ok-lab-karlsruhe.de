@@ -12,6 +12,7 @@ dates:
   - '2019-07-01'
 location: TBA
 image: /assets/images/events/sensors19/image.webp
+imageAlt: 'Veranstaltungsbild zum Umweltsensoren-Workshop 2019 in Karlsruhe'
 featured: false
 pinned: false
 registrationOpen: false

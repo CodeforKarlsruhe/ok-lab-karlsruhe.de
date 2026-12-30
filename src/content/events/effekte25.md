@@ -13,6 +13,7 @@ startTime: '11:00'
 endTime: '18:00'
 location: Schlossplatz Karlsruhe Effekte Festival, Experimentierpark vor dem Schloss
 image: /assets/images/events/effekte25/image.webp
+imageAlt: 'Veranstaltungsbild zum Effekte Festival 2025: Underständ the Länd'
 registrationOpen: false
 personIds:
   - andreas-kugel

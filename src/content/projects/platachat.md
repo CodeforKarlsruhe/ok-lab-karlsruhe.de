@@ -5,6 +5,7 @@ teaser: >-
   Wie man mit einem Umwelt-Chatbot und KI über Stadtgrün und Politik sprechen
   kann.
 image: /assets/images/projects/platachat/image.webp
+imageAlt: 'Projektgrafik „Hat eigentlich jemand mal die Platanen gefragt?“ (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
 category: Umwelt & Klima
