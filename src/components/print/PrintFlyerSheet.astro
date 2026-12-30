@@ -1,0 +1,452 @@
+---
+import type { PrintMetaItem } from './EntityPrintSheets.astro';
+
+interface Props {
+  typeLabel: string;
+  title: string;
+  flyerTeaser: string;
+  heroImage: string | null;
+  cleanGallery: string[];
+  flyerPrimaryMeta: PrintMetaItem[];
+  flyerTags: string[];
+  itemQrSvg: string;
+  labQrSvg: string;
+  displayUrl: string;
+  accentColor: string;
+}
+
+const {
+  typeLabel,
+  title,
+  flyerTeaser,
+  heroImage,
+  cleanGallery,
+  flyerPrimaryMeta,
+  flyerTags,
+  itemQrSvg,
+  labQrSvg,
+  displayUrl,
+  accentColor,
+} = Astro.props;
+
+const hasGallery = cleanGallery.length > 0;
+---
+
+<section
+  class:list={['print-flyer-sheet', { 'has-gallery': hasGallery, 'no-gallery': !hasGallery }]}
+  style={`background-color: ${accentColor};`}
+>
+  {hasGallery ? (
+    <div class="flyer-columns">
+      <div class="flyer-left-col">
+        <div class="flyer-hero-frame">
+          {heroImage ? (
+            <img src={heroImage} alt="" />
+          ) : (
+            <div class="flyer-hero-placeholder">
+              <span class="flyer-placeholder-kicker">{typeLabel}</span>
+              <span class="flyer-placeholder-title">{title}</span>
+            </div>
+          )}
+        </div>
+
+        <div class="flyer-info-card">
+          <div class="flyer-info-text">
+            <div class="flyer-url">{displayUrl}</div>
+            <h1 class="flyer-title">{title}</h1>
+            {flyerTeaser && <p class="flyer-teaser">{flyerTeaser}</p>}
+          </div>
+
+          <div class="flyer-card-footer">
+            <div class="flyer-item-qr" set:html={itemQrSvg} />
+            {(flyerPrimaryMeta.length > 0 || flyerTags.length > 0) && (
+              <div class="flyer-meta-col">
+                {flyerPrimaryMeta.length > 0 && (
+                  <dl class="flyer-meta-list">
+                    {flyerPrimaryMeta.map((item) => (
+                      <div class="flyer-meta-row">
+                        <dt>{item.label}:</dt>
+                        <dd>{item.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {flyerTags.length > 0 && (
+                  <div class="flyer-badges">
+                    {flyerTags.map((tag) => (
+                      <span class="flyer-badge">{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div class="flyer-right-col">
+        <div class="flyer-gallery-stack">
+          {cleanGallery.map((imgUrl) => (
+            <div class="flyer-thumb-frame">
+              <img src={imgUrl} alt="" />
+            </div>
+          ))}
+        </div>
+
+        <div class="flyer-brand-card">
+          <div class="flyer-lab-id">
+            <img src="/assets/images/okl.svg" alt="" class="flyer-lab-logo" />
+            <span class="flyer-lab-url">ok-lab-karlsruhe.de</span>
+          </div>
+          <div class="flyer-lab-qr" set:html={labQrSvg} />
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="flyer-stacked">
+      <div class="flyer-hero-frame">
+        {heroImage ? (
+          <img src={heroImage} alt="" />
+        ) : (
+          <div class="flyer-hero-placeholder">
+            <span class="flyer-placeholder-kicker">{typeLabel}</span>
+            <span class="flyer-placeholder-title">{title}</span>
+          </div>
+        )}
+      </div>
+
+      <div class="flyer-bottom-row">
+        <div class="flyer-info-card">
+          <div class="flyer-info-text">
+            <div class="flyer-url">{displayUrl}</div>
+            <h1 class="flyer-title">{title}</h1>
+            {flyerTeaser && <p class="flyer-teaser">{flyerTeaser}</p>}
+          </div>
+
+          <div class="flyer-card-footer">
+            <div class="flyer-item-qr" set:html={itemQrSvg} />
+            {(flyerPrimaryMeta.length > 0 || flyerTags.length > 0) && (
+              <div class="flyer-meta-col">
+                {flyerPrimaryMeta.length > 0 && (
+                  <dl class="flyer-meta-list">
+                    {flyerPrimaryMeta.map((item) => (
+                      <div class="flyer-meta-row">
+                        <dt>{item.label}:</dt>
+                        <dd>{item.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {flyerTags.length > 0 && (
+                  <div class="flyer-badges">
+                    {flyerTags.map((tag) => (
+                      <span class="flyer-badge">{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="flyer-brand-card">
+          <div class="flyer-lab-id">
+            <img src="/assets/images/okl.svg" alt="" class="flyer-lab-logo" />
+            <span class="flyer-lab-url">ok-lab-karlsruhe.de</span>
+          </div>
+          <div class="flyer-lab-qr" set:html={labQrSvg} />
+        </div>
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  @media print {
+    .print-flyer-sheet {
+      display: none !important;
+    }
+
+    :global(html[data-print-mode='flyer']) .print-flyer-sheet {
+      display: block !important;
+      page: flyer;
+      box-sizing: border-box;
+      height: 100vh;
+      width: 100%;
+      padding: 0.6cm;
+      border-radius: 0;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .flyer-item-qr :global(svg),
+    .flyer-lab-qr :global(svg) {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .flyer-columns {
+      display: grid;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 0.45cm;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .flyer-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45cm;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .flyer-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35cm;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .flyer-gallery-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35cm;
+      flex: 1 1 0;
+      min-height: 0;
+    }
+
+    .flyer-stacked {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45cm;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .flyer-bottom-row {
+      display: grid;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 0.45cm;
+      flex: 1 1 0;
+      min-height: 0;
+    }
+
+    .flyer-hero-frame {
+      flex: 1.45 1 0;
+      min-height: 0;
+      width: 100%;
+      background: #ffffff !important;
+      border-radius: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flyer-hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .flyer-hero-placeholder {
+      padding: 1cm;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25cm;
+    }
+
+    .flyer-placeholder-kicker {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #4b5563 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .flyer-placeholder-title {
+      font-size: 20pt;
+      font-weight: 700;
+      color: #111111 !important;
+    }
+
+    .flyer-thumb-frame {
+      flex: 1 1 0;
+      min-height: 0;
+      background: #ffffff !important;
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    .flyer-thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .flyer-info-card {
+      flex: 1 1 0;
+      min-height: 0;
+      background: #ffffff !important;
+      border-radius: 0;
+      padding: 0.5cm 0.6cm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35cm;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .flyer-url {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #111111 !important;
+      margin-bottom: 0.08cm;
+    }
+
+    .flyer-title {
+      font-size: 17.5pt;
+      font-weight: 600;
+      line-height: 1.14;
+      color: #111111 !important;
+      margin: 0 0 0.14cm 0;
+    }
+
+    .flyer-teaser {
+      font-size: 10pt;
+      line-height: 1.35;
+      color: #1f2937 !important;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .flyer-card-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.5cm;
+      min-height: 0;
+    }
+
+    .flyer-item-qr {
+      width: 2.7cm;
+      height: 2.7cm;
+      background: #ffffff !important;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .flyer-meta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 0.18cm;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .flyer-meta-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.06cm;
+      font-size: 8.5pt;
+      line-height: 1.28;
+      text-align: right;
+      color: #1f2937 !important;
+    }
+
+    .flyer-meta-row dt {
+      display: inline;
+      font-weight: 700;
+      color: #111111 !important;
+      margin-right: 0.3em;
+    }
+
+    .flyer-meta-row dd {
+      display: inline;
+      margin: 0;
+      color: #374151 !important;
+    }
+
+    .flyer-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.14cm;
+    }
+
+    .flyer-badge {
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: #374151 !important;
+      background: #f3f4f6 !important;
+      border: 0.5pt solid #d1d5db;
+      padding: 0.06cm 0.2cm;
+      border-radius: 2px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .flyer-brand-card {
+      background: #ffffff !important;
+      border-radius: 0;
+      padding: 0.35cm 0.4cm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35cm;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .flyer-right-col .flyer-brand-card {
+      height: 4.1cm;
+      flex-shrink: 0;
+    }
+
+    .flyer-lab-id {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.14cm;
+      min-width: 0;
+    }
+
+    .flyer-lab-logo {
+      width: 2.05cm;
+      height: auto;
+      display: block;
+    }
+
+    .flyer-lab-url {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #111111 !important;
+      white-space: nowrap;
+    }
+
+    .flyer-lab-qr {
+      width: 2.6cm;
+      height: 2.6cm;
+      background: #ffffff !important;
+      padding: 0;
+      flex-shrink: 0;
+    }
+  }
+</style>
