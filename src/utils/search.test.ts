@@ -6,6 +6,13 @@ import {
   stripMarkdownForSearch,
   SEARCH_FUSE_OPTIONS,
   extractNotFoundQuery,
+  buildSearchUrlParams,
+  computeSearchTypeCounts,
+  filterSearchDocs,
+  formatSearchStatusText,
+  isContentDoc,
+  matchesSearchTypeFilter,
+  normalizeSearchTypeParam,
   typeIcons,
   type SearchDoc,
 } from './search';
@@ -373,6 +380,117 @@ describe('search utils', () => {
       const direct = fuse.search(extractNotFoundQuery('/alt/ris-ki/'));
       expect(direct[0]?.item.slug).toBe('ris-ki');
       expect(direct.some((r) => r.item.slug === 'baumkataster')).toBe(false);
+    });
+  });
+
+  describe('shared search filter & URL helpers', () => {
+    const sampleDocs: SearchDoc[] = [
+      {
+        id: 'project-1',
+        title: 'Klimakarte',
+        description: 'Klima',
+        type: 'project',
+        typeLabel: 'Lab-Projekt',
+        url: '/projekte/klimakarte',
+        tags: ['Klima', 'Open Data'],
+        personIds: ['anna'],
+        organizationIds: ['stadt-ka'],
+      },
+      {
+        id: 'idea-1',
+        title: 'Radidee',
+        description: 'Idee',
+        type: 'idea',
+        typeLabel: 'Idee',
+        url: '/projekte/radidee',
+        tags: ['Mobilität'],
+        personIds: ['ben'],
+        organizationIds: ['adfc'],
+      },
+      {
+        id: 'portal-1',
+        title: 'Datenportal',
+        description: 'Portal',
+        type: 'portal',
+        typeLabel: 'Portal',
+        url: '/daten/portale/portal-1',
+        tags: ['open data'],
+      },
+      {
+        id: 'event-1',
+        title: 'Treffen',
+        description: 'Event',
+        type: 'event',
+        typeLabel: 'Event',
+        url: '/events/treffen',
+      },
+      {
+        id: 'person-anna',
+        title: 'Anna',
+        description: 'Mitglied',
+        type: 'person',
+        typeLabel: 'Person',
+        url: '/suche?person=anna',
+      },
+    ];
+
+    it('distinguishes content docs from meta entries', () => {
+      expect(isContentDoc({ type: 'project' })).toBe(true);
+      expect(isContentDoc({ type: 'person' })).toBe(false);
+      expect(isContentDoc({ type: 'tag' })).toBe(false);
+      expect(isContentDoc({ type: 'organization' })).toBe(false);
+    });
+
+    it('groups ideas under project and portals under dataset and normalizes URL params', () => {
+      expect(matchesSearchTypeFilter('idea', 'project')).toBe(true);
+      expect(matchesSearchTypeFilter('portal', 'dataset')).toBe(true);
+      expect(matchesSearchTypeFilter('event', 'project')).toBe(false);
+      expect(matchesSearchTypeFilter('event', 'all')).toBe(true);
+      expect(normalizeSearchTypeParam('idea')).toBe('project');
+      expect(normalizeSearchTypeParam('portal')).toBe('dataset');
+      expect(normalizeSearchTypeParam(null)).toBe('all');
+      expect(normalizeSearchTypeParam('blog')).toBe('blog');
+    });
+
+    it('computes grouped bucket counts and filters by tag, person, and organization', () => {
+      const content = sampleDocs.filter(isContentDoc);
+      expect(computeSearchTypeCounts(content)).toEqual({
+        all: 4,
+        project: 2,
+        event: 1,
+        dataset: 1,
+        protocol: 0,
+        blog: 0,
+      });
+
+      expect(filterSearchDocs(content, { tag: 'OPEN DATA' }).map((d) => d.id)).toEqual([
+        'project-1',
+        'portal-1',
+      ]);
+      expect(filterSearchDocs(content, { person: 'ben', org: 'adfc' }).map((d) => d.id)).toEqual([
+        'idea-1',
+      ]);
+      expect(filterSearchDocs(content, { tag: 'all', person: 'all', org: 'all' })).toHaveLength(4);
+    });
+
+    it('formats German status text for singular/plural and builds query strings', () => {
+      expect(formatSearchStatusText(1, '', { tagLabel: 'Klima' })).toBe('1 Eintrag (Tag "Klima")');
+      expect(formatSearchStatusText(3, 'rad', { personLabel: 'Anna', orgLabel: 'Stadt KA' })).toBe(
+        '3 Einträge (von Anna, Organisation "Stadt KA") für "rad"'
+      );
+      expect(formatSearchStatusText(5, '', {})).toBe('5 Einträge verfügbar');
+      expect(formatSearchStatusText(2, 'baum', {})).toBe('2 Treffer für "baum"');
+
+      expect(
+        buildSearchUrlParams({
+          query: 'klima',
+          type: 'project',
+          tag: 'Open Data',
+          person: 'all',
+          org: 'stadt-ka',
+        })
+      ).toBe('q=klima&type=project&tag=Open+Data&org=stadt-ka');
+      expect(buildSearchUrlParams({ type: 'all', tag: 'all' })).toBe('');
     });
   });
 });
