@@ -2,8 +2,8 @@
 title: SensorCity Explorer
 date: '2023-09-01'
 teaser: >-
-  Erkundungstool für Umwelt- und Feinstaub-Sensoren im Stadtgebiet Karlsruhe
-  sowie offizielles Dashboard für städtische Sensoren.
+  Community-Erkundungstool von Max Liesegang für das städtische
+  SensorCity-Messnetz in Karlsruhe (Filter, Kartenansicht und Stationsdetails).
 image: /assets/images/projects/sensorcity/image.webp
 imageAlt: SensorCity Explorer Karlsruhe Live Demo
 scope: external
@@ -24,6 +24,7 @@ organizationIds:
 datasetIds:
   - ka-umweltdaten
 relatedProjectIds:
+  - sensorcity-dashboard
   - sensor-community
   - ka-open-sense
   - umweltsensor-das-fest-2024
@@ -32,7 +33,9 @@ externalLinks:
     url: https://geoportal.karlsruhe.de/sensorcity/Dashboard/
 ---
 
-Erkundungstool für Umwelt- und Feinstaub-Sensoren im Stadtgebiet Karlsruhe. Der von Max Liesegang entwickelte [KA SensorCity Explorer](https://maxliesegang.github.io/ka-sensorcity-explorer/) macht Daten aus dem städtischen SensorCity-Netzwerk interaktiv durchsuchbar. Dazu gehören rund 200 Live-Sensoren für Lufttemperatur, Pegelstände an Pfinz, Alb und Maxau, Regenschreiber, Bodensensoren und Wasserstände.
+Der von Max Liesegang entwickelte **[KA SensorCity Explorer](https://maxliesegang.github.io/ka-sensorcity-explorer/)** (erstellt mit KERN UX) ist ein eigenständiges Community-Werkzeug, das die Daten des städtischen SensorCity-Netzwerks übersichtlich und filterbar aufbereitet. Dazu gehören rund **206 Live-Sensoren** für Wetter/Lufttemperatur (98), Bodensensoren (96), Regenschreiber (2) und Wasserstände (3).
+
+Das offizielle Angebot der Stadt Karlsruhe ist getrennt als eigenes Projekt unter [SensorCity Dashboard (Stadt Karlsruhe)](/projekte/sensorcity-dashboard) beschrieben.
 
 ![KA SensorCity Explorer Dashboard](/assets/images/projects/sensorcity/explorer.webp)
 
