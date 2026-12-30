@@ -24,6 +24,7 @@ personIds:
   - jasmin-kunchiwala
 organizationIds:
   - ok-lab-karlsruhe
+  - stadt-karlsruhe-wissenschaftsbuero
 projectIds:
   - platachat
   - ris-ki

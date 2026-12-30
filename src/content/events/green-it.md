@@ -18,7 +18,7 @@ registrationOpen: false
 personIds:
   - andreas-kugel
 organizationIds:
-  - ok-lab-karlsruhe
+  - bmuv
 projectIds: []
 externalLinks:
   - name: BMUV Community Convention

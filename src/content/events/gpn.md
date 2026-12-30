@@ -17,7 +17,8 @@ imageAlt: 'Veranstaltungsbild zur GPN 2022 im ZKM Karlsruhe'
 registrationOpen: false
 personIds: []
 organizationIds:
-  - ok-lab-karlsruhe
+  - entropia
+  - zkm
 projectIds: []
 externalLinks: []
 ---

@@ -15,7 +15,7 @@ imageAlt: 'Bild zur Führung „Critical Zones – Offene Daten“ im ZKM Karlsr
 registrationOpen: false
 personIds: []
 organizationIds:
-  - ok-lab-karlsruhe
+  - zkm
 projectIds: []
 externalLinks:
   - name: Führung durch Kritische Zonen - Offene Daten
