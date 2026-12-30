@@ -3,6 +3,7 @@ title: Mietpreise in Karlsruhe
 date: '2015-12-15'
 teaser: Visualisierung der Mietpreise in Karlsruhe auf einer Karte.
 image: /assets/images/projects/ka-mietmap/image.webp
+imageAlt: 'Interaktive Mietpreiskarte für Karlsruhe (© OK Lab Karlsruhe)'
 scope: internal
 status: active
 category: Urban Data

@@ -13,6 +13,7 @@ startTime: '15:00'
 endTime: '18:00'
 location: ZKM
 image: /assets/images/events/sensors23-1/image.webp
+imageAlt: 'Veranstaltungsbild zum Sensor Workshop 2023-1 in Karlsruhe'
 registrationOpen: false
 personIds:
   - andreas-kugel

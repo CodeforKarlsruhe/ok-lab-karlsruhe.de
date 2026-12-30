@@ -6,6 +6,7 @@ teaser: >-
   im Nahverkehr mittels Slider, der alle nicht-barrierefreien Haltestellen
   ausblendet.
 image: /assets/images/projects/ka-accessmap/image.webp
+imageAlt: 'Kartenansicht von Access Map mit barrierefreien Haltestellen im KVV-Gebiet (© OK Lab Karlsruhe)'
 scope: internal
 status: active
 category: Barrierefreiheit

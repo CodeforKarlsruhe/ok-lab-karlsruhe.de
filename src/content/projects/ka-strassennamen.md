@@ -3,6 +3,7 @@ title: Straßennamen
 date: '2015-02-20'
 teaser: Visualisierung Karlsruher Straßennamen nach Geschlechtern.
 image: /assets/images/projects/ka-strassennamen/image.webp
+imageAlt: 'Kartendarstellung Karlsruher Straßennamen nach Geschlechtern (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
 category: Urban Data
@@ -38,16 +39,16 @@ Die Web-Anwendung sowie der Quellcode sind über GitHub Pages und `CodeforKarlsr
 {% table %}
 ---
 
-- ![](/assets/images/projects/ka-strassennamen/sophienstrasse.webp)
-- ![](/assets/images/projects/ka-strassennamen/erna-scheffler-strasse.webp)
+- ![Kartenausschnitt Sophienstraße im Projekt Straßennamen Karlsruhe](/assets/images/projects/ka-strassennamen/sophienstrasse.webp)
+- ![Kartenausschnitt Erna-Scheffler-Straße im Projekt Straßennamen Karlsruhe](/assets/images/projects/ka-strassennamen/erna-scheffler-strasse.webp)
 
 ---
 
-- ![](/assets/images/projects/ka-strassennamen/kaiserstrasse.webp)
-- ![](/assets/images/projects/ka-strassennamen/ada-lovelace-strasse.webp)
+- ![Kartenausschnitt Kaiserstraße im Projekt Straßennamen Karlsruhe](/assets/images/projects/ka-strassennamen/kaiserstrasse.webp)
+- ![Kartenausschnitt Ada-Lovelace-Straße im Projekt Straßennamen Karlsruhe](/assets/images/projects/ka-strassennamen/ada-lovelace-strasse.webp)
 
 ---
 
-- ![](/assets/images/projects/ka-strassennamen/mathystrasse.webp)
-- ![](/assets/images/projects/ka-strassennamen/emmy-noether-strasse.webp)
+- ![Kartenausschnitt Mathystraße im Projekt Straßennamen Karlsruhe](/assets/images/projects/ka-strassennamen/mathystrasse.webp)
+- ![Kartenausschnitt Emmy-Noether-Straße im Projekt Straßennamen Karlsruhe](/assets/images/projects/ka-strassennamen/emmy-noether-strasse.webp)
 {% /table %}

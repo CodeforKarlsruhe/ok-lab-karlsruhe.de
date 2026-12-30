@@ -6,6 +6,7 @@ teaser: >-
   deine Schätzung zur CO₂-Entwicklung ab und sieh, wie Realität und Klimaziele
   in Karlsruhe wirklich aussehen.
 image: /assets/images/projects/klimawatch/image.webp
+imageAlt: 'Darstellung der kommunalen Klimaziele im Projekt Klimawatch (© OK Lab Karlsruhe)'
 scope: internal
 status: active
 category: Umwelt & Klima
