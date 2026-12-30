@@ -11,7 +11,7 @@ interface SubItem {
 }
 
 interface Props {
-  resource?: CollectionEntry<'portale'> | CollectionEntry<'organizations'> | Record<string, any>;
+  resource?: CollectionEntry<'portale'> | CollectionEntry<'organizations'>;
   title?: string;
   url?: string;
   description?: string;
@@ -22,7 +22,7 @@ interface Props {
   hasLinkedEntries?: boolean;
   slim?: boolean;
   class?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const {
@@ -40,37 +40,31 @@ const {
   ...rest
 } = Astro.props;
 
-const raw = resource
-  ? 'data' in resource && resource.data
-    ? { id: resource.id, ...resource.data }
-    : resource
-  : {};
+const portalResource = resource?.collection === 'portale' ? resource : undefined;
+const orgResource = resource?.collection === 'organizations' ? resource : undefined;
+const isPortal = Boolean(portalResource);
+const isOrg = Boolean(orgResource);
 
-const isPortal = Boolean(resource && 'collection' in resource && resource.collection === 'portale');
-const isOrg = Boolean(
-  resource && 'collection' in resource && resource.collection === 'organizations'
-);
-const title = propTitle ?? raw.title ?? raw.name ?? '';
+const title = propTitle ?? portalResource?.data.title ?? orgResource?.data.name ?? '';
 const orgSearchUrl =
-  isOrg && raw.id && hasLinkedEntries ? `/suche?org=${encodeURIComponent(raw.id)}` : undefined;
-const externalUrl = isOrg && raw.url ? String(raw.url) : undefined;
+  orgResource && hasLinkedEntries ? `/suche?org=${encodeURIComponent(orgResource.id)}` : undefined;
+const externalUrl = orgResource?.data.url ? String(orgResource.data.url) : undefined;
 const url =
   propUrl ??
-  (isPortal && raw.id
-    ? `/daten/portale/${raw.id}`
-    : (externalUrl ?? orgSearchUrl ?? raw.url ?? '#'));
+  (portalResource ? `/daten/portale/${portalResource.id}` : (externalUrl ?? orgSearchUrl ?? '#'));
 const actionText = !externalUrl && orgSearchUrl ? 'Einträge ansehen' : undefined;
-const description = propDescription ?? raw.description;
-const image = propImage !== undefined ? propImage : isPortal ? raw.image : undefined;
-const imageAlt = propImageAlt ?? raw.imageAlt ?? title;
-const collaboration = isOrg ? raw.collaboration : undefined;
-const isOpenDataProvider = Boolean(isOrg && raw.isOpenDataProvider);
-const subItems = propSubItems ?? raw.subItems ?? [];
-const region = raw.region || 'karlsruhe';
+const description = propDescription ?? resource?.data.description;
+const image = propImage !== undefined ? propImage : portalResource?.data.image;
+const imageAlt = propImageAlt ?? portalResource?.data.imageAlt ?? title;
+const collaboration = orgResource?.data.collaboration;
+const isOpenDataProvider = Boolean(orgResource?.data.isOpenDataProvider);
+const subItems: SubItem[] = propSubItems ?? portalResource?.data.subItems ?? [];
+const region = resource?.data.region || 'karlsruhe';
 const badge = propBadge ?? REGION_LABELS[region] ?? region;
+const tags = portalResource?.data.tags ?? [];
 
 const searchStr =
-  `${title} ${description || ''} ${collaboration || ''} ${isOpenDataProvider ? 'Open-Data-Anbieter' : ''} ${badge || ''} ${(raw.tags || []).join(' ')} ${subItems.map((s: SubItem) => s.title).join(' ')}`.toLowerCase();
+  `${title} ${description || ''} ${collaboration || ''} ${isOpenDataProvider ? 'Open-Data-Anbieter' : ''} ${badge || ''} ${tags.join(' ')} ${subItems.map((s: SubItem) => s.title).join(' ')}`.toLowerCase();
 
 const links =
   isOrg && orgSearchUrl && externalUrl

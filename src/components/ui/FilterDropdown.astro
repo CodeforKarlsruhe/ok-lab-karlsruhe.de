@@ -138,10 +138,12 @@ const {
 </div>
 
 <script>
+  const initializedDropdowns = new WeakSet<Element>();
+
   function setupGroupedDropdowns() {
     document.querySelectorAll('.filter-dropdown-wrap').forEach((wrap) => {
-      if ((wrap as any).__dropdownInit) return;
-      (wrap as any).__dropdownInit = true;
+      if (initializedDropdowns.has(wrap)) return;
+      initializedDropdowns.add(wrap);
 
       const btn = wrap.querySelector('.group-dropdown-btn') as HTMLButtonElement | null;
       const searchInput = wrap.querySelector('.dropdown-search-input') as HTMLInputElement | null;
@@ -242,8 +244,8 @@ const {
       });
     });
 
-    if (!(window as any).__filterDropdownDocListeners) {
-      (window as any).__filterDropdownDocListeners = true;
+    if (!window.__filterDropdownDocListeners) {
+      window.__filterDropdownDocListeners = true;
       document.addEventListener('click', (e) => {
         if (!(e.target as HTMLElement)?.closest('.filter-dropdown-wrap')) {
           document.querySelectorAll('.filter-dropdown-wrap.is-open').forEach((wrap) => {

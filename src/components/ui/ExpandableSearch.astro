@@ -194,10 +194,12 @@ const wrapId = `${id}-wrapper`;
 </style>
 
 <script>
+  const initializedWraps = new WeakSet<Element>();
+
   function setupExpandableSearches() {
     document.querySelectorAll('.expandable-search').forEach((wrap) => {
-      if ((wrap as any).__initialized) return;
-      (wrap as any).__initialized = true;
+      if (initializedWraps.has(wrap)) return;
+      initializedWraps.add(wrap);
 
       const toggle = wrap.querySelector('.search-icon-btn');
       const close = wrap.querySelector('.search-close-btn');

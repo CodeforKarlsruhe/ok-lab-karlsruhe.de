@@ -3,7 +3,7 @@ interface Props {
   variant?: 'tag' | 'topic' | 'format';
   href?: string;
   class?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const { variant = 'tag', href, class: className = '', ...rest } = Astro.props;
