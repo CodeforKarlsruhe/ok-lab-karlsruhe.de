@@ -5,14 +5,16 @@ import { buildLlmsTxt } from '../utils/llmsTxt';
 export const prerender = true;
 
 export const GET: APIRoute = async ({ site }) => {
-  const [home, projects, events, datasets] = await Promise.all([
+  const [home, projects, events, datasets, portals, blog] = await Promise.all([
     getEntry('pages', 'home'),
     getCollection('projects'),
     getCollection('events'),
     getCollection('datasets'),
+    getCollection('portale'),
+    getCollection('blog'),
   ]);
 
-  const text = buildLlmsTxt({ home, projects, events, datasets }, site?.toString());
+  const text = buildLlmsTxt({ home, projects, events, datasets, portals, blog }, site?.toString());
 
   return new Response(text, {
     headers: {

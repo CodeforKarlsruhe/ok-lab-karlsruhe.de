@@ -142,6 +142,8 @@ describe('buildLlmsTxt', () => {
     expect(out).toContain('https://ok-lab-karlsruhe.de/sitemap-index.xml');
     expect(out).toContain('mailto:info@ok-lab-karlsruhe.de');
     expect(out).toContain('https://github.com/CodeforKarlsruhe');
+    expect(out).toContain('https://www.instagram.com/codeforka/');
+    expect(out).toContain('https://www.youtube.com/@ok-lab-karlsruhe');
     expect(out).toContain('https://karlsruhe-social.de/@OKLabKA');
     expect(out).toContain('https://feddit.org/c/opendata_ka');
   });
@@ -205,9 +207,10 @@ describe('buildLlmsTxt', () => {
     expect(out).toContain('https://ok-lab-karlsruhe.de/projekte#verwandte');
 
     const iBeta = out.indexOf('[Beta Highlight]');
-    const iZeta = out.indexOf('[Zeta Highlight]');
+    const iZeta = out.indexOf('[Zeta Highlight (abgeschlossen)]');
     const iAlpha = out.indexOf('[Alpha Aktiv]');
     const iIdea = out.indexOf('[Zukunfts-Hub (Idee)]');
+    const iCompleted = out.indexOf('[Altprojekt (abgeschlossen)]');
     const iExtHeading = out.indexOf(
       '## Verzeichnis empfohlener Civic-Tech-Projekte (Karlsruhe & Region)'
     );
@@ -218,14 +221,17 @@ describe('buildLlmsTxt', () => {
     expect(iZeta).toBeGreaterThan(iBeta);
     expect(iAlpha).toBeGreaterThan(iZeta);
     expect(iIdea).toBeGreaterThan(iAlpha);
-    expect(iExtHeading).toBeGreaterThan(iIdea);
+    expect(iCompleted).toBeGreaterThan(iIdea);
+    expect(iExtHeading).toBeGreaterThan(iCompleted);
     expect(iExtAlpha).toBeGreaterThan(iExtHeading);
     expect(iExtBeta).toBeGreaterThan(iExtAlpha);
 
-    // Deduplicated and excludes non-featured completed internal entries
-    expect(out.match(/\/projekte\/featured-active\)/g)).toHaveLength(1);
-    expect(out.match(/\/projekte\/ext-1\)/g)).toHaveLength(1);
-    expect(out).not.toContain('completed-normal');
+    // Deduplicated and includes completed internal projects labeled as completed
+    expect(out.match(/\/projekte\/featured-active\/\)/g)).toHaveLength(1);
+    expect(out.match(/\/projekte\/ext-1\/\)/g)).toHaveLength(1);
+    expect(out).toContain(
+      '[Altprojekt (abgeschlossen)](https://ok-lab-karlsruhe.de/projekte/completed-normal/)'
+    );
   });
 
   it('includes regular meetings with rhythm, sorts upcoming events soonest first, and skips past non-regular events', () => {
@@ -262,7 +268,7 @@ describe('buildLlmsTxt', () => {
     expect(iSoon).toBeGreaterThan(iRegular);
     expect(iLater).toBeGreaterThan(iSoon);
     expect(out).not.toContain('past-ev');
-    expect(out.match(/\/events\/soon-ev\)/g)).toHaveLength(1);
+    expect(out.match(/\/events\/soon-ev\/\)/g)).toHaveLength(1);
 
     // German alphabetical dataset ordering (Ämterdaten before Umweltdaten)
     const iA = out.indexOf('[Ämterdaten]');
@@ -281,5 +287,50 @@ describe('buildLlmsTxt', () => {
       'Aktuell sind keine kommenden Termine oder regelmäßigen Treffen hinterlegt.'
     );
     expect(out).toContain('Aktuell sind keine Datensätze hinterlegt.');
+  });
+
+  it('includes portals and latest 10 blog posts (handling empty titles)', () => {
+    const portals = [
+      {
+        id: 'basemap-de',
+        collection: 'portale',
+        data: {
+          title: 'basemap.de',
+          description: 'Amtliche Basiskarten für Deutschland.',
+          region: 'deutschland',
+          url: 'https://basemap.de/',
+          tags: [],
+          organizationIds: [],
+          relatedProjectIds: [],
+          subItems: [],
+        },
+      } as unknown as CollectionEntry<'portale'>,
+    ];
+    const blog = Array.from({ length: 12 }, (_, idx) => ({
+      id: `post-${String(idx + 1).padStart(2, '0')}`,
+      collection: 'blog',
+      body: `Inhalt für Beitrag ${idx + 1}.`,
+      data: {
+        title: idx === 11 ? '' : `Beitrag ${idx + 1}`,
+        date: `2026-01-${String(idx + 1).padStart(2, '0')}`,
+        tags: [],
+        projectIds: [],
+        eventIds: [],
+        datasetIds: [],
+      },
+    })) as unknown as CollectionEntry<'blog'>[];
+
+    const out = buildLlmsTxt(
+      { projects: [], events: [], datasets: [], portals, blog },
+      undefined,
+      now
+    );
+    expect(out).toContain('## Datenportale');
+    expect(out).toContain('[basemap.de](https://ok-lab-karlsruhe.de/daten/portale/basemap-de/)');
+    expect(out).toContain('## Aktuelle Blog-Beiträge');
+    expect(out).toContain('[Inhalt für Beitrag 12.](https://ok-lab-karlsruhe.de/blog/post-12/)');
+    expect(out).toContain('/blog/post-03/');
+    expect(out).not.toContain('/blog/post-02/');
+    expect(out).not.toContain('/blog/post-01/');
   });
 });
