@@ -1,0 +1,192 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.astro';
+import ArrowRight from '../components/ui/ArrowRight.astro';
+
+const quickLinks = [
+  {
+    href: '/projekte',
+    title: 'Projekte',
+    desc: 'Eigene Anwendungen, Ideen-Hubs und empfohlene Civic-Tech-Projekte rund um Karlsruhe',
+  },
+  {
+    href: '/events',
+    title: 'Termine',
+    desc: 'Monatliches Open Lab, HackDays, Workshops und Gastauftritte',
+  },
+  {
+    href: '/daten',
+    title: 'Offene Daten',
+    desc: 'Datensätze, Portale und beteiligte Organisationen in der Region',
+  },
+  {
+    href: '/about',
+    title: 'Über uns',
+    desc: 'Verein, Arbeitsweise, Team und Möglichkeiten zum Mitmachen',
+  },
+];
+---
+
+<Layout
+  title="Seite nicht gefunden"
+  description="Die angeforderte Seite wurde auf ok-lab-karlsruhe.de nicht gefunden."
+  noindex={true}
+>
+  <main class="not-found-page">
+    <div class="not-found-container">
+      <div class="not-found-hero">
+        <p class="not-found-code" aria-hidden="true">
+          404
+        </p>
+        <h1>Seite nicht gefunden</h1>
+        <p class="not-found-lead">
+          Diese Adresse existiert nicht oder wurde verschoben. Über die Suche oder die
+          Übersichtsbereiche unten findest du schnell weiter.
+        </p>
+
+        <div class="not-found-actions">
+          <Button variant="primary" size="md" href="/suche" data-open-search>
+            <span>Suche öffnen</span>
+            <kbd class="not-found-kbd">Strg+K</kbd>
+          </Button>
+          <Button variant="outline" size="md" href="/">
+            Zur Startseite
+          </Button>
+        </div>
+      </div>
+
+      <nav class="not-found-links" aria-label="Wichtige Bereiche">
+        {quickLinks.map((item) => (
+          <a href={item.href} class="quick-link-card">
+            <span class="quick-link-title">
+              <span>{item.title}</span>
+              <ArrowRight />
+            </span>
+            <span class="quick-link-desc">{item.desc}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .not-found-page {
+    background: var(--color-bg);
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .not-found-container {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-16) var(--space-6) var(--space-20);
+  }
+
+  .not-found-hero {
+    max-width: 600px;
+    margin-bottom: var(--space-12);
+  }
+
+  .not-found-code {
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-primary);
+    margin: 0 0 var(--space-3);
+  }
+
+  .not-found-hero h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: var(--font-semibold);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+    color: var(--color-text);
+    margin: 0 0 var(--space-4);
+  }
+
+  .not-found-lead {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    margin: 0 0 var(--space-8);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .not-found-kbd {
+    font-family: var(--font-family-mono);
+    font-size: 0.7rem;
+    font-weight: var(--font-medium);
+    padding: 0.125rem 0.375rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: inherit;
+    line-height: 1.2;
+  }
+
+  .not-found-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .quick-link-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .quick-link-card:hover {
+    border-color: var(--color-primary);
+    background: var(--color-surface-hover);
+  }
+
+  .quick-link-title {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+  }
+
+  .quick-link-card:hover .quick-link-title {
+    color: var(--color-primary);
+  }
+
+  .quick-link-desc {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .not-found-container {
+      padding: var(--space-12) var(--space-4) var(--space-16);
+    }
+
+    .not-found-links {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
