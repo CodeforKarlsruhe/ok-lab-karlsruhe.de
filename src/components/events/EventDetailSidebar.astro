@@ -115,13 +115,13 @@ const {
       <ul>
         {resolvedOrganizations.map((org) => (
           <li>
-            {org.data.url ? (
-              <a href={org.data.url} target="_blank" rel="noopener noreferrer" class="link-subtle">
-                <span>{org.data.name}</span> <span class="link-arrow"></span>
-              </a>
-            ) : (
-              <span>{org.data.name}</span>
-            )}
+            <a
+              href={`/suche?org=${encodeURIComponent(org.id)}`}
+              class="link-subtle"
+              title={`Alle Einträge zu ${org.data.name} anzeigen`}
+            >
+              {org.data.name}
+            </a>
           </li>
         ))}
       </ul>
