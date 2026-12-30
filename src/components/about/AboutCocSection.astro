@@ -1,6 +1,13 @@
 ---
+export interface AboutCoc {
+  title?: string;
+  text?: string;
+  linkUrl?: string;
+  linkText?: string;
+}
+
 interface Props {
-  coc?: any;
+  coc?: AboutCoc;
 }
 
 const { coc } = Astro.props;

@@ -281,6 +281,47 @@ describe('content integrity', () => {
     expect(duplicates).toEqual([]);
   });
 
+  it('defines non-empty imageAlt for every project, event, blog, dataset, and portal entry with an image', async () => {
+    const [projects, events, blog, datasets, portale] = await Promise.all([
+      reader.collections.projects.all(),
+      reader.collections.events.all(),
+      reader.collections.blog.all(),
+      reader.collections.datasets.all(),
+      reader.collections.portale.all(),
+    ]);
+
+    const missing: string[] = [];
+    for (const [col, entries] of [
+      ['projects', projects],
+      ['events', events],
+      ['blog', blog],
+      ['datasets', datasets],
+      ['portale', portale],
+    ] as const) {
+      for (const { slug, entry } of entries) {
+        const img = typeof entry.image === 'string' ? entry.image.trim() : '';
+        const alt = typeof entry.imageAlt === 'string' ? entry.imageAlt.trim() : '';
+        if (img && !alt) {
+          missing.push(`${col}/${slug}`);
+        }
+      }
+    }
+
+    expect(missing).toEqual([]);
+  });
+
+  it('has no empty inline markdown image alt texts in blog or pages', () => {
+    const empty: string[] = [];
+    for (const dir of ['src/content/blog', 'src/content/pages']) {
+      if (!fs.existsSync(dir)) continue;
+      for (const file of fs.readdirSync(dir)) {
+        if (!file.endsWith('.md')) continue;
+        const raw = fs.readFileSync(path.join(dir, file), 'utf8');
+        if (/!\[\s*\]\([^)]+\)/.test(raw)) empty.push(`${dir}/${file}`);
+      }
+    }
+    expect(empty).toEqual([]);
+  });
   it('evaluates keystatic.config.ts without global process (browser hydration)', async () => {
     vi.stubGlobal('process', undefined);
     try {

@@ -11,7 +11,7 @@ const TYPE_LABELS: Record<string, string> = {
 };
 
 interface Props {
-  protocol?: CollectionEntry<'protocols'> | Record<string, any>;
+  protocol?: CollectionEntry<'protocols'>;
   projects?: CollectionEntry<'projects'>[];
   slug?: string;
   title?: string;
@@ -24,7 +24,7 @@ interface Props {
   searchCorpus?: string;
   slim?: boolean;
   class?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const {
@@ -44,25 +44,25 @@ const {
   ...rest
 } = Astro.props;
 
-const raw = protocol
-  ? 'data' in protocol && protocol.data
-    ? { id: protocol.id, ...protocol.data }
-    : protocol
-  : {};
+const data = protocol?.data;
 
-const slug = propSlug ?? raw.id ?? raw.slug ?? '';
-const title = propTitle ?? raw.title ?? '';
-const date = propDate ?? raw.date ?? '';
-const type = propType ?? raw.type ?? 'plenum';
+const slug = propSlug ?? protocol?.id ?? '';
+const title = propTitle ?? data?.title ?? '';
+const date = propDate ?? data?.date ?? '';
+const type = propType ?? data?.type ?? 'plenum';
 const typeLabel = propTypeLabel ?? TYPE_LABELS[type] ?? type;
-const attendeesCount = propAttendeesCount ?? (raw.attendeeIds?.length || 0);
-const decisionsCount = propDecisionsCount ?? (raw.decisions?.length || 0);
+const attendeesCount = propAttendeesCount ?? (data?.attendeeIds?.length || 0);
+const decisionsCount = propDecisionsCount ?? (data?.decisions?.length || 0);
 
 let linkedProjects: TagItem[] = propLinkedProjects ?? [];
-if (!propLinkedProjects && Array.isArray(raw.linkedProjectIds) && raw.linkedProjectIds.length > 0) {
+if (
+  !propLinkedProjects &&
+  Array.isArray(data?.linkedProjectIds) &&
+  data.linkedProjectIds.length > 0
+) {
   const allProjects = propProjects ?? (await getCollection('projects'));
-  linkedProjects = raw.linkedProjectIds.map((pRef: any) => {
-    const id = typeof pRef === 'string' ? pRef : pRef.id || pRef.slug;
+  linkedProjects = data.linkedProjectIds.map((pRef) => {
+    const id = typeof pRef === 'string' ? pRef : pRef.id;
     const match = allProjects.find((p) => p.id === id);
     return match ? { label: match.data.title, href: `/projekte/${match.id}` } : { label: id };
   });
@@ -89,7 +89,7 @@ const description = statsParts.join(' · ');
 
 const searchCorpus =
   propSearchCorpus ??
-  `${title} ${formattedDate} ${(raw.attendeeIds || []).join(' ')} ${(raw.decisions || []).map((d: any) => d.title).join(' ')}`;
+  `${title} ${formattedDate} ${(data?.attendeeIds || []).join(' ')} ${(data?.decisions || []).map((d) => d.title).join(' ')}`;
 ---
 
 <EntityCard

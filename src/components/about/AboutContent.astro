@@ -1,14 +1,27 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import type { PersonGridItem } from '../ui/PersonGrid.astro';
-import AboutVisionSection from './AboutVisionSection.astro';
-import AboutPrinciplesSection from './AboutPrinciplesSection.astro';
-import AboutParticipationSection from './AboutParticipationSection.astro';
+import AboutVisionSection, {
+  type AboutVision,
+  type AboutWhoWeAre,
+} from './AboutVisionSection.astro';
+import AboutPrinciplesSection, { type AboutPrinciple } from './AboutPrinciplesSection.astro';
+import AboutParticipationSection, {
+  type AboutParticipation,
+} from './AboutParticipationSection.astro';
 import AboutTeamSection from './AboutTeamSection.astro';
-import AboutCocSection from './AboutCocSection.astro';
+import AboutCocSection, { type AboutCoc } from './AboutCocSection.astro';
+
+export interface AboutPageData {
+  vision?: AboutVision;
+  whoWeAre?: AboutWhoWeAre;
+  principles?: AboutPrinciple[];
+  participation?: AboutParticipation;
+  coc?: AboutCoc;
+}
 
 interface Props {
-  about: any;
+  about?: AboutPageData;
   openLabEvent?: CollectionEntry<'events'>;
   hacktEvent?: CollectionEntry<'events'>;
   calendarFeedUrl: string;

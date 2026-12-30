@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import EntityCard from './EntityCard.astro';
 
 interface Props {
-  dataset?: CollectionEntry<'datasets'> | Record<string, any>;
+  dataset?: CollectionEntry<'datasets'>;
   organizations?: CollectionEntry<'organizations'>[];
   id?: string;
   title?: string;
@@ -17,7 +17,7 @@ interface Props {
   imageAlt?: string;
   slim?: boolean;
   class?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const {
@@ -38,26 +38,22 @@ const {
   ...rest
 } = Astro.props;
 
-const raw = dataset
-  ? 'data' in dataset && dataset.data
-    ? { id: dataset.id, ...dataset.data }
-    : dataset
-  : {};
+const data = dataset?.data;
 
-const id = propId ?? raw.id;
-const title = propTitle ?? raw.title ?? '';
-const teaser = propTeaser ?? raw.teaser;
-const description = propDescription ?? raw.description;
-const size = propSize ?? raw.size;
-const formats = propFormats ?? raw.formats ?? [];
-const tags = propTags ?? raw.tags ?? [];
-const image = propImage !== undefined ? propImage : raw.image;
-const imageAlt = propImageAlt ?? raw.imageAlt;
+const id = propId ?? dataset?.id;
+const title = propTitle ?? data?.title ?? '';
+const teaser = propTeaser ?? data?.teaser;
+const description = propDescription ?? data?.description;
+const size = propSize ?? data?.size;
+const formats = propFormats ?? data?.formats ?? [];
+const tags = propTags ?? data?.tags ?? [];
+const image = propImage !== undefined ? propImage : data?.image;
+const imageAlt = propImageAlt ?? data?.imageAlt;
 
-let publisher = propPublisher ?? raw.publisher ?? '';
-if (!publisher && Array.isArray(raw.publisherIds) && raw.publisherIds.length > 0) {
+let publisher = propPublisher ?? '';
+if (!publisher && Array.isArray(data?.publisherIds) && data.publisherIds.length > 0) {
   const orgs = organizations ?? (await getCollection('organizations'));
-  publisher = raw.publisherIds
+  publisher = data.publisherIds
     .map((orgId: string) => orgs.find((o) => o.id === orgId)?.data.name || orgId)
     .join(', ');
 }

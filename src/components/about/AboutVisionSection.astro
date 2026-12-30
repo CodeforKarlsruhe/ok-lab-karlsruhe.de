@@ -1,7 +1,18 @@
 ---
+export interface AboutVision {
+  title?: string;
+  text?: string;
+  goals?: string[];
+}
+
+export interface AboutWhoWeAre {
+  title?: string;
+  text?: string;
+}
+
 interface Props {
-  vision?: any;
-  whoWeAre?: any;
+  vision?: AboutVision;
+  whoWeAre?: AboutWhoWeAre;
 }
 
 const { vision, whoWeAre } = Astro.props;

@@ -22,6 +22,7 @@ import {
   isEventUpcoming,
   parseEventDatesList,
   parseDateSafe,
+  type NormalizedEvent,
   type ParsedEventDate,
 } from '../../utils/events';
 import { extractMarkdownImages, stripMarkdown } from '../../utils/qrcode';
@@ -46,13 +47,13 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  eventEntry: any;
-  allEvents: any[];
+  eventEntry: CollectionEntry<'events'>;
+  allEvents: NormalizedEvent[];
 }
 
 const { eventEntry, allEvents } = Astro.props;
 const { Content } = await render(eventEntry);
-const event = {
+const event: NormalizedEvent = {
   id: eventEntry.id,
   slug: eventEntry.id,
   ...eventEntry.data,
@@ -63,22 +64,22 @@ const event = {
 const isUpcoming = isEventUpcoming(event);
 const seriesInfo = getSeriesInfo(event.id, allEvents);
 const otherSeriesEvents = (seriesInfo?.seriesEvents || [])
-  .filter((se: any) => se.id !== event.id)
-  .map((se: any) => allEvents.find((e) => e.id === se.id))
-  .filter((e: any): e is any => Boolean(e))
+  .filter((se) => se.id !== event.id)
+  .map((se) => allEvents.find((e) => e.id === se.id))
+  .filter((e): e is NormalizedEvent => Boolean(e))
   .sort(
-    (a: any, b: any) =>
+    (a, b) =>
       parseDateSafe(getEffectiveEventDate(b) || 0).getTime() -
       parseDateSafe(getEffectiveEventDate(a) || 0).getTime()
   );
 const upcomingSeriesEvents = otherSeriesEvents
-  .filter((ev: any) => isEventUpcoming(ev))
+  .filter((ev) => isEventUpcoming(ev))
   .sort(
-    (a: any, b: any) =>
+    (a, b) =>
       parseDateSafe(getEffectiveEventDate(a) || 0).getTime() -
       parseDateSafe(getEffectiveEventDate(b) || 0).getTime()
   );
-const pastSeriesEvents = otherSeriesEvents.filter((ev: any) => !isEventUpcoming(ev));
+const pastSeriesEvents = otherSeriesEvents.filter((ev) => !isEventUpcoming(ev));
 const nextSeriesEvent = upcomingSeriesEvents[0] ?? null;
 
 const [allDatasets, allPersons, allOrganizations, allProjects, allProtocols] = await Promise.all([
@@ -146,7 +147,7 @@ const pastDates = parsedDates
   .filter((d: ParsedEventDate) => !d.isUpcoming)
   .sort((a: ParsedEventDate, b: ParsedEventDate) => b.timestamp - a.timestamp);
 
-const factsList = (event.facts || []).filter((f: any) => Boolean(f.value));
+const factsList = (event.facts || []).filter((f) => Boolean(f.value));
 const eImg = event.image ? (event.image.startsWith('/') ? event.image : `/${event.image}`) : null;
 const eventGalleryUrls: string[] = [
   ...new Set([

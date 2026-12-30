@@ -1,15 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatEventDates, parseDateSafe } from '../../utils/events';
+import { formatEventDates, parseDateSafe, type NormalizedEvent } from '../../utils/events';
 import Button from '../ui/Button.astro';
 import TagPill from '../ui/TagPill.astro';
 import SideCard from '../cards/SideCard.astro';
 import PrintModeMenu from '../print/PrintModeMenu.astro';
 
 interface Props {
-  event: any;
+  event: NormalizedEvent;
   isUpcoming?: boolean;
-  nextSeriesEvent?: any;
+  nextSeriesEvent?: NormalizedEvent | null;
   factsList: { key: string; value: string }[];
   resolvedOrganizations: CollectionEntry<'organizations'>[];
   resolvedPersons: CollectionEntry<'persons'>[];
@@ -149,10 +149,10 @@ const {
   {event.externalLinks && event.externalLinks.length > 0 && (
     <SideCard title="Links">
       <ul>
-        {event.externalLinks.map((l: any) => (
+        {event.externalLinks.map((l) => (
           <li>
             <a href={l.url} target="_blank" rel="noopener noreferrer" class="link-action">
-              <span>{l.name || l.title || 'Link'}</span>
+              <span>{l.name || 'Link'}</span>
               <span class="link-arrow"></span>
             </a>
           </li>

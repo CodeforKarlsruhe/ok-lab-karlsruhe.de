@@ -67,7 +67,10 @@ const { href, label, current, class: className = '' } = Astro.props;
     font-weight: var(--font-medium);
     color: var(--color-text-secondary);
     text-decoration: none;
-    transition: all var(--transition-fast);
+    transition:
+      color var(--transition-fast),
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
     padding: 0.35rem 0.75rem;
     border-radius: var(--radius-md);
     background-color: var(--color-surface);

@@ -1,8 +1,9 @@
 ---
 import Button from '../ui/Button.astro';
+import type { CalendarEvent } from '../../utils/events';
 
 interface Props {
-  calendarEvents: any[];
+  calendarEvents: CalendarEvent[];
 }
 
 const { calendarEvents } = Astro.props;
@@ -53,7 +54,8 @@ const { calendarEvents } = Astro.props;
 </script>
 
 <script>
-  // @ts-nocheck
+  import type { FullCalendarEventClickInfo, FullCalendarInstance } from '../../types/globals';
+
   function loadScript(src: string) {
     return new Promise<void>((resolve, reject) => {
       const s = document.createElement('script');
@@ -64,7 +66,7 @@ const { calendarEvents } = Astro.props;
     });
   }
 
-  let calendarInstance: any = null;
+  let calendarInstance: FullCalendarInstance | null = null;
 
   async function initCalendarIfNeeded() {
     const calRoot = document.getElementById('calendar-root');
@@ -80,6 +82,8 @@ const { calendarEvents } = Astro.props;
         return;
       }
     }
+
+    if (typeof FullCalendar === 'undefined') return;
 
     calendarInstance = new FullCalendar.Calendar(calRoot, {
       initialView: 'dayGridMonth',
@@ -99,7 +103,7 @@ const { calendarEvents } = Astro.props;
       eventColor:
         getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() ||
         '#e8581c',
-      eventClick: function (info: any) {
+      eventClick: function (info: FullCalendarEventClickInfo) {
         if (info.event.url) {
           info.jsEvent.preventDefault();
           window.location.href = info.event.url;
@@ -186,7 +190,10 @@ const { calendarEvents } = Astro.props;
     font-size: 0.85rem;
     border-radius: 6px;
     box-shadow: var(--shadow-xs);
-    transition: all 150ms ease;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
   }
 
   .calendar-card :global(.fc .fc-button:hover) {

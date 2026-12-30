@@ -11,6 +11,7 @@ dates:
   - '2020-10-24'
 location: ZKM
 image: /assets/images/events/cz/image.webp
+imageAlt: 'Bild zur Führung „Critical Zones – Offene Daten“ im ZKM Karlsruhe (24.10.2020)'
 registrationOpen: false
 personIds: []
 organizationIds:

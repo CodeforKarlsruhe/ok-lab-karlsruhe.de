@@ -5,11 +5,12 @@ import {
   getEffectiveEventDate,
   getEventDayMonth,
   parseDateSafe,
+  type NormalizedEvent,
 } from '../../utils/events';
 import EntityCard from './EntityCard.astro';
 
 interface Props {
-  event?: CollectionEntry<'events'> | Record<string, any>;
+  event?: CollectionEntry<'events'> | NormalizedEvent;
   id?: string;
   title?: string;
   teaser?: string;
@@ -30,7 +31,7 @@ interface Props {
   moreCount?: number;
   slim?: boolean;
   class?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const {
@@ -58,37 +59,33 @@ const {
   ...rest
 } = Astro.props;
 
-const raw = event
-  ? 'data' in event && event.data
-    ? { id: event.id, description: event.body, ...event.data }
+const raw: NormalizedEvent | undefined = event
+  ? 'data' in event
+    ? { id: event.id, slug: event.id, description: event.body, ...event.data }
     : event
-  : {};
+  : undefined;
 
-const id = propId ?? raw.id;
-const title = propTitle ?? raw.title ?? '';
-const teaser = propTeaser ?? raw.teaser;
-const description = propDescription ?? raw.description;
-const date =
-  propDate ??
-  raw.date ??
-  raw.dateStr ??
-  (event ? getEffectiveEventDate(event) || undefined : undefined);
+const id = propId ?? raw?.id;
+const title = propTitle ?? raw?.title ?? '';
+const teaser = propTeaser ?? raw?.teaser;
+const description = propDescription ?? raw?.description;
+const date = propDate ?? (event ? getEffectiveEventDate(event) || undefined : undefined);
 
 const resolvedDayMonth =
-  !(propDateDay ?? raw.dateDay) && !(propDateMonth ?? raw.dateMonth) && event
+  !propDateDay && !propDateMonth && event
     ? getEventDayMonth(event)
     : { day: '', month: '', year: undefined };
 
-const dateDay = propDateDay ?? raw.dateDay ?? resolvedDayMonth.day;
-const dateMonth = propDateMonth ?? raw.dateMonth ?? resolvedDayMonth.month;
-const time = propTime ?? raw.rhythm ?? raw.time ?? formatEventTime(raw.startTime, raw.endTime);
-const location = propLocation ?? raw.location;
-const category = propCategory ?? raw.category ?? 'Treffen';
-const tags = propTags ?? raw.tags ?? [];
-const series = propSeries ?? raw.series;
-const organizationIds = propOrganizationIds ?? raw.organizationIds ?? [];
-const image = propImage !== undefined ? propImage : raw.image;
-const imageAlt = propImageAlt ?? raw.imageAlt ?? title;
+const dateDay = propDateDay ?? resolvedDayMonth.day;
+const dateMonth = propDateMonth ?? resolvedDayMonth.month;
+const time = propTime ?? raw?.rhythm ?? raw?.time ?? formatEventTime(raw?.startTime, raw?.endTime);
+const location = propLocation ?? raw?.location;
+const category = propCategory ?? raw?.category ?? 'Treffen';
+const tags = propTags ?? raw?.tags ?? [];
+const series = propSeries ?? raw?.series;
+const organizationIds = propOrganizationIds ?? raw?.organizationIds ?? [];
+const image = propImage !== undefined ? propImage : raw?.image;
+const imageAlt = propImageAlt ?? raw?.imageAlt ?? title;
 
 const dateObj = date ? parseDateSafe(date) : null;
 const dayStr =

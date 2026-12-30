@@ -10,5 +10,6 @@
   "size": "Unterschiedlich, teils sehr groß",
   "personIds": ["lisa-hahn-woernle", "stefan-jergentz", "andreas-kugel"],
   "useCases": "Analysen, Monitoring, Bewertung von Umweltdaten",
-  "image": "/assets/images/datasets/ka-umweltdaten/image.webp"
+  "image": "/assets/images/datasets/ka-umweltdaten/image.webp",
+  "imageAlt": "Illustration zu Umweltdaten mit stilisierter Erdkugel, Sonne, Blatt und Wassertropfen"
 }
