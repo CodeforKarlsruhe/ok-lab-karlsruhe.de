@@ -18,6 +18,7 @@ import {
   groupConsecutiveDateStrings,
   buildCalendarEvents,
   computeWeekTimeBounds,
+  hasCalendarEventsInRange,
   findNextUpcomingCalendarEvent,
 } from './events';
 
@@ -442,6 +443,51 @@ describe('events utils', () => {
       expect(next?.label).toContain('13.');
 
       expect(findNextUpcomingCalendarEvent(events, new Date(2028, 0, 1))).toBeNull();
+    });
+
+    it('detects whether any calendar event overlaps a visible range', () => {
+      const events = buildCalendarEvents([
+        {
+          id: 'single',
+          title: 'Single Timed',
+          dates: ['2027-01-13'],
+          startTime: '19:00',
+          endTime: '21:00',
+        },
+        {
+          id: 'span',
+          title: 'Multi-day Span',
+          dates: ['2026-11-02', '2026-11-03', '2026-11-04'],
+        },
+        {
+          id: 'midnight',
+          title: 'Until Midnight',
+          dates: ['2026-12-27'],
+          startTime: '20:00',
+          endTime: '00:00',
+        },
+      ]);
+
+      // Single-day inside vs outside
+      expect(hasCalendarEventsInRange(events, new Date(2027, 0, 1), new Date(2027, 1, 1))).toBe(
+        true
+      );
+      expect(hasCalendarEventsInRange(events, new Date(2027, 1, 1), new Date(2027, 2, 1))).toBe(
+        false
+      );
+
+      // Multi-day all-day spanning overlap vs exclusive end boundary
+      expect(hasCalendarEventsInRange(events, new Date(2026, 10, 4), new Date(2026, 10, 10))).toBe(
+        true
+      );
+      expect(hasCalendarEventsInRange(events, new Date(2026, 10, 5), new Date(2026, 10, 10))).toBe(
+        false
+      );
+
+      // Timed event ending at 00:00 does not bleed into the next day
+      expect(hasCalendarEventsInRange(events, new Date(2026, 11, 28), new Date(2027, 0, 4))).toBe(
+        false
+      );
     });
   });
 });

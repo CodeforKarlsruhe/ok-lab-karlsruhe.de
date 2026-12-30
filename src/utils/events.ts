@@ -275,6 +275,39 @@ export function findNextUpcomingCalendarEvent(
   return { ...best, label };
 }
 
+/** Returns true if at least one calendar event overlaps [rangeStart, rangeEnd). */
+export function hasCalendarEventsInRange(
+  events: CalendarEvent[],
+  rangeStart: Date,
+  rangeEnd: Date
+): boolean {
+  const startIso = toLocalIsoDate(rangeStart);
+  const endIso = toLocalIsoDate(rangeEnd);
+
+  for (const ev of events) {
+    const evStart = ev.start.slice(0, 10);
+    let evEndExcl: string;
+    if (ev.end && ev.end.includes('T')) {
+      const endDatePart = ev.end.slice(0, 10);
+      const endTimePart = ev.end.slice(11, 16);
+      evEndExcl =
+        endDatePart > evStart && endTimePart !== '00:00'
+          ? addDaysToIsoDate(endDatePart, 1)
+          : addDaysToIsoDate(evStart, 1);
+    } else if (ev.end) {
+      evEndExcl = ev.end.slice(0, 10);
+    } else {
+      evEndExcl = addDaysToIsoDate(evStart, 1);
+    }
+
+    if (evStart < endIso && evEndExcl > startIso) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 function unwrapEventData(ev: EventLike | null | undefined): EventDataLike | undefined {
   if (!ev) return undefined;
   return 'data' in ev && ev.data ? ev.data : (ev as EventDataLike);

@@ -65,7 +65,11 @@ const { calendarEvents } = Astro.props;
     FullCalendarEventClickInfo,
     FullCalendarInstance,
   } from '../../types/globals';
-  import { computeWeekTimeBounds, findNextUpcomingCalendarEvent } from '../../utils/events';
+  import {
+    computeWeekTimeBounds,
+    findNextUpcomingCalendarEvent,
+    hasCalendarEventsInRange,
+  } from '../../utils/events';
 
   function loadScript(src: string) {
     return new Promise<void>((resolve, reject) => {
@@ -172,18 +176,21 @@ const { calendarEvents } = Astro.props;
             lastSlotMax = slotMaxTime;
             calendarInstance.setOption('slotMaxTime', slotMaxTime);
           }
-          if (lastContentHeight !== 'auto') {
-            lastContentHeight = 'auto';
-            calendarInstance.setOption('contentHeight', 'auto');
-          }
-        } else if (lastContentHeight !== undefined) {
-          lastContentHeight = undefined;
-          calendarInstance.setOption('contentHeight', undefined);
+        }
+
+        const targetContentHeight: 'auto' | undefined =
+          viewType === 'timeGridWeek' || viewType === 'dayGridMonth' ? 'auto' : undefined;
+        if (lastContentHeight !== targetContentHeight) {
+          lastContentHeight = targetContentHeight;
+          calendarInstance.setOption('contentHeight', targetContentHeight);
         }
 
         if (nextBar) {
+          const visibleEvents = viewType === 'timeGridWeek' ? weekEvents : monthListEvents;
           const showNext =
-            Boolean(nextEvent) && (viewType === 'dayGridMonth' || viewType === 'timeGridWeek');
+            Boolean(nextEvent) &&
+            (viewType === 'dayGridMonth' || viewType === 'timeGridWeek') &&
+            !hasCalendarEventsInRange(visibleEvents, info.start, info.end);
           nextBar.hidden = !showNext;
         }
       },
@@ -337,6 +344,16 @@ const { calendarEvents } = Astro.props;
     color: var(--color-text-muted);
   }
 
+  /* Spacing between Monat / Woche / Jahr buttons */
+  .calendar-card :global(.fc .fc-toolbar-chunk:last-child .fc-button-group) {
+    gap: 0.35rem;
+  }
+
+  .calendar-card :global(.fc .fc-toolbar-chunk:last-child .fc-button-group > .fc-button) {
+    margin-left: 0;
+    border-radius: 6px;
+  }
+
   .calendar-card :global(.fc-theme-standard td),
   .calendar-card :global(.fc-theme-standard th) {
     border-color: var(--color-border);
@@ -383,6 +400,32 @@ const { calendarEvents } = Astro.props;
   /* Month view: single-day events fill 1/1, 1/2, or 1/3 of the day tile; 4+ stay compact */
   .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day) {
     height: 1px;
+  }
+
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-body tbody tr .fc-daygrid-day-frame) {
+    min-height: 120px;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-body
+        tbody
+        tr:not(:has(.fc-daygrid-event))
+        .fc-daygrid-day-frame
+    ) {
+    min-height: 60px;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-body
+        tbody
+        tr:not(:has(.fc-daygrid-event))
+        .fc-daygrid-day-events
+    ) {
+    min-height: 0;
   }
 
   .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-frame) {
@@ -700,6 +743,21 @@ const { calendarEvents } = Astro.props;
   }
 
   @media (max-width: 640px) {
+    .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-body tbody tr .fc-daygrid-day-frame) {
+      min-height: 90px;
+    }
+
+    .calendar-card
+      :global(
+        .fc-dayGridMonth-view
+          .fc-daygrid-body
+          tbody
+          tr:not(:has(.fc-daygrid-event))
+          .fc-daygrid-day-frame
+      ) {
+      min-height: 45px;
+    }
+
     .calendar-card
       :global(
         .fc-dayGridMonth-view
