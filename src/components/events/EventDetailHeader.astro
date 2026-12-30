@@ -293,7 +293,10 @@ const { event, dayStr, monthStr, yearStr, formattedEventDate, availableViews, sh
     color: var(--color-text-secondary);
     border-radius: 6px;
     cursor: pointer;
-    transition: all 150ms ease;
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      box-shadow 150ms ease;
   }
 
   .view-tab-pill:hover {
