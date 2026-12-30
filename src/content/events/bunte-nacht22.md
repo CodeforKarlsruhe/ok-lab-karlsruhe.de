@@ -21,7 +21,7 @@ pinned: false
 registrationOpen: false
 personIds: []
 organizationIds:
-  - ok-lab-karlsruhe
+  - stadt-karlsruhe-wissenschaftsbuero
 projectIds:
   - oklab-kiosk
 datasetIds: []

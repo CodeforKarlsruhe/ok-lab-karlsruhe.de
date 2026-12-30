@@ -16,7 +16,8 @@ image: /assets/images/events/gpn/image.webp
 registrationOpen: false
 personIds: []
 organizationIds:
-  - ok-lab-karlsruhe
+  - entropia
+  - zkm
 projectIds: []
 externalLinks: []
 ---

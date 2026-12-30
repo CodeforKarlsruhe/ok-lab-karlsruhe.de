@@ -23,7 +23,7 @@ personIds:
   - martin-weis
   - andreas-kugel
 organizationIds:
-  - ok-lab-karlsruhe
+  - klimabuendnis-karlsruhe
 projectIds:
   - oklab-kiosk
   - umweltsensor-das-fest-2024

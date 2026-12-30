@@ -16,7 +16,8 @@ image: /assets/images/events/platachat-workshop/image.webp
 registrationOpen: false
 personIds: []
 organizationIds:
-  - ok-lab-karlsruhe
+  - zkm
+  - klima-aktion-karlsruhe
 projectIds:
   - platachat
 externalLinks:

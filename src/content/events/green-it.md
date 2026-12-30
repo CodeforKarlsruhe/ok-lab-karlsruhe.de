@@ -16,8 +16,7 @@ image: /assets/images/events/green-it/image.webp
 registrationOpen: false
 personIds:
   - andreas-kugel
-organizationIds:
-  - ok-lab-karlsruhe
+organizationIds: []
 projectIds: []
 externalLinks:
   - name: BMUV Community Convention

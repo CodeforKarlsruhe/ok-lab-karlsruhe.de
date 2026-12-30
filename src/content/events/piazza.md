@@ -18,8 +18,7 @@ personIds:
   - josef-attmann
   - michael-riedmueller
   - andreas-kugel
-organizationIds:
-  - ok-lab-karlsruhe
+organizationIds: []
 projectIds: []
 externalLinks:
   - name: Veranstaltungswebseite

@@ -18,7 +18,7 @@ image: /assets/images/events/bunte-nacht24/image.webp
 registrationOpen: false
 personIds: []
 organizationIds:
-  - ok-lab-karlsruhe
+  - stadt-karlsruhe-wissenschaftsbuero
 projectIds:
   - oklab-kiosk
 externalLinks:

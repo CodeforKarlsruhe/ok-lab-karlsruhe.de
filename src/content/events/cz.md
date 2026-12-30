@@ -14,7 +14,7 @@ image: /assets/images/events/cz/image.webp
 registrationOpen: false
 personIds: []
 organizationIds:
-  - ok-lab-karlsruhe
+  - zkm
 projectIds: []
 externalLinks:
   - name: Führung durch Kritische Zonen - Offene Daten
