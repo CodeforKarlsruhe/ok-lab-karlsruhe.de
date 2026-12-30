@@ -10,5 +10,6 @@
   "size": "1.2 GB",
   "personIds": ["andreas-kugel"],
   "useCases": "Kulturwissenschaftliche Forschung",
-  "image": "/assets/images/datasets/zkm-besucherpfade/image.webp"
+  "image": "/assets/images/datasets/zkm-besucherpfade/image.webp",
+  "imageAlt": "Visualisierung überlagerter Besucherpfade als farbige Linien und Punkte auf dem Grundriss einer Ausstellung"
 }

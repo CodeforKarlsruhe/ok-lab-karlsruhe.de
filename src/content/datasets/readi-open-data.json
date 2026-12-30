@@ -10,5 +10,6 @@
   "size": "133 Datensätze",
   "personIds": ["oliver-hermann"],
   "useCases": "Open Data Analysen",
-  "image": "/assets/images/datasets/readi-open-data/image.webp"
+  "image": "/assets/images/datasets/readi-open-data/image.webp",
+  "imageAlt": "Collage aus Klimakarte und Messwerte-Dashboard von Wetterstationen rund um Ettlingen und Schöllbronn"
 }

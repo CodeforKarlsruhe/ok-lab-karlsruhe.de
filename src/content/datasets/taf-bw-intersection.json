@@ -9,5 +9,6 @@
   "size": "<100 MB Objektlistendaten",
   "personIds": [],
   "useCases": "Datenanalyse für autonomes Fahren, Verkehrsoptimierung, Kreuzungssteuerung",
-  "image": "/assets/images/datasets/taf-bw-intersection/image.webp"
+  "image": "/assets/images/datasets/taf-bw-intersection/image.webp",
+  "imageAlt": "Schematische Darstellung einer Straßenkreuzung mit blauen Trajektorienlinien und nummerierten Verkehrsteilnehmern aus dem TAF-BW-Datensatz"
 }
