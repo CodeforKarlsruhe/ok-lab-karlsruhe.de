@@ -55,6 +55,18 @@ const quickLinks = [
         </div>
       </div>
 
+      <section
+        id="not-found-suggestions"
+        class="not-found-suggestions"
+        aria-labelledby="not-found-suggestions-heading"
+        hidden
+      >
+        <h2 id="not-found-suggestions-heading" class="suggestions-heading">
+          Meintest du vielleicht …
+        </h2>
+        <div id="not-found-suggestions-list" class="suggestions-list"></div>
+      </section>
+
       <nav class="not-found-links" aria-label="Wichtige Bereiche">
         {quickLinks.map((item) => (
           <a href={item.href} class="quick-link-card">
@@ -69,6 +81,151 @@ const quickLinks = [
     </div>
   </main>
 </Layout>
+
+<script>
+  import {
+    SEARCH_FUSE_OPTIONS,
+    extractNotFoundQuery,
+    sanitizeUrl,
+    type SearchDoc,
+  } from '../utils/search';
+
+  function createRightArrowSvg(): SVGSVGElement {
+    const svgNs = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNs, 'svg');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.classList.add('suggestion-arrow');
+
+    const line = document.createElementNS(svgNs, 'path');
+    line.setAttribute('d', 'M5 12h14');
+    const head = document.createElementNS(svgNs, 'path');
+    head.setAttribute('d', 'm12 5 7 7-7 7');
+    svg.append(line, head);
+    return svg;
+  }
+
+  function buildSuggestionCard(doc: SearchDoc): HTMLAnchorElement {
+    const link = document.createElement('a');
+    link.className = 'suggestion-card';
+    link.href = sanitizeUrl(doc.url);
+    if (doc.isExternal) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+
+    const header = document.createElement('span');
+    header.className = 'suggestion-header';
+
+    const title = document.createElement('span');
+    title.className = 'suggestion-title';
+    title.textContent = doc.title;
+
+    const meta = document.createElement('span');
+    meta.className = 'suggestion-meta';
+
+    if (doc.typeLabel) {
+      const badge = document.createElement('span');
+      badge.className = 'suggestion-badge';
+      badge.textContent = doc.typeLabel;
+      meta.appendChild(badge);
+    }
+
+    meta.appendChild(createRightArrowSvg());
+    header.append(title, meta);
+    link.appendChild(header);
+
+    if (doc.description) {
+      const desc = document.createElement('span');
+      desc.className = 'suggestion-desc';
+      desc.textContent = doc.description;
+      link.appendChild(desc);
+    }
+
+    return link;
+  }
+
+  async function initNotFoundSuggestions(): Promise<void> {
+    const section = document.getElementById('not-found-suggestions');
+    const listEl = document.getElementById('not-found-suggestions-list');
+    if (!section || !listEl) return;
+
+    const query = extractNotFoundQuery(window.location.pathname);
+    if (!query) {
+      section.hidden = true;
+      listEl.replaceChildren();
+      return;
+    }
+
+    const searchLink = document.querySelector<HTMLAnchorElement>(
+      '.not-found-actions a[data-open-search]'
+    );
+    if (searchLink) {
+      searchLink.href = `/suche?q=${encodeURIComponent(query)}`;
+    }
+
+    try {
+      const [res, { default: Fuse }] = await Promise.all([
+        fetch('/search-index.json'),
+        import('fuse.js'),
+      ]);
+      if (!res.ok) return;
+
+      const docs: SearchDoc[] = await res.json();
+      const fuse = new Fuse(docs, SEARCH_FUSE_OPTIONS);
+      const seenUrls = new Set<string>();
+      const topMatches: SearchDoc[] = [];
+
+      const collectMatches = (term: string): number => {
+        for (const result of fuse.search(term)) {
+          if (seenUrls.has(result.item.url)) continue;
+          seenUrls.add(result.item.url);
+          topMatches.push(result.item);
+          if (topMatches.length === 3) return topMatches.length;
+        }
+        return topMatches.length;
+      };
+
+      if (collectMatches(query) === 0) {
+        const tokens = query.split(/\s+/).filter((t) => t.length >= 2);
+        if (tokens.length > 1) {
+          for (const token of tokens) {
+            if (collectMatches(token) === 3) break;
+          }
+        }
+      }
+
+      if (topMatches.length === 0) {
+        section.hidden = true;
+        listEl.replaceChildren();
+        return;
+      }
+
+      listEl.replaceChildren(...topMatches.map(buildSuggestionCard));
+      section.hidden = false;
+    } catch {
+      // Fail silently and keep suggestions hidden if index fetch fails
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      void initNotFoundSuggestions();
+    });
+  } else {
+    void initNotFoundSuggestions();
+  }
+  document.addEventListener('astro:page-load', () => {
+    void initNotFoundSuggestions();
+  });
+</script>
 
 <style>
   .not-found-page {
@@ -87,7 +244,7 @@ const quickLinks = [
 
   .not-found-hero {
     max-width: 600px;
-    margin-bottom: var(--space-12);
+    margin-bottom: var(--space-10);
   }
 
   .not-found-code {
@@ -132,6 +289,103 @@ const quickLinks = [
     border: 1px solid rgba(255, 255, 255, 0.28);
     color: inherit;
     line-height: 1.2;
+  }
+
+  .not-found-suggestions {
+    margin-bottom: var(--space-10);
+  }
+
+  .not-found-suggestions[hidden] {
+    display: none;
+  }
+
+  .suggestions-heading {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-secondary);
+    margin: 0 0 var(--space-3);
+  }
+
+  .suggestions-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .not-found-suggestions :global(.suggestion-card) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .not-found-suggestions :global(.suggestion-card:hover) {
+    border-color: var(--color-primary);
+    background: var(--color-surface-hover);
+  }
+
+  .not-found-suggestions :global(.suggestion-header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .not-found-suggestions :global(.suggestion-title) {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    min-width: 0;
+  }
+
+  .not-found-suggestions :global(.suggestion-card:hover .suggestion-title) {
+    color: var(--color-primary);
+  }
+
+  .not-found-suggestions :global(.suggestion-meta) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  .not-found-suggestions :global(.suggestion-badge) {
+    font-size: var(--text-2xs);
+    font-weight: var(--font-medium);
+    color: var(--color-text-secondary);
+    background: var(--color-surface-pill);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 999px;
+    padding: 0.125rem 0.5rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .not-found-suggestions :global(.suggestion-arrow) {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+
+  .not-found-suggestions :global(.suggestion-card:hover .suggestion-arrow) {
+    color: var(--color-primary);
+  }
+
+  .not-found-suggestions :global(.suggestion-desc) {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .not-found-links {
