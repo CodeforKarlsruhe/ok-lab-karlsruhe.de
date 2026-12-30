@@ -115,13 +115,13 @@ Die europäischen Satellitenmissionen der ESA liefern ständig neue Daten aus de
 - 17.08., 11-14h Daten & Codes. [Anmeldung](mailto:seasons@transparenz.cafe?subject=Anmeldung&Body=Ich%20melde%20mich%20zum%20Workshop%20DatenUndCodes%20an)
 - 20.08., 17-18h Datenspiel & Stadtideen. Ohne Anmeldung
 - 22.08., 16.30-18h Datenlabor: Einführung. Ohne Anmeldung
-- 25.08., 14-16h, 16-18h Feinstaubsensor-Workshop. [Anmeldung](https://terminplaner4.dfn.de/feinstaubsensor-ws-soma)
+- 25.08., 14-16h, 16-18h Feinstaubsensor-Workshop. Anmeldung (Umfrage beendet)
 - 27.08., 17-18h Datenspiel & Stadtideen. Ohne Anmeldung
 - 28.08., 15-18h Offene Daten aus dem All für Alle. Ohne Anmeldung
 - 29.08., 16.30-18h Datenlabor: Einführung. Ohne Anmeldung
 - 31.08., 11-14h Datenlabor: Workshop. [Anmeldung](mailto:seasons@transparenz.cafe?subject=Anmeldung&Body=Ich%20melde%20mich%20zum%20Workshop%20Datenlabor%20an)
 - 31.08., 15-18h Offene Daten aus dem All für Alle. Ohne Anmeldung
-- 01.09., 14-16h, 16-18h Feinstaubsensor-Workshop. [Anmeldung](https://terminplaner4.dfn.de/feinstaubsensor-ws-soma)
+- 01.09., 14-16h, 16-18h Feinstaubsensor-Workshop. Anmeldung (Umfrage beendet)
 - 03.09., 17-18h Datenspiel & Stadtideen. Ohne Anmeldung
 - 12.09., 16.30-18h Datenlabor: Einführung. Ohne Anmeldung
 

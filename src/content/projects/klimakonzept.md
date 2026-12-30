@@ -10,8 +10,6 @@ tags:
   - Klimaschutz
   - Konzept
   - Karlsruhe
-projectUrl: >-
-  https://presse.karlsruhe.de/db/stadtzeitung/jahr2019/woche30/klimaschutzkonzept_2030_gehandelt_wird_bereits_jetzt.html
 personIds:
   - johannes-eickhold
   - andreas-kugel

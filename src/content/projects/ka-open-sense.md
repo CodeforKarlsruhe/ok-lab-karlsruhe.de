@@ -10,7 +10,6 @@ tags:
   - Sensoren
   - App
   - Umwelt
-projectUrl: https://tutorials.opensensemap.org/applications/applications-opensense/
 repoUrl: https://github.com/CodeforKarlsruhe/opensense
 personIds:
   - daniel-baelz

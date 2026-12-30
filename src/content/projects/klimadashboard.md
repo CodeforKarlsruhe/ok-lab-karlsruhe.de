@@ -13,7 +13,6 @@ tags:
   - Klima
   - Dashboard
   - App
-projectUrl: https://co2app.ok-lab-karlsruhe.de
 repoUrl: https://github.com/CodeforKarlsruhe/co2dash
 personIds: []
 organizationIds: []
@@ -44,7 +43,7 @@ Apps und Dashboards zur Visualisierung von Klimadaten. / Wie viel CO₂ könnte 
 
 24.9.2022
 
-Nutzung der Apps für _Klima Karlsruhe_ => [App](https://co2app.ok-lab-karlsruhe.de) und [Dash](https://co2dash.ok-lab-karlsruhe.de/home)
+Nutzung der Apps für _Klima Karlsruhe_ => App (`co2app.ok-lab-karlsruhe.de`, derzeit offline) und Dash (`co2dash.ok-lab-karlsruhe.de`, derzeit offline)
 
 ## Bunte Nacht der Digitalisierung
 
@@ -58,13 +57,13 @@ Die Klima-Apps werden weiter entwickelt. Mitarbeit und Anpassung an andere Umgeb
 
 [Code](https://github.com/CodeforKarlsruhe/co2app)
 
-[Demo](https://co2app.ok-lab-karlsruhe.de/)
+Demo: `co2app.ok-lab-karlsruhe.de` (derzeit offline)
 
 ## Dashboard
 
 [Code](https://github.com/CodeforKarlsruhe/co2dash)
 
-[Demo](https://co2dash.ok-lab-karlsruhe.de/)
+Demo: `co2dash.ok-lab-karlsruhe.de` (derzeit offline)
 
 - Persönliche Einsparpotenziale berechnen
 - CO2-Reduktionspfade interaktiv visualisieren

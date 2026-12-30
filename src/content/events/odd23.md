@@ -29,9 +29,6 @@ externalLinks:
     url: https://zkm.de/de/veranstaltung/2023/03/open-data-day
   - name: ZKM Map
     url: https://www.openstreetmap.org/way/224089410
-  - name: 'Folien: Umwelt Amt'
-    url: >-
-      https://kacloud.karlsruhe.de/index.php/s/ApeExYHY9EdsB4C/download/Open_data_day_Klimaschutz_Monitoring.pdf
   - name: Digitalstrategie KA
     url: https://web1.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00635290.pdf
   - name: OK Lab Open Data (Github)

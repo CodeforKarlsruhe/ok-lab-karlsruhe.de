@@ -29,14 +29,12 @@ relatedProjectIds:
   - opendata-karlsruhe
   - osm-live-edit
   - ka-strassennamen
-externalLinks:
-  - name: Geoportal Karlsruhe
-    url: /daten/portale/geoportal-karlsruhe
+externalLinks: []
 press: []
 featured: false
 ---
 
-Die 3D-Anwendung des Geoportals Karlsruhe bildet das Stadtgebiet als digitalen Zwilling mit detailgetreuen Gebäudegeometrien (LoD2) auf Basis städtischer Laserscandaten ab. Zum Datenbestand des Liegenschaftsamts gehören neben Gebäuden auch Gelände, Verkehrsinfrastruktur, Vegetation, Stadtmobiliar und Bäume; Kernbereiche der Innenstadt sind fotorealistisch texturiert.
+Die 3D-Anwendung des [Geoportals Karlsruhe](/daten/portale/geoportal-karlsruhe) bildet das Stadtgebiet als digitalen Zwilling mit detailgetreuen Gebäudegeometrien (LoD2) auf Basis städtischer Laserscandaten ab. Zum Datenbestand des Liegenschaftsamts gehören neben Gebäuden auch Gelände, Verkehrsinfrastruktur, Vegetation, Stadtmobiliar und Bäume; Kernbereiche der Innenstadt sind fotorealistisch texturiert.
 
 Die zugrunde liegenden Modelle lassen sich für eigene Visualisierungen, Simulationen oder Projekte zur digitalen Bürgerbeteiligung weiterverwenden. Im Rahmen der Open Data HackDays dienten die 3D-Daten beispielsweise als Grundlage für Workshops zum Projekt „MiniCity Karlsruhe“.
 
