@@ -13,6 +13,7 @@ startTime: '15:00'
 endTime: '18:00'
 location: ZKM Medialounge
 image: /assets/images/events/odd23/image.webp
+imageAlt: 'Veranstaltungsbild zum Open Data Day 2023 in Karlsruhe'
 registrationOpen: false
 personIds: []
 organizationIds:

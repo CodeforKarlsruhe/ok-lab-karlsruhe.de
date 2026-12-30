@@ -1,10 +1,10 @@
 ---
 import Button from '../ui/Button.astro';
 import ArrowRight from '../ui/ArrowRight.astro';
-import type { ParsedEventDate } from '../../utils/events';
+import type { NormalizedEvent, ParsedEventDate } from '../../utils/events';
 
 interface Props {
-  event: any;
+  event: NormalizedEvent;
   upcomingDates: ParsedEventDate[];
   pastDates: ParsedEventDate[];
 }

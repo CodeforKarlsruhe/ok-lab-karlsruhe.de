@@ -54,9 +54,29 @@ function createMetaBadge(altText: string): HastElement {
     [icon]
   );
 
+  const metaIcon = el(
+    'svg',
+    {
+      width: '14',
+      height: '14',
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: '1.75',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      ariaHidden: 'true',
+    },
+    [
+      el('circle', { cx: '12', cy: '12', r: '10' }),
+      el('line', { x1: '12', y1: '16', x2: '12', y2: '12' }),
+      el('line', { x1: '12', y1: '8', x2: '12.01', y2: '8' }),
+    ]
+  );
+
   const popover = el('span', { className: ['image-meta-popover'], role: 'tooltip' }, [
     el('span', { className: ['meta-row'] }, [
-      el('span', { className: ['meta-icon'], ariaHidden: 'true' }, [{ type: 'text', value: 'ℹ️' }]),
+      el('span', { className: ['meta-icon'], ariaHidden: 'true' }, [metaIcon]),
       el('span', { className: ['meta-text'] }, [{ type: 'text', value: altText }]),
     ]),
   ]);

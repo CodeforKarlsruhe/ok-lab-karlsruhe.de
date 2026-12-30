@@ -38,4 +38,4 @@ Die 3D-Anwendung des [Geoportals Karlsruhe](/daten/portale/geoportal-karlsruhe) 
 
 Die zugrunde liegenden Modelle lassen sich für eigene Visualisierungen, Simulationen oder Projekte zur digitalen Bürgerbeteiligung weiterverwenden. Im Rahmen der Open Data HackDays dienten die 3D-Daten beispielsweise als Grundlage für Workshops zum Projekt „MiniCity Karlsruhe“.
 
-![](/assets/images/projects/karlsruhe-3d/ka-digitaltwin.webp)
+![3D-Stadtmodell im Digitalen Zwilling Karlsruhe (© Stadt Karlsruhe / Geoportal Karlsruhe)](/assets/images/projects/karlsruhe-3d/ka-digitaltwin.webp)

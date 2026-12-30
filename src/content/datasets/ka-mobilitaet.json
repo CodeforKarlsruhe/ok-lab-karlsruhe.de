@@ -10,5 +10,6 @@
   "size": "TBA: ca. 50 Datensätze. Mobidata: ca. 800 Datensätze",
   "personIds": ["marco-schrumpf", "patrick-schulz", "andreas-kugel"],
   "useCases": "Analysen rund um Mobilität in Karlsruhe und BW",
-  "image": "/assets/images/datasets/ka-mobilitaet/image.webp"
+  "image": "/assets/images/datasets/ka-mobilitaet/image.webp",
+  "imageAlt": "Grafik „Mobility Data“ mit Symbolen für Fahrrad, Stadtgebäude, Auto, Parken und Ampel"
 }

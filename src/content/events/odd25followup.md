@@ -14,6 +14,7 @@ startTime: '13:00'
 endTime: '16:00'
 location: ZKM USEUM Space in »Fellow Travellers«
 image: /assets/images/events/odd25followup/image.webp
+imageAlt: 'Veranstaltungsbild zum HackDays Follow-Up 2025 in Karlsruhe'
 registrationOpen: false
 registrationText: >-
   Einfach vorbeikommen, Follow Up-Teilnehmende des Open Data Day können sich an

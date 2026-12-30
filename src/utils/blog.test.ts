@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
+import type { CollectionEntry } from 'astro:content';
 
 vi.mock('astro:content', () => ({
   getCollection: vi.fn(),
@@ -43,7 +44,7 @@ describe('getBlogPostsForEntity', () => {
         datasetIds: [],
       },
     },
-  ] as any[];
+  ] as unknown as CollectionEntry<'blog'>[];
 
   it('matches frontmatter IDs and exact body links without substring false positives, sorted newest first', () => {
     const projectMatches = getBlogPostsForEntity(mockPosts, 'project', 'baumkataster');
@@ -84,7 +85,7 @@ describe('buildBlogRssXml', () => {
           date: '2026-03-10',
         },
       },
-    ] as any[];
+    ] as unknown as CollectionEntry<'blog'>[];
 
     const xml = buildBlogRssXml(mockPosts, 'https://ok-lab-karlsruhe.de/');
 

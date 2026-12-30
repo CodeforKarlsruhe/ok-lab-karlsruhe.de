@@ -3,6 +3,7 @@ title: Open Sense
 date: '2017-10-09'
 teaser: Android App für offene Sensordaten der openSenseMap.
 image: /assets/images/projects/ka-open-sense/image.webp
+imageAlt: 'Ansicht der Anwendung Open Sense zur Auswertung lokaler Umweltsensoren (© OK Lab Karlsruhe)'
 scope: internal
 status: active
 category: Umwelt & Klima

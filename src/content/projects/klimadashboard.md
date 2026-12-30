@@ -6,6 +6,7 @@ teaser: >-
   berechnen, mit Karlsruher Stadtteilen vergleichen und gemeinsam im
   Gruppensystem Einsparungen erreichen.
 image: /assets/images/projects/klimadashboard/image.webp
+imageAlt: 'Ansicht des Karlsruher Klima-Dashboards und der App CO₂ runter (© OK Lab Karlsruhe)'
 scope: internal
 status: active
 category: Umwelt & Klima

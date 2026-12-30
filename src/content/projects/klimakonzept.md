@@ -3,6 +3,7 @@ title: Klimakonzept Karlsruhe
 date: '2020-01-21'
 teaser: Begleitung des Klimaschutzkonzepts 2030 der Stadt Karlsruhe.
 image: /assets/images/projects/klimakonzept/image.webp
+imageAlt: 'Visualisierung zum Projekt Klimakonzept Karlsruhe (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
 category: Umwelt & Klima

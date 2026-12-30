@@ -7,6 +7,8 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE,
   buildCanonicalUrl,
+  formatPageTitle,
+  getLocalImageMeta,
   serializeJsonLd,
   toAbsoluteUrl,
   toMetaDescription,
@@ -56,10 +58,12 @@ const {
   jsonLd,
 } = Astro.props;
 
+const resolvedImage = image || DEFAULT_OG_IMAGE;
 const metaDescription = toMetaDescription(description);
 const canonicalUrl = buildCanonicalUrl(pathname, Astro.site);
-const ogImageUrl = toAbsoluteUrl(image || DEFAULT_OG_IMAGE, Astro.site);
-const fullTitle = `${title} — OK Lab Karlsruhe`;
+const ogImageUrl = toAbsoluteUrl(resolvedImage, Astro.site);
+const ogImageMeta = getLocalImageMeta(resolvedImage);
+const fullTitle = formatPageTitle(title);
 const jsonLdItems = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).filter(
   (item): item is Record<string, unknown> => Boolean(item)
 );
@@ -82,6 +86,9 @@ const jsonLdItems = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).fi
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    {ogImageMeta && <meta property="og:image:type" content={ogImageMeta.type} />}
+    {ogImageMeta && <meta property="og:image:width" content={String(ogImageMeta.width)} />}
+    {ogImageMeta && <meta property="og:image:height" content={String(ogImageMeta.height)} />}
     {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     {ogType === 'article' && publishedTime && (
       <meta property="article:published_time" content={publishedTime} />
@@ -109,6 +116,12 @@ const jsonLdItems = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).fi
       type="application/rss+xml"
       title="OK Lab Karlsruhe — Blog & Impulse"
       href="/blog/rss.xml"
+    />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      title="OK Lab Karlsruhe — llms.txt"
+      href="/llms.txt"
     />
 
     <!-- Pre-render theme state to prevent flash of wrong theme (FOUC) and global fallback handler -->

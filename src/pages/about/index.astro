@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import SplitHero from '../../components/layout/SplitHero.astro';
-import AboutContent from '../../components/about/AboutContent.astro';
+import AboutContent, { type AboutPageData } from '../../components/about/AboutContent.astro';
 import Button from '../../components/ui/Button.astro';
 import { getEntry, getCollection } from 'astro:content';
 import { buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '../../utils/seo';
@@ -67,7 +67,7 @@ const teamMembers = coreMembers.length > 0 ? coreMembers : allPersons.map(toMemb
     )}
 
     <AboutContent
-      about={about}
+      about={about as AboutPageData | undefined}
       openLabEvent={openLabEvent}
       hacktEvent={hacktEvent}
       calendarFeedUrl={calendarFeedUrl}
