@@ -48,6 +48,115 @@ export const SEARCH_FUSE_OPTIONS: IFuseOptions<SearchDoc> = {
   includeScore: true,
 };
 
+export type SearchTypeBucket = 'all' | 'project' | 'event' | 'dataset' | 'protocol' | 'blog';
+
+const NON_CONTENT_TYPES = new Set<SearchDoc['type']>(['person', 'tag', 'organization']);
+
+export function isContentDoc(doc: Pick<SearchDoc, 'type'>): boolean {
+  return !NON_CONTENT_TYPES.has(doc.type);
+}
+
+export function matchesSearchTypeFilter(docType: SearchDoc['type'], filter: string): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'project') return docType === 'project' || docType === 'idea';
+  if (filter === 'dataset') return docType === 'dataset' || docType === 'portal';
+  return docType === filter;
+}
+
+export function normalizeSearchTypeParam(rawType: string | null | undefined): string {
+  if (!rawType) return 'all';
+  if (rawType === 'idea') return 'project';
+  if (rawType === 'portal') return 'dataset';
+  return rawType;
+}
+
+export function computeSearchTypeCounts(
+  docs: Array<Pick<SearchDoc, 'type'>>
+): Record<SearchTypeBucket, number> {
+  const counts: Record<SearchTypeBucket, number> = {
+    all: docs.length,
+    project: 0,
+    event: 0,
+    dataset: 0,
+    protocol: 0,
+    blog: 0,
+  };
+
+  for (const item of docs) {
+    if (item.type === 'project' || item.type === 'idea') counts.project++;
+    else if (item.type === 'dataset' || item.type === 'portal') counts.dataset++;
+    else if (item.type === 'event' || item.type === 'protocol' || item.type === 'blog') {
+      counts[item.type]++;
+    }
+  }
+
+  return counts;
+}
+
+export function filterSearchDocs(
+  docs: SearchDoc[],
+  filters: { tag?: string; person?: string; org?: string }
+): SearchDoc[] {
+  let result = docs;
+
+  if (filters.tag && filters.tag !== 'all') {
+    const tagLower = filters.tag.toLowerCase();
+    result = result.filter(
+      (doc) => Array.isArray(doc.tags) && doc.tags.some((t) => t.toLowerCase() === tagLower)
+    );
+  }
+
+  if (filters.person && filters.person !== 'all') {
+    result = result.filter(
+      (doc) => Array.isArray(doc.personIds) && doc.personIds.includes(filters.person!)
+    );
+  }
+
+  if (filters.org && filters.org !== 'all') {
+    result = result.filter(
+      (doc) => Array.isArray(doc.organizationIds) && doc.organizationIds.includes(filters.org!)
+    );
+  }
+
+  return result;
+}
+
+export function formatSearchStatusText(
+  count: number,
+  query: string,
+  filters: { tagLabel?: string; personLabel?: string; orgLabel?: string }
+): string {
+  const filterDesc: string[] = [];
+  if (filters.tagLabel) filterDesc.push(`Tag "${filters.tagLabel}"`);
+  if (filters.personLabel) filterDesc.push(`von ${filters.personLabel}`);
+  if (filters.orgLabel) filterDesc.push(`Organisation "${filters.orgLabel}"`);
+
+  if (filterDesc.length > 0) {
+    const unit = count === 1 ? 'Eintrag' : 'Einträge';
+    return query
+      ? `${count} ${unit} (${filterDesc.join(', ')}) für "${query}"`
+      : `${count} ${unit} (${filterDesc.join(', ')})`;
+  }
+
+  return query ? `${count} Treffer für "${query}"` : `${count} Einträge verfügbar`;
+}
+
+export function buildSearchUrlParams(state: {
+  query?: string;
+  type?: string;
+  tag?: string;
+  person?: string;
+  org?: string;
+}): string {
+  const params = new URLSearchParams();
+  if (state.query) params.set('q', state.query);
+  if (state.type && state.type !== 'all') params.set('type', state.type);
+  if (state.tag && state.tag !== 'all') params.set('tag', state.tag);
+  if (state.person && state.person !== 'all') params.set('person', state.person);
+  if (state.org && state.org !== 'all') params.set('org', state.org);
+  return params.toString();
+}
+
 /** Strip Markdown, Markdoc tags, and HTML comments to plain text for full-text search indexing. */
 export function stripMarkdownForSearch(md?: string): string {
   if (!md) return '';
