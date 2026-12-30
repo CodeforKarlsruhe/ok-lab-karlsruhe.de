@@ -19,6 +19,7 @@ imageAlt: 'Veranstaltungsbild zur Bunten Nacht der Digitalisierung 2024 in Karls
 registrationOpen: false
 personIds: []
 organizationIds:
+  - ok-lab-karlsruhe
   - stadt-karlsruhe-wissenschaftsbuero
 projectIds:
   - oklab-kiosk

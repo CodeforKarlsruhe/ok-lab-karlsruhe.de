@@ -19,7 +19,11 @@ personIds:
   - josef-attmann
   - michael-riedmueller
   - andreas-kugel
-organizationIds: []
+organizationIds:
+  - oeffentliche-it
+  - next-netz
+  - gesellschaft-fuer-informatik
+  - okfn-de
 projectIds: []
 externalLinks:
   - name: Veranstaltungswebseite

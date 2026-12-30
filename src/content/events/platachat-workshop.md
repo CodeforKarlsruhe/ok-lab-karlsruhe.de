@@ -17,8 +17,11 @@ imageAlt: 'Veranstaltungsbild zum Workshop „Hat eigentlich jemand mal die Plat
 registrationOpen: false
 personIds: []
 organizationIds:
-  - zkm
+  - ok-lab-karlsruhe
+  - ki-ideenwerkstatt
+  - klimabuendnis-karlsruhe
   - klima-aktion-karlsruhe
+  - zkm
 projectIds:
   - platachat
 externalLinks:
@@ -37,10 +40,6 @@ Im Workshop entwickeln wir gemeinsam System-Eingaben, so genannte Prompts, für 
 Anschließend diskutieren wir gemeinsam über das Thema Stadtgrün in Karlsruhe. Hier sollen die Erkenntnisse des Workshops – und die Frage, wie der Platanen-Chatbot konstruktiv in eine politische Debatte eingebracht werden kann – nochmal im Gespräch vertieft werden.
 
 ### Zielgruppe: alle Interessierte; kein Vorwissen über KI nötig
-
-Veranstalter*innen: OK Lab Karlsruhe, [KI-Ideenwerkstatt für Umweltschutz](https://www.ki-ideenwerkstatt.de/veranstaltungen/workshop-hat-jemand-mal-die-platanen-gefragt/) 
-
-Mit Unterstützung durch [Klimabündnis Karlsruhe](https://www.klimabuendnis-karlsruhe.de/), [Klima Aktion Karlsruhe e.V.](https://klima-aktion-ka.de/), [ZKM Useum](https://zkm.de/de/2025/11/hat-eigentlich-jemand-mal-die-platanen-gefragt)
 
 ### Ablauf:
 

@@ -17,7 +17,8 @@ imageAlt: 'Veranstaltungsbild zum Termin Nachhaltige Digitalisierung in Karlsruh
 registrationOpen: false
 personIds:
   - andreas-kugel
-organizationIds: []
+organizationIds:
+  - bmuv
 projectIds: []
 externalLinks:
   - name: BMUV Community Convention
