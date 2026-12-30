@@ -130,6 +130,7 @@ jobs:
         with:
           name: dist-site
           path: dist
+          include-hidden-files: true
           retention-days: 1
 
   deploy:
@@ -194,11 +195,12 @@ jobs:
           cd "$SERVER_DIR"
           EOF
 
+          test -f dist/.htaccess || { echo "::error::dist/.htaccess fehlt im Build-Artefakt"; exit 1; }
+
           cat > "$RUNNER_TEMP/deploy.lftp" <<EOF
           source $RUNNER_TEMP/connect.lftp
           mirror --reverse --delete --only-newer --overwrite --no-perms --verbose=1 $DRY_RUN \
             --exclude '(^|/)(\.git|\.well-known)(/|$)' \
-            --exclude '(^|/)\.htaccess$' \
             --exclude '(^|/)\.user\.ini$' \
             dist/ .
           EOF

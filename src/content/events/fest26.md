@@ -16,6 +16,7 @@ endTime: '17:00'
 location: Klima-Akademie
 locationUrl: https://www.openstreetmap.org/node/1616497277#map=19/49.001542/8.371047
 image: /assets/images/events/fest26/image.webp
+imageAlt: 'Veranstaltungsbild zum Auftritt des OK Lab Karlsruhe bei DAS FEST 2026'
 featured: true
 registrationOpen: false
 registrationTitle: Eintritt frei!

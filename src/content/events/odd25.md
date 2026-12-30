@@ -15,6 +15,7 @@ startTime: '17:00'
 endTime: '20:00'
 location: House of Living Labs, FZI
 image: /assets/images/events/odd25/image.webp
+imageAlt: 'Veranstaltungsbild zu den Open Data HackDays 2025 in Karlsruhe'
 featured: false
 pinned: false
 registrationOpen: false

@@ -20,6 +20,8 @@ describe('rehypeMarkdownImageMeta', () => {
     expect(html).toContain('<img src="/img/ws.jpg" alt="Foto vom Workshop, CC BY 4.0">');
     expect(html).toContain('class="image-meta-badge pos-bottom-right"');
     expect(html).toContain('role="tooltip"');
+    expect(html).toContain('<span class="meta-icon" aria-hidden="true"><svg');
+    expect(html).not.toContain('ℹ️');
     expect(html).toContain('<span class="meta-text">Foto vom Workshop, CC BY 4.0</span>');
   });
 

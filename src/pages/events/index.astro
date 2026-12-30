@@ -13,6 +13,7 @@ import {
   computeSeriesGrouped,
   parseEventTimeRange,
   splitUpcomingAndPastEvents,
+  type CalendarEvent,
 } from '../../utils/events';
 import { buildBreadcrumbJsonLd } from '../../utils/seo';
 
@@ -69,13 +70,13 @@ function serializeDates(ev: (typeof EVENTS)[number]): string {
 }
 
 // Prepare events data for FullCalendar: expand recurring dates into distinct calendar entries
-const calendarEvents: any[] = [];
+const calendarEvents: CalendarEvent[] = [];
 EVENTS.forEach((ev) => {
   const rawDates = Array.isArray(ev.dates) && ev.dates.length > 0 ? ev.dates : [];
 
   const { start: tStart, end: tEnd } = parseEventTimeRange(ev.startTime, ev.endTime);
 
-  rawDates.forEach((d: any, idx: number) => {
+  rawDates.forEach((d, idx: number) => {
     const dStr =
       typeof d === 'string'
         ? d.split('T')[0]

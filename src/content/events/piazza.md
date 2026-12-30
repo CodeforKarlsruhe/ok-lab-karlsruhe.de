@@ -13,6 +13,7 @@ dates:
   - '2021-12-02'
 location: Online (Piazza Konferenz)
 image: /assets/images/events/piazza/image.webp
+imageAlt: 'Veranstaltungsbild zur Piazza Konferenz – Haushaltspläne für Viele'
 registrationOpen: false
 personIds:
   - josef-attmann

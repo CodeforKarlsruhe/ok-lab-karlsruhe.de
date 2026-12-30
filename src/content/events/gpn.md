@@ -13,6 +13,7 @@ dates:
   - '2022-05-21'
 location: ZKM
 image: /assets/images/events/gpn/image.webp
+imageAlt: 'Veranstaltungsbild zur GPN 2022 im ZKM Karlsruhe'
 registrationOpen: false
 personIds: []
 organizationIds:

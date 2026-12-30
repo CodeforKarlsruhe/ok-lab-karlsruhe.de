@@ -16,6 +16,7 @@ startTime: '15:00'
 endTime: '21:00'
 location: Stand im Rathaus Karlsruhe
 image: /assets/images/events/bunte-nacht22/image.webp
+imageAlt: 'Veranstaltungsbild zur Bunten Nacht der Digitalisierung 2022 in Karlsruhe'
 featured: false
 pinned: false
 registrationOpen: false

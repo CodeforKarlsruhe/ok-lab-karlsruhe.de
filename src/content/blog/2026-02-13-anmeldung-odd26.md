@@ -3,6 +3,7 @@ title: Anmeldung jetzt möglich!
 date: '2026-02-13'
 authorId: alexander-melde
 image: /assets/images/blog/2026-02-13-anmeldung-odd26/image.webp
+imageAlt: 'Beitragsbild zur Anmeldungsankündigung für die Open Data HackDays 2026 (© OK Lab Karlsruhe)'
 projectIds: []
 eventIds:
   - odd26

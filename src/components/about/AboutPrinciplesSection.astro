@@ -1,8 +1,14 @@
 ---
 import Icon from '../ui/Icon.astro';
 
+export interface AboutPrinciple {
+  icon?: string;
+  title?: string;
+  description?: string;
+}
+
 interface Props {
-  principles?: any[];
+  principles?: AboutPrinciple[];
 }
 
 const { principles = [] } = Astro.props;
@@ -16,7 +22,7 @@ const { principles = [] } = Astro.props;
       </header>
 
       <div class="principles-grid">
-        {principles.map((p: any) => (
+        {principles.map((p) => (
           <article>
             {p.icon && (
               <div class="icon-wrapper">

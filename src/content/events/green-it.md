@@ -13,6 +13,7 @@ startTime: '10:00'
 endTime: '12:30'
 location: TBA
 image: /assets/images/events/green-it/image.webp
+imageAlt: 'Veranstaltungsbild zum Termin Nachhaltige Digitalisierung in Karlsruhe'
 registrationOpen: false
 personIds:
   - andreas-kugel

@@ -13,6 +13,7 @@ startTime: '14:00'
 endTime: '17:30'
 location: ZKM Useum
 image: /assets/images/events/platachat-workshop/image.webp
+imageAlt: 'Veranstaltungsbild zum Workshop „Hat eigentlich jemand mal die Platanen gefragt?“'
 registrationOpen: false
 personIds: []
 organizationIds:

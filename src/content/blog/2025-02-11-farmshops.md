@@ -2,6 +2,7 @@
 title: 🌾Entdecke regionale Vielfalt mit farmshops.eu! 🗺️
 date: '2025-02-11'
 image: /assets/images/blog/2025-02-11-farmshops/image.webp
+imageAlt: 'Beitragsbild zum Blogpost über farmshops.eu und regionale Direktvermarktung'
 projectIds:
   - direktvermarkter-karte
 eventIds: []

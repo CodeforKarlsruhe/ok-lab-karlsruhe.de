@@ -15,6 +15,7 @@ startTime: '15:00'
 endTime: '21:00'
 location: Marktplatz Karlsruhe
 image: /assets/images/events/bunte-nacht24/image.webp
+imageAlt: 'Veranstaltungsbild zur Bunten Nacht der Digitalisierung 2024 in Karlsruhe'
 registrationOpen: false
 personIds: []
 organizationIds:

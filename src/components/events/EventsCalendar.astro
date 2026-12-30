@@ -1,8 +1,9 @@
 ---
 import Button from '../ui/Button.astro';
+import type { CalendarEvent } from '../../utils/events';
 
 interface Props {
-  calendarEvents: any[];
+  calendarEvents: CalendarEvent[];
 }
 
 const { calendarEvents } = Astro.props;
@@ -53,7 +54,8 @@ const { calendarEvents } = Astro.props;
 </script>
 
 <script>
-  // @ts-nocheck
+  import type { FullCalendarEventClickInfo, FullCalendarInstance } from '../../types/globals';
+
   function loadScript(src: string) {
     return new Promise<void>((resolve, reject) => {
       const s = document.createElement('script');
@@ -64,7 +66,7 @@ const { calendarEvents } = Astro.props;
     });
   }
 
-  let calendarInstance: any = null;
+  let calendarInstance: FullCalendarInstance | null = null;
 
   async function initCalendarIfNeeded() {
     const calRoot = document.getElementById('calendar-root');
@@ -81,6 +83,8 @@ const { calendarEvents } = Astro.props;
       }
     }
 
+    if (typeof FullCalendar === 'undefined') return;
+
     calendarInstance = new FullCalendar.Calendar(calRoot, {
       initialView: 'dayGridMonth',
       locale: 'de',
@@ -95,11 +99,12 @@ const { calendarEvents } = Astro.props;
         week: 'Woche',
         list: 'Liste',
       },
+      eventDisplay: 'block',
       events: window.__CALENDAR_EVENTS || [],
       eventColor:
         getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() ||
         '#e8581c',
-      eventClick: function (info: any) {
+      eventClick: function (info: FullCalendarEventClickInfo) {
         if (info.event.url) {
           info.jsEvent.preventDefault();
           window.location.href = info.event.url;
@@ -186,7 +191,10 @@ const { calendarEvents } = Astro.props;
     font-size: 0.85rem;
     border-radius: 6px;
     box-shadow: var(--shadow-xs);
-    transition: all 150ms ease;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
   }
 
   .calendar-card :global(.fc .fc-button:hover) {
@@ -224,6 +232,375 @@ const { calendarEvents } = Astro.props;
 
   .calendar-card :global(.fc .fc-day-today) {
     background: var(--color-primary-light) !important;
+  }
+
+  /* Month view: single-day events fill 1/1, 1/2, or 1/3 of the day tile; 4+ stay compact */
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day) {
+    height: 1px;
+  }
+
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-frame) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-top) {
+    flex: 0 0 auto;
+  }
+
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-frame::before),
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-frame::after),
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-events::before),
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-events::after) {
+    content: none !important;
+    display: none !important;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+    ) {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    padding: 2px 3px 3px;
+    min-height: 0;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        + .fc-daygrid-day-bottom:empty
+    ) {
+    display: none;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        > .fc-daygrid-event-harness
+    ) {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    margin-top: 0 !important;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-daygrid-event
+    ) {
+    flex: 1 1 auto;
+    display: flex;
+    height: 100%;
+    margin: 0;
+    border-radius: 5px;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 0.25rem 0.4rem;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-event-main
+    ) {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-event-main-frame
+    ) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.1rem;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-event-time
+    ) {
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    opacity: 0.9;
+    padding: 0;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-event-title-container
+    ) {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-event-title
+    ) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.25;
+    padding: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 2 events: slightly tighter halves */
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness):not(
+          :has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness ~ .fc-daygrid-event-harness)
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-daygrid-event
+    ) {
+    padding: 0.18rem 0.35rem;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness):not(
+          :has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness ~ .fc-daygrid-event-harness)
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-event-main-frame
+    ) {
+    justify-content: center;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness):not(
+          :has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness ~ .fc-daygrid-event-harness)
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-event-title
+    ) {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+
+  /* 3 events: compact single-row thirds */
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(
+          > .fc-daygrid-event-harness ~ .fc-daygrid-event-harness ~ .fc-daygrid-event-harness
+        ):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-daygrid-event
+    ) {
+    padding: 0.1rem 0.35rem;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(
+          > .fc-daygrid-event-harness ~ .fc-daygrid-event-harness ~ .fc-daygrid-event-harness
+        ):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-event-main-frame
+    ) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(
+          > .fc-daygrid-event-harness ~ .fc-daygrid-event-harness ~ .fc-daygrid-event-harness
+        ):not(
+          :has(
+            > .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+              ~ .fc-daygrid-event-harness
+          )
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        .fc-event-title
+    ) {
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-block-event) {
+    transition: filter 150ms ease;
+  }
+
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-block-event:hover) {
+    filter: brightness(0.92);
+  }
+
+  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-block-event:focus-visible) {
+    outline: 2px solid var(--color-text);
+    outline-offset: 1px;
+  }
+
+  @media (max-width: 640px) {
+    .calendar-card
+      :global(
+        .fc-dayGridMonth-view
+          .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+            :has(
+              > .fc-daygrid-event-harness
+                ~ .fc-daygrid-event-harness
+                ~ .fc-daygrid-event-harness
+                ~ .fc-daygrid-event-harness
+            )
+          ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+          .fc-daygrid-event
+      ) {
+      padding: 0.15rem 0.2rem;
+    }
+
+    .calendar-card
+      :global(
+        .fc-dayGridMonth-view
+          .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+            :has(
+              > .fc-daygrid-event-harness
+                ~ .fc-daygrid-event-harness
+                ~ .fc-daygrid-event-harness
+                ~ .fc-daygrid-event-harness
+            )
+          ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+          .fc-event-time
+      ) {
+      font-size: 0.62rem;
+    }
+
+    .calendar-card
+      :global(
+        .fc-dayGridMonth-view
+          .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
+            :has(
+              > .fc-daygrid-event-harness
+                ~ .fc-daygrid-event-harness
+                ~ .fc-daygrid-event-harness
+                ~ .fc-daygrid-event-harness
+            )
+          ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+          .fc-event-title
+      ) {
+      font-size: 0.68rem;
+      -webkit-line-clamp: 2;
+    }
   }
 
   :global(.fc-popover) {
