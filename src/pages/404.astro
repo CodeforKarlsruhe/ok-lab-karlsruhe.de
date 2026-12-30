@@ -33,7 +33,7 @@ const quickLinks = [
   noindex={true}
 >
   <main class="not-found-page">
-    <div class="not-found-container">
+    <div id="not-found-container" class="not-found-container">
       <div class="not-found-hero">
         <p class="not-found-code" aria-hidden="true">
           404
@@ -67,7 +67,7 @@ const quickLinks = [
         <div id="not-found-suggestions-list" class="suggestions-list"></div>
       </section>
 
-      <nav class="not-found-links" aria-label="Wichtige Bereiche">
+      <nav id="not-found-links" class="not-found-links" aria-label="Wichtige Bereiche">
         {quickLinks.map((item) => (
           <a href={item.href} class="quick-link-card">
             <span class="quick-link-title">
@@ -152,14 +152,24 @@ const quickLinks = [
     return link;
   }
 
+  const EXCLUDED_404_TYPES = new Set<SearchDoc['type']>(['person', 'organization']);
+
   async function initNotFoundSuggestions(): Promise<void> {
+    const container = document.getElementById('not-found-container');
+    const linksNav = document.getElementById('not-found-links');
     const section = document.getElementById('not-found-suggestions');
     const listEl = document.getElementById('not-found-suggestions-list');
     if (!section || !listEl) return;
 
+    const setSuggestionsVisible = (visible: boolean) => {
+      section.hidden = !visible;
+      container?.classList.toggle('has-suggestions', visible);
+      linksNav?.classList.toggle('is-compact', visible);
+    };
+
     const query = extractNotFoundQuery(window.location.pathname);
     if (!query) {
-      section.hidden = true;
+      setSuggestionsVisible(false);
       listEl.replaceChildren();
       return;
     }
@@ -179,7 +189,8 @@ const quickLinks = [
       if (!res.ok) return;
 
       const docs: SearchDoc[] = await res.json();
-      const fuse = new Fuse(docs, SEARCH_FUSE_OPTIONS);
+      const searchableDocs = docs.filter((doc) => !EXCLUDED_404_TYPES.has(doc.type));
+      const fuse = new Fuse(searchableDocs, SEARCH_FUSE_OPTIONS);
       const seenUrls = new Set<string>();
       const topMatches: SearchDoc[] = [];
 
@@ -203,13 +214,13 @@ const quickLinks = [
       }
 
       if (topMatches.length === 0) {
-        section.hidden = true;
+        setSuggestionsVisible(false);
         listEl.replaceChildren();
         return;
       }
 
       listEl.replaceChildren(...topMatches.map(buildSuggestionCard));
-      section.hidden = false;
+      setSuggestionsVisible(true);
     } catch {
       // Fail silently and keep suggestions hidden if index fetch fails
     }
@@ -434,6 +445,50 @@ const quickLinks = [
     color: var(--color-text-secondary);
   }
 
+  .not-found-links.is-compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .not-found-links.is-compact .quick-link-card {
+    padding: var(--space-3) var(--space-4);
+    gap: 0;
+  }
+
+  .not-found-links.is-compact .quick-link-title {
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+
+  .not-found-links.is-compact .quick-link-desc {
+    display: none;
+  }
+
+  .not-found-container.has-suggestions {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-10);
+  }
+
+  .not-found-container.has-suggestions .not-found-hero {
+    margin-bottom: var(--space-6);
+  }
+
+  .not-found-container.has-suggestions .not-found-lead {
+    margin-bottom: var(--space-5);
+  }
+
+  .not-found-container.has-suggestions .not-found-suggestions {
+    margin-bottom: var(--space-6);
+  }
+
+  .not-found-container.has-suggestions :global(.suggestion-card) {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .not-found-container.has-suggestions :global(.suggestion-desc) {
+    -webkit-line-clamp: 1;
+  }
+
   @media (max-width: 640px) {
     .not-found-container {
       padding: var(--space-12) var(--space-4) var(--space-16);
@@ -441,6 +496,10 @@ const quickLinks = [
 
     .not-found-links {
       grid-template-columns: 1fr;
+    }
+
+    .not-found-links.is-compact {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>
