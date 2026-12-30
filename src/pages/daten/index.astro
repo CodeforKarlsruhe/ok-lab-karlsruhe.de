@@ -316,9 +316,11 @@ const dataTabs = [
       return resolvedVal;
     }
 
-    document.addEventListener('filter-change', (e: any) => {
-      const { group, value } = e.detail;
-      if (group !== 'topic' && group !== 'format') return;
+    document.addEventListener('filter-change', (e: Event) => {
+      const detail = (e as CustomEvent<{ group?: string; value?: string }>).detail;
+      const group = detail?.group;
+      const value = detail?.value;
+      if ((group !== 'topic' && group !== 'format') || value === undefined) return;
       if (group === 'topic') currentTopic = value;
       if (group === 'format') currentFormat = value;
       filterDatasets();
@@ -444,9 +446,10 @@ const dataTabs = [
       }
 
       if (providerDropdownId) {
-        document.addEventListener('filter-change', (e: any) => {
-          if (e.detail?.group === providerDropdownId) {
-            providerFilter = e.detail.value || 'all';
+        document.addEventListener('filter-change', (e: Event) => {
+          const detail = (e as CustomEvent<{ group?: string; value?: string }>).detail;
+          if (detail?.group === providerDropdownId) {
+            providerFilter = detail.value || 'all';
             filter();
           }
         });

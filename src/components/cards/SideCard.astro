@@ -3,7 +3,7 @@ interface Props {
   title?: string;
   accent?: boolean;
   class?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const { title, accent = false, class: className = '', ...rest } = Astro.props;

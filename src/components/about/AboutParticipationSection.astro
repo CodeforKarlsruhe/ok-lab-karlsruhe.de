@@ -1,8 +1,19 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
+export interface AboutParticipationWay {
+  title?: string;
+  desc?: string;
+}
+
+export interface AboutParticipation {
+  title?: string;
+  lead?: string;
+  ways?: AboutParticipationWay[];
+}
+
 interface Props {
-  participation?: any;
+  participation?: AboutParticipation;
   openLabEvent?: CollectionEntry<'events'>;
   hacktEvent?: CollectionEntry<'events'>;
   calendarFeedUrl: string;
@@ -18,7 +29,7 @@ const showSection = Boolean(
 );
 ---
 
-{showSection && (
+{showSection && participation && (
   <section class="page-section" id="mitmachen">
     <div class="section-container">
       {participation.title && (
@@ -30,7 +41,7 @@ const showSection = Boolean(
 
       {participation.ways && participation.ways.length > 0 && (
         <div class="two-col participation-ways">
-          {participation.ways.map((way: any) => (
+          {participation.ways.map((way) => (
             <div class="partner-box">
               {way.title && <h3>{way.title}</h3>}
               {way.desc && <p>{way.desc}</p>}

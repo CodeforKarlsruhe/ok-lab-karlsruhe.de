@@ -7,13 +7,13 @@ export interface FilterPill {
   label: string;
   count?: number;
   active?: boolean;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export interface FilterGroupOption {
   id: string;
   label: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export interface FilterGroup {
@@ -189,10 +189,12 @@ const {
 </div>
 
 <script>
+  const initializedBoxes = new WeakSet<Element>();
+
   function setupBigSearch() {
     document.querySelectorAll('.big-search-box').forEach((box) => {
-      if ((box as any).__bigSearchInit) return;
-      (box as any).__bigSearchInit = true;
+      if (initializedBoxes.has(box)) return;
+      initializedBoxes.add(box);
 
       const input = box.querySelector('.big-search-input') as HTMLInputElement | null;
       const clearBtn = box.querySelector('.big-search-clear-btn') as HTMLButtonElement | null;

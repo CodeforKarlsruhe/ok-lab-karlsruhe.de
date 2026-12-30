@@ -1,8 +1,9 @@
 ---
 import LightboxImage from '../ui/LightboxImage.astro';
+import type { NormalizedEvent } from '../../utils/events';
 
 interface Props {
-  event: any;
+  event: NormalizedEvent;
   dayStr?: string;
   monthStr?: string;
   yearStr?: string;
