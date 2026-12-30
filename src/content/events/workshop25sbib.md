@@ -28,10 +28,7 @@ organizationIds:
   - ok-lab-karlsruhe
   - entropia
 projectIds: []
-externalLinks:
-  - name: StadtKalender
-    url: >-
-      https://kalender.karlsruhe.de/db/termine/literatur/code_week_workshop_daten_coding_visualisierung
+externalLinks: []
 facts:
   - key: Kosten
     value: Kostenfrei
