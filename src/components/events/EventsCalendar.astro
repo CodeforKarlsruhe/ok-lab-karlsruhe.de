@@ -186,7 +186,10 @@ const { calendarEvents } = Astro.props;
     font-size: 0.85rem;
     border-radius: 6px;
     box-shadow: var(--shadow-xs);
-    transition: all 150ms ease;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
   }
 
   .calendar-card :global(.fc .fc-button:hover) {
