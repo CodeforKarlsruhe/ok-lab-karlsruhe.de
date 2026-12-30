@@ -3,6 +3,7 @@ title: Kommunale Haushalte Baden-Württemberg
 date: '2017-04-28'
 teaser: Maschinenlesbare Haushaltspläne für Baden-Württemberg.
 image: /assets/images/projects/ka-kommunale-haushalte-bw/image.webp
+imageAlt: 'Vorschaubild zum Projekt Kommunale Haushalte Baden-Württemberg (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
 category: Politik
@@ -50,6 +51,6 @@ Aufbauend auf derselben Fragestellung entstand im Lab später eine separate Aufb
 {% table %}
 ---
 
-- ![](/assets/images/projects/ka-kommunale-haushalte-bw/verwaltungsvorschrift.webp)
-- ![](/assets/images/projects/ka-kommunale-haushalte-bw/repo.webp)
+- ![Auszug der Verwaltungsvorschrift zum kommunalen Produkt- und Kontenrahmen Baden-Württemberg](/assets/images/projects/ka-kommunale-haushalte-bw/verwaltungsvorschrift.webp)
+- ![GitHub-Repository CodeforKarlsruhe/kommunale-haushalte-bw](/assets/images/projects/ka-kommunale-haushalte-bw/repo.webp)
 {% /table %}

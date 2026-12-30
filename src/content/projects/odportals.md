@@ -6,6 +6,7 @@ teaser: >-
   öffentlicher Open-Data-Portale, die den CKAN-Standard verwenden – aufbereitet
   für KNIME, Power BI und Tableau.
 image: /assets/images/projects/odportals/image.webp
+imageAlt: 'Kartenübersicht der Open-Data-Portale (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
 category: Open Data

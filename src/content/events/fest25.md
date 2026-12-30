@@ -14,6 +14,7 @@ endTime: '18:00'
 location: Klima-Akademie
 locationUrl: https://www.openstreetmap.org/node/1616497276
 image: /assets/images/events/fest25/image.webp
+imageAlt: 'Veranstaltungsbild zum OK-Lab-Stand bei DAS FEST 2025 in Karlsruhe'
 registrationOpen: false
 personIds:
   - alexander-melde

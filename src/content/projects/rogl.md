@@ -3,6 +3,7 @@ title: ROGL - Regionale Open Government Labore
 date: '2020-01-31'
 teaser: Initiative für Regionale Open Government Labore.
 image: /assets/images/projects/rogl/image.webp
+imageAlt: 'Projektbild zu ROGL – Regionale Open Government Labore (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
 category: Politik

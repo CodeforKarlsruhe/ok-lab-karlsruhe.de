@@ -41,6 +41,13 @@ pnpm run build
 
 Alle Rasterbilder unter `public/assets/images/` (außer `.svg` und Favicons) sollen im **WebP**-Format vorliegen und maximal **1920×1080 px** groß sein. Du kannst dies lokal mit `node scripts/check-images.mjs` prüfen.
 
+## Mindestqualität für Projekt- & Content-Beiträge
+
+- **Aussagekräftiger Text:** Etwa 100–250 Wörter auf Deutsch (Ziel, Funktionen, Datenquellen/Lizenzen, Einschränkungen, Status) — sachlich und ohne Werbesprech.
+- **Geprüfte URLs & Trennung:** Externe Links vor dem PR live aufrufen; offizielle Portale und unabhängige Community-Tools als getrennte Projekte anlegen und verknüpfen.
+- **Barrierefreiheit & Bildrechte:** Jedes `image` braucht ein beschreibendes `imageAlt` mit Quellen-/Urheberhinweis (ohne Erfinden fremder Urheberrechte).
+- **Wissensgraph & Tags:** 3–6 präzise Tags, reale IDs in `organizationIds`/`datasetIds`/`personIds`/`relatedProjectIds` (keine Klartext-Passwörter in Inhalten).
+
 ## Lizenzierung von Beiträgen
 
 Mit dem Einreichen eines Pull Requests erklärst du dich einverstanden, dass:
