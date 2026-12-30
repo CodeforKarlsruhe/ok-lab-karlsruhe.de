@@ -14,6 +14,12 @@ import {
   parseEventDatesList,
   formatEventTime,
   parseEventTimeRange,
+  addDaysToIsoDate,
+  groupConsecutiveDateStrings,
+  buildCalendarEvents,
+  computeWeekTimeBounds,
+  hasCalendarEventsInRange,
+  findNextUpcomingCalendarEvent,
 } from './events';
 
 describe('events utils', () => {
@@ -296,6 +302,192 @@ describe('events utils', () => {
         'upcoming-later',
       ]);
       expect(past.map((e) => e.id)).toEqual(['past-recent', 'past-old', 'no-date']);
+    });
+  });
+
+  describe('calendar helpers', () => {
+    it('adds days safely and groups consecutive date runs', () => {
+      expect(addDaysToIsoDate('2026-11-30', 1)).toBe('2026-12-01');
+      expect(
+        groupConsecutiveDateStrings([
+          '2026-11-05',
+          '2026-11-02',
+          '2026-11-03',
+          '2026-11-04',
+          '2026-11-03',
+          '2026-11-10',
+        ])
+      ).toEqual([['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05'], ['2026-11-10']]);
+    });
+
+    it('builds spanning blocks for multi-day untimed and timed events', () => {
+      const built = buildCalendarEvents([
+        {
+          id: 'correlcon',
+          title: 'CorrelCon 2026',
+          dates: ['2026-11-13', '2026-11-14', '2026-11-15'],
+        },
+        {
+          id: 'bfn',
+          title: 'BfN-Tagung',
+          dates: ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05'],
+          startTime: '09:00',
+          endTime: '18:00',
+        },
+        {
+          id: 'open-lab',
+          title: 'Open Lab',
+          dates: ['2026-11-10', '2026-12-08'],
+          startTime: '19:00',
+          endTime: '21:00',
+        },
+      ]);
+
+      // Untimed multi-day: 1 spanning all-day event (all views)
+      const correl = built.filter((e) => e.url === '/events/correlcon');
+      expect(correl).toHaveLength(1);
+      expect(correl[0]).toMatchObject({
+        start: '2026-11-13',
+        end: '2026-11-16',
+        allDay: true,
+      });
+      expect(correl[0].extendedProps).toBeUndefined();
+
+      // Timed multi-day: 1 month/list span + 4 per-day week timed entries
+      const bfn = built.filter((e) => e.url === '/events/bfn');
+      expect(bfn.filter((e) => e.extendedProps?.viewScope === 'month-list')).toHaveLength(1);
+      expect(bfn.find((e) => e.extendedProps?.viewScope === 'month-list')).toMatchObject({
+        start: '2026-11-02',
+        end: '2026-11-06',
+        allDay: true,
+      });
+      const bfnWeek = bfn.filter((e) => e.extendedProps?.viewScope === 'week');
+      expect(bfnWeek).toHaveLength(4);
+      expect(bfnWeek[0]).toMatchObject({
+        start: '2026-11-02T09:00:00',
+        end: '2026-11-02T18:00:00',
+      });
+
+      // Non-consecutive recurring: 2 separate timed events
+      const openLab = built.filter((e) => e.url === '/events/open-lab');
+      expect(openLab).toHaveLength(2);
+      expect(openLab[0].start).toBe('2026-11-10T19:00:00');
+      expect(openLab[1].start).toBe('2026-12-08T19:00:00');
+    });
+
+    it('computes compact week slotMinTime and slotMaxTime with 1h padding', () => {
+      const events = buildCalendarEvents([
+        {
+          id: 'open-lab',
+          title: 'Open Lab',
+          dates: ['2026-11-10'],
+          startTime: '19:00',
+          endTime: '21:00',
+        },
+        {
+          id: 'bfn',
+          title: 'BfN',
+          dates: ['2026-11-02', '2026-11-03'],
+          startTime: '09:00',
+          endTime: '18:00',
+        },
+        { id: 'correl', title: 'CorrelCon', dates: ['2026-11-13', '2026-11-14', '2026-11-15'] },
+      ]);
+      const weekEvents = events.filter((e) => e.extendedProps?.viewScope !== 'month-list');
+
+      // Evening meetup week (Nov 9-16)
+      expect(
+        computeWeekTimeBounds(weekEvents, new Date(2026, 10, 9), new Date(2026, 10, 16))
+      ).toEqual({ slotMinTime: '18:00:00', slotMaxTime: '22:00:00' });
+
+      // Conference week (Nov 2-9)
+      expect(
+        computeWeekTimeBounds(weekEvents, new Date(2026, 10, 2), new Date(2026, 10, 9))
+      ).toEqual({ slotMinTime: '08:00:00', slotMaxTime: '19:00:00' });
+
+      // Empty week (Nov 23-30)
+      expect(
+        computeWeekTimeBounds(weekEvents, new Date(2026, 10, 23), new Date(2026, 10, 30))
+      ).toEqual({ slotMinTime: '09:00:00', slotMaxTime: '18:00:00' });
+    });
+
+    it('finds next upcoming calendar event skipping week-scoped duplicates', () => {
+      const events = buildCalendarEvents([
+        {
+          id: 'past',
+          title: 'Past',
+          dates: ['2026-11-02', '2026-11-03'],
+          startTime: '09:00',
+          endTime: '18:00',
+        },
+        {
+          id: 'future',
+          title: 'Future Event',
+          dates: ['2027-01-13'],
+          startTime: '19:00',
+          endTime: '21:00',
+        },
+        {
+          id: 'later',
+          title: 'Later',
+          dates: ['2027-03-06'],
+          startTime: '10:00',
+          endTime: '18:00',
+        },
+      ]);
+
+      const next = findNextUpcomingCalendarEvent(events, new Date(2026, 11, 30));
+      expect(next?.date).toBe('2027-01-13');
+      expect(next?.title).toBe('Future Event');
+      expect(next?.url).toBe('/events/future');
+      expect(next?.label).toContain('13.');
+
+      expect(findNextUpcomingCalendarEvent(events, new Date(2028, 0, 1))).toBeNull();
+    });
+
+    it('detects whether any calendar event overlaps a visible range', () => {
+      const events = buildCalendarEvents([
+        {
+          id: 'single',
+          title: 'Single Timed',
+          dates: ['2027-01-13'],
+          startTime: '19:00',
+          endTime: '21:00',
+        },
+        {
+          id: 'span',
+          title: 'Multi-day Span',
+          dates: ['2026-11-02', '2026-11-03', '2026-11-04'],
+        },
+        {
+          id: 'midnight',
+          title: 'Until Midnight',
+          dates: ['2026-12-27'],
+          startTime: '20:00',
+          endTime: '00:00',
+        },
+      ]);
+
+      // Single-day inside vs outside
+      expect(hasCalendarEventsInRange(events, new Date(2027, 0, 1), new Date(2027, 1, 1))).toBe(
+        true
+      );
+      expect(hasCalendarEventsInRange(events, new Date(2027, 1, 1), new Date(2027, 2, 1))).toBe(
+        false
+      );
+
+      // Multi-day all-day spanning overlap vs exclusive end boundary
+      expect(hasCalendarEventsInRange(events, new Date(2026, 10, 4), new Date(2026, 10, 10))).toBe(
+        true
+      );
+      expect(hasCalendarEventsInRange(events, new Date(2026, 10, 5), new Date(2026, 10, 10))).toBe(
+        false
+      );
+
+      // Timed event ending at 00:00 does not bleed into the next day
+      expect(hasCalendarEventsInRange(events, new Date(2026, 11, 28), new Date(2027, 0, 4))).toBe(
+        false
+      );
     });
   });
 });

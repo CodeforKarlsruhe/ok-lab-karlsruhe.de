@@ -9,11 +9,9 @@ import EventViewDropdown from '../../components/events/EventViewDropdown.astro';
 import EventsCalendar from '../../components/events/EventsCalendar.astro';
 import { getCollection } from 'astro:content';
 import {
-  parseDateSafe,
+  buildCalendarEvents,
   computeSeriesGrouped,
-  parseEventTimeRange,
   splitUpcomingAndPastEvents,
-  type CalendarEvent,
 } from '../../utils/events';
 import { buildBreadcrumbJsonLd } from '../../utils/seo';
 
@@ -69,44 +67,8 @@ function serializeDates(ev: (typeof EVENTS)[number]): string {
   );
 }
 
-// Prepare events data for FullCalendar: expand recurring dates into distinct calendar entries
-const calendarEvents: CalendarEvent[] = [];
-EVENTS.forEach((ev) => {
-  const rawDates = Array.isArray(ev.dates) && ev.dates.length > 0 ? ev.dates : [];
-
-  const { start: tStart, end: tEnd } = parseEventTimeRange(ev.startTime, ev.endTime);
-
-  rawDates.forEach((d, idx: number) => {
-    const dStr =
-      typeof d === 'string'
-        ? d.split('T')[0]
-        : d instanceof Date
-          ? d.toISOString().split('T')[0]
-          : String(d);
-    const start = tStart ? `${dStr}T${tStart.hhmm}:00` : dStr;
-    let end: string | undefined;
-    if (tStart && tEnd) {
-      let endDayStr = dStr;
-      if (tEnd.h * 60 + tEnd.m <= tStart.h * 60 + tStart.m) {
-        const nextDay = parseDateSafe(dStr);
-        nextDay.setDate(nextDay.getDate() + 1);
-        endDayStr = [
-          nextDay.getFullYear(),
-          String(nextDay.getMonth() + 1).padStart(2, '0'),
-          String(nextDay.getDate()).padStart(2, '0'),
-        ].join('-');
-      }
-      end = `${endDayStr}T${tEnd.hhmm}:00`;
-    }
-    calendarEvents.push({
-      id: `${ev.id}-${dStr || idx}`,
-      title: ev.title,
-      start: start,
-      ...(end ? { end } : {}),
-      url: `/events/${ev.id}`,
-    });
-  });
-});
+// Prepare events data for FullCalendar (groups multi-day runs into spanning blocks)
+const calendarEvents = buildCalendarEvents(EVENTS);
 ---
 
 <Layout
@@ -272,8 +234,8 @@ EVENTS.forEach((ev) => {
       });
     });
 
-    // Switch View Tabs
-    function switchTab(tabId: string | undefined) {
+    // Switch View Tabs (optionally syncing ?view=calendar in URL)
+    function switchTab(tabId: string | undefined, syncUrl = true) {
       if (!tabId) return;
       tabBtns.forEach((btn) => {
         const active = btn.dataset.tab === tabId;
@@ -297,15 +259,29 @@ EVENTS.forEach((ev) => {
             'Wir verbinden Menschen durch Technologie und Vernetzung. Mache mit bei unseren Hackathons, Workshops und Meetups in Karlsruhe.';
         }
       }
+
+      if (syncUrl) {
+        const params = new URLSearchParams(window.location.search);
+        if (tabId === 'calendar') {
+          params.set('view', 'calendar');
+        } else {
+          params.delete('view');
+        }
+        const qs = params.toString();
+        const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+        window.history.replaceState(null, '', nextUrl);
+      }
     }
 
     tabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
     });
 
-    // Check hash (#kalender)
-    if (window.location.hash === '#kalender' || window.location.hash === '#calendar') {
-      switchTab('calendar');
+    // Check URL query (?view=calendar) or legacy hash (#kalender / #calendar)
+    const initialView = new URLSearchParams(window.location.search).get('view')?.toLowerCase();
+    const initialHash = window.location.hash.toLowerCase();
+    if (initialView === 'calendar' || initialHash === '#kalender' || initialHash === '#calendar') {
+      switchTab('calendar', false);
     }
 
     // Category click
