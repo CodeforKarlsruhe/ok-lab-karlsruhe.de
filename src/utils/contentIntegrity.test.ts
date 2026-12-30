@@ -29,6 +29,7 @@ describe('content integrity', () => {
       about,
       impressum,
       satzung,
+      civicTechGuide,
     ] = await Promise.all([
       reader.collections.projects.all(),
       reader.collections.protocols.all(),
@@ -47,6 +48,7 @@ describe('content integrity', () => {
       reader.singletons.about.read(),
       reader.singletons.impressum.read(),
       reader.singletons.satzung.read(),
+      reader.singletons['civic-tech-guide'].read(),
     ]);
 
     expect(footer).not.toBeNull();
@@ -54,6 +56,7 @@ describe('content integrity', () => {
     expect(about).not.toBeNull();
     expect(impressum).not.toBeNull();
     expect(satzung).not.toBeNull();
+    expect(civicTechGuide).not.toBeNull();
 
     const slugs = {
       projects: new Set(projects.map((e) => e.slug)),
