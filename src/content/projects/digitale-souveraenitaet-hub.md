@@ -43,12 +43,12 @@ Auf dieser Seite sammeln wir Initiativen, Umstiegshilfen, öffentliche Open-Sour
 ---
 
 - [Digital Independence Day (DI.DAY)](https://di.day/) ([diday.org](https://diday.org/))
-- Monatlicher Aktionstag **jeden 1. Sonntag im Monat** mit konkreten Umstiegsschritten für den digitalen Alltag
+- Monatlicher Aktionstag **jeden 1. Sonntag im Monat** mit konkreten Umstiegsschritten und zentraler Terminkarte auf [events.diday.org](https://events.diday.org/)
 - Community-Kampagne für schrittweise Unabhängigkeit von großen Tech-Plattformen
 
 ---
 
-- [European Alternatives](https://european-alternatives.eu/)
+- [European Alternatives](https://european-alternatives.eu/de)
 - Kuratiertes Verzeichnis europäischer Dienste für E-Mail, Cloud, Hosting, Karten, Browser und mehr
 - Gute Orientierung für Privatpersonen, Teams und kleinere Organisationen
 
@@ -57,6 +57,18 @@ Auf dieser Seite sammeln wir Initiativen, Umstiegshilfen, öffentliche Open-Sour
 - [Privacy Guides](https://www.privacyguides.org/)
 - Unabhängige, regelmäßig aktualisierte Empfehlungen zu Browsern, Messengern, Passwortmanagern und Betriebssystemen
 - Englischsprachiges Referenzverzeichnis mit klarer technischer Begründung
+
+---
+
+- [Kuketz-Blog Empfehlungsecke](https://www.kuketz-blog.de/empfehlungsecke/)
+- Werbefreies, laufend gepflegtes deutschsprachiges Verzeichnis (aus der Region Karlsruhe) für datenschutzfreundliche Software, Apps, Backups, Smart Home und DSGVO-Widersprüche
+- Nach Erfahrungsstufen (Einsteiger bis Profi) und individuellem Schutzbedarf gegliedert
+
+---
+
+- [Digitale Selbstverteidigung (Digitalcourage)](https://digitalcourage.de/digitale-selbstverteidigung)
+- Deutschsprachige Selbsthilfe-Sammlung zu Passwörtern, Linux, Smartphone/F-Droid, E-Mail, Zusammenarbeit und Auskunftsrechten – inklusive [Selbstverteidigung für Eilige](https://digitalcourage.de/digitale-selbstverteidigung/selbstverteidigung-fuer-eilige)
+- Verbindet einen schnellen 6-Schritte-Einstieg mit vertiefenden Anleitungen
 
 ---
 
@@ -94,6 +106,8 @@ Auf dieser Seite sammeln wir Initiativen, Umstiegshilfen, öffentliche Open-Sour
 
 Der **Digital Independence Day** setzt auf kleine, alltagstaugliche Wechsel statt Überforderung. Typischerweise am ersten Sonntag im Monat steht ein konkreter Schritt im Mittelpunkt, begleitet von offenen Sprechstunden und gemeinsamen Install-Parties. Auf [di.day](https://di.day/) gibt es kurze Schritt-für-Schritt-Anleitungen für offene Alltagsprogramme wie **LibreOffice** (Office-Suite), **Firefox** (Browser) und **Delta Chat** (dezentraler Messenger über E-Mail-Infrastruktur).
 
+Entstanden ist die Kampagne Ende Dezember 2025 auf dem 39. Chaos Communication Congress (39C3) mit dem Aufruf von Marc-Uwe Kling und Linus Neumann ([Aufzeichnung „Die Känguru-Rebellion: Digital Independence Day“ auf media.ccc.de](https://media.ccc.de/v/39c3-die-kanguru-rebellion-digital-independence-day)). Seit Januar 2026 laufen die monatlichen Treffen deutschlandweit und darüber hinaus. Alle Termine außerhalb Karlsruhes bündelt die vom CCC Flensburg bereitgestellte Terminplattform [events.diday.org](https://events.diday.org/); wer eigene Anleitungen beisteuern oder ein Treffen anstoßen möchte, findet Einstiegspunkte unter [diday.org/de/together/](https://diday.org/de/together/).
+
 In Karlsruhe koordiniert [Entropia e.V.](https://entropia.de/Digital_Independence_Day) (CCC Karlsruhe) den Digital Independence Day. Lokale Ausgaben wurden unter anderem in Zusammenarbeit mit dem [TRIANGEL](https://www.triangel.space/), der Medialounge des [ZKM](https://zkm.de/) und der [Stadtbibliothek Karlsruhe](https://stadtbibliothek.karlsruhe.de/) ausgerichtet.
 
 ## Wechsel-Tabelle für den Alltag (EU / FOSS vs. US-Konzern)
@@ -118,7 +132,7 @@ Statt alles auf einmal zu ersetzen, hilft ein gezielter Blick auf einzelne Kateg
 
 - E-Mail & Kalender
 - Gmail, Outlook.com
-- [Posteo](https://posteo.de/), [mailbox.org](https://mailbox.org/), [Tuta](https://tuta.com/), [Proton Mail](https://proton.me/mail), weitere Anbieter über [European Alternatives](https://european-alternatives.eu/) oder eigene Domain bei [Hostsharing](https://www.hostsharing.net/loesungen/email/) / [Uberspace](https://uberspace.de/)
+- [Posteo](https://posteo.de/), [mailbox.org](https://mailbox.org/), [Tuta](https://tuta.com/), [Proton Mail](https://proton.me/mail), weitere Anbieter über [European Alternatives](https://european-alternatives.eu/de) oder eigene Domain bei [Hostsharing](https://www.hostsharing.net/loesungen/email/) / [Uberspace](https://uberspace.de/)
 - Weiterleitung einrichten und nach und nach Konten umziehen
 
 ---
@@ -132,7 +146,7 @@ Statt alles auf einmal zu ersetzen, hilft ein gezielter Blick auf einzelne Kateg
 
 - Suche
 - Google Search, Bing
-- Europäische oder datenschutzfreundliche Suchmaschinen (siehe [European Alternatives](https://european-alternatives.eu/) & [Privacy Guides](https://www.privacyguides.org/))
+- Europäische oder datenschutzfreundliche Suchmaschinen (siehe [European Alternatives](https://european-alternatives.eu/de) & [Privacy Guides](https://www.privacyguides.org/))
 - Als Standardsuchmaschine im Browser festlegen
 
 ---
@@ -160,7 +174,7 @@ Statt alles auf einmal zu ersetzen, hilft ein gezielter Blick auf einzelne Kateg
 
 - Verschlüsseltes DNS
 - ISP-/Konzern-DNS
-- [Quad9](https://quad9.net/) (Schweiz, gemeinnützig) oder [Digitale Gesellschaft DNS](https://www.digitale-gesellschaft.ch/dns/)
+- [Quad9](https://quad9.net/) (Schweiz, gemeinnützig), [Digitale Gesellschaft DNS](https://www.digitale-gesellschaft.ch/dns/) oder [Digitalcourage DNS](https://digitalcourage.de/support/zensurfreier-dns-server) (DoT)
 - In wenigen Minuten auf Smartphone, Browser oder Router umstellbar
 
 ---
@@ -232,7 +246,7 @@ Wer nicht allein umsteigen möchte, findet im Raum Karlsruhe regelmäßige offen
 
 ## Kurze Umstiegschecklisten für den Alltag
 
-Drei überschaubare Einstiege, die sich jeweils an einem Nachmittag umsetzen lassen (vertiefende deutschsprachige Leitfäden bieten der [Kuketz-Blog](https://www.kuketz-blog.de/) aus der Region Karlsruhe und [Digitalcourage](https://digitalcourage.de/)):
+Drei überschaubare Einstiege, die sich jeweils an einem Nachmittag umsetzen lassen (für eine noch knappere 6-Schritte-Übersicht siehe [Digitalcourage: Selbstverteidigung für Eilige](https://digitalcourage.de/digitale-selbstverteidigung/selbstverteidigung-fuer-eilige)):
 
 - **Passwortmanager:** `KeePassXC` (lokal) oder `Bitwarden`/`Vaultwarden` einrichten, ein langes Master-Passwort vergeben, gespeicherte Browser-Passwörter umziehen und bei wichtigen Konten eine 2FA-App (etwa `Aegis` statt SMS) aktivieren.
 - **E-Mail-Wechsel:** Neues EU-Postfach oder eigene Domain einrichten, Weiterleitung setzen, wichtige Konten über den Passwortmanager schrittweise auf die neue Adresse umstellen und das alte Konto erst nach einiger Übergangszeit löschen.
