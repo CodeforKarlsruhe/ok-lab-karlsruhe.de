@@ -10,5 +10,6 @@
   "size": "KA: 768 Datensätze, Govdata: ca. 500.000 Datensätze",
   "personIds": ["wolfgang-radke", "michael-riedmueller"],
   "useCases": "Analysen rund um Karlsruhe",
-  "image": "/assets/images/datasets/metadaten-tpka-govdata/image.webp"
+  "image": "/assets/images/datasets/metadaten-tpka-govdata/image.webp",
+  "imageAlt": "Startseite des Transparenzportals der Stadt Karlsruhe mit Karten-Banner, Suchfeld, News und neuesten Datensätzen"
 }

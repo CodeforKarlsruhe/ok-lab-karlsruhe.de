@@ -10,5 +10,6 @@
   "size": "Echtzeitdaten",
   "personIds": ["max-liesegang"],
   "useCases": "Verkehrsflussanalysen, Umweltschutz, Stadtplanung, Verkehrsplanung",
-  "image": "/assets/images/datasets/telraam-verkehr/image.webp"
+  "image": "/assets/images/datasets/telraam-verkehr/image.webp",
+  "imageAlt": "Telraam-Tagesübersicht mit Kennzahlen und gestapeltem Balkendiagramm zu Fußverkehr, Zweirädern und Autos"
 }

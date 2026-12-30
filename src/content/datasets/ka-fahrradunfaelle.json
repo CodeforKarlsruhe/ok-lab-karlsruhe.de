@@ -10,5 +10,6 @@
   "size": "2017 bis 2023",
   "personIds": ["max-liesegang"],
   "useCases": "Unfallschwerpunkte-Analyse",
-  "image": "/assets/images/datasets/ka-fahrradunfaelle/image.webp"
+  "image": "/assets/images/datasets/ka-fahrradunfaelle/image.webp",
+  "imageAlt": "Kartenansicht der Karlsruher Innenstadt mit farblich und nach Größe unterschiedenen Unfallpunkten mit Fahrradbeteiligung"
 }

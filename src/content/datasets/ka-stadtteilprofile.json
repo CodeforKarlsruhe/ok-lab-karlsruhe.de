@@ -10,5 +10,6 @@
   "size": "220 Seiten plus Karten",
   "personIds": ["josef-attmann"],
   "useCases": "Spiel Digital Twin zu Karlsruhe – Stadtteile bauen",
-  "image": "/assets/images/datasets/ka-stadtteilprofile/image.webp"
+  "image": "/assets/images/datasets/ka-stadtteilprofile/image.webp",
+  "imageAlt": "Übersichtskarte der nummerierten Karlsruher Stadtteile (01 bis 27) in blauen Grenzlinien"
 }

@@ -17,8 +17,8 @@ In unseren Workshops im ZKM Karlsruhe zeigen wir dir, wie du mit einfachen Senso
 {% table %}
 ---
 
-- ![](/assets/images/blog/2021-02-13-sensor-workshop/sensor-1.webp)
-- ![](/assets/images/blog/2021-02-13-sensor-workshop/sensor-2.webp)
+- ![M5Stack-CO₂-Sensormodul, BPS-Sensor und Grove-Hub auf weißer Fläche mit Aufschrift „Muss ich schon lüften? Sensor-Workshops @ ZKM Karlsruhe“](/assets/images/blog/2021-02-13-sensor-workshop/sensor-1.webp)
+- ![Zeitreihendiagramme von CO₂- und Temperaturmessungen mehrerer Sensoren im ZKM mit Aufschrift „Wie komme ich mit wenig Code von Messung bis Graph?“](/assets/images/blog/2021-02-13-sensor-workshop/sensor-2.webp)
 {% /table %}
 
 \
