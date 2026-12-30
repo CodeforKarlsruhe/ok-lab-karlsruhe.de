@@ -33,7 +33,7 @@ interface Props {
   links?: SubLink[];
   externalLinks?: { title: string; items: SubLink[] };
   class?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const {
@@ -275,7 +275,7 @@ const titleTail = titleSplitIdx >= 0 ? title.slice(titleSplitIdx + 1) : title;
   }
 
   .entity-card:hover .entity-card-header img {
-    transform: scale(1.02);
+    opacity: 0.96;
   }
 
   /* --- Header (image mode) --- */
@@ -325,10 +325,9 @@ const titleTail = titleSplitIdx >= 0 ? title.slice(titleSplitIdx + 1) : title;
   }
 
   .date-month {
-    font-size: 0.65rem;
-    font-weight: var(--font-bold, 700);
+    font-size: 0.68rem;
+    font-weight: var(--font-semibold, 600);
     color: var(--color-primary);
-    text-transform: uppercase;
   }
 
   .date-day {
@@ -430,8 +429,6 @@ const titleTail = titleSplitIdx >= 0 ? title.slice(titleSplitIdx + 1) : title;
     font-size: var(--text-2xs);
     font-weight: var(--font-semibold, 600);
     color: var(--color-primary);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wider);
     margin-bottom: 2px;
   }
 

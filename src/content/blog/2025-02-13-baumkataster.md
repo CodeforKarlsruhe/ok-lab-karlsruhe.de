@@ -13,8 +13,8 @@ fediverseUrl: https://www.instagram.com/codeforka/p/DGBzrqhOkil/
 {% table %}
 ---
 
-- ![](/assets/images/blog/2025-02-13-baumkataster/baum-1.webp)
-- ![](/assets/images/blog/2025-02-13-baumkataster/baum-2.webp)
+- ![Ausschnitt des Karlsruher Baumkatasters in der Oststadt mit Popup zu einem Zimt-Ahorn (Acer griseum) und Aufschrift „Welcher Baum ist das?“](/assets/images/blog/2025-02-13-baumkataster/baum-1.webp)
+- ![Cluster-Karte der städtischen Bäume in der Karlsruher Innenstadt-West mit Aufschrift „Das Baumkataster enthält alle städtischen Bäume in Karlsruhe!“](/assets/images/blog/2025-02-13-baumkataster/baum-2.webp)
 {% /table %}
 
 Unser Baumkataster visualisiert die Geokoordinaten und Arten aller städtischen Bäume – ergänzt um Einwohnerzahlen und Flächen der einzelnen Stadtteile.\

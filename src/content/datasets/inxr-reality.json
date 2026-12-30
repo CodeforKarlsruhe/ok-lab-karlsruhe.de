@@ -1,7 +1,7 @@
 {
   "title": "InXR: Code Reality",
   "teaser": "3D-Modelle und XR-Medien für Augmented-Reality-Anwendungen im öffentlichen Raum.",
-  "description": "XR-3D-Modelle, Videos und Bilder für eine neue XR-Plattform für den öffentlichen Raum. Eure Challenge: Eine skalierbare WebXR-Plattform programmieren, vorzugsweise mit AR.js. Die Inhalte sollen über QR/XR Code Cubes erreichbar sein und positionsgenau eingebunden und dynamisch dargestellt werden. Dazu passend Eine intuitive und informative Benutzeroberfläche gestalten – responsive, performant, nutzerzentriert. Passwort: odd2025",
+  "description": "XR-3D-Modelle, Videos und Bilder für eine neue XR-Plattform für den öffentlichen Raum. Ziel der Challenge ist eine skalierbare WebXR-Plattform (vorzugsweise mit AR.js), deren Inhalte über QR/XR Code Cubes positionsgenau eingebunden und dynamisch dargestellt werden, samt intuitiver, responsiver Oberfläche. Hinweis: Die frühere ODD2025-Archivfreigabe ist derzeit nicht mehr erreichbar und wird neu bereitgestellt (Anfragen gerne an info@ok-lab-karlsruhe.de).",
   "publisherIds": ["studio-blaupause"],
   "url": "https://my.hidrive.com/share/7tham.o1ma#$/blaupause",
   "tags": ["eXtended Reality", "Augmented Reality", "Digitale Kunst"],
@@ -10,5 +10,6 @@
   "size": "10 Kunstwerke",
   "personIds": ["marvin-bauch", "julia-federspiel"],
   "useCases": "Digitale Kunstausstellung in Karlsruhe",
-  "image": "/assets/images/datasets/inxr-reality/image.webp"
+  "image": "/assets/images/datasets/inxr-reality/image.webp",
+  "imageAlt": "Augmented-Reality-Ansicht eines großen QR-Code-Würfels an einer Gebäudefassade mit animierten Schmetterlingen"
 }

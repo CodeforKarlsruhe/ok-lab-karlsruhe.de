@@ -198,27 +198,27 @@ const tabs = [
 
     function renderPills() {
       if (!pillsContainer) return;
-      pillsContainer.innerHTML = categories
-        .map(
-          (cat) => `
-        <button type="button" class="filter-pill ${cat === currentCategory ? 'active' : ''}" data-cat="${cat}">
-          <span>${cat}</span>
-        </button>
-      `
-        )
-        .join('');
-
-      pillsContainer.querySelectorAll('.filter-pill').forEach((pill) => {
-        pill.addEventListener('click', () => {
+      const frag = document.createDocumentFragment();
+      for (const cat of categories) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = cat === currentCategory ? 'filter-pill active' : 'filter-pill';
+        btn.dataset.cat = cat;
+        const label = document.createElement('span');
+        label.textContent = cat;
+        btn.appendChild(label);
+        btn.addEventListener('click', () => {
           pillsContainer
             .querySelectorAll('.filter-pill')
             .forEach((p) => p.classList.remove('active'));
-          pill.classList.add('active');
-          currentCategory = pill.dataset.cat || 'Alle';
+          btn.classList.add('active');
+          currentCategory = btn.dataset.cat || 'Alle';
           updateUrl();
           filterCards();
         });
-      });
+        frag.appendChild(btn);
+      }
+      pillsContainer.replaceChildren(frag);
     }
 
     function filterCards() {

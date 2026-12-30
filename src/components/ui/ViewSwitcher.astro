@@ -64,7 +64,10 @@ const { tabs, id = 'view-switcher', class: className = '' } = Astro.props;
     background: transparent;
     color: var(--color-text-secondary);
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      box-shadow var(--transition-fast);
     line-height: var(--leading-none);
     user-select: none;
   }

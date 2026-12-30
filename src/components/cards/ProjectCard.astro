@@ -4,7 +4,7 @@ import { getProjectStatusLabel } from '../../content.config';
 import EntityCard from './EntityCard.astro';
 
 interface Props {
-  project?: CollectionEntry<'projects'> | Record<string, any>;
+  project?: CollectionEntry<'projects'>;
   id?: string;
   title?: string;
   teaser?: string;
@@ -22,7 +22,7 @@ interface Props {
   isExternal?: boolean;
   slim?: boolean;
   class?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const {
@@ -47,21 +47,17 @@ const {
   ...rest
 } = Astro.props;
 
-const raw = project
-  ? 'data' in project && project.data
-    ? { id: project.id, ...project.data }
-    : project
-  : {};
+const data = project?.data;
 
-const id = propId ?? raw.id;
-const title = propTitle ?? raw.title ?? '';
-const teaser = propTeaser ?? raw.teaser ?? '';
-const category = propCategory ?? raw.category;
-const status = propStatus ?? raw.status ?? 'active';
-const image = propImage !== undefined ? propImage : raw.image;
-const imageAlt = propImageAlt ?? raw.imageAlt ?? title;
-const tags = propTags ?? raw.tags ?? [];
-const rawScope = propScope ?? raw.scope;
+const id = propId ?? project?.id;
+const title = propTitle ?? data?.title ?? '';
+const teaser = propTeaser ?? data?.teaser ?? '';
+const category = propCategory ?? data?.category;
+const status = propStatus ?? data?.status ?? 'active';
+const image = propImage !== undefined ? propImage : data?.image;
+const imageAlt = propImageAlt ?? data?.imageAlt ?? title;
+const tags = propTags ?? data?.tags ?? [];
+const rawScope = propScope ?? data?.scope;
 
 const effectiveUrl = propUrl || (id ? `/projekte/${id}` : '#');
 
@@ -78,7 +74,7 @@ const scope =
       ? 'external'
       : 'internal');
 
-const statusText = propStatusBadge || raw.statusBadge || getProjectStatusLabel(status, scope);
+const statusText = propStatusBadge || getProjectStatusLabel(status, scope);
 const topRight =
   scope === 'internal' ||
   (scope === 'external' && (status === 'completed' || status === 'archived'))

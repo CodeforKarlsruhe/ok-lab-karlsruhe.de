@@ -1,0 +1,31 @@
+---
+import LegalPage from '../components/layout/LegalPage.astro';
+import Button from '../components/ui/Button.astro';
+import { getEntry, render } from 'astro:content';
+import { buildBreadcrumbJsonLd } from '../utils/seo';
+
+const page = await getEntry('pages', 'civic-tech-guide');
+if (!page) {
+  throw new Error('Civic-Tech-Guide page not found in content/pages');
+}
+const { Content } = await render(page);
+---
+
+<LegalPage
+  title={page.data.title}
+  description={page.data.description}
+  lastUpdated={page.data.lastUpdated}
+  showPrintButton={true}
+  jsonLd={buildBreadcrumbJsonLd(
+    [
+      { name: 'Startseite', path: '/' },
+      { name: page.data.title, path: '/civic-tech-guide' },
+    ],
+    Astro.site
+  )}
+>
+  <Button slot="toolbar" href="/projekte" variant="secondary">
+    Projekte ansehen
+  </Button>
+  <Content />
+</LegalPage>

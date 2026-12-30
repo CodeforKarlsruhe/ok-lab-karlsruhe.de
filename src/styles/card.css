@@ -122,8 +122,6 @@
   font-weight: var(--font-semibold);
   color: var(--color-primary);
   margin-bottom: var(--space-1);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
 }
 
 /* --- Image Metadata & Copyright Overlay --- */
@@ -168,7 +166,10 @@
   justify-content: center;
   padding: 0;
   cursor: pointer;
-  transition: all var(--transition-base);
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base);
   box-shadow: var(--shadow-sm);
 }
 
@@ -179,7 +180,6 @@
 .image-meta-badge.is-open .image-meta-btn {
   background-color: var(--color-primary);
   border-color: rgba(255, 255, 255, 0.85);
-  transform: scale(1.08);
   outline: none;
 }
 
@@ -276,10 +276,12 @@
 }
 
 .image-meta-popover .meta-icon {
-  font-size: var(--text-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  opacity: 0.85;
-  line-height: 1.3;
+  color: var(--color-text-muted);
+  margin-top: 1px;
 }
 
 .image-meta-popover .meta-text {

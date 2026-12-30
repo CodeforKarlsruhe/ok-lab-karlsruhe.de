@@ -78,8 +78,8 @@ const resolvedCaption = (caption || copyright || metadata || metaAlt || alt || '
       }
     });
 
-    if ((window as any).__oklabLightboxInit) return;
-    (window as any).__oklabLightboxInit = true;
+    if (window.__oklabLightboxInit) return;
+    window.__oklabLightboxInit = true;
 
     const modal = document.createElement('div');
     modal.id = 'oklab-lightbox';

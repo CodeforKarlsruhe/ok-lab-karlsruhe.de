@@ -108,7 +108,10 @@ const wrapId = `${id}-wrapper`;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition:
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      background-color var(--transition-fast);
     padding: 0;
   }
 
@@ -173,7 +176,9 @@ const wrapId = `${id}-wrapper`;
     color: var(--color-text-muted);
     cursor: pointer;
     padding: 0;
-    transition: all var(--transition-fast);
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
   }
 
   .search-close-btn:hover {
@@ -189,10 +194,12 @@ const wrapId = `${id}-wrapper`;
 </style>
 
 <script>
+  const initializedWraps = new WeakSet<Element>();
+
   function setupExpandableSearches() {
     document.querySelectorAll('.expandable-search').forEach((wrap) => {
-      if ((wrap as any).__initialized) return;
-      (wrap as any).__initialized = true;
+      if (initializedWraps.has(wrap)) return;
+      initializedWraps.add(wrap);
 
       const toggle = wrap.querySelector('.search-icon-btn');
       const close = wrap.querySelector('.search-close-btn');

@@ -15,6 +15,9 @@ import {
   buildOrganizationJsonLd,
   buildProjectJsonLd,
   buildWebsiteJsonLd,
+  formatPageTitle,
+  getBerlinUtcOffset,
+  getLocalImageMeta,
   serializeJsonLd,
   toAbsoluteUrl,
   toMetaDescription,
@@ -32,14 +35,35 @@ describe('SEO URL helpers', () => {
     expect(toAbsoluteUrl('//assets/test.webp')).toBe(`${SITE_URL}/assets/test.webp`);
   });
 
-  it('normalizes canonical URLs without query, hash, double slashes, or trailing slash', () => {
+  it('normalizes canonical URLs with trailing slash matching sitemap and without query/hash/double slashes', () => {
     expect(buildCanonicalUrl('/')).toBe(`${SITE_URL}/`);
     expect(buildCanonicalUrl('///')).toBe(`${SITE_URL}/`);
-    expect(buildCanonicalUrl('/projekte/ris-ki/')).toBe(`${SITE_URL}/projekte/ris-ki`);
-    expect(buildCanonicalUrl('/suche?q=klima#top')).toBe(`${SITE_URL}/suche`);
+    expect(buildCanonicalUrl('/projekte/ris-ki')).toBe(`${SITE_URL}/projekte/ris-ki/`);
+    expect(buildCanonicalUrl('/projekte/ris-ki/')).toBe(`${SITE_URL}/projekte/ris-ki/`);
+    expect(buildCanonicalUrl('/suche?q=klima#top')).toBe(`${SITE_URL}/suche/`);
     expect(buildCanonicalUrl('events//odd27/?ref=1', new URL('https://example.org/'))).toBe(
-      'https://example.org/events/odd27'
+      'https://example.org/events/odd27/'
     );
+  });
+
+  it('keeps page titles compact by dropping site suffix when combined length exceeds 60 chars', () => {
+    expect(formatPageTitle('Projekte')).toBe('Projekte — OK Lab Karlsruhe');
+    expect(formatPageTitle('Ein sehr langer Projekttitel für unsere Stadt Karlsruhe')).toBe(
+      'Ein sehr langer Projekttitel für unsere Stadt Karlsruhe'
+    );
+    expect(formatPageTitle('')).toBe('OK Lab Karlsruhe');
+  });
+
+  it('reads dimensions and MIME type for local raster images', () => {
+    const logoMeta = getLocalImageMeta('/assets/images/okl-logo.webp');
+    expect(logoMeta).toEqual({ width: 512, height: 512, type: 'image/webp' });
+    expect(getLocalImageMeta('/assets/images/okl.svg')).toBeNull();
+    expect(getLocalImageMeta('https://example.org/remote.webp')).toBeNull();
+  });
+
+  it('computes Europe/Berlin UTC offsets for winter and summer dates', () => {
+    expect(getBerlinUtcOffset('2026-01-15')).toBe('+01:00');
+    expect(getBerlinUtcOffset('2026-07-15')).toBe('+02:00');
   });
 });
 
@@ -86,9 +110,11 @@ describe('JSON-LD builders', () => {
     expect(org['@context']).toBe('https://schema.org');
     expect(org['@type']).toBe('Organization');
     expect(org.alternateName).toBe('Code for Karlsruhe');
-    expect(org.logo).toBe(`${SITE_URL}/assets/images/okl.svg`);
+    expect(org.logo).toBe(`${SITE_URL}/assets/images/okl-logo.webp`);
     expect(Array.isArray(org.sameAs)).toBe(true);
-    expect((org.sameAs as string[]).length).toBe(4);
+    expect(org.sameAs).toContain('https://www.instagram.com/codeforka/');
+    expect(org.sameAs).toContain('https://www.youtube.com/@ok-lab-karlsruhe');
+    expect((org.sameAs as string[]).length).toBe(6);
 
     const site = buildWebsiteJsonLd();
     expect(site['@type']).toBe('WebSite');
@@ -104,7 +130,7 @@ describe('JSON-LD builders', () => {
     expect(crumbs['@type']).toBe('BreadcrumbList');
     expect(crumbs.itemListElement).toEqual([
       { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Projekte', item: `${SITE_URL}/projekte` },
+      { '@type': 'ListItem', position: 2, name: 'Projekte', item: `${SITE_URL}/projekte/` },
     ]);
   });
 
@@ -128,7 +154,7 @@ describe('JSON-LD builders', () => {
     expect(withRepo['@type']).toBe('SoftwareSourceCode');
     expect(withRepo.codeRepository).toBe('https://github.com/CodeforKarlsruhe/ris-ki');
     expect(withRepo.sameAs).toBe('https://karlsruhe.ris-ki.de');
-    expect(withRepo.mainEntityOfPage).toBe(`${SITE_URL}/projekte/ris-ki`);
+    expect(withRepo.mainEntityOfPage).toBe(`${SITE_URL}/projekte/ris-ki/`);
     expect(withRepo.datePublished).toBe('2026-01-15');
     expect(withRepo.contributor).toEqual([{ '@type': 'Person', name: 'Joachim Olma' }]);
 
@@ -167,8 +193,19 @@ describe('JSON-LD builders', () => {
     });
     expect(single).not.toBeNull();
     expect(single!['@type']).toBe('Event');
-    expect(single!.startDate).toBe('2099-05-12T19:00:00');
-    expect(single!.endDate).toBe('2099-05-12T21:30:00');
+    expect(single!.startDate).toBe('2099-05-12T19:00:00+02:00');
+    expect(single!.endDate).toBe('2099-05-12T21:30:00+02:00');
+    expect(single!.eventAttendanceMode).toBe('https://schema.org/OfflineEventAttendanceMode');
+    expect(single!.location).toEqual({
+      '@type': 'Place',
+      name: 'Impact Hub Karlsruhe',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Karlsruhe',
+        addressRegion: 'Baden-Württemberg',
+        addressCountry: 'DE',
+      },
+    });
     expect(single!.isAccessibleForFree).toBe(true);
     expect(single!.offers).toEqual({
       '@type': 'Offer',
@@ -176,6 +213,27 @@ describe('JSON-LD builders', () => {
       priceCurrency: 'EUR',
       url: 'https://example.org/anmeldung',
     });
+
+    const online = buildEventJsonLd({
+      id: 'div-konferenz-2021',
+      data: {
+        title: 'DIV Konferenz 2021',
+        dates: ['2021-11-10'],
+        location: 'Online (virtuelle Konferenz)',
+      },
+    });
+    expect(online!.eventAttendanceMode).toBe('https://schema.org/OnlineEventAttendanceMode');
+    expect(online!.location).toEqual({
+      '@type': 'VirtualLocation',
+      name: 'Online (virtuelle Konferenz)',
+      url: `${SITE_URL}/events/div-konferenz-2021/`,
+    });
+
+    const tba = buildEventJsonLd({
+      id: 'tba-ev',
+      data: { title: 'Geplant', dates: ['2027-01-10'], location: 'Ort folgt' },
+    });
+    expect(tba!.location).toBeUndefined();
 
     const multiDay = buildEventJsonLd({
       id: 'odd27',
@@ -186,8 +244,8 @@ describe('JSON-LD builders', () => {
         endTime: '18:00',
       },
     });
-    expect(multiDay!.startDate).toBe('2027-03-05T10:00:00');
-    expect(multiDay!.endDate).toBe('2027-03-06T18:00:00');
+    expect(multiDay!.startDate).toBe('2027-03-05T10:00:00+01:00');
+    expect(multiDay!.endDate).toBe('2027-03-06T18:00:00+01:00');
   });
 
   it('builds Dataset and BlogPosting schemas cleanly', () => {
@@ -198,7 +256,7 @@ describe('JSON-LD builders', () => {
           title: 'Baumkataster Karlsruhe',
           description: 'Alle städtischen Straßenbäume.',
           url: 'https://transparenz.karlsruhe.de/baumkataster',
-          formats: ['geojson', 'csv'],
+          formats: ['geojson', 'csv', 'sonstige'],
           tags: ['Umwelt'],
         },
       },
@@ -209,12 +267,16 @@ describe('JSON-LD builders', () => {
     expect(dataset.distribution).toEqual([
       {
         '@type': 'DataDownload',
-        encodingFormat: 'GEOJSON',
+        encodingFormat: 'application/geo+json',
         contentUrl: 'https://transparenz.karlsruhe.de/baumkataster',
       },
       {
         '@type': 'DataDownload',
-        encodingFormat: 'CSV',
+        encodingFormat: 'text/csv',
+        contentUrl: 'https://transparenz.karlsruhe.de/baumkataster',
+      },
+      {
+        '@type': 'DataDownload',
         contentUrl: 'https://transparenz.karlsruhe.de/baumkataster',
       },
     ]);

@@ -149,7 +149,7 @@ function escapeXml(str: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function stripMarkdown(md: string): string {
+function toRssPlainText(md: string): string {
   return md
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
@@ -173,7 +173,7 @@ export function buildBlogRssXml(
 
   const items = sorted
     .map((post) => {
-      const plainBody = stripMarkdown(post.body || '');
+      const plainBody = toRssPlainText(post.body || '');
       const explicitTitle = post.data.title?.trim();
       const fallbackTitle =
         plainBody.length > 70

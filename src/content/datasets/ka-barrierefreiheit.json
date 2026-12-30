@@ -10,5 +10,6 @@
   "size": "Unterschiedlich",
   "personIds": ["andreas-kugel"],
   "useCases": "Status Barrierefreiheit in Karlsruhe, z.B. Zugänglichkeit von öffentlichen Gebäuden und Nahverkehr",
-  "image": "/assets/images/datasets/ka-barrierefreiheit/image.webp"
+  "image": "/assets/images/datasets/ka-barrierefreiheit/image.webp",
+  "imageAlt": "Grafik zu Barrierefreiheits-Daten in Karlsruhe mit stilisierter Fächer-Karte, Rollstuhl-Symbol und Beschriftung „Workshop“"
 }

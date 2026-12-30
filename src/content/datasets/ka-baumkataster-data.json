@@ -10,5 +10,6 @@
   "size": "144.758 Bäume",
   "personIds": ["daniel-schwarz", "andreas-kugel"],
   "useCases": "Analysen rund um Karlsruhe, Digital Twin, Mini-City Karlsruhe",
-  "image": "/assets/images/datasets/ka-baumkataster-data/image.webp"
+  "image": "/assets/images/datasets/ka-baumkataster-data/image.webp",
+  "imageAlt": "Interaktive Baumkataster-Karte der Karlsruher Südstadt mit farbig markierten Einzelbäumen und Balkendiagramm zu Einwohnern, Bäumen und Fläche"
 }

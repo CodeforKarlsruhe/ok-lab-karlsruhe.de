@@ -82,6 +82,10 @@
   background: var(--color-bg);
 }
 
+.page-section[id] {
+  scroll-margin-top: 8rem;
+}
+
 .page-section:nth-of-type(even),
 .page-section.alt {
   background: var(--color-bg-alt);
