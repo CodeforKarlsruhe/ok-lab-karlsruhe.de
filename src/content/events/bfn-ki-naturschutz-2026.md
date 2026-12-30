@@ -15,8 +15,8 @@ dates:
   - '2026-11-03'
   - '2026-11-04'
   - '2026-11-05'
-startTime: '18:00'
-endTime: '09:00'
+startTime: '09:00'
+endTime: '18:00'
 location: Internationale Naturschutzakademie Insel Vilm
 image: /assets/images/events/bfn-ki-naturschutz-2026/image.webp
 imageAlt: >-

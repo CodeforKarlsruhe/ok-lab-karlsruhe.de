@@ -38,7 +38,241 @@ export interface CalendarEvent {
   title: string;
   start: string;
   end?: string;
+  allDay?: boolean;
   url: string;
+  extendedProps?: {
+    viewScope?: 'month-list' | 'week';
+  };
+}
+
+export interface CalendarSourceEvent {
+  id: string;
+  title: string;
+  dates?: EventDateValue[] | null;
+  startTime?: string | null;
+  endTime?: string | null;
+}
+
+function toIsoDateString(d: EventDateValue): string {
+  if (typeof d === 'string') return d.split('T')[0];
+  if (d instanceof Date) return d.toISOString().split('T')[0];
+  return String(d).split('T')[0];
+}
+
+function toLocalIsoDate(d: Date): string {
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, '0'),
+    String(d.getDate()).padStart(2, '0'),
+  ].join('-');
+}
+
+/** Adds whole calendar days to a YYYY-MM-DD string safely at local noon. */
+export function addDaysToIsoDate(isoDate: string, days: number): string {
+  const dt = parseDateSafe(isoDate);
+  dt.setDate(dt.getDate() + days);
+  return toLocalIsoDate(dt);
+}
+
+/** Deduplicates, sorts, and groups consecutive YYYY-MM-DD dates into contiguous runs. */
+export function groupConsecutiveDateStrings(dates: string[]): string[][] {
+  const unique = [...new Set(dates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
+  if (unique.length === 0) return [];
+
+  const runs: string[][] = [[unique[0]]];
+  for (let i = 1; i < unique.length; i++) {
+    const currentRun = runs[runs.length - 1];
+    const prev = currentRun[currentRun.length - 1];
+    if (unique[i] === addDaysToIsoDate(prev, 1)) {
+      currentRun.push(unique[i]);
+    } else {
+      runs.push([unique[i]]);
+    }
+  }
+  return runs;
+}
+
+function buildTimedCalendarEvent(
+  ev: CalendarSourceEvent,
+  dStr: string,
+  tStart: ParsedTimePoint,
+  tEnd: ParsedTimePoint | undefined,
+  viewScope?: 'month-list' | 'week'
+): CalendarEvent {
+  const start = `${dStr}T${tStart.hhmm}:00`;
+  let end: string | undefined;
+  if (tEnd) {
+    let endDayStr = dStr;
+    if (tEnd.h * 60 + tEnd.m <= tStart.h * 60 + tStart.m) {
+      endDayStr = addDaysToIsoDate(dStr, 1);
+    }
+    end = `${endDayStr}T${tEnd.hhmm}:00`;
+  }
+  return {
+    id: viewScope ? `${ev.id}-${dStr}-${viewScope}` : `${ev.id}-${dStr}`,
+    title: ev.title,
+    start,
+    ...(end ? { end } : {}),
+    url: `/events/${ev.id}`,
+    ...(viewScope ? { extendedProps: { viewScope } } : {}),
+  };
+}
+
+/**
+ * Expands event entries into FullCalendar events:
+ * - Single-day runs become one timed (or all-day) event.
+ * - Multi-day untimed runs become one spanning all-day event (all views).
+ * - Multi-day timed runs become one spanning all-day event for month/year list
+ *   plus per-day timed events for week view.
+ */
+export function buildCalendarEvents(events: CalendarSourceEvent[]): CalendarEvent[] {
+  const calendarEvents: CalendarEvent[] = [];
+
+  for (const ev of events) {
+    const rawDates = Array.isArray(ev.dates) ? ev.dates.map(toIsoDateString) : [];
+    const runs = groupConsecutiveDateStrings(rawDates);
+    const { start: tStart, end: tEnd } = parseEventTimeRange(ev.startTime, ev.endTime);
+
+    for (const run of runs) {
+      if (run.length === 1) {
+        const dStr = run[0];
+        if (tStart) {
+          calendarEvents.push(buildTimedCalendarEvent(ev, dStr, tStart, tEnd));
+        } else {
+          calendarEvents.push({
+            id: `${ev.id}-${dStr}`,
+            title: ev.title,
+            start: dStr,
+            allDay: true,
+            url: `/events/${ev.id}`,
+          });
+        }
+        continue;
+      }
+
+      const first = run[0];
+      const endExcl = addDaysToIsoDate(run[run.length - 1], 1);
+
+      if (!tStart) {
+        calendarEvents.push({
+          id: `${ev.id}-${first}`,
+          title: ev.title,
+          start: first,
+          end: endExcl,
+          allDay: true,
+          url: `/events/${ev.id}`,
+        });
+      } else {
+        calendarEvents.push({
+          id: `${ev.id}-${first}-span`,
+          title: ev.title,
+          start: first,
+          end: endExcl,
+          allDay: true,
+          url: `/events/${ev.id}`,
+          extendedProps: { viewScope: 'month-list' },
+        });
+        for (const dStr of run) {
+          calendarEvents.push(buildTimedCalendarEvent(ev, dStr, tStart, tEnd, 'week'));
+        }
+      }
+    }
+  }
+
+  return calendarEvents;
+}
+
+/**
+ * Computes compact slotMinTime/slotMaxTime for week view with 1 hour padding
+ * around the earliest/latest timed event in [weekStart, weekEnd).
+ */
+export function computeWeekTimeBounds(
+  events: CalendarEvent[],
+  weekStart: Date,
+  weekEnd: Date
+): { slotMinTime: string; slotMaxTime: string } {
+  const startIso = toLocalIsoDate(weekStart);
+  const endIso = toLocalIsoDate(weekEnd);
+
+  let earliest = Number.POSITIVE_INFINITY;
+  let latest = Number.NEGATIVE_INFINITY;
+
+  for (const ev of events) {
+    if (ev.allDay || !ev.start.includes('T')) continue;
+    const evDate = ev.start.slice(0, 10);
+    if (evDate < startIso || evDate >= endIso) continue;
+
+    const startTime = parseTimePoint(ev.start.slice(11, 16));
+    if (!startTime) continue;
+
+    const startHour = startTime.h + startTime.m / 60;
+    let endHour = startHour + 2;
+    if (ev.end && ev.end.includes('T')) {
+      const evEndDate = ev.end.slice(0, 10);
+      if (evEndDate > evDate) {
+        endHour = 24;
+      } else {
+        const endTime = parseTimePoint(ev.end.slice(11, 16));
+        if (endTime) {
+          endHour = endTime.h + endTime.m / 60;
+        }
+      }
+    }
+
+    earliest = Math.min(earliest, Math.floor(startHour));
+    latest = Math.max(latest, Math.ceil(endHour));
+  }
+
+  if (!Number.isFinite(earliest) || !Number.isFinite(latest)) {
+    return { slotMinTime: '09:00:00', slotMaxTime: '18:00:00' };
+  }
+
+  let minH = Math.max(0, earliest - 1);
+  let maxH = Math.min(24, latest + 1);
+  if (maxH - minH < 4) {
+    maxH = Math.min(24, minH + 4);
+    minH = Math.max(0, maxH - 4);
+  }
+
+  return {
+    slotMinTime: `${String(minH).padStart(2, '0')}:00:00`,
+    slotMaxTime: `${String(maxH).padStart(2, '0')}:00:00`,
+  };
+}
+
+/** Finds the soonest upcoming (or currently ongoing) calendar event. */
+export function findNextUpcomingCalendarEvent(
+  events: CalendarEvent[],
+  now: Date = new Date()
+): { date: string; title: string; url: string; label: string } | null {
+  const todayIso = toLocalIsoDate(now);
+  let best: { date: string; title: string; url: string } | null = null;
+
+  for (const ev of events) {
+    if (ev.extendedProps?.viewScope === 'week') continue;
+    const startDate = ev.start.slice(0, 10);
+    const endDate = ev.end ? ev.end.slice(0, 10) : '';
+
+    let candidateDate: string | null = null;
+    if (startDate >= todayIso) {
+      candidateDate = startDate;
+    } else if (endDate && endDate > todayIso) {
+      candidateDate = todayIso;
+    }
+
+    if (!candidateDate) continue;
+    if (!best || candidateDate < best.date) {
+      best = { date: candidateDate, title: ev.title, url: ev.url };
+    }
+  }
+
+  if (!best) return null;
+
+  const label = parseDateSafe(best.date).toLocaleDateString('de-DE', {
+    day: 'numeric',
+    month: 'short',
+  });
+  return { ...best, label };
 }
 
 function unwrapEventData(ev: EventLike | null | undefined): EventDataLike | undefined {

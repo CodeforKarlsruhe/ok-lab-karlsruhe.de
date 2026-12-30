@@ -7,6 +7,16 @@ export interface FullCalendarEventClickInfo {
   jsEvent: MouseEvent;
 }
 
+export interface FullCalendarDatesSetInfo {
+  start: Date;
+  end: Date;
+  startStr: string;
+  endStr: string;
+  view: {
+    type: string;
+  };
+}
+
 export interface FullCalendarOptions {
   initialView: string;
   locale: string;
@@ -19,16 +29,23 @@ export interface FullCalendarOptions {
     today: string;
     month: string;
     week: string;
-    list: string;
+    listYear?: string;
+    list?: string;
   };
+  slotMinTime?: string;
+  slotMaxTime?: string;
+  contentHeight?: number | 'auto';
   events: CalendarEvent[];
   eventDisplay?: 'auto' | 'block' | 'list-item' | 'background' | 'inverse-background' | 'none';
   eventColor: string;
   eventClick: (info: FullCalendarEventClickInfo) => void;
+  datesSet?: (info: FullCalendarDatesSetInfo) => void;
 }
 
 export interface FullCalendarInstance {
   render: () => void;
+  setOption: (name: string, value: unknown) => void;
+  gotoDate: (date: string | Date) => void;
 }
 
 declare global {
