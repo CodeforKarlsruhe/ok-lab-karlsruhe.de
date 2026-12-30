@@ -9,5 +9,6 @@
   "size": "Stromverbrauchsdaten 255 Haushalte",
   "personIds": [],
   "useCases": "Lastprognosen, Solaratlas-Anbindung, Energiemanagement-Forschung",
-  "image": "/assets/images/datasets/ideal-household-energy/image.webp"
+  "image": "/assets/images/datasets/ideal-household-energy/image.webp",
+  "imageAlt": "Sechs Balkendiagramme zur Verteilung von 255 Haushalten des IDEAL Energy Dataset nach Personenzahl, Einkommen, Alter, Zimmeranzahl, Wohnungstyp und Baujahr"
 }

@@ -10,5 +10,6 @@
   "size": "10 Kunstwerke",
   "personIds": ["marvin-bauch", "julia-federspiel"],
   "useCases": "Digitale Kunstausstellung in Karlsruhe",
-  "image": "/assets/images/datasets/inxr-reality/image.webp"
+  "image": "/assets/images/datasets/inxr-reality/image.webp",
+  "imageAlt": "Augmented-Reality-Ansicht eines großen QR-Code-Würfels an einer Gebäudefassade mit animierten Schmetterlingen"
 }
