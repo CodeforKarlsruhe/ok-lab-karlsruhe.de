@@ -6,7 +6,7 @@ image: /assets/images/projects/wahlkarte-ka/image.webp
 imageAlt: 'Interaktive Wahlkarte des Karlsruher Wahlanzeigers 2017 (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
-category: Politik
+category: 'Politik & Transparenz'
 tags:
   - Wahlen
   - Visualisierung

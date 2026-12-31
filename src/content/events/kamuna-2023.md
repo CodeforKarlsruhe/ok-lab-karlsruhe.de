@@ -6,10 +6,8 @@ teaser: >-
 category: Festival
 tags:
   - ZKM
-  - Open Data
   - Sensoren
   - OpenStreetMap
-  - Gastauftritt
 isRegularMeeting: false
 dates:
   - '2023-08-05'

@@ -10,7 +10,7 @@ imageAlt: >-
   (© Panoramax / IGN / OpenStreetMap France)
 scope: external
 status: active
-category: Open Data
+category: Urban Data
 tags:
   - OpenStreetMap
   - Geodaten

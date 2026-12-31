@@ -5,7 +5,7 @@ teaser: >-
   Ratsinformationssystem.
 scope: idea
 status: idea
-category: Politik
+category: 'Politik & Transparenz'
 tags:
   - RIS
   - Ratsinformationssystem

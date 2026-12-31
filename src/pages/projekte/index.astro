@@ -24,11 +24,11 @@ const ideaProjects = sortedProjects.filter((p) => p.data.scope === 'idea');
 const categories = [
   'Alle',
   'Urban Data',
-  'Barrierefreiheit',
-  'Politik',
   'Umwelt & Klima',
-  'Open Data',
-  'Civic Tech',
+  'Politik & Transparenz',
+  'Dateninfrastruktur & Werkzeuge',
+  'Kultur & Stadtgesellschaft',
+  'Barrierefreiheit',
 ];
 
 const tabs = [
@@ -162,12 +162,23 @@ const tabs = [
       const direct = categories.find((c) => c.toLowerCase() === normalized);
       if (direct) return direct;
 
-      if (normalized.includes('politik') || normalized.includes('transparenz')) return 'Politik';
+      if (normalized.includes('politik') || normalized.includes('transparenz'))
+        return 'Politik & Transparenz';
       if (normalized.includes('klima') || normalized.includes('umwelt')) return 'Umwelt & Klima';
       if (normalized.includes('barriere')) return 'Barrierefreiheit';
       if (normalized.includes('urban')) return 'Urban Data';
-      if (normalized.includes('open')) return 'Open Data';
-      if (normalized.includes('civic')) return 'Civic Tech';
+      if (
+        normalized.includes('infra') ||
+        normalized.includes('werkzeug') ||
+        normalized.includes('open')
+      )
+        return 'Dateninfrastruktur & Werkzeuge';
+      if (
+        normalized.includes('kultur') ||
+        normalized.includes('gesellschaft') ||
+        normalized.includes('civic')
+      )
+        return 'Kultur & Stadtgesellschaft';
 
       return null;
     }

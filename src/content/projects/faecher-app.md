@@ -9,7 +9,7 @@ image: /assets/images/projects/faecher-app/image.webp
 imageAlt: Screenshot der Web-App Fächer für Events in Karlsruhe (faecherapp.de)
 scope: external
 status: active
-category: Civic Tech
+category: 'Kultur & Stadtgesellschaft'
 tags:
   - Kalender
   - Events

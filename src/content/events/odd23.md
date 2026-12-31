@@ -4,7 +4,6 @@ series: odd
 teaser: Beiträge von Verwaltung und Labs rund um offene Daten und Nachhaltigkeit.
 category: Vortrag
 tags:
-  - Open Data
   - Nachhaltigkeit
   - ZKM
 dates:

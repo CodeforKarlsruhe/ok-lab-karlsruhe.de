@@ -15,7 +15,6 @@ tags:
   - Klima
   - Klimaschutz
   - CO2
-  - Open Data
   - OpenStreetMap
   - Karte
 projectUrl: https://climate-action.heigit.org/

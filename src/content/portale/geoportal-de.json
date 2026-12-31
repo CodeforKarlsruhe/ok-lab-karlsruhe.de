@@ -5,7 +5,7 @@
   "description": "Nationaler 2D/3D-Kartenviewer und Metadatenkatalog der GDI-DE mit über 220.000 Geodatensätzen und INSPIRE-Diensten.",
   "image": "/assets/images/portale/geoportal-de/image.webp",
   "imageAlt": "Kartenansicht des Geoportal.de auf Basis von Masterportal (© BKG / GDI-DE, dl-de/by-2-0)",
-  "tags": ["Geodaten", "Karte", "3D", "GIS", "Open Data"],
+  "tags": ["Geodaten", "Karte", "3D", "GIS"],
   "organizationIds": [],
   "relatedProjectIds": ["karlsruhe-3d", "open-unseal"],
   "subItems": [

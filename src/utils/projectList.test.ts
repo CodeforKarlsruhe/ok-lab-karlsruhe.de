@@ -159,8 +159,10 @@ describe('generateProjectList', () => {
   it('maps categories correctly to codefor taxonomy', () => {
     const projects = [
       mockProject('p-umwelt', { category: 'Umwelt & Klima' }),
-      mockProject('p-politik', { category: 'Politik' }),
+      mockProject('p-politik', { category: 'Politik & Transparenz' }),
       mockProject('p-barrier', { category: 'Barrierefreiheit' }),
+      mockProject('p-infra', { category: 'Dateninfrastruktur & Werkzeuge' }),
+      mockProject('p-kultur', { category: 'Kultur & Stadtgesellschaft' }),
     ];
 
     const payload = generateProjectList({
@@ -175,6 +177,8 @@ describe('generateProjectList', () => {
     expect(byId('p-umwelt')).toEqual(['environment']);
     expect(byId('p-politik')).toEqual(['politics']);
     expect(byId('p-barrier')).toEqual(['society', 'mobility']);
+    expect(byId('p-infra')).toEqual(['politics', 'society']);
+    expect(byId('p-kultur')).toEqual(['society']);
   });
 
   it('formats image fallbacks and truncates long teasers', () => {

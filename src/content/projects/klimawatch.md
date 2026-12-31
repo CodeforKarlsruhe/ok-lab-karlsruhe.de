@@ -11,8 +11,8 @@ scope: internal
 status: active
 category: Umwelt & Klima
 tags:
-  - Open Data
   - CO2
+  - Klimaschutz
 projectUrl: https://klimawatch.de/
 repoUrl: https://github.com/codeformuenster/klimawatch/
 personIds:

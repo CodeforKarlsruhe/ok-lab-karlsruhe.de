@@ -50,9 +50,12 @@ Alle Rasterbilder unter `public/assets/images/` (außer `.svg` und Favicons) sol
 
 ## Tags & Kategorien
 
-Jeder Eintrag behält genau **eine** kanonische `category`. Tags ergänzen den Eintrag um konkrete Themen (empfohlen: 2–5 spezifische Tags):
+Jeder Eintrag behält genau **eine** kanonische `category` (Projekte: `Urban Data`, `Umwelt & Klima`, `Politik & Transparenz`, `Dateninfrastruktur & Werkzeuge`, `Kultur & Stadtgesellschaft`, `Barrierefreiheit`). Tags ergänzen den Eintrag um konkrete Themen (empfohlen: 2–5 spezifische Tags):
 
-- **Nicht als Tag vergeben:** den Ortsnamen `Karlsruhe`, zu generische Begriffe wie `Daten` oder `Projekte` sowie die eigene `category` desselben Eintrags.
+- **Nicht als Tag vergeben (Stopp-Tags):** den Ortsnamen `Karlsruhe`, zu generische Begriffe wie `Daten`, `Projekte`, `Open Data` oder `Civic Tech` (beschreiben die Mission der gesamten Website statt eines einzelnen Eintrags), den redundanten Tag `Gastauftritt` (wird über externe `organizationIds` abgebildet) sowie die eigene `category` desselben Eintrags.
+- **Empfohlene Tag-Dimensionen:**
+  - **Datensätze & Portale:** Fachdomäne (`Geodaten`, `Mobilität`, `Umwelt & Klima`, `Politik`, `Haushalt`, `Statistik`, `Energie`, `Kultur`) plus Technik/Standard (`OGC`, `CKAN`, `DCAT-AP`, `GTFS`, `API`).
+  - **Blog:** Beitragstyp (`Ankündigung`, `Rückblick`, `Impuls`, `Projekt-Update`) plus konkretes Thema (`Sensoren`, `Hackathon`, `RIS`, `Transparenz`, `Open Government`, `Datenkompetenz`, `Dateninfrastruktur`).
 - **Einheitliche Schreibweisen nutzen:** `Karte` (statt `Map`), `Workshop` (statt `Workshops`), `ÖPNV` (statt `Nahverkehr`), `Bürgerbeteiligung` (statt `Beteiligung`), `Datenkompetenz` (statt `Data Literacy`).
 - **Keine Dubletten:** Groß-/Kleinschreibung und Doppelungen werden automatisch in `src/utils/contentIntegrity.test.ts` geprüft.
 

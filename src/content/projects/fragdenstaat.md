@@ -9,7 +9,7 @@ image: /assets/images/projects/fragdenstaat/image.webp
 imageAlt: FragDenStaat Portal Live
 scope: external
 status: active
-category: Politik
+category: 'Politik & Transparenz'
 tags:
   - Informationsfreiheit
   - Transparenz

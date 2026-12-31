@@ -16,7 +16,6 @@ tags:
   - IoT
   - Citizen Science
   - Open Source
-  - Open Data
 projectUrl: https://stadtpuls.com/
 personIds: []
 organizationIds: []

@@ -255,12 +255,15 @@ export default config({
               options: [
                 { label: 'Umwelt & Klima', value: 'Umwelt & Klima' },
                 { label: 'Barrierefreiheit', value: 'Barrierefreiheit' },
-                { label: 'Politik', value: 'Politik' },
+                { label: 'Politik & Transparenz', value: 'Politik & Transparenz' },
                 { label: 'Urban Data', value: 'Urban Data' },
-                { label: 'Open Data', value: 'Open Data' },
-                { label: 'Civic Tech', value: 'Civic Tech' },
+                {
+                  label: 'Dateninfrastruktur & Werkzeuge',
+                  value: 'Dateninfrastruktur & Werkzeuge',
+                },
+                { label: 'Kultur & Stadtgesellschaft', value: 'Kultur & Stadtgesellschaft' },
               ],
-              defaultValue: 'Politik',
+              defaultValue: 'Politik & Transparenz',
             }),
             description: fields.text({
               label: 'Beschreibung',
@@ -541,11 +544,14 @@ export default config({
           label: 'Kategorie',
           options: [
             { label: 'Urban Data', value: 'Urban Data' },
-            { label: 'Barrierefreiheit', value: 'Barrierefreiheit' },
-            { label: 'Politik', value: 'Politik' },
             { label: 'Umwelt & Klima', value: 'Umwelt & Klima' },
-            { label: 'Open Data', value: 'Open Data' },
-            { label: 'Civic Tech', value: 'Civic Tech' },
+            { label: 'Politik & Transparenz', value: 'Politik & Transparenz' },
+            {
+              label: 'Dateninfrastruktur & Werkzeuge',
+              value: 'Dateninfrastruktur & Werkzeuge',
+            },
+            { label: 'Kultur & Stadtgesellschaft', value: 'Kultur & Stadtgesellschaft' },
+            { label: 'Barrierefreiheit', value: 'Barrierefreiheit' },
           ],
           defaultValue: 'Urban Data',
         }),

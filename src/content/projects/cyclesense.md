@@ -18,7 +18,6 @@ tags:
   - Radverkehr
   - Mobilität
   - Citizen Science
-  - Open Data
 projectUrl: https://cyclesense.de/
 personIds: []
 organizationIds:

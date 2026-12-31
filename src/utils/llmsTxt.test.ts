@@ -21,7 +21,7 @@ function mockProject(
       teaser: `Kurzbeschreibung für ${id}.`,
       scope: 'internal',
       status: 'active',
-      category: 'Open Data',
+      category: 'Dateninfrastruktur & Werkzeuge',
       tags: [],
       personIds: [],
       organizationIds: [],

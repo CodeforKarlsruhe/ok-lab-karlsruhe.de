@@ -8,7 +8,6 @@ tags:
   - RIS
   - Ratsinformationssystem
   - Kommunalpolitik
-  - Gastauftritt
 dates:
   - '2026-12-05'
 location: Engagement-Campus Karlsruhe, Zähringerstraße 61

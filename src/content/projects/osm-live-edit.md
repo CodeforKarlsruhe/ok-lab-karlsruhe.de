@@ -9,7 +9,7 @@ image: /assets/images/projects/osm-live-edit/image.webp
 imageAlt: OSM Show Me The Way Live Edits
 scope: external
 status: active
-category: Open Data
+category: Urban Data
 tags:
   - OpenStreetMap
   - Live

@@ -5,7 +5,7 @@
   "description": "Deutschsprachiger Einstieg zu OpenStreetMap: freie Weltkarte, Rohdaten-Downloads, Anleitungen und Community (FOSSGIS e.V.).",
   "image": "/assets/images/portale/openstreetmap-deutschland/image.webp",
   "imageAlt": "Startseite von OpenStreetMap Deutschland (© FOSSGIS e.V., CC BY-SA 4.0 / Kartendaten © OpenStreetMap-Mitwirkende, ODbL)",
-  "tags": ["OpenStreetMap", "Geodaten", "Open Data", "Karte", "Open Source"],
+  "tags": ["OpenStreetMap", "Geodaten", "Karte", "Open Source"],
   "organizationIds": ["openstreetmap"],
   "relatedProjectIds": ["osm-live-edit", "open-unseal", "wheelmap", "bike-parking", "ka-accessmap"],
   "subItems": [

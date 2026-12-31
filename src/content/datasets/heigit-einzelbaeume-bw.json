@@ -5,7 +5,7 @@
   "publisherIds": ["heigit"],
   "url": "https://doi.org/10.11588/DATA/MKZPUY",
   "portalId": null,
-  "tags": ["Stadtgrün", "Geodaten", "Laserscan", "KI", "BW", "Open Data"],
+  "tags": ["Stadtgrün", "Geodaten", "Laserscan", "KI", "BW"],
   "formats": ["gpkg", "csv"],
   "size": "8,47 GB (16,3 Mio. Bäume)",
   "personIds": [],

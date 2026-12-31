@@ -8,7 +8,7 @@ image: /assets/images/projects/openbikesensor/image.webp
 imageAlt: OpenBikeSensor Portal Live
 scope: external
 status: active
-category: Civic Tech
+category: Urban Data
 tags:
   - Radverkehr
   - Citizen Science

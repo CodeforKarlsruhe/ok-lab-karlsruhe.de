@@ -9,7 +9,7 @@ image: /assets/images/projects/fragify-meinantrag/image.webp
 imageAlt: Fragify IFG Link Generator
 scope: external
 status: active
-category: Politik
+category: 'Politik & Transparenz'
 tags:
   - IFG
   - FragDenStaat

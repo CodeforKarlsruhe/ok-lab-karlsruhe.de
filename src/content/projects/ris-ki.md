@@ -9,14 +9,13 @@ imageAlt: >-
   RIS-KI – Wissensgraph & KI mit OParl-Architektur (© RIS-KI Projektteam)
 scope: internal
 status: active
-category: Politik
+category: 'Politik & Transparenz'
 tags:
   - RIS
   - KI
   - Wissensgraph
   - OParl
   - Transparenz
-  - Open Data
   - Ratsinformationssystem
 projectUrl: https://karlsruhe.ris-ki.de
 repoUrl: https://github.com/digital-codes/riski

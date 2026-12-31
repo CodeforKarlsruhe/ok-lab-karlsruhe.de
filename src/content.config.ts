@@ -5,11 +5,11 @@ import { formatEventTime } from './utils/events';
 
 export const CANONICAL_CATEGORIES = [
   'Urban Data',
-  'Barrierefreiheit',
-  'Politik',
   'Umwelt & Klima',
-  'Open Data',
-  'Civic Tech',
+  'Politik & Transparenz',
+  'Dateninfrastruktur & Werkzeuge',
+  'Kultur & Stadtgesellschaft',
+  'Barrierefreiheit',
 ] as const;
 
 export function getFocusThemeForCategory(category: string): string {
@@ -18,10 +18,10 @@ export function getFocusThemeForCategory(category: string): string {
       return 'Klimaschutz & Umwelt';
     case 'Barrierefreiheit':
       return 'Mobilität & Barrierefreiheit';
-    case 'Politik':
+    case 'Politik & Transparenz':
     case 'Urban Data':
-    case 'Open Data':
-    case 'Civic Tech':
+    case 'Dateninfrastruktur & Werkzeuge':
+    case 'Kultur & Stadtgesellschaft':
     default:
       return 'Civic Data & Politik';
   }

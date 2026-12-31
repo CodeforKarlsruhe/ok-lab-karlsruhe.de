@@ -7,9 +7,8 @@ category: Vortrag
 tags:
   - Konferenz
   - Digitale Souveränität
-  - Open Data
+  - Open Government
   - Online
-  - Gastauftritt
 isRegularMeeting: false
 dates:
   - '2021-11-08'
@@ -25,7 +24,8 @@ pinned: false
 registrationOpen: false
 personIds:
   - josef-attmann
-organizationIds: []
+organizationIds:
+  - bmwe
 projectIds:
   - ka-kommunale-haushalte-bw
 externalLinks:

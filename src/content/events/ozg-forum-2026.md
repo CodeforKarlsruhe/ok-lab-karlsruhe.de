@@ -6,11 +6,9 @@ teaser: >-
 category: Vortrag
 tags:
   - Konferenz
-  - Open Data
-  - Civic Tech
+  - Open Government
   - Verwaltung
   - Digitalisierung
-  - Gastauftritt
 isRegularMeeting: false
 dates:
   - '2026-11-03'
@@ -26,7 +24,8 @@ pinned: false
 registrationOpen: false
 personIds:
   - andreas-kugel
-organizationIds: []
+organizationIds:
+  - gemeinde-reichenau
 projectIds:
   - ris-ki
   - klimadashboard

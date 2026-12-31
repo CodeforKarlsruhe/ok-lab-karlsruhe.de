@@ -4,8 +4,8 @@ series: odd
 teaser: 'HackDays: Mit offenen Daten die Nachhaltigkeitsziele unterstützen.'
 category: Hackathon
 tags:
-  - Open Data
   - Nachhaltigkeit
+  - Aktionstag
 isRegularMeeting: false
 dates:
   - 2024-03-01

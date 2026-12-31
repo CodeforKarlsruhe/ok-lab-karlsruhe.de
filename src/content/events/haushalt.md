@@ -5,7 +5,6 @@ teaser: Kommunale Haushaltspläne analysieren ohne Programmierkenntnisse.
 category: Vortrag
 tags:
   - Haushalt
-  - Open Data
   - RC3
 dates:
   - '2020-12-29'

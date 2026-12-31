@@ -10,7 +10,7 @@ imageAlt: >-
   WagnerWagner)
 scope: external
 status: active
-category: Civic Tech
+category: 'Politik & Transparenz'
 tags:
   - Smart City
   - Digitales Rathaus

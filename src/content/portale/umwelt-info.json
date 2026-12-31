@@ -4,7 +4,7 @@
   "description": "Nationales Such- und Metadatenportal für Umwelt- und Naturschutzdaten mit rund 1,36 Mio. Einträgen, FAIR-Bewertung und API.",
   "image": "/assets/images/portale/umwelt-info/image.webp",
   "imageAlt": "Startseite des nationalen Umwelt- und Naturschutzportals umwelt.info (© Umweltbundesamt / umwelt.info)",
-  "tags": ["Umwelt", "Umweltdaten", "Naturschutz", "Open Data", "Portale"],
+  "tags": ["Umwelt", "Umweltdaten", "Naturschutz", "Portale"],
   "organizationIds": [],
   "relatedProjectIds": ["opendata-karlsruhe"],
   "region": "deutschland",

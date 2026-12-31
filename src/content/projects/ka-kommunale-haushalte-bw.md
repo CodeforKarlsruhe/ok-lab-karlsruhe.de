@@ -6,10 +6,9 @@ image: /assets/images/projects/ka-kommunale-haushalte-bw/image.webp
 imageAlt: 'Vorschaubild zum Projekt Kommunale Haushalte Baden-Württemberg (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
-category: Politik
+category: 'Politik & Transparenz'
 tags:
   - Haushalt
-  - Open Data
   - BW
 repoUrl: https://github.com/CodeforKarlsruhe/kommunale-haushalte-bw
 personIds:

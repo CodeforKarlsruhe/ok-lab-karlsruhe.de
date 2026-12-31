@@ -9,7 +9,7 @@ image: /assets/images/projects/verwaltungstracker/image.webp
 imageAlt: VerwaltungsTracker Karlsruhe Live Portal
 scope: external
 status: active
-category: Politik
+category: 'Politik & Transparenz'
 tags:
   - Kommunalpolitik
   - Bürgerbeteiligung

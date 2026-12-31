@@ -5,7 +5,7 @@
   "description": "Offizielles Open-Data-Portal der Stadt Karlsruhe für maschinenlesbare Verwaltungs- und Geodaten (Stand 12/2026: derzeit HTTP 404).",
   "image": "/assets/images/portale/transparenzportal-der-stadt-karlsruhe/image.webp",
   "imageAlt": "Info-Bereich zu Open Data und dem Transparenzportal auf karlsruhe.de (© Stadt Karlsruhe)",
-  "tags": ["Open Data", "Open Government", "Transparenzportal", "Verwaltung"],
+  "tags": ["Open Government", "Transparenz", "CKAN", "Verwaltung"],
   "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-it"],
   "relatedProjectIds": [
     "opendata-karlsruhe",

@@ -35,11 +35,11 @@ const CODEFOR_CATEGORIES = ['environment', 'politics', 'society', 'mobility'];
 
 const CATEGORY_MAP: Record<string, string[]> = {
   'Umwelt & Klima': ['environment'],
-  Politik: ['politics'],
+  'Politik & Transparenz': ['politics'],
   Barrierefreiheit: ['society', 'mobility'],
   'Urban Data': ['mobility', 'society'],
-  'Open Data': ['politics', 'society'],
-  'Civic Tech': ['politics', 'society'],
+  'Dateninfrastruktur & Werkzeuge': ['politics', 'society'],
+  'Kultur & Stadtgesellschaft': ['society'],
 };
 
 function formatItemDate(dateVal?: string | Date | null): { year: string; date: string } {

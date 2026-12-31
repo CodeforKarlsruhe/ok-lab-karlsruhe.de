@@ -10,13 +10,12 @@ imageAlt: >-
   Lab Karlsruhe / Alexander Melde)
 scope: internal
 status: active
-category: Civic Tech
+category: 'Dateninfrastruktur & Werkzeuge'
 tags:
   - Kiosk
   - Events
   - Touchscreen
   - Demos
-  - Open Data
   - DAS FEST
 projectUrl: https://oklabkiosk.melde.net/
 repoUrl: https://github.com/AlexanderMelde/oklab-kiosk

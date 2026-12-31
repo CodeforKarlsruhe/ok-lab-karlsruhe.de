@@ -5,7 +5,7 @@
   "description": "Gemeinsame Regionaldatenbank der Statistischen Ämter des Bundes und der Länder bis auf Kreis- und Gemeindeebene (dl-de/by-2-0).",
   "image": "/assets/images/portale/regionalstatistik-deutschland/image.webp",
   "imageAlt": "Startseite der Regionaldatenbank Deutschland (© Statistische Ämter des Bundes und der Länder / IT.NRW)",
-  "tags": ["Demografie", "Open Data", "Verwaltung", "Wirtschaft"],
+  "tags": ["Statistik", "Demografie", "Verwaltung", "Wirtschaft"],
   "organizationIds": [],
   "relatedProjectIds": ["opendata-karlsruhe", "karlsruhe-btw2017-stadtteile"],
   "subItems": [

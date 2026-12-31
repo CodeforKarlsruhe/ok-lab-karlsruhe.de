@@ -14,7 +14,6 @@ category: Umwelt & Klima
 tags:
   - Energie
   - Klima
-  - Open Data
   - Open Source
   - Karte
 repoUrl: https://github.com/technologiestiftung/energiekarte
