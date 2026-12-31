@@ -23,6 +23,7 @@
     "format:check": "prettier --check .",
     "images:check": "node scripts/check-images.mjs",
     "images:fix": "node scripts/check-images.mjs --fix",
+    "check:external-requests": "node scripts/check-external-requests.mjs",
     "test": "vitest run",
     "prepare": "husky"
   },
