@@ -11,8 +11,13 @@ import {
   type StoriesIndexPayload,
   type StoryItem,
 } from '../utils/stories';
+import {
+  BOOKMARKS_CHANGE_EVENT,
+  BOOKMARKS_STORAGE_KEY,
+  readBookmarkKeys,
+  toggleBookmarkKey,
+} from '../utils/bookmarks';
 
-const SAVED_KEY = 'oklab_saved_stories';
 const SEEN_KEY = 'oklab_seen_stories';
 const HELP_SEEN_KEY = 'oklab_stories_help_seen';
 const HOLD_DELAY_MS = 180;
@@ -119,7 +124,7 @@ export function initStoriesViewer(): void {
 
   let payload: StoriesIndexPayload | null = null;
   let loadPromise: Promise<StoriesIndexPayload | null> | null = null;
-  const savedSet = new Set<string>(readStringList(SAVED_KEY));
+  const savedSet = new Set<string>(readBookmarkKeys());
   const seenSet = new Set<string>(readStringList(SEEN_KEY));
   let pushedHistory = false;
   let shareResetTimer: number | null = null;
@@ -1062,12 +1067,9 @@ export function initStoriesViewer(): void {
     const circle = circles.find((c) => c.id === state.circleId);
     const itemKey = circle?.itemKeys[state.index];
     if (!itemKey) return;
-    if (savedSet.has(itemKey)) {
-      savedSet.delete(itemKey);
-    } else {
-      savedSet.add(itemKey);
-    }
-    writeStringList(SAVED_KEY, [...savedSet]);
+    const { keys } = toggleBookmarkKey(itemKey);
+    savedSet.clear();
+    keys.forEach((k) => savedSet.add(k));
     updateStripState();
     updateSaveButton(itemKey);
     renderSidePreviews(getResolvedCircles());
@@ -1456,6 +1458,24 @@ export function initStoriesViewer(): void {
     cardEl.addEventListener('pointerup', (e) => endDrag(e, false));
     cardEl.addEventListener('pointercancel', (e) => endDrag(e, true));
   }
+
+  function syncSavedFromStore(): void {
+    savedSet.clear();
+    readBookmarkKeys().forEach((k) => savedSet.add(k));
+    updateStripState();
+    if (dialog.open) {
+      const circles = getResolvedCircles();
+      renderTabs(circles);
+      const circle = circles.find((c) => c.id === state.circleId);
+      const itemKey = circle?.itemKeys[state.index];
+      if (itemKey) updateSaveButton(itemKey);
+    }
+  }
+
+  window.addEventListener(BOOKMARKS_CHANGE_EVENT, syncSavedFromStore);
+  window.addEventListener('storage', (e) => {
+    if (e.key === BOOKMARKS_STORAGE_KEY) syncSavedFromStore();
+  });
 
   window.addEventListener('popstate', () => {
     const params = new URLSearchParams(window.location.search);

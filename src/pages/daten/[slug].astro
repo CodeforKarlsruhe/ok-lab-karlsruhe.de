@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import BookmarkButton from '../../components/ui/BookmarkButton.astro';
 import DetailHeader from '../../components/layout/DetailHeader.astro';
 import Button from '../../components/ui/Button.astro';
 import ArrowRight from '../../components/ui/ArrowRight.astro';
@@ -108,7 +109,9 @@ const dImg = rawImg ? (rawImg.startsWith('/') ? rawImg : `/${rawImg}`) : null;
   ]}
 >
   <div class="dataset-detail-container">
-    <Breadcrumb href="/daten" label="Zurück zu allen Datensätzen" />
+    <Breadcrumb href="/daten" label="Zurück zu allen Datensätzen">
+      <BookmarkButton itemKey={`dataset:${dataset.id}`} />
+    </Breadcrumb>
 
     <DetailHeader
       title={dataset.data.title}

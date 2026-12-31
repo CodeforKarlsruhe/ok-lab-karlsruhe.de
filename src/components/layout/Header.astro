@@ -84,6 +84,34 @@ const { activeNav = 'home' } = Astro.props;
           </button>
         </li>
 
+        <!-- Bookmarks Drawer Trigger -->
+        <li>
+          <button
+            type="button"
+            class="theme-toggle-btn bookmarks-header-btn"
+            data-open-bookmarks
+            aria-label="Merkliste öffnen"
+            title="Merkliste öffnen"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="bookmarks-count-badge" data-bookmarks-badge hidden>
+              0
+            </span>
+          </button>
+        </li>
+
         <!-- Theme Toggle Button -->
         <li>
           <button
@@ -207,6 +235,31 @@ const { activeNav = 'home' } = Astro.props;
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
+      </button>
+
+      <button
+        type="button"
+        class="theme-toggle-btn bookmarks-header-btn"
+        data-open-bookmarks
+        aria-label="Merkliste öffnen"
+        title="Merkliste öffnen"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="bookmarks-count-badge" data-bookmarks-badge hidden>
+          0
+        </span>
       </button>
 
       <button
@@ -458,6 +511,31 @@ const { activeNav = 'home' } = Astro.props;
     background-color: var(--color-primary-light);
   }
 
+  .bookmarks-header-btn {
+    position: relative;
+  }
+
+  .bookmarks-count-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: var(--font-bold);
+    line-height: 17px;
+    text-align: center;
+    border: 1.5px solid var(--color-surface);
+  }
+
+  .bookmarks-count-badge[hidden] {
+    display: none;
+  }
+
   /* Show Moon in Light Mode, Sun in Dark Mode */
   :root .sun-icon {
     display: none;
@@ -607,6 +685,28 @@ const { activeNav = 'home' } = Astro.props;
     }
     .menu-toggle {
       display: flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header-inner {
+      padding: 0 var(--space-3);
+    }
+    .logo {
+      font-size: 0.92rem;
+      gap: var(--space-2);
+    }
+    .logo-img {
+      height: 28px;
+      width: 28px;
+    }
+    .header-actions {
+      gap: var(--space-1-5);
+    }
+    .header-actions .theme-toggle-btn,
+    .header-actions .mobile-search-header-btn {
+      width: 32px;
+      height: 32px;
     }
   }
 

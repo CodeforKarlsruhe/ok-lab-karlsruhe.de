@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import BookmarkButton from '../../components/ui/BookmarkButton.astro';
 import DetailHeader from '../../components/layout/DetailHeader.astro';
 import Button from '../../components/ui/Button.astro';
 import RelatedProjects from '../../components/projects/RelatedProjects.astro';
@@ -118,7 +119,9 @@ const flyerAccentColor = CATEGORY_FLYER_ACCENTS[project.data.category] ?? '#e8f1
             ? 'Zurück zu allen empfohlenen Projekten'
             : 'Zurück zu allen Projekten'
       }
-    />
+    >
+      <BookmarkButton itemKey={`project:${project.id}`} />
+    </Breadcrumb>
 
     <DetailHeader
       title={project.data.title}

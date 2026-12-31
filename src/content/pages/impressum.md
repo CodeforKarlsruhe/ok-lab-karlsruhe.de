@@ -84,7 +84,7 @@ Beim Aufruf unserer Website erhebt und speichert der Webserver von STRATO automa
 
 ### 4. Lokale Speicherung im Browser (`localStorage`)
 
-Wenn du auf der Website manuell zwischen hellem und dunklem Farbschema wechselst, speichert dein Browser diese Auswahl lokal unter dem Schlüssel `theme` im `localStorage`. Ebenso speichert der Browser optional deine lokal gemerkten Story-Highlights (`oklab_saved_stories`) und den Gesehen-Status einzelner Story-Karten (`oklab_seen_stories`). Es findet keine Übertragung an unseren Server oder an Dritte statt (**§ 25 Abs. 2 Nr. 2 TDDDG**; alle Einträge lassen sich jederzeit über die Website oder die Browser-Einstellungen löschen).
+Wenn du auf der Website manuell zwischen hellem und dunklem Farbschema wechselst, speichert dein Browser diese Auswahl lokal unter dem Schlüssel `theme` im `localStorage`. Ebenso speichert der Browser optional deine lokale Merkliste inkl. gemerkter Story-Highlights (`oklab_bookmarks`) sowie den Gesehen-Status einzelner Story-Karten (`oklab_seen_stories`). Es findet keine Übertragung an unseren Server oder an Dritte statt (**§ 25 Abs. 2 Nr. 2 TDDDG**; alle Einträge lassen sich jederzeit über die Merkliste oder die Browser-Einstellungen löschen).
 
 ### 5. Standortkarte (OpenStreetMap – 2-Klick-Lösung)
 
