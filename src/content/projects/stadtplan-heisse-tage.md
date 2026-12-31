@@ -15,7 +15,6 @@ tags:
   - Trinkbrunnen
   - Klimaanpassung
   - Grünflächen
-  - Karlsruhe
 projectUrl: https://geoportal.karlsruhe.de/stadtplan_heisse_tage_ps04/?page=Karte
 personIds: []
 organizationIds:

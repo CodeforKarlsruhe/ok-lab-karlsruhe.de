@@ -6,7 +6,6 @@ category: Festival
 tags:
   - Effekte
   - Open Data
-  - Festival
 dates:
   - '2025-05-18'
 startTime: '11:00'

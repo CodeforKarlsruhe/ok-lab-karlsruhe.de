@@ -5,7 +5,7 @@
   "description": "Weltweite ÖPNV-Linien- und Haltestellenkarte auf OpenStreetMap-Basis zur Kontrolle von Zug-, S-Bahn-, Tram- und Busnetzen.",
   "image": "/assets/images/portale/oepnvkarte/image.webp",
   "imageAlt": "ÖPNVKarte mit dem Nahverkehrsnetz rund um Karlsruhe (© MeMoMaps, CC BY-SA 2.0 / Daten © OpenStreetMap-Mitwirkende, ODbL)",
-  "tags": ["ÖPNV", "Nahverkehr", "OpenStreetMap", "Karte", "Open Data"],
+  "tags": ["ÖPNV", "OpenStreetMap", "Karte", "Open Data"],
   "organizationIds": ["openstreetmap"],
   "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "osm-live-edit", "travic"],
   "subItems": [

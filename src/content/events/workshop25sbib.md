@@ -6,7 +6,6 @@ teaser: >-
   Lücken.
 category: Workshop
 tags:
-  - Workshop
   - Coding
   - Visualisierung
 dates:

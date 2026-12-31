@@ -4,7 +4,6 @@ series: odd
 teaser: 'HackDays: Open Data to Tackle the Polycrisis.'
 category: Hackathon
 tags:
-  - Hackathon
   - Open Data
   - Umwelt
 isRegularMeeting: false

@@ -10,7 +10,6 @@ category: Umwelt & Klima
 tags:
   - Klimaschutz
   - Konzept
-  - Karlsruhe
 projectUrl: https://beteiligung.karlsruhe.de/content/bbv/details/90
 personIds:
   - johannes-eickhold

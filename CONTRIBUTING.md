@@ -48,6 +48,14 @@ Alle Rasterbilder unter `public/assets/images/` (außer `.svg` und Favicons) sol
 - **Barrierefreiheit & Bildrechte:** Jedes `image` braucht ein beschreibendes `imageAlt` mit Quellen-/Urheberhinweis (ohne Erfinden fremder Urheberrechte).
 - **Wissensgraph & Tags:** 3–6 präzise Tags, reale IDs in `organizationIds`/`datasetIds`/`personIds`/`relatedProjectIds` (keine Klartext-Passwörter in Inhalten).
 
+## Tags & Kategorien
+
+Jeder Eintrag behält genau **eine** kanonische `category`. Tags ergänzen den Eintrag um konkrete Themen (empfohlen: 2–5 spezifische Tags):
+
+- **Nicht als Tag vergeben:** den Ortsnamen `Karlsruhe`, zu generische Begriffe wie `Daten` oder `Projekte` sowie die eigene `category` desselben Eintrags.
+- **Einheitliche Schreibweisen nutzen:** `Karte` (statt `Map`), `Workshop` (statt `Workshops`), `ÖPNV` (statt `Nahverkehr`), `Bürgerbeteiligung` (statt `Beteiligung`), `Datenkompetenz` (statt `Data Literacy`).
+- **Keine Dubletten:** Groß-/Kleinschreibung und Doppelungen werden automatisch in `src/utils/contentIntegrity.test.ts` geprüft.
+
 ## Lizenzierung von Beiträgen
 
 Mit dem Einreichen eines Pull Requests erklärst du dich einverstanden, dass:

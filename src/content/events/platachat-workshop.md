@@ -5,7 +5,6 @@ teaser: Entwicklung von Prompts für eine 'plaudernde Platane' im Umwelt-Chatbot
 category: Workshop
 tags:
   - KI
-  - Workshop
   - Umwelt
 dates:
   - '2025-11-14'

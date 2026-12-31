@@ -11,7 +11,7 @@ status: active
 category: Urban Data
 tags:
   - Wochenmarkt
-  - Map
+  - Karte
 projectUrl: https://www.wo-ist-markt.de/#karlsruhe
 repoUrl: https://github.com/wo-ist-markt/wo-ist-markt.github.io
 personIds:

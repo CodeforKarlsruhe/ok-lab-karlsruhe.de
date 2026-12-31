@@ -10,9 +10,7 @@ scope: internal
 status: archived
 category: Open Data
 tags:
-  - Open Data
   - Portale
-  - Karlsruhe
   - Datensätze
   - Verzeichnis
 projectUrl: https://ok-lab-karlsruhe.de/daten

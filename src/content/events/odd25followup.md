@@ -6,7 +6,6 @@ category: Workshop
 tags:
   - Hackathon
   - Follow-up
-  - Projekte
 dates:
   - '2025-05-03'
   - '2025-05-25'

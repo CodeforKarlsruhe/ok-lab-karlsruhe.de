@@ -15,7 +15,6 @@ tags:
   - Geodaten
   - KI
   - Suche
-  - Open Data
   - Open Source
   - OGC API
 projectUrl: https://geoexplorer.odis-berlin.de/

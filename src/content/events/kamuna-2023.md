@@ -5,12 +5,10 @@ teaser: >-
   Panel-Gespräch, Demos und Workshops zu Transparenzportal, Sensoren und OSM.
 category: Festival
 tags:
-  - Festival
   - ZKM
   - Open Data
   - Sensoren
   - OpenStreetMap
-  - Karlsruhe
   - Gastauftritt
 isRegularMeeting: false
 dates:

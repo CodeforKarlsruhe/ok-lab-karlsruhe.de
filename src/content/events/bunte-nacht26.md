@@ -6,7 +6,6 @@ teaser: >-
   Umweltsensoren, RIS und KI.
 category: Festival
 tags:
-  - Festival
   - Digitalisierung
   - Sensoren
   - Open Data

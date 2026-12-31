@@ -4,7 +4,7 @@
   "description": "ArcGIS-Hub-Portal des Liegenschaftsamts Karlsruhe mit Kartenanwendungen und einem Metadatenkatalog über 173 Dokument-Links.",
   "image": "/assets/images/portale/urban-data-platform-karlsruhe/image.webp",
   "imageAlt": "Startseite der Karlsruhe Urban Data Platform auf Basis von Esri ArcGIS Hub (© Stadt Karlsruhe, Liegenschaftsamt)",
-  "tags": ["Open Data", "Urban Data", "Geodaten", "Karlsruhe", "Verwaltung", "Portale"],
+  "tags": ["Open Data", "Urban Data", "Geodaten", "Verwaltung", "Portale"],
   "organizationIds": ["stadt-karlsruhe-liegenschaftsamt", "stadt-karlsruhe"],
   "relatedProjectIds": [
     "opendata-karlsruhe",

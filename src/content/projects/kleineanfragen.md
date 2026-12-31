@@ -12,7 +12,6 @@ status: completed
 category: Politik
 tags:
   - Parlament
-  - Politik
   - Recherche
   - Open Data
   - Open Government

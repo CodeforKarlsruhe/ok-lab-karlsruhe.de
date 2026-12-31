@@ -15,7 +15,6 @@ tags:
   - Geodaten
   - QGIS
   - ALKIS
-  - Open Data
   - BW
   - OGC API
 repoUrl: https://codeberg.org/LTZ-Digitalisierung/odbw

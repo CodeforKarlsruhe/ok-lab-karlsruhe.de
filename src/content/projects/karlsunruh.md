@@ -15,7 +15,6 @@ tags:
   - Events
   - Subkultur
   - Open Source
-  - Karlsruhe
 projectUrl: https://karlsunruh.org/
 personIds: []
 organizationIds: []

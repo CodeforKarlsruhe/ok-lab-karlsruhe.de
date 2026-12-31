@@ -9,7 +9,7 @@ status: completed
 category: Politik
 tags:
   - Open Government
-  - Beteiligung
+  - Bürgerbeteiligung
 projectUrl: >-
   https://www.bmi.bund.de/SharedDocs/pressemitteilungen/DE/2019/09/open-government-labore.html
 personIds:

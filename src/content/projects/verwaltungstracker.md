@@ -13,7 +13,6 @@ category: Politik
 tags:
   - Kommunalpolitik
   - Bürgerbeteiligung
-  - Karlsruhe
   - Transparenz
   - Ratsinformationssystem
   - Verwaltung

@@ -10,7 +10,6 @@ category: Politik
 tags:
   - Wahlen
   - Visualisierung
-  - Politik
 projectUrl: https://codeforkarlsruhe.github.io/wahlkarte
 repoUrl: https://github.com/CodeforKarlsruhe/wahlkarte
 personIds:

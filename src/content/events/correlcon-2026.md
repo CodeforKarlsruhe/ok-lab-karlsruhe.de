@@ -8,7 +8,6 @@ tags:
   - Geodaten
   - GIS
   - Open Data
-  - Workshop
   - Gastauftritt
 dates:
   - '2026-11-13'

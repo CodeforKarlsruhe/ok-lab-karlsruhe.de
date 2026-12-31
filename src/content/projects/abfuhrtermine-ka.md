@@ -16,7 +16,6 @@ tags:
   - Abfallwirtschaft
   - Karte
   - Open Data
-  - Karlsruhe
   - SvelteKit
   - Sperrmüll
 projectUrl: https://srwi.github.io/Abfuhrtermine-KA/

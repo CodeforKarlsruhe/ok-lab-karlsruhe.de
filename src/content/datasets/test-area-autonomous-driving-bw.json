@@ -5,7 +5,7 @@
   "publisherIds": ["fzi"],
   "url": "https://github.com/fzi-forschungszentrum-informatik/test-area-autonomous-driving-dataset",
   "portalId": null,
-  "tags": ["Autonomes Fahren", "Mobilitätsforschung", "Open Data", "Karlsruhe"],
+  "tags": ["Autonomes Fahren", "Mobilitätsforschung", "Open Data"],
   "formats": ["csv", "osm", "sonstige"],
   "size": "GitHub-Repository (2 Kreuzungen, v0.3)",
   "personIds": [],
