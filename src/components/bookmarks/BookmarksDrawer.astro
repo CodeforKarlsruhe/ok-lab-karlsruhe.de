@@ -1,22 +1,201 @@
 <dialog id="bookmarks-dialog" class="bookmarks-dialog" aria-labelledby="bookmarks-dialog-title">
   <div class="bookmarks-panel">
     <header class="bookmarks-header">
-      <div>
-        <h2 id="bookmarks-dialog-title" class="bookmarks-title">
-          Merkliste
-        </h2>
-        <p class="bookmarks-subtitle" data-bookmarks-subtitle>
-          0 Einträge lokal gespeichert
-        </p>
+      <h2 id="bookmarks-dialog-title" class="bookmarks-title">
+        Merkliste
+      </h2>
+      <div class="bookmarks-header-actions">
+        <div class="bookmarks-share-dropdown" data-bookmarks-menu-wrap>
+          <button
+            type="button"
+            id="bookmarks-share-trigger"
+            class="bookmarks-share-btn"
+            data-bookmarks-menu-trigger
+            title="Teilen und Exportieren"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="bookmarks-share-menu"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Teilen/Exportieren</span>
+            <svg
+              class="bookmarks-share-chevron"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div
+            id="bookmarks-share-menu"
+            class="bookmarks-share-popover"
+            data-bookmarks-menu
+            role="menu"
+            aria-labelledby="bookmarks-share-trigger"
+            hidden
+          >
+            <div class="bookmarks-menu-section" role="group" aria-label="Teilen">
+              <p class="bookmarks-menu-section-title">Teilen</p>
+              <button
+                type="button"
+                class="bookmarks-menu-item"
+                role="menuitem"
+                data-bookmarks-share
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <span data-btn-label>Link kopieren</span>
+              </button>
+            </div>
+
+            <div class="bookmarks-menu-divider" role="separator"></div>
+
+            <div class="bookmarks-menu-section" role="group" aria-label="Exportieren">
+              <p class="bookmarks-menu-section-title">Exportieren</p>
+
+              <p class="bookmarks-menu-group-title">Markdown</p>
+              <button
+                type="button"
+                class="bookmarks-menu-item"
+                role="menuitem"
+                data-bookmarks-copy-md
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-btn-label>Liste als Markdown kopieren</span>
+              </button>
+              <button
+                type="button"
+                class="bookmarks-menu-item"
+                role="menuitem"
+                data-bookmarks-download-md
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-btn-label>Liste als Markdown herunterladen</span>
+              </button>
+
+              <p class="bookmarks-menu-group-title">Import/Export als JSON</p>
+              <button
+                type="button"
+                class="bookmarks-menu-item"
+                role="menuitem"
+                data-bookmarks-download-json
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-btn-label>Liste exportieren als JSON</span>
+              </button>
+              <button
+                type="button"
+                class="bookmarks-menu-item"
+                role="menuitem"
+                data-bookmarks-import-trigger
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span data-btn-label>JSON importieren</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="bookmarks-close-btn"
+          data-bookmarks-close
+          aria-label="Merkliste schließen"
+        >
+          ×
+        </button>
       </div>
-      <button
-        type="button"
-        class="bookmarks-close-btn"
-        data-bookmarks-close
-        aria-label="Merkliste schließen"
-      >
-        ×
-      </button>
     </header>
 
     <div class="bookmarks-live sr-only" role="status" aria-live="polite" data-bookmarks-live></div>
@@ -61,23 +240,6 @@
     </div>
 
     <footer class="bookmarks-footer" data-bookmarks-footer>
-      <div class="bookmarks-export-row">
-        <button type="button" class="bookmarks-btn bookmarks-btn--primary" data-bookmarks-share>
-          Link teilen
-        </button>
-        <button type="button" class="bookmarks-btn" data-bookmarks-copy-md>
-          Markdown kopieren
-        </button>
-        <button type="button" class="bookmarks-btn" data-bookmarks-download-md>
-          .md laden
-        </button>
-        <button type="button" class="bookmarks-btn" data-bookmarks-download-json>
-          JSON sichern
-        </button>
-        <button type="button" class="bookmarks-btn" data-bookmarks-import-trigger>
-          Importieren
-        </button>
-      </div>
       <div class="bookmarks-footer-meta">
         <span>Nur lokal im Browser gespeichert</span>
         <button type="button" class="bookmarks-clear-btn" data-bookmarks-clear data-confirm="false">
@@ -141,7 +303,7 @@
 
   .bookmarks-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
     padding: var(--space-5) var(--space-5) var(--space-4);
@@ -156,15 +318,144 @@
     line-height: 1.2;
   }
 
-  .bookmarks-subtitle {
-    margin: var(--space-1) 0 0;
-    font-size: var(--text-xs);
+  .bookmarks-header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  .bookmarks-share-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .bookmarks-share-btn {
+    padding: 0.35rem 0.7rem;
+    height: 32px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md, 6px);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      color 150ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+
+  .bookmarks-share-btn:hover,
+  .bookmarks-share-dropdown.is-open .bookmarks-share-btn {
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+
+  .bookmarks-share-chevron {
+    transition: transform 180ms ease;
+    opacity: 0.75;
+  }
+
+  .bookmarks-share-dropdown.is-open .bookmarks-share-chevron {
+    transform: rotate(180deg);
+  }
+
+  .bookmarks-share-popover {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 30;
+    width: min(270px, calc(100vw - 2rem));
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-popover);
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    text-align: left;
+  }
+
+  .bookmarks-share-popover[hidden] {
+    display: none;
+  }
+
+  .bookmarks-menu-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .bookmarks-menu-section-title {
+    margin: 0;
+    padding: 0.25rem 0.5rem 0.15rem;
+    font-size: 0.72rem;
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: var(--color-text-secondary);
   }
 
+  .bookmarks-menu-group-title {
+    margin: 0.25rem 0 0.1rem;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+  }
+
+  .bookmarks-menu-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 0.35rem 0.25rem;
+  }
+
+  .bookmarks-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.5rem;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .bookmarks-menu-item svg {
+    flex-shrink: 0;
+    opacity: 0.75;
+  }
+
+  .bookmarks-menu-item:hover:not(:disabled),
+  .bookmarks-menu-item:focus-visible:not(:disabled) {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+  }
+
+  .bookmarks-menu-item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
   .bookmarks-close-btn {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -397,15 +688,6 @@
     border-top: 1px solid var(--color-border);
     background-color: var(--color-surface);
     flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .bookmarks-export-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
   }
 
   .bookmarks-btn {
@@ -479,6 +761,21 @@
     .bookmarks-dialog {
       width: 100%;
       border-left: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .bookmarks-header {
+      padding: var(--space-4);
+      gap: var(--space-2);
+    }
+
+    .bookmarks-title {
+      font-size: var(--text-lg);
+    }
+
+    .bookmarks-share-popover {
+      right: -2.5rem;
     }
   }
 </style>

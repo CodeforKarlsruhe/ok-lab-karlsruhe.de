@@ -142,8 +142,10 @@ export function initBookmarks(): void {
 
   const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-bookmarks-close]');
   const titleEl = dialog.querySelector<HTMLElement>('#bookmarks-dialog-title');
-  const subtitleEl = dialog.querySelector<HTMLElement>('[data-bookmarks-subtitle]');
   const liveEl = dialog.querySelector<HTMLElement>('[data-bookmarks-live]');
+  const menuWrap = dialog.querySelector<HTMLElement>('[data-bookmarks-menu-wrap]');
+  const menuTrigger = dialog.querySelector<HTMLButtonElement>('[data-bookmarks-menu-trigger]');
+  const menuEl = dialog.querySelector<HTMLElement>('[data-bookmarks-menu]');
   const sharedBanner = dialog.querySelector<HTMLElement>('[data-bookmarks-shared-banner]');
   const sharedTextEl = dialog.querySelector<HTMLElement>('[data-bookmarks-shared-text]');
   const sharedAdoptBtn = dialog.querySelector<HTMLButtonElement>('[data-bookmarks-shared-adopt]');
@@ -176,17 +178,32 @@ export function initBookmarks(): void {
     });
   }
 
+  function isShareMenuOpen(): boolean {
+    return Boolean(menuEl && !menuEl.hidden);
+  }
+
+  function setShareMenuOpen(open: boolean, restoreFocus = false): void {
+    if (!menuEl) return;
+    menuEl.hidden = !open;
+    menuWrap?.classList.toggle('is-open', open);
+    menuTrigger?.setAttribute('aria-expanded', String(open));
+    if (!open && restoreFocus) {
+      menuTrigger?.focus();
+    }
+  }
+
   function flashButton(btn: HTMLButtonElement | null, tempLabel: string): void {
     if (!btn) return;
-    const orig = btn.dataset.originalLabel ?? btn.textContent ?? '';
-    btn.dataset.originalLabel = orig;
-    btn.textContent = tempLabel;
+    const target = btn.querySelector<HTMLElement>('[data-btn-label]') ?? btn;
+    const orig = target.dataset.originalLabel ?? target.textContent ?? '';
+    target.dataset.originalLabel = orig;
+    target.textContent = tempLabel;
     const prev = feedbackTimers.get(btn);
     if (prev) window.clearTimeout(prev);
     feedbackTimers.set(
       btn,
       window.setTimeout(() => {
-        btn.textContent = orig;
+        target.textContent = orig;
       }, 2000)
     );
   }
@@ -296,12 +313,7 @@ export function initBookmarks(): void {
       listEl.textContent = '';
       if (filtersEl) filtersEl.hidden = true;
       emptyEl.hidden = false;
-      footerEl.hidden = isSharedMode;
-      if (subtitleEl) {
-        subtitleEl.textContent = isSharedMode
-          ? 'Keine gültigen Einträge'
-          : '0 Einträge lokal gespeichert';
-      }
+      footerEl.hidden = true;
       if (shareBtn) shareBtn.disabled = true;
       if (copyMdBtn) copyMdBtn.disabled = true;
       if (downloadMdBtn) downloadMdBtn.disabled = true;
@@ -317,12 +329,6 @@ export function initBookmarks(): void {
     const records = resolveBookmarkRecords(keys, docs);
     loadingEl.hidden = true;
 
-    if (subtitleEl) {
-      const countLabel = `${records.length} ${records.length === 1 ? 'Eintrag' : 'Einträge'}`;
-      subtitleEl.textContent = isSharedMode
-        ? `${countLabel} im geteilten Link`
-        : `${countLabel} lokal gespeichert`;
-    }
     if (isSharedMode && sharedTextEl) {
       sharedTextEl.textContent = `Geteilte Merkliste (${records.length} ${records.length === 1 ? 'Eintrag' : 'Einträge'})`;
     }
@@ -332,7 +338,12 @@ export function initBookmarks(): void {
       listEl.textContent = '';
       if (filtersEl) filtersEl.hidden = true;
       emptyEl.hidden = false;
-      footerEl.hidden = isSharedMode;
+      footerEl.hidden = true;
+      if (shareBtn) shareBtn.disabled = true;
+      if (copyMdBtn) copyMdBtn.disabled = true;
+      if (downloadMdBtn) downloadMdBtn.disabled = true;
+      if (downloadJsonBtn) downloadJsonBtn.disabled = true;
+      if (clearBtn) clearBtn.disabled = true;
       return;
     }
 
@@ -350,7 +361,7 @@ export function initBookmarks(): void {
       );
     }
     listEl.hidden = false;
-    footerEl.hidden = false;
+    footerEl.hidden = isSharedMode;
 
     if (shareBtn) shareBtn.disabled = false;
     if (copyMdBtn) copyMdBtn.disabled = false;
@@ -374,6 +385,7 @@ export function initBookmarks(): void {
     sharedKeys = incomingSharedKeys && incomingSharedKeys.length > 0 ? incomingSharedKeys : null;
     activeFilter = 'all';
     resetClearButton();
+    setShareMenuOpen(false);
     if (!dialog.open) {
       dialog.showModal();
     }
@@ -382,6 +394,7 @@ export function initBookmarks(): void {
 
   function closeDrawer(): void {
     resetClearButton();
+    setShareMenuOpen(false);
     if (dialog.open) dialog.close();
   }
 
@@ -404,12 +417,31 @@ export function initBookmarks(): void {
     btn.addEventListener('click', () => openDrawer());
   });
 
+  menuTrigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setShareMenuOpen(!isShareMenuOpen());
+  });
+
   closeBtn?.addEventListener('click', closeDrawer);
   dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) closeDrawer();
+    if (e.target === dialog) {
+      closeDrawer();
+      return;
+    }
+    if (isShareMenuOpen() && !(e.target as Element | null)?.closest('[data-bookmarks-menu-wrap]')) {
+      setShareMenuOpen(false);
+    }
+  });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isShareMenuOpen()) {
+      e.preventDefault();
+      e.stopPropagation();
+      setShareMenuOpen(false, true);
+    }
   });
   dialog.addEventListener('close', () => {
     resetClearButton();
+    setShareMenuOpen(false);
     if (sharedKeys !== null) {
       sharedKeys = null;
       clearSharedQueryParam();
@@ -458,6 +490,7 @@ export function initBookmarks(): void {
     const records = await getCurrentRecords();
     const md = formatBookmarksMarkdown(records, window.location.origin, todayIso());
     downloadFile(md, `oklab-merkliste-${todayIso()}.md`, 'text/markdown;charset=utf-8');
+    setShareMenuOpen(false);
     announce('Merkliste als Markdown-Datei heruntergeladen.');
   });
 
@@ -465,11 +498,15 @@ export function initBookmarks(): void {
     const records = await getCurrentRecords();
     const json = formatBookmarksJson(records, window.location.origin);
     downloadFile(json, `oklab-merkliste-${todayIso()}.json`, 'application/json;charset=utf-8');
+    setShareMenuOpen(false);
     announce('Merkliste als JSON-Datei gesichert.');
   });
 
   importTriggers.forEach((btn) => {
-    btn.addEventListener('click', () => importInput?.click());
+    btn.addEventListener('click', () => {
+      setShareMenuOpen(false);
+      importInput?.click();
+    });
   });
 
   importInput?.addEventListener('change', async () => {
