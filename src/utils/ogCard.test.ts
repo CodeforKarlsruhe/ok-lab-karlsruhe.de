@@ -205,4 +205,19 @@ describe('ogCard utilities', () => {
     expect(withoutAuthorStr).not.toContain('Civic Tech & Open Data · Karlsruhe');
     expect(withoutAuthorStr).toContain('ok-lab-karlsruhe.de');
   });
+
+  it('omits duplicate tags in the fallback logo frame and hides badge when it duplicates the title', () => {
+    const vnode = buildOgCardVNode({
+      title: 'Suche',
+      badge: 'suche',
+      tags: ['Projekte', 'Termine', 'Daten', 'Blog'],
+    });
+    const str = JSON.stringify(vnode);
+    // Each tag appears only once (in the footer, not repeated inside the right fallback frame).
+    expect(str.match(/"Projekte"/g)).toHaveLength(1);
+    expect(str.match(/"Termine"/g)).toHaveLength(1);
+    // Title appears once; duplicate badge pill matching title is suppressed.
+    expect(str.match(/"children":"Suche"/gi)).toHaveLength(1);
+    expect(str).not.toContain('"children":"suche"');
+  });
 });

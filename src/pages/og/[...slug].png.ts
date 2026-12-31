@@ -178,7 +178,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: 'Suche',
           subtitle:
             'Durchsuche alle Projekte, Events, Datensätze, Protokolle, Ideen und Datenportale des OK Lab Karlsruhe.',
-          badge: 'Suche',
           tags: ['Projekte', 'Termine', 'Daten', 'Blog'],
           image: null,
         },
@@ -190,7 +189,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
         card: {
           title: 'Internes Tooling',
           subtitle: 'Interne Werkzeuge und Dienste des OK Lab Karlsruhe.',
-          badge: 'Tooling',
           tags: ['Nextcloud', 'GitHub', 'Keystatic'],
           image: null,
         },

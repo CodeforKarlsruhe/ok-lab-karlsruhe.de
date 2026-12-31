@@ -83,8 +83,8 @@ function loadFonts(): Font[] {
 async function loadLogoDataUri(): Promise<string | null> {
   if (cachedLogoDataUri) return cachedLogoDataUri;
   if (!fs.existsSync(LOGO_PATH)) return null;
-  // Render at high resolution so both 42×48 header and 76×88 fallback logos stay crisp.
-  const png = await sharp(LOGO_PATH).resize(160, 184, { fit: 'contain' }).png().toBuffer();
+  // Render at high resolution so both 42×48 header and 176×202 fallback logos stay crisp.
+  const png = await sharp(LOGO_PATH).resize(360, 414, { fit: 'contain' }).png().toBuffer();
   cachedLogoDataUri = `data:image/png;base64,${png.toString('base64')}`;
   return cachedLogoDataUri;
 }
@@ -704,7 +704,6 @@ export function buildOgCardVNode(
     card.footerText !== undefined
       ? []
       : selectFittingTags(card.tags, FOOTER_TAGS_MAX_WIDTH, 18, 32);
-  const fallbackChips = formats.length > 0 ? formats : footerTags.slice(0, 4);
 
   const leftChildren: SatoriVNode[] = [];
 
@@ -893,58 +892,14 @@ export function buildOgCardVNode(
           boxShadow: '0 12px 28px rgba(26, 26, 26, 0.06)',
         },
         [
-          el('div', {
-            display: 'flex',
-            width: 56,
-            height: 5,
-            borderRadius: 99,
-            backgroundColor: '#e8581c',
-          }),
           logoDataUri
-            ? el('img', { width: 76, height: 88 }, undefined, { src: logoDataUri })
+            ? el('img', { width: 176, height: 202 }, undefined, { src: logoDataUri })
             : el('div', {
-                width: 64,
-                height: 64,
-                borderRadius: 16,
+                width: 96,
+                height: 96,
+                borderRadius: 24,
                 backgroundColor: '#e8581c',
               }),
-          fallbackChips.length > 0
-            ? el(
-                'div',
-                {
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  justifyContent: 'center',
-                  gap: 10,
-                },
-                fallbackChips.map((chip) =>
-                  el(
-                    'div',
-                    {
-                      display: 'flex',
-                      padding: '7px 16px',
-                      borderRadius: 999,
-                      backgroundColor: '#ffffff',
-                      border: '1px solid #e7ddd1',
-                      fontSize: 19,
-                      fontWeight: 600,
-                      color: '#3f3a34',
-                    },
-                    chip
-                  )
-                )
-              )
-            : el(
-                'div',
-                {
-                  display: 'flex',
-                  textAlign: 'center',
-                  fontSize: 20,
-                  fontWeight: 600,
-                  color: '#57534e',
-                },
-                'Offene Daten · Civic Tech · Karlsruhe'
-              ),
         ]
       );
 
@@ -980,7 +935,8 @@ export function buildOgCardVNode(
     ),
   ];
 
-  if (badge) {
+  const showBadge = Boolean(badge) && badge.toLowerCase() !== cleanTitle.toLowerCase();
+  if (showBadge) {
     headerChildren.push(
       el(
         'div',
