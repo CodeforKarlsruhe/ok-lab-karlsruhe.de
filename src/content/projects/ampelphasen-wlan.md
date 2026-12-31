@@ -19,7 +19,8 @@ tags:
   - IoT
 projectUrl: >-
   https://media.ccc.de/v/2026-661-wie-lange-ist-noch-grun-ampelphasen-per-wlan-empfangen
-personIds: []
+personIds:
+  - jannik-beyerstedt
 organizationIds: []
 datasetIds: []
 relatedProjectIds:
@@ -36,7 +37,7 @@ featured: false
 
 ## „Wie lange ist noch grün?“ auf dem Fahrrad
 
-Im 49-minütigen Vortrag auf der **mrmcd26** in Darmstadt (13. September 2026, Track _Infrastructure and Software_) zeigt **jtbx**, wie sich frei ausgestrahlte **C-ITS-/V2X-Signale** (ITS-G5 / WLAN) von Ampelanlagen mit einem günstigen, akkubetriebenen **ESP32-C5** empfangen und für den Radverkehr auswerten lassen.
+Im 49-minütigen Vortrag auf der **mrmcd26** in Darmstadt (13. September 2026, Track _Infrastructure and Software_) zeigt **Jannik Beyerstedt** (jtbx), wie sich frei ausgestrahlte **C-ITS-/V2X-Signale** (ITS-G5 / WLAN) von Ampelanlagen mit einem günstigen, akkubetriebenen **ESP32-C5** empfangen und für den Radverkehr auswerten lassen.
 
 ### Technische Inhalte
 
