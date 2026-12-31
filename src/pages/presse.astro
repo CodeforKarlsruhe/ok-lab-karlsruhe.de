@@ -16,7 +16,8 @@ const [entry, aboutEntry, footerEntry] = await Promise.all([
 if (!entry) {
   throw new Error('Presse-Konfiguration (src/content/pages/presse.json) fehlt.');
 }
-const { title, description, boilerplate, logos, photos, colors, typography, contact } = entry.data;
+const { title, description, wipNotice, boilerplate, logos, photos, colors, typography, contact } =
+  entry.data;
 const contactMail =
   typeof aboutEntry?.data.contactMail === 'string' && aboutEntry.data.contactMail
     ? aboutEntry.data.contactMail
@@ -56,6 +57,17 @@ const channels = [
   <main class="presse-page">
     <PageHeader title={title} description={description} />
     <div id="copy-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    {wipNotice?.text && (
+      <section class="page-section" aria-label={wipNotice.heading || 'Hinweis'}>
+        <div class="section-container">
+          <aside class="usecases-box wip-banner" role="note">
+            {wipNotice.heading && <p class="wip-banner-heading">{wipNotice.heading}</p>}
+            <p>{wipNotice.text}</p>
+          </aside>
+        </div>
+      </section>
+    )}
 
     <!-- 1. Kurzbeschreibung -->
     <section class="page-section" aria-labelledby="section-boilerplate">
@@ -245,9 +257,7 @@ const channels = [
                     <h3 class="card-title">{font.name}</h3>
                     <p class="card-description">{font.usage}</p>
                   </div>
-                  <Badge variant="neutral">
-                    {typography.badgePrefix} {font.weights}
-                  </Badge>
+                  <Badge variant="neutral">{`${typography.badgePrefix} ${font.weights}`}</Badge>
                 </div>
 
                 <p class="font-specimen" style={`font-family: ${font.cssVar};`}>
@@ -624,5 +634,15 @@ const channels = [
     font-size: var(--text-xs);
     color: var(--color-text-secondary);
     overflow-wrap: anywhere;
+  }
+
+  .wip-banner {
+    border-left: 4px solid var(--color-primary-500);
+  }
+
+  .wip-banner-heading {
+    font-weight: var(--font-semibold);
+    margin: 0 0 var(--space-1);
+    color: var(--color-text);
   }
 </style>

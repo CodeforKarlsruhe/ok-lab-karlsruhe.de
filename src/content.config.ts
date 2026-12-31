@@ -347,6 +347,12 @@ export const collections = {
     schema: z.object({
       title: z.string(),
       description: z.string(),
+      wipNotice: z
+        .object({
+          heading: z.string(),
+          text: z.string(),
+        })
+        .optional(),
       boilerplate: z.object({
         heading: z.string(),
         intro: z.string(),

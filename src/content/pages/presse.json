@@ -1,6 +1,10 @@
 {
   "title": "Presse & Design",
   "description": "Materialien für Berichterstattung, Vorträge und Kooperationen: Kurzbeschreibung, Logos, Farben, Typografie und Pressekontakt des OK Lab Karlsruhe.",
+  "wipNotice": {
+    "heading": "Work in Progress — Bestandsaufnahme fürs Corporate Design",
+    "text": "Diese Seite sammelt derzeit alle historisch gewachsenen Logos, Farben und Schriften des OK Lab Karlsruhe (Website, Drucksachen, Folien, HackDays-Banner) als Arbeitsgrundlage, um daraus künftig ein einheitliches Corporate Design festzulegen. Verbindliche Website-Basis ist derzeit das Primär-Orange (#e8581c) mit Inter."
+  },
   "boilerplate": {
     "heading": "Kurzbeschreibung",
     "intro": "Frei verwendbarer Vorstellungstext für Artikel, Programmhefte und Ankündigungen. Bitte den Hinweis „in Gründung“ beibehalten, solange die Eintragung im Vereinsregister läuft.",
@@ -10,11 +14,11 @@
   },
   "logos": {
     "heading": "Logos",
-    "intro": "Offizielle Logovarianten als Vektorgrafik (SVG): die beiden OK-Lab-Karlsruhe-Logos sowie die Netzwerk-Logos von Code for Karlsruhe und Code for Germany.",
+    "intro": "Bestandsübersicht der aktuellen und historisch verwendeten Logovarianten als Vektorgrafik (SVG): OK-Lab-Karlsruhe-Logos sowie die Netzwerk-Logos von Code for Karlsruhe und Code for Germany.",
     "lightCaption": "Auf hellem Hintergrund (#ffffff)",
     "darkCaption": "Auf dunklem Hintergrund (#12100e)",
     "downloadLabel": "SVG herunterladen",
-    "usageNote": "Bitte ausreichend Freiraum um die Logos lassen, Proportionen nicht verzerren und Formen oder Farben nicht verändern. Die beiden OK-Lab-Karlsruhe-Logos besitzen eine dunkle Sechseckfläche (#0c0c0b) mit weißer Kontur und bleiben dadurch auf hellen wie dunklen Hintergründen lesbar. Das Code-for-Karlsruhe-Hexagon und das Code-for-Germany-Logo stammen direkt von codefor.de.",
+    "usageNote": "Bitte ausreichend Freiraum um die Logos lassen, Proportionen nicht verzerren und Formen oder Farben nicht verändern. Die beiden OK-Lab-Karlsruhe-Logos sowie die 2022er Hammer-Variante besitzen eine dunkle Sechseckfläche (#0c0c0b) mit weißer Kontur und bleiben dadurch auf hellen wie dunklen Hintergründen lesbar. Das Code-for-Karlsruhe-Hexagon und das Code-for-Germany-Logo stammen direkt von codefor.de.",
     "items": [
       {
         "name": "Sechseck (Hauptlogo)",
@@ -46,6 +50,20 @@
             "label": "PDF (Druck) herunterladen",
             "url": "/assets/images/presse/okl-rect.pdf",
             "filename": "ok-lab-karlsruhe-logo-rect.pdf"
+          }
+        ]
+      },
+      {
+        "name": "CODE for Karlsruhe Hammer (Bestand 2022)",
+        "src": "/assets/images/presse/codefor-karlsruhe-hammer.svg",
+        "downloadName": "code-for-karlsruhe-hammer-logo.svg",
+        "alt": "CODE for Karlsruhe Hammer-Logo (2022)",
+        "note": "Ältere Variante mit „CODE for Karlsruhe“-Aufschrift (2022), u. a. auf den Projektflyern 2024 und dem Pop-up-Banner 2025 verwendet.",
+        "downloads": [
+          {
+            "label": "SVG herunterladen",
+            "url": "/assets/images/presse/codefor-karlsruhe-hammer.svg",
+            "filename": "code-for-karlsruhe-hammer-logo.svg"
           }
         ]
       },
@@ -95,11 +113,11 @@
   },
   "colors": {
     "heading": "Farben",
-    "intro": "Farbwerte aus dem Design-System dieser Website (variables.css), den Code-for-Netzwerklogos sowie der Visitenkarte (2025).",
-    "notice": "Unsere Folienvorlage (oklslides) nennt im README/Beispiel derzeit color-accent: \"#007a53\" und Roboto statt #e8581c und Inter. Aktuelle Foliensätze (z. B. 11-OZG, 12-Ehrenamts Campus) setzen Roboto und das OK-Lab-Logo, überschreiben color-accent aber nicht explizit. Eine Angleichung von Website und Präsentationsvorlage steht noch aus.",
+    "intro": "Vollständige Bestandsaufnahme aller aktuell verwendeten Farbwerte — getrennt nach Website, Drucksachen, Präsentationen, Event-Bannern und Dachmarke.",
+    "notice": "Die eingesetzten Farben weichen je nach Medium derzeit deutlich voneinander ab: Die Website nutzt Orange (#e8581c) auf warmem Off-White, die Folienvorlage (oklslides) definiert #d81e05 als Standard-Akzent bzw. #007a53 im README-Beispiel, Visitenkarte und Pop-up-Banner (2025) teilen sich eine eigene 4er-Palette (#0f9ed5, #e97132, #4ea72e, #a02b93), und die Open-Data-HackDays-Banner setzen auf Schwarz/Gelb/Cyan/Violett. Bei den Projektflyern (2024) sind 10 von 16 Hintergrundtönen oben dargestellt; die übrigen 6 Pastelltöne lauten #fffed3 (Baumkataster), #ffe9d0 (Barrierefreie Haltestellen), #fdffab (Sensor.Community), #ffb996 (GovData), #ffcf81 (Transparenzportal) und #ffb142 (Rad-Qualitätsindex). Eine Vereinheitlichung steht noch aus.",
     "groups": [
       {
-        "heading": "Markenfarbe (Light Mode)",
+        "heading": "Website — Markenfarbe (Light Mode)",
         "swatches": [
           {
             "name": "Orange (Primär)",
@@ -122,7 +140,7 @@
         ]
       },
       {
-        "heading": "Markenfarbe (Dark Mode)",
+        "heading": "Website — Markenfarbe (Dark Mode)",
         "swatches": [
           {
             "name": "Orange (Primär)",
@@ -145,7 +163,7 @@
         ]
       },
       {
-        "heading": "Flächen & Text (Light Mode)",
+        "heading": "Website — Flächen & Text (Light Mode)",
         "swatches": [
           {
             "name": "Hintergrund",
@@ -186,7 +204,7 @@
         ]
       },
       {
-        "heading": "Flächen & Text (Dark Mode)",
+        "heading": "Website — Flächen & Text (Dark Mode)",
         "swatches": [
           {
             "name": "Hintergrund",
@@ -227,7 +245,165 @@
         ]
       },
       {
-        "heading": "Code for Germany & Print-Akzente",
+        "heading": "Print — Visitenkarte & Pop-up-Banner (2025)",
+        "swatches": [
+          {
+            "name": "Print Blau",
+            "token": "Visitenkarte & Banner 2025",
+            "hex": "#0f9ed5",
+            "usage": "QR-Code, Akzentbögen und Schlagwörter (Wordcloud)"
+          },
+          {
+            "name": "Print Orange",
+            "token": "Visitenkarte & Banner 2025",
+            "hex": "#e97132",
+            "usage": "Schlagwörter, Kreise und Hauptakzent auf Banner & Karte"
+          },
+          {
+            "name": "Print Grün",
+            "token": "Visitenkarte & Banner 2025",
+            "hex": "#4ea72e",
+            "usage": "Schlagwörter, Rahmen und Akzentflächen"
+          },
+          {
+            "name": "Print Violett",
+            "token": "Visitenkarte & Banner 2025",
+            "hex": "#a02b93",
+            "usage": "Sprechblase, Unterstreichung, Kreis und Wordcloud"
+          }
+        ]
+      },
+      {
+        "heading": "Präsentationen (oklslides)",
+        "swatches": [
+          {
+            "name": "oklslides Standard-Akzent",
+            "token": "default.css --color-accent",
+            "hex": "#d81e05",
+            "usage": "Kopfzeilenlinie, Folientitel, Tabellenkopf im Standard-Theme"
+          },
+          {
+            "name": "oklslides Beispiel-Akzent",
+            "token": "README themeVars",
+            "hex": "#007a53",
+            "usage": "Tannengrün im README-/Beispiel-Snippet für deck.yaml"
+          },
+          {
+            "name": "oklslides Text",
+            "token": "default.css --color-text",
+            "hex": "#222222",
+            "usage": "Standard-Fließtext auf weißen Folien"
+          },
+          {
+            "name": "oklslides Sekundärtext",
+            "token": "default.css --color-muted",
+            "hex": "#666666",
+            "usage": "Fußzeilen, Bildunterschriften und Untertitel"
+          }
+        ]
+      },
+      {
+        "heading": "Open Data HackDays — Event-Banner (2026/2027)",
+        "swatches": [
+          {
+            "name": "ODD Schwarz",
+            "token": "ODD 2026/2027",
+            "hex": "#000000",
+            "usage": "Kontrastreicher Banner-Hintergrund"
+          },
+          {
+            "name": "ODD Gelb",
+            "token": "ODD 2026/2027",
+            "hex": "#ffd500",
+            "usage": "Haupt-Akzentfläche („MACH MIT!“)"
+          },
+          {
+            "name": "ODD Cyan",
+            "token": "ODD 2026/2027",
+            "hex": "#00d1ff",
+            "usage": "Schrift-Akzent und ODD-Logo-Dreieck"
+          },
+          {
+            "name": "ODD Violett",
+            "token": "ODD 2026/2027",
+            "hex": "#e077ff",
+            "usage": "„HACK DAY“-Schriftzug und ODD-Logo-Kreis"
+          },
+          {
+            "name": "ODD Neon-Limette",
+            "token": "ODD 2026/2027",
+            "hex": "#e4ff36",
+            "usage": "Zweiter Icon-Akzent im ODD-Logo"
+          }
+        ]
+      },
+      {
+        "heading": "Projektflyer — Hintergrundfarben (2024)",
+        "swatches": [
+          {
+            "name": "Lachs",
+            "token": "Projektflyer Folie 1",
+            "hex": "#ef9c66",
+            "usage": "farmshops.eu"
+          },
+          {
+            "name": "Sandgelb",
+            "token": "Projektflyer Folie 2",
+            "hex": "#fcdc94",
+            "usage": "wo-ist-markt.de"
+          },
+          {
+            "name": "Salbei",
+            "token": "Projektflyer Folie 3",
+            "hex": "#c8cfa0",
+            "usage": "CO2Runter"
+          },
+          {
+            "name": "Petrol",
+            "token": "Projektflyer Folie 4",
+            "hex": "#78aba8",
+            "usage": "klimawatch.de"
+          },
+          {
+            "name": "Himmelblau",
+            "token": "Projektflyer Folie 7",
+            "hex": "#bbe9ff",
+            "usage": "Open Data Day 2024"
+          },
+          {
+            "name": "Mint",
+            "token": "Projektflyer Folie 8",
+            "hex": "#d9edbf",
+            "usage": "Workshops & Vorträge"
+          },
+          {
+            "name": "Lavendel",
+            "token": "Projektflyer Folie 10",
+            "hex": "#b1afff",
+            "usage": "Projektübersicht"
+          },
+          {
+            "name": "Koralle",
+            "token": "Projektflyer Folie 13",
+            "hex": "#ff793f",
+            "usage": "Umweltsensor Das Fest 2024"
+          },
+          {
+            "name": "Rot",
+            "token": "Projektflyer Folie 14",
+            "hex": "#ff5252",
+            "usage": "KI Käfer"
+          },
+          {
+            "name": "Nachtblau",
+            "token": "Projektflyer Folie 16",
+            "hex": "#474787",
+            "usage": "Weitere Projekte"
+          }
+        ]
+      },
+      {
+        "heading": "Code for Germany (Dachmarke & Netzwerk)",
         "swatches": [
           {
             "name": "Code for Blau",
@@ -258,41 +434,6 @@
             "token": "CodeFor-karlsruhe.svg",
             "hex": "#b6c948",
             "usage": "Grüner Akzent im Code-for-Karlsruhe-Hexagon"
-          },
-          {
-            "name": "Folien-Grün (oklslides)",
-            "token": "oklslides color-accent",
-            "hex": "#007a53",
-            "usage": "Akzentfarbe der aktuellen Präsentationsvorlage"
-          }
-        ]
-      },
-      {
-        "heading": "Visitenkarte OK Lab (Print 2025)",
-        "swatches": [
-          {
-            "name": "Visitenkarte Blau",
-            "token": "Visitenkarte 2025",
-            "hex": "#0f9ed5",
-            "usage": "QR-Code und blaue Akzente auf der Visitenkarte"
-          },
-          {
-            "name": "Visitenkarte Orange",
-            "token": "Visitenkarte 2025",
-            "hex": "#e97132",
-            "usage": "Schlagwörter und orangefarbene Kreise auf der Visitenkarte"
-          },
-          {
-            "name": "Visitenkarte Grün",
-            "token": "Visitenkarte 2025",
-            "hex": "#4ea72e",
-            "usage": "Schlagwörter und Rahmen auf der Visitenkarte"
-          },
-          {
-            "name": "Visitenkarte Violett",
-            "token": "Visitenkarte 2025",
-            "hex": "#a02b93",
-            "usage": "Sprechblase, Unterstreichung und Kreis auf der Visitenkarte"
           }
         ]
       }
@@ -300,7 +441,7 @@
   },
   "typography": {
     "heading": "Typografie",
-    "intro": "Alle Schriftarten liegen lokal auf unserem Server, ohne externe Font-CDNs.",
+    "intro": "Die beiden Website-Schriftarten (Inter, Arimo) liegen lokal auf unserem Server, ohne externe Font-CDNs. Im übrigen Bestand kommen derzeit außerdem Liberation Sans & Roboto (oklslides-Folien, z. B. 11-OZG, 12-Ehrenamts Campus), Aptos (Projektflyer 2024 & Visitenkarte 2025 in PowerPoint) sowie Computer Modern Sans (\\sffamily, LaTeX-Visitenkarte 2023) zum Einsatz.",
     "badgePrefix": "Schnitte",
     "fonts": [
       {

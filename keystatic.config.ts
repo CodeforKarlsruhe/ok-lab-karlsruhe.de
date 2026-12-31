@@ -454,6 +454,20 @@ export default config({
           multiline: true,
           validation: { isRequired: true },
         }),
+        wipNotice: fields.object(
+          {
+            heading: fields.text({
+              label: 'Hinweis-Überschrift',
+            }),
+            text: fields.text({
+              label: 'Hinweis-Text (leer lassen zum Ausblenden)',
+              multiline: true,
+            }),
+          },
+          {
+            label: 'WIP-Hinweis (optional)',
+          }
+        ),
         boilerplate: fields.object(
           {
             heading: fields.text({ label: 'Überschrift', validation: { isRequired: true } }),
