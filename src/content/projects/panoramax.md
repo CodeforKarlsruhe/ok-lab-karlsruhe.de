@@ -14,7 +14,6 @@ category: Open Data
 tags:
   - OpenStreetMap
   - Geodaten
-  - Open Data
   - Open Source
   - Crowdsourcing
   - Mapping

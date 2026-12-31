@@ -8,10 +8,8 @@ scope: internal
 status: active
 category: Barrierefreiheit
 tags:
-  - Barrierefreiheit
   - Mobilität
   - Open Hardware
-  - Karlsruhe
 personIds:
   - andreas-kugel
   - katrin-zimmermann

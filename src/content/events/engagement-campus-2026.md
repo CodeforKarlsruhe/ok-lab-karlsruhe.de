@@ -7,7 +7,6 @@ category: Workshop
 tags:
   - RIS
   - Ratsinformationssystem
-  - Workshop
   - Kommunalpolitik
   - Gastauftritt
 dates:

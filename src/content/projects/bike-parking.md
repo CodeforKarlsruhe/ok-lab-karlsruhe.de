@@ -14,7 +14,6 @@ tags:
   - Radverkehr
   - Geodaten
   - Karte
-  - Karlsruhe
 projectUrl: https://maxliesegang.github.io/bike-parking-karlsruhe/
 repoUrl: https://github.com/maxliesegang/bike-parking-karlsruhe
 personIds:

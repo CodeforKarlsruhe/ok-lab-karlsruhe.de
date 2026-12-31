@@ -4,7 +4,6 @@ series: fest
 teaser: Open Data, Sensoren und Klimaschutz beim Familien- und Musikfestival.
 category: Festival
 tags:
-  - Festival
   - Open Data
   - Sensoren
 dates:

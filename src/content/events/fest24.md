@@ -6,7 +6,6 @@ teaser: >-
   Familienfestival.
 category: Festival
 tags:
-  - Festival
   - Klima
   - Sensoren
 dates:

@@ -284,6 +284,61 @@ describe('content integrity', () => {
     expect(duplicates).toEqual([]);
   });
 
+  it('keeps tags clean of stop-tags, deprecated synonyms, category duplicates, and per-entry duplicates', async () => {
+    const [projects, events, blog, datasets, portale] = await Promise.all([
+      reader.collections.projects.all(),
+      reader.collections.events.all(),
+      reader.collections.blog.all(),
+      reader.collections.datasets.all(),
+      reader.collections.portale.all(),
+    ]);
+
+    const stopTags = new Set(['karlsruhe', 'daten', 'projekte']);
+    const deprecatedSynonyms = new Map([
+      ['map', 'Karte'],
+      ['workshops', 'Workshop'],
+      ['nahverkehr', 'ÖPNV'],
+      ['beteiligung', 'Bürgerbeteiligung'],
+      ['data literacy', 'Datenkompetenz'],
+    ]);
+
+    const violations: string[] = [];
+    for (const [col, entries] of [
+      ['projects', projects],
+      ['events', events],
+      ['blog', blog],
+      ['datasets', datasets],
+      ['portale', portale],
+    ] as const) {
+      for (const { slug, entry } of entries) {
+        const category =
+          'category' in entry && typeof entry.category === 'string'
+            ? entry.category.trim().toLowerCase()
+            : '';
+        const seenInEntry = new Set<string>();
+        for (const rawTag of entry.tags || []) {
+          const low = rawTag.trim().toLowerCase();
+          if (stopTags.has(low)) {
+            violations.push(`${col}/${slug}: stop-tag "${rawTag}"`);
+          }
+          const preferred = deprecatedSynonyms.get(low);
+          if (preferred) {
+            violations.push(`${col}/${slug}: synonym "${rawTag}" (use "${preferred}")`);
+          }
+          if (category && low === category) {
+            violations.push(`${col}/${slug}: tag "${rawTag}" duplicates category`);
+          }
+          if (seenInEntry.has(low)) {
+            violations.push(`${col}/${slug}: duplicate tag "${rawTag}"`);
+          }
+          seenInEntry.add(low);
+        }
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
+
   it('defines non-empty imageAlt for every project, event, blog, dataset, and portal entry with an image', async () => {
     const [projects, events, blog, datasets, portale] = await Promise.all([
       reader.collections.projects.all(),

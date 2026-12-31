@@ -18,7 +18,6 @@ tags:
   - Umwelt
   - Umweltdaten
   - Visualisierung
-  - Karlsruhe
 projectUrl: https://3d.critical-sensors.de/
 repoUrl: https://github.com/digital-codes/critical-sensors-3d
 personIds:

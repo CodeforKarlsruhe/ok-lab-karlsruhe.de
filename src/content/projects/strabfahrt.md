@@ -17,7 +17,6 @@ tags:
   - Echtzeitdaten
   - Live-Karte
   - KVV
-  - Karlsruhe
 projectUrl: https://strabfahrt.de/
 repoUrl: https://github.com/LacoticomoHD/Strabfahrt
 personIds: []

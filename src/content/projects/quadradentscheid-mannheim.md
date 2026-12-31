@@ -16,7 +16,6 @@ tags:
   - Verkehrssicherheit
   - Mobilität
   - Citizen Science
-  - Daten
 projectUrl: https://quadradentscheid.de/post/sicherere-radwege-go-bike/
 personIds: []
 organizationIds: []

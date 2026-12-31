@@ -20,7 +20,6 @@ tags:
   - Hub
   - Open Data
   - Civic Tech
-  - Karlsruhe
 personIds: []
 organizationIds: []
 datasetIds:

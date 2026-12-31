@@ -13,10 +13,8 @@ category: Open Data
 tags:
   - Kalender
   - Events
-  - Open Data
   - Fediverse
   - Civic Tech
-  - Karlsruhe
 personIds: []
 organizationIds: []
 datasetIds: []

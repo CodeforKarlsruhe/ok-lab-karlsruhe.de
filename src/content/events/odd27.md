@@ -8,9 +8,8 @@ teaser: >-
 category: Hackathon
 tags:
   - Open Data
-  - Hackathon
   - Civic Tech
-  - Workshops
+  - Workshop
 isRegularMeeting: false
 dates:
   - 2027-03-06

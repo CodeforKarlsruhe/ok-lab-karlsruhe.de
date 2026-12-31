@@ -14,7 +14,6 @@ tags:
   - Mobilität
   - Erreichbarkeit
   - Laufweite
-  - Karlsruhe
   - Open Data
 projectUrl: https://maxliesegang.github.io/ka-laufweite/
 repoUrl: https://github.com/maxliesegang/ka-laufweite

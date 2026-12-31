@@ -13,7 +13,6 @@ category: Civic Tech
 tags:
   - Kalender
   - Events
-  - Karlsruhe
   - App
   - MCP
   - Kultur

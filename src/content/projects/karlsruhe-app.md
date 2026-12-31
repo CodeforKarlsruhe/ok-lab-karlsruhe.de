@@ -13,7 +13,6 @@ status: active
 category: Civic Tech
 tags:
   - Smart City
-  - Karlsruhe
   - Digitales Rathaus
   - Events
   - Open Government

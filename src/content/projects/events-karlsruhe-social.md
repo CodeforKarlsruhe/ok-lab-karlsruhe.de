@@ -15,7 +15,6 @@ tags:
   - Fediverse
   - Gancio
   - Open Source
-  - Karlsruhe
 projectUrl: https://events.karlsruhe-social.de/
 personIds: []
 organizationIds: []

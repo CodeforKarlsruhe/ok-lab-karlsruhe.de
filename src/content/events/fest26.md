@@ -6,7 +6,6 @@ teaser: >-
   DAS FEST 2026.
 category: Festival
 tags:
-  - Festival
   - Open Data
   - Sensoren
 dates:

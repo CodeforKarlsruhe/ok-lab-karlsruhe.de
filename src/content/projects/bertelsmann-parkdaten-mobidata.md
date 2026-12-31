@@ -12,7 +12,6 @@ scope: external
 status: active
 category: Open Data
 tags:
-  - Open Data
   - Mobilität
   - BW
   - KI

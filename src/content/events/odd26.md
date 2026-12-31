@@ -5,7 +5,6 @@ teaser: 'HackDays: Open Data for Urban Future.'
 category: Hackathon
 tags:
   - Open Data
-  - Hackathon
   - Umwelt
 isRegularMeeting: false
 dates:

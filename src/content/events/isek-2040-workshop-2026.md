@@ -10,7 +10,6 @@ tags:
   - Bürgerbeteiligung
   - Smart City
   - Klima
-  - Karlsruhe
   - Gastauftritt
 isRegularMeeting: false
 dates:

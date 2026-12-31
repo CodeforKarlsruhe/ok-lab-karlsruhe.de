@@ -13,7 +13,6 @@ category: Civic Tech
 tags:
   - Kalender
   - Events
-  - Karlsruhe
   - PWA
   - Kultur
 projectUrl: https://www.faecherapp.de/karlsruhe
