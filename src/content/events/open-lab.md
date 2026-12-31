@@ -43,8 +43,6 @@ externalLinks:
       https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export
 galleryImages: []
 facts:
-  - key: Thema
-    value: Organisation & Austausch
   - key: Teilnehmer
     value: ~10 pro Abend
 schedule: []

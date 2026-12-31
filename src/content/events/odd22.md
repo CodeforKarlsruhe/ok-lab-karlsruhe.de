@@ -31,10 +31,8 @@ externalLinks:
   - name: Offene Daten in D (Übersichtsgrafik)
     url: /assets/images/events/odd22/opendata-d.webp
 facts:
-  - key: Anmeldung
-    value: per Mail an odd@ok-lab-karlsruhe.de
   - key: Kosten
-    value: Die Veranstaltung ist kostenlos.
+    value: Kostenfrei
 schedule:
   - time: '14:00'
     title: Einführung in die Welt der offenen Daten
@@ -57,7 +55,7 @@ Der _Open Data Day_ ist eine jährlich stattfindende Veranstaltung, um internati
 Auf der ganzen Welt finden diese Veranstaltungen rund um offene Daten in diesem Jahr am 5. März statt – auch in Karlsruhe. Offene Daten und die Werkzeuge um sie auszuwerten, schaffen Transparenz und ermöglichen demokratische Partizipation durch eine informierte gesellschaftliche Entscheidungsfindung.
 Um genau das zu unterstützen, lädt das Open Knowledge Lab Karlsruhe interessierte Menschen zum **online-** Kennenlernen und Austausch ein.
 
-Beim _Open Data Day_ kann jede/jeder mitmachen, unabhängig vom Alter und technischen Fähigkeiten.
+Beim _Open Data Day_ kann jede/jeder mitmachen, unabhängig vom Alter und technischen Fähigkeiten. Die Anmeldung war kostenfrei per E-Mail an `odd@ok-lab-karlsruhe.de` möglich.
 
 Wir haben folgende Workshop-Themen vorbereitet, die mit Euren Ideen ausgestaltet werden können:
 
