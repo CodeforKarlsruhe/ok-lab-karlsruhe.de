@@ -7,8 +7,6 @@ category: Workshop
 tags:
   - Geodaten
   - GIS
-  - Open Data
-  - Gastauftritt
 dates:
   - '2026-11-13'
   - '2026-11-14'

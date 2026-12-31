@@ -5,7 +5,7 @@
   "description": "Gemeinsames Portal der Statistischen Ämter mit interaktiven Atlanten wie dem Unfallatlas (2016–2025, CSV/SHP/WMS).",
   "image": "/assets/images/portale/statistikportal-unfallatlas/image.webp",
   "imageAlt": "Kartenansicht des Unfallatlas der Statistischen Ämter des Bundes und der Länder (© GeoBasis-DE/BKG 2026 CC BY 4.0 / Statistische Ämter, dl-de/by-2-0)",
-  "tags": ["Unfallatlas", "Verkehrssicherheit", "Radverkehr", "Geodaten", "Open Data"],
+  "tags": ["Statistik", "Unfallatlas", "Verkehrssicherheit", "Radverkehr", "Geodaten"],
   "organizationIds": [],
   "relatedProjectIds": ["bike-accident-map"],
   "subItems": [

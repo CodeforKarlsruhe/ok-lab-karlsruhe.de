@@ -15,7 +15,6 @@ tags:
   - Rheinauen
   - Umwelt
   - Naturschutz
-  - Open Data
 projectUrl: https://auenlaend.ok-lab-karlsruhe.de/
 repoUrl: https://github.com/CodeforKarlsruhe/auenlaend
 personIds:

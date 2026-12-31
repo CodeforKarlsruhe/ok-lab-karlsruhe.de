@@ -293,7 +293,14 @@ describe('content integrity', () => {
       reader.collections.portale.all(),
     ]);
 
-    const stopTags = new Set(['karlsruhe', 'daten', 'projekte']);
+    const stopTags = new Set([
+      'karlsruhe',
+      'daten',
+      'projekte',
+      'gastauftritt',
+      'open data',
+      'civic tech',
+    ]);
     const deprecatedSynonyms = new Map([
       ['map', 'Karte'],
       ['workshops', 'Workshop'],

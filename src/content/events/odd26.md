@@ -4,8 +4,8 @@ series: odd
 teaser: 'HackDays: Open Data for Urban Future.'
 category: Hackathon
 tags:
-  - Open Data
   - Umwelt
+  - Aktionstag
 isRegularMeeting: false
 dates:
   - 2026-03-14

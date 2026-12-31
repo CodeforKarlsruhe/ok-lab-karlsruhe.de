@@ -15,7 +15,6 @@ category: Urban Data
 tags:
   - Abfallwirtschaft
   - Karte
-  - Open Data
   - SvelteKit
   - Sperrmüll
 projectUrl: https://srwi.github.io/Abfuhrtermine-KA/

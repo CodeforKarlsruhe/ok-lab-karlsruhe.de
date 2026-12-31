@@ -10,7 +10,7 @@ imageAlt: >-
   (© MyOSMatic / OpenStreetMap)
 scope: external
 status: active
-category: Open Data
+category: Urban Data
 tags:
   - OpenStreetMap
   - Karte

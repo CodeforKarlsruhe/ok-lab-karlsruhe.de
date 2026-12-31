@@ -4,7 +4,6 @@ series: odd
 teaser: Online-Austausch und Workshops zu offenen Daten und Datenstories.
 category: Vortrag
 tags:
-  - Open Data
   - Workshop
   - Datenstories
 dates:

@@ -5,7 +5,7 @@
   "description": "Zentrales Open-Government-Metadatenportal des Landes Baden-Württemberg mit über 2.100 Datensätzen via CKAN und DCAT-AP.de.",
   "image": "/assets/images/portale/daten-bw-open-data-fuer-baden-wuerttemberg/image.webp",
   "imageAlt": "Startseite von daten.bw, dem Open-Data-Portal des Landes Baden-Württemberg (© Innenministerium BW)",
-  "tags": ["Open Data", "Open Government", "CKAN", "Baden-Württemberg"],
+  "tags": ["Open Government", "CKAN", "Dateninfrastruktur", "Baden-Württemberg"],
   "organizationIds": [],
   "relatedProjectIds": ["opendata-karlsruhe", "odportals"],
   "subItems": [

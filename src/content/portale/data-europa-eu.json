@@ -4,7 +4,7 @@
   "description": "Offizielles Datenportal der Europäischen Union mit knapp 1,9 Mio. Datensätzen aus 216 Katalogen und 36 Ländern.",
   "image": "/assets/images/portale/data-europa-eu/image.webp",
   "imageAlt": "Startseite des offiziellen europäischen Datenportals data.europa.eu (© Europäische Union)",
-  "tags": ["Open Data", "International", "Portale", "Datensätze"],
+  "tags": ["Dateninfrastruktur", "DCAT-AP", "International", "Portale", "Datensätze"],
   "organizationIds": [],
   "relatedProjectIds": ["odportals"],
   "region": "international",

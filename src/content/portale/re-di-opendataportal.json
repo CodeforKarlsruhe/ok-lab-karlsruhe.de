@@ -5,7 +5,7 @@
   "description": "Interkommunales CKAN-Portal mit 201 Datensätzen von sieben Städten rund um Karlsruhe und Baden-Baden.",
   "image": "/assets/images/portale/re-di-opendataportal/image.webp",
   "imageAlt": "Startseite des interkommunalen re@di OpenDataPortals (© re@di / Stadt Ettlingen)",
-  "tags": ["Open Data", "CKAN", "Open Government", "Baden-Württemberg"],
+  "tags": ["CKAN", "Open Government", "Dateninfrastruktur", "Baden-Württemberg"],
   "organizationIds": ["stadt-ettlingen"],
   "relatedProjectIds": ["odportals", "opendata-karlsruhe"],
   "subItems": [

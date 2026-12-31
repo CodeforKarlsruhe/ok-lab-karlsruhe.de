@@ -5,7 +5,7 @@
   "description": "Nationales Metadatenportal für Verwaltungsdaten von Bund, Ländern und Kommunen mit über 175.000 Datensätzen, CKAN- und SPARQL-API.",
   "image": "/assets/images/portale/govdata-das-datenportal-fuer-deutschland/image.webp",
   "imageAlt": "Startseite von GovData, dem Datenportal für Deutschland (© FITKO, CC BY 3.0 DE / Hintergrund Unsplash)",
-  "tags": ["Open Data", "Open Government", "CKAN", "Verwaltung"],
+  "tags": ["Open Government", "CKAN", "DCAT-AP", "Verwaltung"],
   "organizationIds": [],
   "relatedProjectIds": ["odportals", "opendata-karlsruhe"],
   "subItems": [

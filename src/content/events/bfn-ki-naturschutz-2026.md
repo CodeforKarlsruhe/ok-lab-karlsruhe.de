@@ -9,7 +9,6 @@ tags:
   - Naturschutz
   - RAG
   - Umweltschutz
-  - Gastauftritt
 dates:
   - '2026-11-02'
   - '2026-11-03'

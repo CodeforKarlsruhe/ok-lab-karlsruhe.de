@@ -5,7 +5,7 @@
   "description": "Downloadportal und OGC-Dienste des Bundesamts für Kartographie und Geodäsie für Verwaltungsgebiete, Karten und Höhendaten.",
   "image": "/assets/images/portale/bkg-geodatenzentrum/image.webp",
   "imageAlt": "Startseite des Geodatenzentrums des Bundesamts für Kartographie und Geodäsie (© BKG)",
-  "tags": ["Geodaten", "Open Data", "GIS", "Karte"],
+  "tags": ["Geodaten", "GIS", "Karte"],
   "organizationIds": [],
   "relatedProjectIds": ["open-unseal", "karlsruhe-3d"],
   "subItems": [

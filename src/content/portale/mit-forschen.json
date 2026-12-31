@@ -5,7 +5,7 @@
   "description": "Deutsche Citizen-Science-Plattform mit 170 aktiven Mitforsch-Projekten aus Natur, Klima, Stadt, Gesellschaft und Technik.",
   "image": "/assets/images/portale/mit-forschen/image.webp",
   "imageAlt": "Projektübersicht von mit:forschen! (© Wissenschaft im Dialog / Museum für Naturkunde Berlin)",
-  "tags": ["Citizen Science", "Open Data", "Umwelt", "Klima"],
+  "tags": ["Citizen Science", "Umwelt", "Klima"],
   "organizationIds": [],
   "relatedProjectIds": ["sensor-community", "openbikesensor", "cyclesense", "open-unseal"],
   "subItems": [

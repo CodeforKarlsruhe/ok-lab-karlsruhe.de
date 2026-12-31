@@ -10,7 +10,7 @@ imageAlt: >-
   Screenshot der Startseite des Prototyps MeinBezirk Karlsruhe (© Manuel Köcher)
 scope: external
 status: active
-category: Politik
+category: 'Politik'
 tags:
   - RIS
   - Ratsinformationssystem

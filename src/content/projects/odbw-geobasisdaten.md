@@ -10,7 +10,7 @@ imageAlt: >-
   Projekten, Dienstdefinitionen und Dokumentation (© LTZ Augustenberg)
 scope: external
 status: active
-category: Open Data
+category: 'Daten & Tools'
 tags:
   - Geodaten
   - QGIS

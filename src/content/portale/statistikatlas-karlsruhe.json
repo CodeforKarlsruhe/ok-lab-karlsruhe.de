@@ -5,7 +5,7 @@
   "description": "Interaktive Stadtteilkarten und Zeitreihen (2007–2025) der Statistikstelle Karlsruhe zu Bevölkerung, Wohnen, Arbeit und Bildung.",
   "image": "/assets/images/portale/statistikatlas-karlsruhe/image.webp",
   "imageAlt": "Karten- und Tabellenansicht des Karlsruher Statistikatlas (© Stadt Karlsruhe, Amt für Stadtentwicklung / OpenStreetMap-Mitwirkende)",
-  "tags": ["Demografie", "Stadtteile", "Visualisierung", "Open Data"],
+  "tags": ["Statistik", "Demografie", "Stadtteile", "Visualisierung"],
   "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-stadtentwicklung"],
   "relatedProjectIds": [
     "opendata-karlsruhe",

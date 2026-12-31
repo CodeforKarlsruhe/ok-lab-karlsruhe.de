@@ -10,7 +10,6 @@ tags:
   - Bürgerbeteiligung
   - Smart City
   - Klima
-  - Gastauftritt
 isRegularMeeting: false
 dates:
   - '2026-11-03'

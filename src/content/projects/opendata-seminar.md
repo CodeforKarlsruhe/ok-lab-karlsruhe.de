@@ -11,7 +11,7 @@ imageAlt: >-
   Karlsruhe)
 scope: internal
 status: active
-category: Open Data
+category: 'Daten & Tools'
 tags:
   - Bildung
   - Datenkompetenz

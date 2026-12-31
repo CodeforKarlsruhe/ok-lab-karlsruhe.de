@@ -10,13 +10,12 @@ imageAlt: >-
   Bertelsmann Stiftung (© Bertelsmann Stiftung)
 scope: external
 status: active
-category: Open Data
+category: Urban Data
 tags:
   - Mobilität
   - BW
   - KI
   - Verkehr
-  - Civic Tech
 projectUrl: >-
   https://www.bertelsmann-stiftung.de/de/unsere-projekte/data-science/projektnachrichten/datenherausforderungen
 personIds: []
