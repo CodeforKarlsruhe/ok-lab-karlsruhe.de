@@ -70,6 +70,7 @@ const typeLabel = typeLabels[proto.data.type] || proto.data.type;
 
 <Layout
   title={proto.data.title}
+  ogImage={`/og/protokolle/${proto.id}.png`}
   description={`${typeLabel} vom ${formattedDate}: ${proto.body || proto.data.title}`}
   activeNav="protokolle"
   jsonLd={buildBreadcrumbJsonLd(

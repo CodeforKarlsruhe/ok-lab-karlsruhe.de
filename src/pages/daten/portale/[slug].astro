@@ -61,6 +61,7 @@ const pImg = portal.data.image
     `Datenportal ${portal.data.title} (${regionLabel}) in der Übersicht des OK Lab Karlsruhe.`
   }
   image={pImg}
+  ogImage={`/og/daten/portale/${portal.id}.png`}
   imageAlt={portal.data.imageAlt || portal.data.title}
   activeNav="daten"
   jsonLd={buildBreadcrumbJsonLd(

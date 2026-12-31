@@ -6,6 +6,7 @@ vi.mock('astro:content', () => ({
 
 import {
   DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
   SITE_URL,
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
@@ -52,6 +53,10 @@ describe('SEO URL helpers', () => {
       'Ein sehr langer Projekttitel für unsere Stadt Karlsruhe'
     );
     expect(formatPageTitle('')).toBe('OK Lab Karlsruhe');
+  });
+
+  it('uses generated /og/default.png as default OG fallback image', () => {
+    expect(DEFAULT_OG_IMAGE).toBe('/og/default.png');
   });
 
   it('reads dimensions and MIME type for local raster images', () => {
@@ -297,5 +302,18 @@ describe('JSON-LD builders', () => {
     expect(post.headline).toBe('Rückblick auf die Open Data Hackdays in Karlsruhe.');
     expect(post.datePublished).toBe('2026-03-10');
     expect((post.author as Record<string, unknown>)['@type']).toBe('Organization');
+  });
+
+  it('returns 1200×630 PNG metadata for generated /og/*.png paths', () => {
+    expect(getLocalImageMeta('/og/home.png')).toEqual({
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+    });
+    expect(getLocalImageMeta('/og/events/odd27.png')).toEqual({
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+    });
   });
 });

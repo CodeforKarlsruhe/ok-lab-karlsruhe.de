@@ -19,6 +19,7 @@ interface Props {
   description?: string;
   activeNav?: string;
   image?: string | null;
+  ogImage?: string | null;
   imageAlt?: string;
   ogType?: 'website' | 'article';
   publishedTime?: string;
@@ -51,6 +52,7 @@ const {
   description = DEFAULT_DESCRIPTION,
   activeNav = computedNav,
   image,
+  ogImage,
   imageAlt,
   ogType = 'website',
   publishedTime,
@@ -58,7 +60,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const resolvedImage = image || DEFAULT_OG_IMAGE;
+const resolvedImage = ogImage || image || DEFAULT_OG_IMAGE;
 const metaDescription = toMetaDescription(description);
 const canonicalUrl = buildCanonicalUrl(pathname, Astro.site);
 const ogImageUrl = toAbsoluteUrl(resolvedImage, Astro.site);
