@@ -31,7 +31,7 @@ externalLinks: []
 facts:
   - key: Kosten
     value: Kostenfrei
-  - key: Teilnehmer
+  - key: Zielgruppe
     value: Ab 15 Jahren
 ---
 

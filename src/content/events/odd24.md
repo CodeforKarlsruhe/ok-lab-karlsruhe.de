@@ -57,8 +57,6 @@ facts:
       Mittagessen.
   - key: Ausrüstung
     value: Laptop mitbringen
-  - key: Hinweis
-    value: ÖPNV Streik am Freitag. Alle Fahrten entfallen.
 schedule:
   - time: Fr 17:00
     title: Begrüßung
@@ -140,6 +138,8 @@ Ist das nur etwas für _Hacker_ oder IT-Profis? **Keineswegs!** Wir orientieren 
 Unabhängig vom Alter und technischen Fähigkeiten – beim _Open Data Day_ kann jede/jeder mitmachen – egal, ob Neuling oder Expert:In.
 
 🎬 [Rückblick (YouTube)](https://www.youtube.com/watch?v=289RJwps2Sk) | [Abschlusspräsentationen (YouTube)](https://youtu.be/lFcIXbp3C3Y)
+
+Hinweis zum Veranstaltungstag: Am Freitag, 1. März 2024, fielen wegen eines ÖPNV-Streiks die regulären Fahrten aus.
 
 ## Workshops („Hands-on“, je max. 1 Stunde)
 

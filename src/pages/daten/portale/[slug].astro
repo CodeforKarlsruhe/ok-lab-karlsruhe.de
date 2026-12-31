@@ -172,27 +172,10 @@ const pImg = portal.data.image
 
       <div class="sidebar-col">
         <SideCard title="Fakten">
-          <div class={`fact-row ${portal.data.url || tags.length > 0 ? '' : 'no-border'}`}>
+          <div class={`fact-row ${tags.length > 0 ? '' : 'no-border'}`}>
             <div class="fact-label">Region</div>
             <div class="fact-value">{regionLabel}</div>
           </div>
-
-          {portal.data.url && (
-            <div class={`fact-row ${tags.length > 0 ? '' : 'no-border'}`}>
-              <div class="fact-label">Website</div>
-              <div class="fact-value">
-                <a
-                  href={portal.data.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-inline"
-                >
-                  <span>Zum Datenportal</span>
-                  <span class="link-arrow"></span>
-                </a>
-              </div>
-            </div>
-          )}
 
           {tags.length > 0 && (
             <div class="fact-row no-border">
