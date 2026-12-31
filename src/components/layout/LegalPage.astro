@@ -8,18 +8,27 @@ import ProseContent from '../ui/ProseContent.astro';
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string | null;
   lastUpdated?: string | Date;
   showPrintButton?: boolean;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown> | null | undefined>;
 }
 
-const { title, description, lastUpdated, showPrintButton = false, noindex, jsonLd } = Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  lastUpdated,
+  showPrintButton = false,
+  noindex,
+  jsonLd,
+} = Astro.props;
 const hasIntroSlot = Astro.slots.has('intro');
 const hasToolbarSlot = Astro.slots.has('toolbar');
 ---
 
-<Layout title={title} description={description} noindex={noindex} jsonLd={jsonLd}>
+<Layout title={title} description={description} ogImage={ogImage} noindex={noindex} jsonLd={jsonLd}>
   <main>
     <PageHeader
       title={title}

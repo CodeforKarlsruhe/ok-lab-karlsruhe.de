@@ -90,74 +90,57 @@ describe('ogCard utilities', () => {
     expect(out.length).toBeLessThan(7);
   });
 
-  it('builds schedule cards for single, multi-day, cross-month, and recurring events', () => {
-    const now = new Date(2026, 11, 31, 12, 0, 0); // 31. Dez. 2026
-
+  it('builds schedule cards without duplicated dates/times or "Nächster:" on recurring events', () => {
     // Recurring event stored in descending order (like okl-hackt.md)
-    const recurring = buildEventOgSchedule(
-      {
-        dates: ['2027-03-16', '2027-02-16', '2027-01-19', '2026-12-15', '2026-11-17'],
-        isRegularMeeting: true,
-        rhythm: 'Jeden 3. Dienstag im Monat ab 19:00 Uhr',
-        startTime: '19:00',
-        endTime: '21:00',
-        location: 'Entropia e.V., Gewerbehof Steinstraße 23, 76133 Karlsruhe',
-      },
-      now
-    );
-    expect(recurring?.monthLabel).toBe('JAN 27');
-    expect(recurring?.dayLabel).toBe('19');
-    expect(recurring?.dateLine).toContain('Nächster:');
-    expect(recurring?.dateLine).toContain('19. Jan. 2027');
-    expect(recurring?.rhythmLine).toBe('Jeden 3. Dienstag im Monat');
-    expect(recurring?.timeLine).toContain('19:00');
+    const recurring = buildEventOgSchedule({
+      dates: ['2027-03-16', '2027-02-16', '2027-01-19', '2026-12-15', '2026-11-17'],
+      isRegularMeeting: true,
+      rhythm: 'Jeden 3. Dienstag im Monat ab 19:00 Uhr',
+      location: 'Entropia e.V., Gewerbehof Steinstraße 23, 76133 Karlsruhe',
+    });
+    expect(recurring?.isRecurring).toBe(true);
+    expect(recurring?.monthLabel).toBeUndefined();
+    expect(recurring?.dayLabel).toBeUndefined();
+    expect(recurring?.primaryLine).toBe('Jeden 3. Dienstag im Monat');
+    expect(recurring?.primaryLine).not.toContain('Nächster');
     expect(recurring?.locationLine).toBe('Entropia e.V., Karlsruhe');
 
     // Multi-day same month (like odd27.md)
-    const odd27 = buildEventOgSchedule(
-      {
-        dates: ['2027-03-06', '2027-03-07'],
-        startTime: '10:00',
-        endTime: '18:00',
-        location: 'House of Living Labs, FZI, Haid-und-Neu-Straße 5a, 76131 Karlsruhe',
-      },
-      now
-    );
+    const odd27 = buildEventOgSchedule({
+      dates: ['2027-03-06', '2027-03-07'],
+      location: 'House of Living Labs, FZI, Haid-und-Neu-Straße 5a, 76131 Karlsruhe',
+    });
+    expect(odd27?.isRecurring).toBe(false);
     expect(odd27?.monthLabel).toBe('MÄR 27');
     expect(odd27?.dayLabel).toBe('6–7');
-    expect(odd27?.dateLine).toContain('6.–7. März 2027');
-    expect(odd27?.rhythmLine).toBeUndefined();
+    expect(odd27?.primaryLine).toBe('Samstag – Sonntag');
+    expect(odd27?.primaryLine).not.toContain('März');
 
     // Cross-month multi-day run
-    const crossMonth = buildEventOgSchedule(
-      {
-        dates: ['2027-04-30', '2027-05-01', '2027-05-02'],
-        location: 'Karlsruhe',
-      },
-      now
-    );
+    const crossMonth = buildEventOgSchedule({
+      dates: ['2027-04-30', '2027-05-01', '2027-05-02'],
+      location: 'Karlsruhe',
+    });
     expect(crossMonth?.monthLabel).toBe('APR/MAI');
     expect(crossMonth?.dayLabel).toBe('30–2');
-    expect(crossMonth?.dateLine).toContain('30. Apr.');
-    expect(crossMonth?.dateLine).toContain('2. Mai 2027');
+    expect(crossMonth?.primaryLine).toContain('2027');
 
-    // Past single-day event
-    const singlePast = buildEventOgSchedule(
-      {
-        dates: ['2026-10-17'],
-        location: 'ZKM Useum',
-      },
-      now
-    );
+    // Single-day event
+    const singlePast = buildEventOgSchedule({
+      dates: ['2026-10-17'],
+      location: 'ZKM Useum',
+    });
+    expect(singlePast?.isRecurring).toBe(false);
     expect(singlePast?.monthLabel).toBe('OKT 26');
     expect(singlePast?.dayLabel).toBe('17');
-    expect(singlePast?.dateLine).not.toContain('Nächster:');
+    expect(singlePast?.primaryLine).toBe('Samstag');
   });
 
-  it('builds a valid fallback VNode when no image is provided', () => {
+  it('builds a valid fallback VNode when no image or badge is provided', () => {
     const vnode = buildOgCardVNode({
       title: 'Test Datensatz',
-      badge: 'Datensatz',
+      publisherLabel: 'Herausgeber',
+      publisherLine: 'Stadt Karlsruhe',
       formats: ['CSV', 'GEOJSON'],
       tags: ['Open Data', 'Mobilität'],
     });
@@ -165,11 +148,13 @@ describe('ogCard utilities', () => {
     expect(vnode.props.style).toMatchObject({ width: OG_CARD_WIDTH, height: OG_CARD_HEIGHT });
   });
 
-  it('renders valid 1200×630 PNG buffers for fallback dataset and rich event cards', async () => {
+  it('renders valid 1200×630 PNG buffers for fallback dataset and recurring event cards', async () => {
     const fallbackPng = await renderOgCardPng({
       title: 'CO₂ runter – Klima-Dashboard',
       subtitle: 'Persönlichen Fußabdruck berechnen und mit Stadtteilen vergleichen.',
       badge: 'Datensatz',
+      publisherLabel: 'Herausgeber',
+      publisherLine: 'Stadt Karlsruhe',
       formats: ['CSV', 'GEOJSON'],
       tags: ['Klima', 'Dashboard'],
     });
@@ -181,13 +166,11 @@ describe('ogCard utilities', () => {
 
     const eventPng = await renderOgCardPng({
       title: 'OK Lab HACKT@Entropia',
-      badge: 'Termin · Workshop',
+      subtitle: 'Offener Community-Coding-Workshop in den Räumen von Entropia.',
+      badge: 'Workshop',
       eventSchedule: {
-        monthLabel: 'JAN 27',
-        dayLabel: '19',
-        dateLine: 'Nächster: Di., 19. Jan. 2027',
-        rhythmLine: 'Jeden 3. Dienstag im Monat',
-        timeLine: '19:00 – 21:00 Uhr',
+        isRecurring: true,
+        primaryLine: 'Jeden 3. Dienstag im Monat',
         locationLine: 'Entropia e.V., Karlsruhe',
       },
       tags: ['Anmeldung offen', 'Community', 'Coding'],

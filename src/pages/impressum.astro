@@ -12,6 +12,7 @@ const { Content } = await render(page);
 
 <LegalPage
   title={page.data.title}
+  ogImage="/og/impressum.png"
   description={page.data.description}
   lastUpdated={page.data.lastUpdated}
   jsonLd={buildBreadcrumbJsonLd(

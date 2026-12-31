@@ -3,51 +3,96 @@ import { getCollection, getEntry } from 'astro:content';
 import { buildEventOgSchedule, renderOgCardPng, type OgCardInput } from '../../utils/ogCard';
 import { stripMarkdown } from '../../utils/qrcode';
 import { parseDateSafe } from '../../utils/events';
+import { DEFAULT_DESCRIPTION } from '../../utils/seo';
 
 export const prerender = true;
 
-function formatProjectBadge(scope: string, status: string): string {
-  if (scope === 'idea') return 'Ideenschmiede';
-  if (scope === 'external') {
-    if (status === 'completed') return 'Empfehlung · Abgeschlossen';
-    if (status === 'archived') return 'Empfehlung · Archiviert';
-    return 'Empfehlung';
+function formatProjectBadge(scope: string, category?: string): string {
+  const cat = category?.trim();
+  if (scope === 'idea') return cat ? `Idee · ${cat}` : 'Ideenschmiede';
+  if (scope === 'external') return cat ? `Empfehlung · ${cat}` : 'Empfehlung';
+  return cat ? `Projekt · ${cat}` : 'Projekt';
+}
+
+function resolveNames(ids: string[] | undefined, lookup: Map<string, string>): string[] {
+  if (!Array.isArray(ids) || ids.length === 0) return [];
+  const seen = new Set<string>();
+  const names: string[] = [];
+  for (const id of ids) {
+    const name = lookup.get(id);
+    if (!name) continue;
+    const key = name.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    names.push(name);
   }
-  const statusMap: Record<string, string> = {
-    active: 'Aktiv',
-    completed: 'Abgeschlossen',
-    idea: 'Idee',
-    archived: 'Archiviert',
-  };
-  return statusMap[status] ? `Projekt · ${statusMap[status]}` : 'Projekt';
+  return names;
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const [projects, events, datasets, portale, blog, homeEntry, aboutEntry] = await Promise.all([
+  const [
+    projects,
+    events,
+    datasets,
+    portale,
+    blog,
+    protocols,
+    persons,
+    organizations,
+    homeEntry,
+    aboutEntry,
+    impressumEntry,
+    satzungEntry,
+    guideEntry,
+  ] = await Promise.all([
     getCollection('projects'),
     getCollection('events'),
     getCollection('datasets'),
     getCollection('portale'),
     getCollection('blog'),
+    getCollection('protocols'),
+    getCollection('persons'),
+    getCollection('organizations'),
     getEntry('pages', 'home'),
     getEntry('pages', 'about'),
+    getEntry('pages', 'impressum'),
+    getEntry('pages', 'satzung'),
+    getEntry('pages', 'civic-tech-guide'),
   ]);
 
   const homeData = homeEntry?.data;
   const aboutData = aboutEntry?.data;
+  const personById = new Map(persons.map((p) => [p.id, p.data.name]));
+  const orgById = new Map(organizations.map((o) => [o.id, o.data.name]));
+
+  const homeTitle =
+    [homeData?.hero?.titleLine1, homeData?.hero?.titleHighlight].filter(Boolean).join(' ') ||
+    'Offene Daten für ein besseres Karlsruhe';
 
   const paths: Array<{ params: { slug: string }; props: { card: OgCardInput } }> = [
+    {
+      params: { slug: 'default' },
+      props: {
+        card: {
+          title: 'OK Lab Karlsruhe',
+          subtitle: DEFAULT_DESCRIPTION,
+          badge: 'Code for Karlsruhe',
+          tags: ['Open Data', 'Civic Tech', 'Open Source'],
+          image: null,
+        },
+      },
+    },
     {
       params: { slug: 'home' },
       props: {
         card: {
-          title: 'Offene Daten für ein besseres Karlsruhe',
+          title: homeTitle,
           subtitle:
             homeData?.hero?.lead ||
             'Ehrenamtliche Civic-Tech-Community für offene Daten und Open Source in Karlsruhe.',
-          badge: 'Code for Germany',
+          badge: 'Code for Karlsruhe',
           tags: ['Open Data', 'Civic Tech', 'Open Source'],
-          image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
+          image: homeData?.hero?.image ?? null,
           imageCrop: 'attention',
         },
       },
@@ -58,13 +103,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
         card: {
           title: 'Unsere Projekte',
           subtitle:
-            'Eigene Open-Source-Projekte, regionales Civic-Tech-Verzeichnis und offene Ideen.',
+            'Eigene Open-Source-Projekte aus dem Lab, ein regionales Verzeichnis für Civic Tech rund um Karlsruhe und offene Ideen zum Mitmachen.',
           badge: 'Übersicht',
           highlightMeta: `${projects.length} Einträge`,
           highlightMetaKind: 'stat',
           tags: ['Open Source', 'Civic Tech', 'Karlsruhe'],
-          image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
-          imageCrop: 'attention',
+          image: null,
         },
       },
     },
@@ -72,14 +116,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
       params: { slug: 'events' },
       props: {
         card: {
-          title: 'Termine & Veranstaltungen',
-          subtitle: 'Treffen, Workshops, Hackdays und Vorträge rund um Open Data in Karlsruhe.',
+          title: 'Termine',
+          subtitle: 'Treffen, Workshops und Veranstaltungen rund um Open Data in Karlsruhe.',
           badge: 'Übersicht',
           highlightMeta: `${events.length} Termine`,
           highlightMetaKind: 'stat',
           tags: ['Community', 'Workshops', 'Hackdays'],
-          image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
-          imageCrop: 'attention',
+          image: null,
         },
       },
     },
@@ -88,13 +131,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
       props: {
         card: {
           title: 'Offene Daten & Portale',
-          subtitle: 'Kuratierte Datensätze, Portale und Schnittstellen für Karlsruhe und BW.',
+          subtitle:
+            'Kuratierte Sammlung offener Datensätze, kommunaler Portale und Schnittstellen für Karlsruhe und Baden-Württemberg.',
           badge: 'Übersicht',
           highlightMeta: `${datasets.length} Datensätze · ${portale.length} Portale`,
           highlightMetaKind: 'stat',
           tags: ['Open Data', 'APIs', 'Baden-Württemberg'],
-          image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
-          imageCrop: 'attention',
+          image: null,
         },
       },
     },
@@ -103,13 +146,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
       props: {
         card: {
           title: 'Blog & Impulse',
-          subtitle: 'Berichte von Veranstaltungen, Links und Neuigkeiten aus dem OK Lab Karlsruhe.',
+          subtitle:
+            'Kurze Eindrücke von Veranstaltungen, spannende Links und Neuigkeiten aus dem OK Lab Karlsruhe.',
           badge: 'Übersicht',
           highlightMeta: `${blog.length} Beiträge`,
           highlightMetaKind: 'stat',
           tags: ['Berichte', 'News', 'Community'],
-          image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
-          imageCrop: 'attention',
+          image: null,
         },
       },
     },
@@ -123,24 +166,117 @@ export const getStaticPaths: GetStaticPaths = async () => {
             'Ehrenamtliche entwickeln offene Datenanwendungen und Civic-Tech-Werkzeuge für Karlsruhe.',
           badge: 'Community',
           tags: ['Open Data', 'Civic Tech', 'Open Source'],
-          image: aboutData?.hero?.image || '/assets/images/home/hero/image.webp',
+          image: aboutData?.hero?.image ?? null,
           imageCrop: 'attention',
+        },
+      },
+    },
+    {
+      params: { slug: 'suche' },
+      props: {
+        card: {
+          title: 'Suche',
+          subtitle:
+            'Durchsuche alle Projekte, Events, Datensätze, Protokolle, Ideen und Datenportale des OK Lab Karlsruhe.',
+          badge: 'Suche',
+          tags: ['Projekte', 'Termine', 'Daten', 'Blog'],
+          image: null,
+        },
+      },
+    },
+    {
+      params: { slug: 'tooling' },
+      props: {
+        card: {
+          title: 'Internes Tooling',
+          subtitle: 'Interne Werkzeuge und Dienste des OK Lab Karlsruhe.',
+          badge: 'Tooling',
+          tags: ['Nextcloud', 'GitHub', 'Keystatic'],
+          image: null,
+        },
+      },
+    },
+    {
+      params: { slug: 'protokolle' },
+      props: {
+        card: {
+          title: 'Protokolle',
+          subtitle:
+            'Alle öffentlichen Treffen, Beschlüsse und Arbeitsergebnisse des OK Lab Karlsruhe transparent dokumentiert.',
+          badge: 'Übersicht',
+          tags: ['Plenum', 'Vorstand', 'Beschlüsse'],
+          image: null,
+        },
+      },
+    },
+    {
+      params: { slug: 'mitgliedsantrag' },
+      props: {
+        card: {
+          title: 'Mitgliedsantrag',
+          subtitle:
+            'Aufnahmeantrag und Mitgliedsdatenbogen für den Verein Code for Karlsruhe (Verein in Gründung).',
+          badge: 'Verein',
+          tags: ['Code for Karlsruhe', 'Mitmachen'],
+          image: null,
+        },
+      },
+    },
+    {
+      params: { slug: 'impressum' },
+      props: {
+        card: {
+          title: impressumEntry?.data?.title || 'Impressum & Datenschutz',
+          subtitle: impressumEntry?.data?.description || DEFAULT_DESCRIPTION,
+          badge: 'Rechtliches',
+          image: null,
+        },
+      },
+    },
+    {
+      params: { slug: 'satzung' },
+      props: {
+        card: {
+          title: satzungEntry?.data?.title || 'Satzung',
+          subtitle: satzungEntry?.data?.description || DEFAULT_DESCRIPTION,
+          badge: 'Verein',
+          image: null,
+        },
+      },
+    },
+    {
+      params: { slug: 'civic-tech-guide' },
+      props: {
+        card: {
+          title: guideEntry?.data?.title || 'Civic-Tech-Leitfaden',
+          subtitle: guideEntry?.data?.description || DEFAULT_DESCRIPTION,
+          badge: 'Leitfaden',
+          image: null,
         },
       },
     },
   ];
 
   for (const project of projects) {
+    const categoryLower = project.data.category?.trim().toLowerCase() || '';
+    const projectTags = (project.data.tags || []).filter(
+      (t): t is string => Boolean(t) && t.trim().toLowerCase() !== categoryLower
+    );
+    const contributors =
+      project.data.scope === 'external'
+        ? resolveNames(
+            [...(project.data.organizationIds || []), ...(project.data.personIds || [])],
+            new Map([...orgById, ...personById])
+          )
+        : [];
     paths.push({
       params: { slug: `projekte/${project.id}` },
       props: {
         card: {
           title: project.data.title,
           subtitle: project.data.teaser || stripMarkdown(project.body || ''),
-          badge: formatProjectBadge(project.data.scope, project.data.status),
-          tags: [project.data.category, ...(project.data.tags || [])].filter((t): t is string =>
-            Boolean(t)
-          ),
+          badge: formatProjectBadge(project.data.scope, project.data.category),
+          tags: contributors.length > 0 ? contributors : projectTags,
           image: project.data.image,
           imageCrop: 'top',
         },
@@ -153,8 +289,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
       dates: event.data.dates,
       isRegularMeeting: event.data.isRegularMeeting,
       rhythm: event.data.rhythm,
-      startTime: event.data.startTime,
-      endTime: event.data.endTime,
       location: event.data.location,
     });
     paths.push({
@@ -163,7 +297,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
         card: {
           title: event.data.title,
           subtitle: event.data.teaser || stripMarkdown(event.body || ''),
-          badge: event.data.category ? `Termin · ${event.data.category}` : 'Termin',
+          badge: event.data.category || undefined,
           eventSchedule,
           tags: [
             ...(event.data.registrationOpen ? ['Anmeldung offen'] : []),
@@ -178,6 +312,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   for (const dataset of datasets) {
     const formats = (dataset.data.formats || []).slice(0, 4).map((f) => f.toUpperCase());
+    const publishers = resolveNames(dataset.data.publisherIds, orgById);
     paths.push({
       params: { slug: `daten/${dataset.id}` },
       props: {
@@ -185,6 +320,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: dataset.data.title,
           subtitle: dataset.data.teaser || dataset.data.description,
           badge: 'Datensatz',
+          ...(publishers.length > 0
+            ? { publisherLabel: 'Herausgeber', publisherLine: publishers.join(' · ') }
+            : {}),
           formats,
           tags: dataset.data.tags,
           image: dataset.data.image,
@@ -195,6 +333,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   }
 
   for (const portal of portale) {
+    const providers = resolveNames(portal.data.organizationIds, orgById);
     paths.push({
       params: { slug: `daten/portale/${portal.id}` },
       props: {
@@ -202,6 +341,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: portal.data.title,
           subtitle: portal.data.description,
           badge: 'Datenportal',
+          ...(providers.length > 0
+            ? { publisherLabel: 'Anbieter', publisherLine: providers.join(' · ') }
+            : {}),
           tags: portal.data.tags,
           image: portal.data.image,
           imageCrop: 'top',
@@ -230,6 +372,29 @@ export const getStaticPaths: GetStaticPaths = async () => {
           tags: post.data.tags,
           image: post.data.image,
           imageCrop: 'attention',
+        },
+      },
+    });
+  }
+
+  for (const proto of protocols) {
+    const dateLabel = proto.data.date
+      ? parseDateSafe(proto.data.date).toLocaleDateString('de-DE', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })
+      : undefined;
+    paths.push({
+      params: { slug: `protokolle/${proto.id}` },
+      props: {
+        card: {
+          title: proto.data.title,
+          subtitle: stripMarkdown(proto.body || ''),
+          badge: 'Protokoll',
+          highlightMeta: dateLabel,
+          highlightMetaKind: 'date',
+          image: null,
         },
       },
     });

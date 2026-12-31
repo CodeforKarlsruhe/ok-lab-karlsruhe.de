@@ -6,6 +6,7 @@ vi.mock('astro:content', () => ({
 
 import {
   DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
   SITE_URL,
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
@@ -52,6 +53,10 @@ describe('SEO URL helpers', () => {
       'Ein sehr langer Projekttitel für unsere Stadt Karlsruhe'
     );
     expect(formatPageTitle('')).toBe('OK Lab Karlsruhe');
+  });
+
+  it('uses generated /og/default.png as default OG fallback image', () => {
+    expect(DEFAULT_OG_IMAGE).toBe('/og/default.png');
   });
 
   it('reads dimensions and MIME type for local raster images', () => {
