@@ -339,6 +339,35 @@ describe('content integrity', () => {
     expect(violations).toEqual([]);
   });
 
+  it('keeps event facts free of keys redundant with structured event fields', async () => {
+    const events = await reader.collections.events.all();
+    const forbiddenKeys = new Set([
+      'veranstalter',
+      'organisation',
+      'ort',
+      'datum',
+      'uhrzeit',
+      'dauer',
+      'anmeldung',
+      'tickets',
+      'thema',
+      'session',
+      'slot',
+    ]);
+
+    const violations: string[] = [];
+    for (const { slug, entry } of events) {
+      for (const fact of entry.facts ?? []) {
+        const key = fact.key.trim().toLowerCase();
+        if (forbiddenKeys.has(key)) {
+          violations.push(`events/${slug}: redundant fact key "${fact.key}"`);
+        }
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
+
   it('defines non-empty imageAlt for every project, event, blog, dataset, and portal entry with an image', async () => {
     const [projects, events, blog, datasets, portale] = await Promise.all([
       reader.collections.projects.all(),

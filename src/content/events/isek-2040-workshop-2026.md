@@ -40,11 +40,6 @@ galleryImages:
     imageAlt: >-
       Priorisierungswand mit Maßnahmenkarten aus dem ISEK-Workshop Karlsruhe
       2040 (© OK Lab Karlsruhe)
-facts:
-  - key: Veranstalter
-    value: Stadt Karlsruhe, Amt für Stadtentwicklung
-  - key: Projektstand
-    value: Zielbild am 23.06.2026 beschlossen; ISEK-Abschluss für Sommer 2027 geplant
 schedule:
   - time: '18:00'
     title: Begrüßung und Einführung
@@ -64,7 +59,7 @@ schedule:
 
 Im Rahmen des Integrierten Stadtentwicklungskonzepts (**ISEK „Karlsruhe 2040“**) nahm das OK Lab Karlsruhe am **3. November 2026** am Maßnahmen-Workshop des Fachforums _Zukunft Innenstadt_ im TRIANGEL teil.
 
-Der Prozess baut auf dem am 23. Juni 2026 vom Gemeinderat beschlossenen Zielbild auf und betrachtet neun Fokusthemen, wobei **Smart City** und **Klima** als Querschnittsthemen alle Bereiche durchziehen. Im Workshop diskutierten und priorisierten die Arbeitsgruppen die aus vorangegangenen Beteiligungsrunden gesammelten Innenstadt-Maßnahmen.
+Der Prozess baut auf dem am 23. Juni 2026 vom Gemeinderat beschlossenen Zielbild auf (der Abschluss des ISEK ist für Sommer 2027 geplant) und betrachtet neun Fokusthemen, wobei **Smart City** und **Klima** als Querschnittsthemen alle Bereiche durchziehen. Im Workshop diskutierten und priorisierten die Arbeitsgruppen die aus vorangegangenen Beteiligungsrunden gesammelten Innenstadt-Maßnahmen.
 
 ### Folgeworkshop „Wohnen“ (12. November 2026)
 

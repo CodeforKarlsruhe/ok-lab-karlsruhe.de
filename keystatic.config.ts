@@ -1065,7 +1065,8 @@ export default config({
         facts: fields.array(
           fields.object({
             key: fields.text({
-              label: 'Attribut (z. B. Thema, Teilnehmer, Verpflegung, Tickets)',
+              label:
+                'Attribut (z. B. Ausrüstung, Verpflegung, Kosten, Zielgruppe, Teilnehmende, Format)',
               validation: { isRequired: true },
             }),
             value: fields.text({
@@ -1075,6 +1076,8 @@ export default config({
           }),
           {
             label: 'Termin-Fakten (Infobox)',
+            description:
+              'Nur praktische Teilnahme-Infos (keine Doppelungen zu Veranstalter, Ort, Datum, Uhrzeit, Dauer, Anmeldung, Tickets oder Thema).',
             itemLabel: (props) => `${props.fields.key.value}: ${props.fields.value.value}`,
           }
         ),

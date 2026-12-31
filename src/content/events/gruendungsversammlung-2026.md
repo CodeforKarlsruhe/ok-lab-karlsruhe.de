@@ -37,13 +37,7 @@ projectIds: []
 datasetIds: []
 externalLinks: []
 galleryImages: []
-facts:
-  - key: Vorstand
-    value: 5 gleichberechtigte Mitglieder
-  - key: Beitrag
-    value: 0,00 € (kostenlose Mitgliedschaft)
-  - key: Status
-    value: Registereintragung & Gemeinnützigkeit beantragt
+facts: []
 schedule:
   - time: 19:00 Uhr
     title: Doors & Ankommen

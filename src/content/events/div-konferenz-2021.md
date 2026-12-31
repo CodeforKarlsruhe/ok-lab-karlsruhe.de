@@ -32,11 +32,6 @@ externalLinks:
   - name: DIV-Konferenz 2021 (Charta digitale Vernetzung)
     url: >-
       https://charta-digitale-vernetzung.de/deutschland-intelligent-vernetzt/div-konferenzen/div-konferenz-2021/
-facts:
-  - key: Veranstalter
-    value: Charta digitale Vernetzung e.V. & MÜNCHNER KREIS
-  - key: Session
-    value: Themenblock 1 – Digitale Souveränität (08.11.2021, 15:00–18:00 Uhr)
 ---
 
 Die virtuelle **DIV-Konferenz 2021** (_„Zukunftsfähigkeit durch digitale Transformation der Daseinsvorsorge“_, `#DIVKon21`) fand vom 8. bis 11. November 2021 statt und wurde von Charta digitale Vernetzung e.V. und dem MÜNCHNER KREIS ausgerichtet.

@@ -55,6 +55,7 @@ Jeder Eintrag behält genau **eine** kanonische `category`. Tags ergänzen den E
 - **Nicht als Tag vergeben:** den Ortsnamen `Karlsruhe`, zu generische Begriffe wie `Daten` oder `Projekte` sowie die eigene `category` desselben Eintrags.
 - **Einheitliche Schreibweisen nutzen:** `Karte` (statt `Map`), `Workshop` (statt `Workshops`), `ÖPNV` (statt `Nahverkehr`), `Bürgerbeteiligung` (statt `Beteiligung`), `Datenkompetenz` (statt `Data Literacy`).
 - **Keine Dubletten:** Groß-/Kleinschreibung und Doppelungen werden automatisch in `src/utils/contentIntegrity.test.ts` geprüft.
+- **Termin-Fakten (`facts`):** Bei Events ausschließlich für praktische Teilnahme-Infos nutzen (z. B. `Ausrüstung`, `Verpflegung`, `Kosten`, `Zielgruppe`, `Teilnehmer`, `Format`) — keine Doppelungen zu Strukturfeldern wie `Veranstalter`, `Ort`, `Datum`, `Uhrzeit`, `Dauer`, `Anmeldung`, `Tickets`, `Thema`, `Session` oder `Slot`.
 
 ## Lizenzierung von Beiträgen
 
