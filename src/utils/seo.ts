@@ -166,6 +166,9 @@ export function getLocalImageMeta(imagePath?: string | null): LocalImageMeta | n
   if (!imagePath || /^https?:\/\//i.test(imagePath)) return null;
   const cleanRel = imagePath.split(/[?#]/, 1)[0].replace(/^\/+/, '');
   if (!cleanRel) return null;
+  if (/^og\/.+\.png$/i.test(cleanRel)) {
+    return { width: 1200, height: 630, type: 'image/png' };
+  }
   if (imageMetaCache.has(cleanRel)) return imageMetaCache.get(cleanRel) ?? null;
 
   const type = MIME_BY_EXT[path.posix.extname(cleanRel).toLowerCase()];

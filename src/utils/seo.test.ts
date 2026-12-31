@@ -298,4 +298,17 @@ describe('JSON-LD builders', () => {
     expect(post.datePublished).toBe('2026-03-10');
     expect((post.author as Record<string, unknown>)['@type']).toBe('Organization');
   });
+
+  it('returns 1200×630 PNG metadata for generated /og/*.png paths', () => {
+    expect(getLocalImageMeta('/og/home.png')).toEqual({
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+    });
+    expect(getLocalImageMeta('/og/events/odd27.png')).toEqual({
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+    });
+  });
 });

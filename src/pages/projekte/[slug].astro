@@ -93,6 +93,7 @@ const flyerAccentColor = CATEGORY_FLYER_ACCENTS[project.data.category] ?? '#e8f1
   title={isIdea ? `${project.data.title} – Ideenschmiede` : project.data.title}
   description={project.data.teaser || project.body}
   image={pImg}
+  ogImage={`/og/projekte/${project.id}.png`}
   imageAlt={project.data.imageAlt || project.data.title}
   activeNav="projekte"
   jsonLd={[
