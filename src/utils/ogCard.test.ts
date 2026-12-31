@@ -2,15 +2,26 @@ import { describe, it, expect } from 'vitest';
 import {
   OG_CARD_HEIGHT,
   OG_CARD_WIDTH,
+  buildEventOgSchedule,
   buildOgCardVNode,
-  formatEventOgMeta,
+  fitTextToLines,
+  formatShortLocation,
   normalizeOgText,
   pickTitleFontSize,
   renderOgCardPng,
+  selectFittingTags,
   truncateText,
 } from './ogCard';
 
 describe('ogCard utilities', () => {
+  it('normalizes subscripts and strips emojis cleanly', () => {
+    expect(normalizeOgText('CO₂ runter – H₂O')).toBe('CO2 runter – H2O');
+    expect(normalizeOgText('🌍 Unsere Mission: Offene Daten')).toBe('Unsere Mission: Offene Daten');
+    expect(normalizeOgText('🌬️ Offene Daten selbst erzeugen!')).toBe(
+      'Offene Daten selbst erzeugen!'
+    );
+  });
+
   it('truncates long text cleanly on word boundaries', () => {
     expect(truncateText('Kurzer Titel', 40)).toBe('Kurzer Titel');
     const long =
@@ -18,62 +29,173 @@ describe('ogCard utilities', () => {
     const out = truncateText(long, 42);
     expect(out.length).toBeLessThanOrEqual(42);
     expect(out.endsWith('…')).toBe(true);
-    expect(normalizeOgText('CO₂ runter – H₂O')).toBe('CO2 runter – H2O');
     expect(truncateText('CO₂ runter', 40)).toBe('CO2 runter');
   });
 
-  it('scales title font size based on length', () => {
-    expect(pickTitleFontSize('RIS-KI')).toBe(48);
-    expect(pickTitleFontSize('Digitale Souveränität und freie EU-Alternativen')).toBe(40);
+  it('scales title font size based on length and longest compound segment', () => {
+    expect(pickTitleFontSize('RIS-KI')).toBe(50);
+    expect(pickTitleFontSize('Unsere Projekte')).toBe(50);
+    expect(pickTitleFontSize('Digitale Souveränität und freie EU-Alternativen')).toBe(38);
+    expect(pickTitleFontSize('Ratsinformationssystem Karlsruhe')).toBe(38);
     expect(
       pickTitleFontSize(
-        'Ein besonders ausführlicher Titel für ein umfangreiches Civic-Tech-Projekt in Karlsruhe'
+        'Karlsruhe - Die Stadt vom Karl. Doch wer wurde sonst noch namentlich verewigt?'
       )
     ).toBe(34);
   });
 
-  it('formats event date range, time, and location', () => {
-    const single = formatEventOgMeta({
-      dates: ['2027-01-13'],
-      startTime: '19:00',
-      endTime: '21:00',
-      location: 'Impact Hub Karlsruhe',
-    });
-    expect(single).toContain('13. Jan. 2027');
-    expect(single).toContain('19:00');
-    expect(single).toContain('Impact Hub Karlsruhe');
+  it('fits text into line budgets without clipping mid-word', () => {
+    const short = fitTextToLines('Kurzer Teaser über offene Daten.', 576, 23, 3, false);
+    expect(short.text).toBe('Kurzer Teaser über offene Daten.');
+    expect(short.lines).toBe(1);
 
-    const multi = formatEventOgMeta({
-      dates: ['2026-11-13', '2026-11-15'],
-      location: 'Karlsruhe',
-    });
-    expect(multi).toContain('13. Nov. 2026 – 15. Nov. 2026');
+    const long = fitTextToLines(
+      'Ein sehr ausführlicher Beschreibungstext über kommunale Geodaten, offene Verwaltungsportale, ehrenamtliche Bürgerprojekte und gemeinsame Hackdays in Karlsruhe sowie der gesamten Technologieregion.',
+      576,
+      23,
+      2,
+      false
+    );
+    expect(long.lines).toBe(2);
+    expect(long.text.endsWith('…')).toBe(true);
+  });
+
+  it('shortens verbose street addresses to venue and city', () => {
+    expect(
+      formatShortLocation('Entropia e.V., Gewerbehof Steinstraße 23, 76133 Karlsruhe', 38)
+    ).toBe('Entropia e.V., Karlsruhe');
+    expect(
+      formatShortLocation('House of Living Labs, FZI, Haid-und-Neu-Straße 5a, 76131 Karlsruhe', 38)
+    ).toBe('House of Living Labs, FZI, Karlsruhe');
+    expect(formatShortLocation('Impact Hub Karlsruhe', 38)).toBe('Impact Hub Karlsruhe');
+  });
+
+  it('deduplicates and fits tags onto a single footer line', () => {
+    const out = selectFittingTags(
+      [
+        'Open Data',
+        'open data',
+        'Civic Tech',
+        'Ratsinformationssystem',
+        'Transparenz',
+        'Community',
+        'Karlsruhe',
+      ],
+      400,
+      18
+    );
+    expect(out[0]).toBe('Open Data');
+    expect(out.filter((t) => t.toLowerCase() === 'open data')).toHaveLength(1);
+    expect(out.length).toBeGreaterThan(0);
+    expect(out.length).toBeLessThan(7);
+  });
+
+  it('builds schedule cards for single, multi-day, cross-month, and recurring events', () => {
+    const now = new Date(2026, 11, 31, 12, 0, 0); // 31. Dez. 2026
+
+    // Recurring event stored in descending order (like okl-hackt.md)
+    const recurring = buildEventOgSchedule(
+      {
+        dates: ['2027-03-16', '2027-02-16', '2027-01-19', '2026-12-15', '2026-11-17'],
+        isRegularMeeting: true,
+        rhythm: 'Jeden 3. Dienstag im Monat ab 19:00 Uhr',
+        startTime: '19:00',
+        endTime: '21:00',
+        location: 'Entropia e.V., Gewerbehof Steinstraße 23, 76133 Karlsruhe',
+      },
+      now
+    );
+    expect(recurring?.monthLabel).toBe('JAN 27');
+    expect(recurring?.dayLabel).toBe('19');
+    expect(recurring?.dateLine).toContain('Nächster:');
+    expect(recurring?.dateLine).toContain('19. Jan. 2027');
+    expect(recurring?.rhythmLine).toBe('Jeden 3. Dienstag im Monat');
+    expect(recurring?.timeLine).toContain('19:00');
+    expect(recurring?.locationLine).toBe('Entropia e.V., Karlsruhe');
+
+    // Multi-day same month (like odd27.md)
+    const odd27 = buildEventOgSchedule(
+      {
+        dates: ['2027-03-06', '2027-03-07'],
+        startTime: '10:00',
+        endTime: '18:00',
+        location: 'House of Living Labs, FZI, Haid-und-Neu-Straße 5a, 76131 Karlsruhe',
+      },
+      now
+    );
+    expect(odd27?.monthLabel).toBe('MÄR 27');
+    expect(odd27?.dayLabel).toBe('6–7');
+    expect(odd27?.dateLine).toContain('6.–7. März 2027');
+    expect(odd27?.rhythmLine).toBeUndefined();
+
+    // Cross-month multi-day run
+    const crossMonth = buildEventOgSchedule(
+      {
+        dates: ['2027-04-30', '2027-05-01', '2027-05-02'],
+        location: 'Karlsruhe',
+      },
+      now
+    );
+    expect(crossMonth?.monthLabel).toBe('APR/MAI');
+    expect(crossMonth?.dayLabel).toBe('30–2');
+    expect(crossMonth?.dateLine).toContain('30. Apr.');
+    expect(crossMonth?.dateLine).toContain('2. Mai 2027');
+
+    // Past single-day event
+    const singlePast = buildEventOgSchedule(
+      {
+        dates: ['2026-10-17'],
+        location: 'ZKM Useum',
+      },
+      now
+    );
+    expect(singlePast?.monthLabel).toBe('OKT 26');
+    expect(singlePast?.dayLabel).toBe('17');
+    expect(singlePast?.dateLine).not.toContain('Nächster:');
   });
 
   it('builds a valid fallback VNode when no image is provided', () => {
     const vnode = buildOgCardVNode({
       title: 'Test Datensatz',
       badge: 'Datensatz',
-      tags: ['CSV', 'GeoJSON'],
+      formats: ['CSV', 'GEOJSON'],
+      tags: ['Open Data', 'Mobilität'],
     });
     expect(vnode.type).toBe('div');
     expect(vnode.props.style).toMatchObject({ width: OG_CARD_WIDTH, height: OG_CARD_HEIGHT });
   });
 
-  it('renders a 1200×630 PNG buffer without an input image', async () => {
-    const png = await renderOgCardPng({
+  it('renders valid 1200×630 PNG buffers for fallback dataset and rich event cards', async () => {
+    const fallbackPng = await renderOgCardPng({
       title: 'CO₂ runter – Klima-Dashboard',
       subtitle: 'Persönlichen Fußabdruck berechnen und mit Stadtteilen vergleichen.',
-      badge: 'Projekt · Aktiv',
-      metaPill: 'Umwelt & Klima',
+      badge: 'Datensatz',
+      formats: ['CSV', 'GEOJSON'],
       tags: ['Klima', 'Dashboard'],
     });
-    // PNG magic header
-    expect(png.subarray(0, 8)).toEqual(
+    expect(fallbackPng.subarray(0, 8)).toEqual(
       Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
     );
-    // IHDR width & height (big-endian uint32 at offsets 16 and 20)
-    expect(png.readUInt32BE(16)).toBe(OG_CARD_WIDTH);
-    expect(png.readUInt32BE(20)).toBe(OG_CARD_HEIGHT);
+    expect(fallbackPng.readUInt32BE(16)).toBe(OG_CARD_WIDTH);
+    expect(fallbackPng.readUInt32BE(20)).toBe(OG_CARD_HEIGHT);
+
+    const eventPng = await renderOgCardPng({
+      title: 'OK Lab HACKT@Entropia',
+      badge: 'Termin · Workshop',
+      eventSchedule: {
+        monthLabel: 'JAN 27',
+        dayLabel: '19',
+        dateLine: 'Nächster: Di., 19. Jan. 2027',
+        rhythmLine: 'Jeden 3. Dienstag im Monat',
+        timeLine: '19:00 – 21:00 Uhr',
+        locationLine: 'Entropia e.V., Karlsruhe',
+      },
+      tags: ['Anmeldung offen', 'Community', 'Coding'],
+    });
+    expect(eventPng.subarray(0, 8)).toEqual(
+      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+    );
+    expect(eventPng.readUInt32BE(16)).toBe(OG_CARD_WIDTH);
+    expect(eventPng.readUInt32BE(20)).toBe(OG_CARD_HEIGHT);
   });
 });

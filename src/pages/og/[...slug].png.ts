@@ -1,6 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection, getEntry } from 'astro:content';
-import { formatEventOgMeta, renderOgCardPng, type OgCardInput } from '../../utils/ogCard';
+import { buildEventOgSchedule, renderOgCardPng, type OgCardInput } from '../../utils/ogCard';
 import { stripMarkdown } from '../../utils/qrcode';
 import { parseDateSafe } from '../../utils/events';
 
@@ -46,7 +46,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
             homeData?.hero?.lead ||
             'Ehrenamtliche Civic-Tech-Community für offene Daten und Open Source in Karlsruhe.',
           badge: 'Code for Germany',
+          tags: ['Open Data', 'Civic Tech', 'Open Source'],
           image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
+          imageCrop: 'attention',
         },
       },
     },
@@ -58,8 +60,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
           subtitle:
             'Eigene Open-Source-Projekte, regionales Civic-Tech-Verzeichnis und offene Ideen.',
           badge: 'Übersicht',
-          metaPill: `${projects.length} Einträge`,
+          highlightMeta: `${projects.length} Einträge`,
+          highlightMetaKind: 'stat',
+          tags: ['Open Source', 'Civic Tech', 'Karlsruhe'],
           image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
+          imageCrop: 'attention',
         },
       },
     },
@@ -70,8 +75,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: 'Termine & Veranstaltungen',
           subtitle: 'Treffen, Workshops, Hackdays und Vorträge rund um Open Data in Karlsruhe.',
           badge: 'Übersicht',
-          metaPill: `${events.length} Termine`,
+          highlightMeta: `${events.length} Termine`,
+          highlightMetaKind: 'stat',
+          tags: ['Community', 'Workshops', 'Hackdays'],
           image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
+          imageCrop: 'attention',
         },
       },
     },
@@ -82,8 +90,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: 'Offene Daten & Portale',
           subtitle: 'Kuratierte Datensätze, Portale und Schnittstellen für Karlsruhe und BW.',
           badge: 'Übersicht',
-          metaPill: `${datasets.length} Datensätze · ${portale.length} Portale`,
+          highlightMeta: `${datasets.length} Datensätze · ${portale.length} Portale`,
+          highlightMetaKind: 'stat',
+          tags: ['Open Data', 'APIs', 'Baden-Württemberg'],
           image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
+          imageCrop: 'attention',
         },
       },
     },
@@ -94,8 +105,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: 'Blog & Impulse',
           subtitle: 'Berichte von Veranstaltungen, Links und Neuigkeiten aus dem OK Lab Karlsruhe.',
           badge: 'Übersicht',
-          metaPill: `${blog.length} Beiträge`,
+          highlightMeta: `${blog.length} Beiträge`,
+          highlightMetaKind: 'stat',
+          tags: ['Berichte', 'News', 'Community'],
           image: homeData?.hero?.image || '/assets/images/home/hero/image.webp',
+          imageCrop: 'attention',
         },
       },
     },
@@ -108,7 +122,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
             aboutData?.hero?.lead ||
             'Ehrenamtliche entwickeln offene Datenanwendungen und Civic-Tech-Werkzeuge für Karlsruhe.',
           badge: 'Community',
+          tags: ['Open Data', 'Civic Tech', 'Open Source'],
           image: aboutData?.hero?.image || '/assets/images/home/hero/image.webp',
+          imageCrop: 'attention',
         },
       },
     },
@@ -122,17 +138,21 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: project.data.title,
           subtitle: project.data.teaser || stripMarkdown(project.body || ''),
           badge: formatProjectBadge(project.data.scope, project.data.status),
-          metaPill: project.data.category,
-          tags: project.data.tags,
+          tags: [project.data.category, ...(project.data.tags || [])].filter((t): t is string =>
+            Boolean(t)
+          ),
           image: project.data.image,
+          imageCrop: 'top',
         },
       },
     });
   }
 
   for (const event of events) {
-    const eventMeta = formatEventOgMeta({
+    const eventSchedule = buildEventOgSchedule({
       dates: event.data.dates,
+      isRegularMeeting: event.data.isRegularMeeting,
+      rhythm: event.data.rhythm,
       startTime: event.data.startTime,
       endTime: event.data.endTime,
       location: event.data.location,
@@ -144,16 +164,20 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: event.data.title,
           subtitle: event.data.teaser || stripMarkdown(event.body || ''),
           badge: event.data.category ? `Termin · ${event.data.category}` : 'Termin',
-          metaPill: eventMeta || undefined,
-          tags: event.data.tags,
+          eventSchedule,
+          tags: [
+            ...(event.data.registrationOpen ? ['Anmeldung offen'] : []),
+            ...(event.data.tags || []),
+          ],
           image: event.data.image,
+          imageCrop: 'attention',
         },
       },
     });
   }
 
   for (const dataset of datasets) {
-    const formats = (dataset.data.formats || []).slice(0, 3).map((f) => f.toUpperCase());
+    const formats = (dataset.data.formats || []).slice(0, 4).map((f) => f.toUpperCase());
     paths.push({
       params: { slug: `daten/${dataset.id}` },
       props: {
@@ -161,9 +185,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: dataset.data.title,
           subtitle: dataset.data.teaser || dataset.data.description,
           badge: 'Datensatz',
-          metaPill: formats.length > 0 ? formats.join(' · ') : undefined,
-          tags: [...formats, ...(dataset.data.tags || [])].slice(0, 5),
+          formats,
+          tags: dataset.data.tags,
           image: dataset.data.image,
+          imageCrop: 'top',
         },
       },
     });
@@ -179,6 +204,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
           badge: 'Datenportal',
           tags: portal.data.tags,
           image: portal.data.image,
+          imageCrop: 'top',
         },
       },
     });
@@ -199,9 +225,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: post.data.title,
           subtitle: stripMarkdown(post.body || ''),
           badge: 'Blog',
-          metaPill: dateLabel,
+          highlightMeta: dateLabel,
+          highlightMetaKind: 'date',
           tags: post.data.tags,
           image: post.data.image,
+          imageCrop: 'attention',
         },
       },
     });

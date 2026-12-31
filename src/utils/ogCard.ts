@@ -3,22 +3,56 @@ import path from 'node:path';
 import satori, { type Font } from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
-import { parseDateSafe, formatEventTime } from './events';
+import {
+  formatEventTime,
+  getEffectiveEventDate,
+  groupConsecutiveDateStrings,
+  parseDateSafe,
+} from './events';
 
 export const OG_CARD_WIDTH = 1200;
 export const OG_CARD_HEIGHT = 630;
-const PREVIEW_WIDTH = 960;
-const PREVIEW_HEIGHT = 296;
-const IMG_WIDTH = PREVIEW_WIDTH - 8;
-const IMG_HEIGHT = PREVIEW_HEIGHT - 4;
+
+const OUTER_PAD_X = 48;
+const OUTER_PAD_TOP = 32;
+const OUTER_PAD_BOTTOM = 28;
+const CONTENT_WIDTH = OG_CARD_WIDTH - OUTER_PAD_X * 2; // 1104
+const IMAGE_FRAME_WIDTH = 492;
+const IMAGE_FRAME_HEIGHT = 320;
+const IMAGE_FRAME_PAD = 6;
+const IMG_WIDTH = IMAGE_FRAME_WIDTH - IMAGE_FRAME_PAD * 2; // 480
+const IMG_HEIGHT = IMAGE_FRAME_HEIGHT - IMAGE_FRAME_PAD * 2; // 308
+const COL_GAP = 36;
+const LEFT_COL_WIDTH = CONTENT_WIDTH - IMAGE_FRAME_WIDTH - COL_GAP; // 576
+const MAIN_HEIGHT = 416;
+const FOOTER_TAGS_MAX_WIDTH = 740;
+
+export interface OgEventSchedule {
+  monthLabel: string;
+  dayLabel: string;
+  dateLine: string;
+  rhythmLine?: string;
+  timeLine?: string;
+  locationLine?: string;
+}
 
 export interface OgCardInput {
   title: string;
   subtitle?: string;
   badge: string;
-  metaPill?: string;
+  /** Optional prominent short line (e.g. "45 Einträge" on list pages or "14. Nov. 2026" on blog posts). */
+  highlightMeta?: string;
+  /** Controls whether highlightMeta renders with a calendar icon ('date') or stat styling ('stat'). */
+  highlightMetaKind?: 'date' | 'stat';
+  /** Rich calendar-leaf schedule card for event detail pages. */
+  eventSchedule?: OgEventSchedule;
+  /** Prominent data format chips for dataset detail pages (e.g. ["CSV", "GEOJSON"]). */
+  formats?: string[];
+  /** Category and tags for the guaranteed single-line footer bar. */
   tags?: string[];
   image?: string | null;
+  /** 'attention' for photos (events/blog/home/about), 'top' for screenshots (projects/datasets/portals). */
+  imageCrop?: 'attention' | 'top';
 }
 
 interface SatoriVNode {
@@ -49,7 +83,8 @@ function loadFonts(): Font[] {
 async function loadLogoDataUri(): Promise<string | null> {
   if (cachedLogoDataUri) return cachedLogoDataUri;
   if (!fs.existsSync(LOGO_PATH)) return null;
-  const png = await sharp(LOGO_PATH).resize(34, 38, { fit: 'contain' }).png().toBuffer();
+  // Render at high resolution so both 42×48 header and 76×88 fallback logos stay crisp.
+  const png = await sharp(LOGO_PATH).resize(160, 184, { fit: 'contain' }).png().toBuffer();
   cachedLogoDataUri = `data:image/png;base64,${png.toString('base64')}`;
   return cachedLogoDataUri;
 }
@@ -67,14 +102,19 @@ const SUBSCRIPT_DIGITS: Record<string, string> = {
   '₉': '9',
 };
 
-/** Replaces characters missing from Inter latin/latin-ext woff2 (e.g. CO₂ → CO2). */
+/** Replaces characters missing from Inter latin/latin-ext woff2 (e.g. CO₂ → CO2) and strips emojis to avoid tofu boxes. */
 export function normalizeOgText(text: string | null | undefined): string {
-  return String(text || '').replace(/[₀-₉]/g, (ch) => SUBSCRIPT_DIGITS[ch] ?? ch);
+  return String(text || '')
+    .replace(/[₀-₉]/g, (ch) => SUBSCRIPT_DIGITS[ch] ?? ch)
+    .replace(/\p{Extended_Pictographic}/gu, '')
+    .replace(/[\uFE0F\u200D]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /** Normalizes whitespace and truncates cleanly at a word boundary when possible. */
 export function truncateText(text: string | null | undefined, maxChars: number): string {
-  const clean = normalizeOgText(text).replace(/\s+/g, ' ').trim();
+  const clean = normalizeOgText(text);
   if (clean.length <= maxChars) return clean;
   const slice = clean.slice(0, Math.max(1, maxChars - 1));
   const lastSpace = slice.lastIndexOf(' ');
@@ -82,56 +122,287 @@ export function truncateText(text: string | null | undefined, maxChars: number):
   return `${trimmed.replace(/[,;:.!?–—-]+$/, '').trim()}…`;
 }
 
-/** Chooses a balanced title font size so 1–2 lines stay centered cleanly. */
+/** Chooses a title font size for the 586px column considering both total length and longest unbroken word segment. */
 export function pickTitleFontSize(title: string): number {
-  const len = String(title || '').trim().length;
-  if (len <= 30) return 48;
-  if (len <= 54) return 40;
+  const clean = normalizeOgText(title);
+  const len = clean.length;
+  const segments = clean.split(/[\s-]+/).filter(Boolean);
+  const longestSegment = segments.length > 0 ? Math.max(...segments.map((w) => w.length)) : 0;
+  if (len <= 24 && longestSegment <= 15) return 50;
+  if (len <= 44 && longestSegment <= 19) return 44;
+  if (len <= 68 && longestSegment <= 23) return 38;
   return 34;
 }
 
-/** Formats event date, optional time, and optional location into a single pill string. */
-export function formatEventOgMeta(event: {
-  dates?: Array<string | Date> | null;
-  startTime?: string | null;
-  endTime?: string | null;
-  location?: string | null;
-}): string {
-  const parts: string[] = [];
-  const rawDates = Array.isArray(event.dates) ? event.dates.filter(Boolean) : [];
-  if (rawDates.length > 0) {
-    const firstDate = rawDates[0];
-    const lastDate = rawDates[rawDates.length - 1];
-    const firstIso =
-      firstDate instanceof Date
-        ? firstDate.toISOString().slice(0, 10)
-        : String(firstDate).slice(0, 10);
-    const lastIso =
-      lastDate instanceof Date
-        ? lastDate.toISOString().slice(0, 10)
-        : String(lastDate).slice(0, 10);
-    const fmt = (iso: string) =>
-      parseDateSafe(iso).toLocaleDateString('de-DE', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-      });
-    parts.push(
-      rawDates.length > 1 && lastIso !== firstIso
-        ? `${fmt(firstIso)} – ${fmt(lastIso)}`
-        : fmt(firstIso)
-    );
+/**
+ * Estimates word wrapping inside a fixed pixel width and trims cleanly at word boundaries
+ * when text would exceed maxLines, returning both the fitted text and line count.
+ */
+export function fitTextToLines(
+  text: string | null | undefined,
+  maxWidthPx: number,
+  fontSize: number,
+  maxLines: number,
+  bold = false
+): { text: string; lines: number } {
+  const clean = normalizeOgText(text);
+  if (!clean || maxLines <= 0) return { text: '', lines: 0 };
+
+  const charWidth = fontSize * (bold ? 0.54 : 0.46);
+  const maxCharsPerLine = Math.max(8, Math.floor(maxWidthPx / charWidth));
+  const words = clean.split(' ');
+  const wrapped: string[] = [];
+  let current = '';
+
+  const wordFitsLine = (word: string) => word.length <= maxCharsPerLine;
+
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    if (!current) {
+      if (wordFitsLine(word)) {
+        current = word;
+      } else {
+        // Long German compound word: split across lines conservatively by dash or width.
+        current = word;
+      }
+      continue;
+    }
+
+    if (current.length + 1 + word.length <= maxCharsPerLine) {
+      current = `${current} ${word}`;
+    } else {
+      wrapped.push(current);
+      current = word;
+      if (wrapped.length === maxLines) {
+        // Remaining words overflowed; truncate last kept line cleanly.
+        const kept = wrapped[maxLines - 1].replace(/[,;:.!?–—-]+$/, '').trim();
+        const candidate = `${kept}…`;
+        if (candidate.length <= maxCharsPerLine) {
+          wrapped[maxLines - 1] = candidate;
+        } else {
+          const lastSpace = kept.lastIndexOf(' ');
+          const shortened =
+            lastSpace > maxCharsPerLine * 0.4
+              ? kept.slice(0, lastSpace)
+              : kept.slice(0, maxCharsPerLine - 1);
+          wrapped[maxLines - 1] = `${shortened.replace(/[,;:.!?–—-]+$/, '').trim()}…`;
+        }
+        return { text: wrapped.join(' '), lines: maxLines };
+      }
+    }
   }
-  const timeStr = formatEventTime(event.startTime ?? undefined, event.endTime ?? undefined);
-  if (timeStr) parts.push(timeStr);
-  const loc = String(event.location || '').trim();
-  if (loc) parts.push(truncateText(loc, 32));
-  return parts.join(' · ');
+
+  if (current) {
+    wrapped.push(current);
+  }
+
+  if (wrapped.length > maxLines) {
+    const keptLines = wrapped.slice(0, maxLines);
+    const last = keptLines[maxLines - 1].replace(/[,;:.!?–—-]+$/, '').trim();
+    const lastSpace = last.lastIndexOf(' ');
+    const shortened =
+      last.length + 1 <= maxCharsPerLine
+        ? last
+        : lastSpace > maxCharsPerLine * 0.4
+          ? last.slice(0, lastSpace)
+          : last.slice(0, maxCharsPerLine - 1);
+    keptLines[maxLines - 1] = `${shortened.replace(/[,;:.!?–—-]+$/, '').trim()}…`;
+    return { text: keptLines.join(' '), lines: maxLines };
+  }
+
+  return { text: wrapped.join(' '), lines: wrapped.length };
 }
 
-/** Loads and top-crops a local public/ image into a JPEG data URI for Satori. */
+/** Shortens verbose street addresses to recognizable venue + optional city labels. */
+export function formatShortLocation(location: string | null | undefined, maxChars = 40): string {
+  const clean = normalizeOgText(location);
+  if (!clean) return '';
+  if (clean.length <= maxChars) return clean;
+
+  const parts = clean
+    .split(',')
+    .map((p) => p.trim())
+    .filter(Boolean);
+  let result = parts[0] || clean;
+
+  const isStreetLike = (segment: string) =>
+    /\d/.test(segment) || /^(gewerbehof|straße|str\.|platz|allee|weg|am\s)/i.test(segment);
+
+  if (parts.length > 1 && !isStreetLike(parts[1])) {
+    const withSecond = `${result}, ${parts[1]}`;
+    if (withSecond.length <= maxChars) {
+      result = withSecond;
+    }
+  }
+
+  if (
+    /karlsruhe/i.test(clean) &&
+    !/karlsruhe/i.test(result) &&
+    `${result}, Karlsruhe`.length <= maxChars
+  ) {
+    result = `${result}, Karlsruhe`;
+  }
+
+  return result.length <= maxChars ? result : truncateText(result, maxChars);
+}
+
+/** Deduplicates tags and selects as many chips as fit on a single footer line. */
+export function selectFittingTags(
+  tags: string[] | null | undefined,
+  maxWidthPx = FOOTER_TAGS_MAX_WIDTH,
+  fontSize = 18
+): string[] {
+  if (!Array.isArray(tags) || tags.length === 0) return [];
+  const seen = new Set<string>();
+  const result: string[] = [];
+  const gap = 10;
+  let usedWidth = 0;
+
+  for (const raw of tags) {
+    const normalized = truncateText(raw, 22);
+    if (!normalized) continue;
+    const key = normalized.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const chipWidth = Math.ceil(normalized.length * fontSize * 0.54) + 34;
+    const needed = result.length > 0 ? gap + chipWidth : chipWidth;
+    if (usedWidth + needed > maxWidthPx) continue;
+    usedWidth += needed;
+    result.push(normalized);
+  }
+
+  return result;
+}
+
+function toIsoDate(value: string | Date): string {
+  return value instanceof Date ? value.toISOString().slice(0, 10) : String(value).slice(0, 10);
+}
+
+function toLocalIsoToday(now: Date): string {
+  return [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0'),
+  ].join('-');
+}
+
+function formatMonthShortUpper(date: Date): string {
+  return date.toLocaleDateString('de-DE', { month: 'short' }).replace(/\.$/, '').toUpperCase();
+}
+
+function formatWeekdayShort(date: Date): string {
+  const wd = date.toLocaleDateString('de-DE', { weekday: 'short' });
+  return wd.endsWith('.') ? wd : `${wd}.`;
+}
+
+/** Builds structured schedule fields for the rich event calendar-leaf card. */
+export function buildEventOgSchedule(
+  event: {
+    dates?: Array<string | Date> | null;
+    isRegularMeeting?: boolean | null;
+    rhythm?: string | null;
+    startTime?: string | null;
+    endTime?: string | null;
+    location?: string | null;
+  },
+  now: Date = new Date()
+): OgEventSchedule | undefined {
+  const rawDates = Array.isArray(event.dates) ? event.dates.filter(Boolean) : [];
+  const isoDates = [
+    ...new Set(rawDates.map(toIsoDate).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))),
+  ].sort();
+  if (isoDates.length === 0) return undefined;
+
+  const runs = groupConsecutiveDateStrings(isoDates);
+  if (runs.length === 0) return undefined;
+
+  const todayIso = toLocalIsoToday(now);
+  const isRecurring = Boolean(event.isRegularMeeting) || runs.length > 1;
+  const effectiveIso = getEffectiveEventDate({ dates: isoDates }, now);
+  const allPast = isoDates[isoDates.length - 1] < todayIso;
+
+  let activeRun = runs[0];
+  if (isRecurring) {
+    if (allPast) {
+      activeRun = runs[runs.length - 1];
+    } else if (effectiveIso) {
+      activeRun = runs.find((run) => run.includes(effectiveIso)) || runs[0];
+    }
+  }
+
+  const firstIso = activeRun[0];
+  const lastIso = activeRun[activeRun.length - 1];
+  const firstDate = parseDateSafe(firstIso);
+  const lastDate = parseDateSafe(lastIso);
+  const isMultiDay = activeRun.length > 1 && lastIso !== firstIso;
+
+  const firstMonthUpper = formatMonthShortUpper(firstDate);
+  const lastMonthUpper = formatMonthShortUpper(lastDate);
+  const yearShort = String(firstDate.getFullYear()).slice(-2);
+  const sameMonth =
+    firstDate.getFullYear() === lastDate.getFullYear() &&
+    firstDate.getMonth() === lastDate.getMonth();
+
+  let monthLabel: string;
+  let dayLabel: string;
+  let dateLine: string;
+
+  if (!isMultiDay) {
+    monthLabel = `${firstMonthUpper} ${yearShort}`;
+    dayLabel = String(firstDate.getDate());
+    const formatted = firstDate.toLocaleDateString('de-DE', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+    const baseLine = `${formatWeekdayShort(firstDate)}, ${formatted}`;
+    dateLine = isRecurring && lastIso >= todayIso ? `Nächster: ${baseLine}` : baseLine;
+  } else if (sameMonth) {
+    monthLabel = `${firstMonthUpper} ${yearShort}`;
+    dayLabel = `${firstDate.getDate()}–${lastDate.getDate()}`;
+    const fullMonth = firstDate.toLocaleDateString('de-DE', { month: 'long' });
+    dateLine = `${formatWeekdayShort(firstDate)}–${formatWeekdayShort(lastDate)}, ${firstDate.getDate()}.–${lastDate.getDate()}. ${fullMonth} ${firstDate.getFullYear()}`;
+  } else {
+    monthLabel = `${firstMonthUpper}/${lastMonthUpper}`;
+    dayLabel = `${firstDate.getDate()}–${lastDate.getDate()}`;
+    const startFmt = firstDate.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+    const endFmt = lastDate.toLocaleDateString('de-DE', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+    dateLine = `${startFmt} – ${endFmt}`;
+  }
+
+  let rhythmLine: string | undefined;
+  if (isRecurring && event.rhythm) {
+    const cleanedRhythm = normalizeOgText(event.rhythm)
+      .replace(/\s*(?:ab|um)\s+\d{1,2}:\d{2}\s*(?:Uhr)?$/i, '')
+      .trim();
+    if (cleanedRhythm) {
+      rhythmLine = truncateText(cleanedRhythm, 34);
+    }
+  }
+
+  const timeLine =
+    formatEventTime(event.startTime ?? undefined, event.endTime ?? undefined) || undefined;
+  const locationLine = formatShortLocation(event.location, 38) || undefined;
+
+  return {
+    monthLabel,
+    dayLabel,
+    dateLine,
+    ...(rhythmLine ? { rhythmLine } : {}),
+    ...(timeLine ? { timeLine } : {}),
+    ...(locationLine ? { locationLine } : {}),
+  };
+}
+
+/** Loads and fits a local public/ image into a 480×308 JPEG data URI for Satori without clipping text on screenshots or wide banners. */
 export async function loadPreviewImageDataUri(
-  imagePath: string | null | undefined
+  imagePath: string | null | undefined,
+  crop: 'attention' | 'top' = 'top'
 ): Promise<string | null> {
   if (!imagePath || typeof imagePath !== 'string') return null;
   const trimmed = imagePath.trim();
@@ -144,10 +415,23 @@ export async function loadPreviewImageDataUri(
     return null;
   }
   try {
-    const buf = await sharp(absPath)
-      .resize(IMG_WIDTH, IMG_HEIGHT, { fit: 'cover', position: 'top' })
-      .jpeg({ quality: 84, mozjpeg: true })
-      .toBuffer();
+    const pipeline = sharp(absPath);
+    const meta = await pipeline.metadata();
+    const ratio = meta.width && meta.height ? meta.width / meta.height : 1.5;
+    // Screenshots and very wide graphics/banners (ratio > 1.75) keep all edges intact with contain.
+    const useContain = crop === 'top' || ratio > 1.75;
+    const buf = useContain
+      ? await sharp(absPath)
+          .resize(IMG_WIDTH, IMG_HEIGHT, {
+            fit: 'contain',
+            background: { r: 255, g: 255, b: 255, alpha: 1 },
+          })
+          .jpeg({ quality: 86, mozjpeg: true })
+          .toBuffer()
+      : await sharp(absPath)
+          .resize(IMG_WIDTH, IMG_HEIGHT, { fit: 'cover', position: 'attention' })
+          .jpeg({ quality: 86, mozjpeg: true })
+          .toBuffer();
     return `data:image/jpeg;base64,${buf.toString('base64')}`;
   } catch {
     return null;
@@ -170,101 +454,360 @@ function el(
   };
 }
 
+function clockIcon(color: string): SatoriVNode {
+  return {
+    type: 'svg',
+    props: {
+      width: 18,
+      height: 18,
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: color,
+      strokeWidth: 2.2,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      style: { flexShrink: 0 },
+      children: [
+        { type: 'circle', props: { cx: 12, cy: 12, r: 9 } },
+        { type: 'path', props: { d: 'M12 7v5l3 2' } },
+      ],
+    },
+  };
+}
+
+function pinIcon(color: string): SatoriVNode {
+  return {
+    type: 'svg',
+    props: {
+      width: 18,
+      height: 18,
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: color,
+      strokeWidth: 2.2,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      style: { flexShrink: 0 },
+      children: [
+        { type: 'path', props: { d: 'M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z' } },
+        { type: 'circle', props: { cx: 12, cy: 10, r: 2.5 } },
+      ],
+    },
+  };
+}
+
+function calendarIcon(color: string): SatoriVNode {
+  return {
+    type: 'svg',
+    props: {
+      width: 18,
+      height: 18,
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: color,
+      strokeWidth: 2.2,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      style: { flexShrink: 0 },
+      children: [
+        { type: 'rect', props: { x: 3, y: 5, width: 18, height: 16, rx: 3 } },
+        { type: 'path', props: { d: 'M8 3v4M16 3v4M3 10h18' } },
+      ],
+    },
+  };
+}
+
+function buildEventScheduleBlock(schedule: OgEventSchedule): SatoriVNode {
+  const dayFontSize = schedule.dayLabel.length <= 2 ? 34 : 26;
+  const infoRows: SatoriVNode[] = [];
+
+  if (schedule.rhythmLine) {
+    infoRows.push(
+      el(
+        'div',
+        {
+          display: 'flex',
+          fontSize: 16,
+          fontWeight: 700,
+          lineHeight: 1.2,
+          color: '#c2410c',
+        },
+        schedule.rhythmLine
+      )
+    );
+  }
+
+  infoRows.push(
+    el(
+      'div',
+      {
+        display: 'flex',
+        fontSize: 22,
+        fontWeight: 700,
+        lineHeight: 1.22,
+        color: '#1a1a1a',
+      },
+      schedule.dateLine
+    )
+  );
+
+  if (schedule.timeLine) {
+    infoRows.push(
+      el(
+        'div',
+        {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+          fontSize: 20,
+          fontWeight: 600,
+          lineHeight: 1.25,
+          color: '#3f3a34',
+        },
+        [clockIcon('#c2410c'), el('div', { display: 'flex' }, schedule.timeLine)]
+      )
+    );
+  }
+
+  if (schedule.locationLine) {
+    infoRows.push(
+      el(
+        'div',
+        {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+          fontSize: 19,
+          fontWeight: 400,
+          lineHeight: 1.25,
+          color: '#57534e',
+        },
+        [pinIcon('#78716c'), el('div', { display: 'flex' }, schedule.locationLine)]
+      )
+    );
+  }
+
+  return el(
+    'div',
+    {
+      display: 'flex',
+      flexDirection: 'row',
+      alignItems: 'center',
+      // Subtract horizontal padding (20*2) and border (1.5*2) so Satori keeps exact 576px outer width.
+      width: LEFT_COL_WIDTH - 43,
+      padding: '16px 20px',
+      gap: 18,
+      borderRadius: 18,
+      backgroundColor: '#ffffff',
+      border: '1.5px solid #e7ddd1',
+      boxShadow: '0 8px 24px rgba(26, 26, 26, 0.06)',
+    },
+    [
+      el(
+        'div',
+        {
+          display: 'flex',
+          flexDirection: 'column',
+          width: 86,
+          minHeight: 92,
+          flexShrink: 0,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: '1.5px solid #f0cfc0',
+          backgroundColor: '#fdfaf7',
+        },
+        [
+          el(
+            'div',
+            {
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: 28,
+              backgroundColor: '#e8581c',
+              fontSize: 13,
+              fontWeight: 700,
+              letterSpacing: '0.06em',
+              color: '#ffffff',
+            },
+            schedule.monthLabel
+          ),
+          el(
+            'div',
+            {
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flex: 1,
+              fontSize: dayFontSize,
+              fontWeight: 700,
+              letterSpacing: '-0.02em',
+              color: '#1a1a1a',
+            },
+            schedule.dayLabel
+          ),
+        ]
+      ),
+      el(
+        'div',
+        {
+          display: 'flex',
+          flexDirection: 'column',
+          flex: 1,
+          gap: 6,
+          minWidth: 0,
+        },
+        infoRows
+      ),
+    ]
+  );
+}
+
 /**
  * Builds the Satori VNode tree for a 1200×630 OK Lab Karlsruhe OpenGraph card
- * (centered pills + centered title + optional teaser + rounded-top bottom preview).
+ * (header bar + editorial split columns with 4:3 visual frame + single-line footer).
  */
 export function buildOgCardVNode(
   card: OgCardInput,
   imageDataUri?: string | null,
   logoDataUri?: string | null
 ): SatoriVNode {
-  const title = truncateText(card.title, 78);
-  const titleSize = pickTitleFontSize(title);
-  const subtitle = card.subtitle ? truncateText(card.subtitle, 142) : '';
-  const metaPill = card.metaPill ? truncateText(card.metaPill, 64) : '';
-  const tags = (card.tags || [])
-    .map((t) => String(t).trim())
+  const cleanTitle = normalizeOgText(card.title);
+  const titleSize = pickTitleFontSize(cleanTitle);
+  const fittedTitle = fitTextToLines(cleanTitle, LEFT_COL_WIDTH, titleSize, 3, true);
+  const subtitleMaxLines = fittedTitle.lines >= 3 ? 3 : 4;
+  const fittedSubtitle =
+    !card.eventSchedule && card.subtitle
+      ? fitTextToLines(card.subtitle, LEFT_COL_WIDTH, 23, subtitleMaxLines, false)
+      : { text: '', lines: 0 };
+
+  const badge = truncateText(card.badge, 28);
+  const formats = (card.formats || [])
+    .map((f) => normalizeOgText(f).toUpperCase())
     .filter(Boolean)
-    .slice(0, 5);
+    .slice(0, 4);
+  const footerTags = selectFittingTags(card.tags, FOOTER_TAGS_MAX_WIDTH, 18);
+  const fallbackChips = formats.length > 0 ? formats : footerTags.slice(0, 4);
 
-  const pills: SatoriVNode[] = [
-    el(
-      'div',
-      {
-        display: 'flex',
-        alignItems: 'center',
-        gap: 8,
-        padding: '7px 16px',
-        borderRadius: 999,
-        backgroundColor: '#f3ece4',
-        border: '1px solid #e7ddd1',
-        fontSize: 18,
-        fontWeight: 600,
-        color: '#3f3a34',
-      },
-      [
-        logoDataUri
-          ? el('img', { width: 20, height: 22, borderRadius: 2 }, undefined, { src: logoDataUri })
-          : el('div', {
-              width: 10,
-              height: 10,
-              borderRadius: 999,
-              backgroundColor: '#e8581c',
-            }),
-        'ok-lab-karlsruhe.de',
-      ]
-    ),
-    el(
-      'div',
-      {
-        display: 'flex',
-        alignItems: 'center',
-        padding: '7px 16px',
-        borderRadius: 999,
-        backgroundColor: '#fdece4',
-        border: '1px solid #f7c7b2',
-        fontSize: 18,
-        fontWeight: 600,
-        color: '#c2410c',
-      },
-      truncateText(card.badge, 32)
-    ),
-  ];
+  const leftChildren: SatoriVNode[] = [];
 
-  if (metaPill) {
-    pills.push(
+  if (!card.eventSchedule && card.highlightMeta && card.highlightMetaKind === 'date') {
+    leftChildren.push(
       el(
         'div',
         {
           display: 'flex',
           alignItems: 'center',
-          padding: '7px 16px',
-          borderRadius: 999,
-          backgroundColor: '#ffffff',
-          border: '1px solid #e7ddd1',
-          fontSize: 18,
+          gap: 8,
+          fontSize: 21,
           fontWeight: 600,
-          color: '#3f3a34',
+          color: '#c2410c',
         },
-        metaPill
+        [
+          calendarIcon('#c2410c'),
+          el('div', { display: 'flex' }, normalizeOgText(card.highlightMeta)),
+        ]
       )
     );
   }
 
-  const bottomFrame = imageDataUri
+  leftChildren.push(
+    el(
+      'div',
+      {
+        display: 'flex',
+        fontSize: titleSize,
+        fontWeight: 700,
+        lineHeight: 1.12,
+        letterSpacing: '-0.025em',
+        color: '#1a1a1a',
+      },
+      fittedTitle.text
+    )
+  );
+
+  if (card.eventSchedule) {
+    leftChildren.push(buildEventScheduleBlock(card.eventSchedule));
+  } else {
+    if (fittedSubtitle.text) {
+      leftChildren.push(
+        el(
+          'div',
+          {
+            display: 'flex',
+            fontSize: 23,
+            fontWeight: 400,
+            lineHeight: 1.38,
+            color: '#4b4640',
+          },
+          fittedSubtitle.text
+        )
+      );
+    }
+
+    if (formats.length > 0) {
+      leftChildren.push(
+        el(
+          'div',
+          {
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 10,
+            marginTop: 2,
+          },
+          formats.map((fmt) =>
+            el(
+              'div',
+              {
+                display: 'flex',
+                alignItems: 'center',
+                padding: '6px 14px',
+                borderRadius: 10,
+                backgroundColor: '#f3ece4',
+                border: '1.5px solid #d6cbbd',
+                fontSize: 20,
+                fontWeight: 700,
+                color: '#1c1917',
+              },
+              fmt
+            )
+          )
+        )
+      );
+    }
+
+    if (card.highlightMeta && card.highlightMetaKind === 'stat') {
+      leftChildren.push(
+        el(
+          'div',
+          {
+            display: 'flex',
+            fontSize: 21,
+            fontWeight: 700,
+            color: '#c2410c',
+          },
+          normalizeOgText(card.highlightMeta)
+        )
+      );
+    }
+  }
+
+  const rightFrame = imageDataUri
     ? el(
         'div',
         {
           display: 'flex',
-          width: PREVIEW_WIDTH,
-          height: PREVIEW_HEIGHT,
-          padding: '4px 4px 0 4px',
-          borderTopLeftRadius: 22,
-          borderTopRightRadius: 22,
-          overflow: 'hidden',
+          alignItems: 'center',
+          justifyContent: 'center',
+          // Content width/height plus padding (6*2) and border (1*2) equals IMAGE_FRAME_WIDTH×HEIGHT.
+          width: IMG_WIDTH,
+          height: IMG_HEIGHT,
+          flexShrink: 0,
+          padding: IMAGE_FRAME_PAD,
+          borderRadius: 20,
           backgroundColor: '#ffffff',
-          boxShadow: '0 18px 40px rgba(26, 26, 26, 0.14)',
+          border: '1px solid #ece3d8',
+          boxShadow: '0 16px 36px rgba(26, 26, 26, 0.12)',
         },
         [
           el(
@@ -272,10 +815,9 @@ export function buildOgCardVNode(
             {
               width: IMG_WIDTH,
               height: IMG_HEIGHT,
-              borderTopLeftRadius: 18,
-              borderTopRightRadius: 18,
+              borderRadius: 14,
               objectFit: 'cover',
-              objectPosition: 'top center',
+              objectPosition: card.imageCrop === 'attention' ? 'center center' : 'top center',
             },
             undefined,
             { src: imageDataUri }
@@ -289,50 +831,56 @@ export function buildOgCardVNode(
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 20,
-          width: PREVIEW_WIDTH,
-          height: PREVIEW_HEIGHT,
-          padding: '28px 48px',
-          borderTopLeftRadius: 22,
-          borderTopRightRadius: 22,
-          borderTop: '4px solid #ffffff',
-          borderLeft: '4px solid #ffffff',
-          borderRight: '4px solid #ffffff',
+          gap: 22,
+          // Subtract padding (32*2, 28*2) and border (1.5*2) so outer box matches IMAGE_FRAME_WIDTH×HEIGHT.
+          width: IMAGE_FRAME_WIDTH - 67,
+          height: IMAGE_FRAME_HEIGHT - 59,
+          flexShrink: 0,
+          padding: '28px 32px',
+          borderRadius: 20,
           backgroundColor: '#f5efe8',
-          boxShadow: '0 18px 40px rgba(26, 26, 26, 0.10)',
+          border: '1.5px solid #e7ddd1',
+          boxShadow: '0 12px 28px rgba(26, 26, 26, 0.06)',
         },
         [
+          el('div', {
+            display: 'flex',
+            width: 56,
+            height: 5,
+            borderRadius: 99,
+            backgroundColor: '#e8581c',
+          }),
           logoDataUri
-            ? el('img', { width: 52, height: 60 }, undefined, { src: logoDataUri })
+            ? el('img', { width: 76, height: 88 }, undefined, { src: logoDataUri })
             : el('div', {
-                width: 44,
-                height: 44,
-                borderRadius: 12,
+                width: 64,
+                height: 64,
+                borderRadius: 16,
                 backgroundColor: '#e8581c',
               }),
-          tags.length > 0
+          fallbackChips.length > 0
             ? el(
                 'div',
                 {
                   display: 'flex',
                   flexWrap: 'wrap',
                   justifyContent: 'center',
-                  gap: 12,
+                  gap: 10,
                 },
-                tags.map((tag) =>
+                fallbackChips.map((chip) =>
                   el(
                     'div',
                     {
                       display: 'flex',
-                      padding: '8px 18px',
+                      padding: '7px 16px',
                       borderRadius: 999,
                       backgroundColor: '#ffffff',
                       border: '1px solid #e7ddd1',
-                      fontSize: 20,
+                      fontSize: 19,
                       fontWeight: 600,
                       color: '#3f3a34',
                     },
-                    tag
+                    chip
                   )
                 )
               )
@@ -340,7 +888,8 @@ export function buildOgCardVNode(
                 'div',
                 {
                   display: 'flex',
-                  fontSize: 22,
+                  textAlign: 'center',
+                  fontSize: 20,
                   fontWeight: 600,
                   color: '#57534e',
                 },
@@ -354,13 +903,11 @@ export function buildOgCardVNode(
     {
       display: 'flex',
       flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'space-between',
       width: OG_CARD_WIDTH,
       height: OG_CARD_HEIGHT,
       backgroundColor: '#fdfaf7',
       backgroundImage:
-        'radial-gradient(circle at 12% 100%, rgba(232, 88, 28, 0.12), transparent 42%), radial-gradient(circle at 88% 100%, rgba(232, 88, 28, 0.08), transparent 40%)',
+        'radial-gradient(circle at 92% 96%, rgba(232, 88, 28, 0.08), transparent 44%), radial-gradient(circle at 8% 4%, rgba(232, 88, 28, 0.05), transparent 36%)',
       fontFamily: 'Inter',
       color: '#1a1a1a',
       position: 'relative',
@@ -372,68 +919,173 @@ export function buildOgCardVNode(
         width: OG_CARD_WIDTH,
         height: 8,
         backgroundColor: '#e8581c',
+        flexShrink: 0,
       }),
       el(
         'div',
         {
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: 1060,
           flex: 1,
-          padding: '22px 24px 18px',
-          gap: 16,
-          textAlign: 'center',
+          padding: `${OUTER_PAD_TOP}px ${OUTER_PAD_X}px ${OUTER_PAD_BOTTOM}px`,
+          width: OG_CARD_WIDTH,
         },
         [
+          // Row 1: Header
           el(
             'div',
             {
               display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
+              justifyContent: 'space-between',
               alignItems: 'center',
-              gap: 10,
+              width: CONTENT_WIDTH,
+              height: 50,
+              flexShrink: 0,
             },
-            pills
+            [
+              el(
+                'div',
+                {
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 14,
+                },
+                [
+                  logoDataUri
+                    ? el('img', { width: 42, height: 48 }, undefined, { src: logoDataUri })
+                    : el('div', {
+                        width: 36,
+                        height: 36,
+                        borderRadius: 10,
+                        backgroundColor: '#e8581c',
+                      }),
+                  el(
+                    'div',
+                    {
+                      display: 'flex',
+                      fontSize: 24,
+                      fontWeight: 700,
+                      letterSpacing: '-0.015em',
+                      color: '#1a1a1a',
+                    },
+                    'OK Lab Karlsruhe'
+                  ),
+                ]
+              ),
+              el(
+                'div',
+                {
+                  display: 'flex',
+                  alignItems: 'center',
+                  padding: '8px 18px',
+                  borderRadius: 999,
+                  backgroundColor: '#fdece4',
+                  border: '1.5px solid #f5c2aa',
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: '#b83c0a',
+                },
+                badge
+              ),
+            ]
           ),
+          // Row 2: Main 2-column split
           el(
             'div',
             {
               display: 'flex',
-              justifyContent: 'center',
-              textAlign: 'center',
-              fontSize: titleSize,
-              fontWeight: 700,
-              lineHeight: 1.12,
-              letterSpacing: '-0.02em',
-              color: '#1a1a1a',
-              maxWidth: 1000,
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              width: CONTENT_WIDTH,
+              height: MAIN_HEIGHT,
+              marginTop: 20,
+              gap: COL_GAP,
+              flexShrink: 0,
             },
-            title
+            [
+              el(
+                'div',
+                {
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  width: LEFT_COL_WIDTH,
+                  height: MAIN_HEIGHT,
+                  gap: 20,
+                },
+                leftChildren
+              ),
+              rightFrame,
+            ]
           ),
-          ...(subtitle
-            ? [
-                el(
-                  'div',
-                  {
-                    display: 'flex',
-                    justifyContent: 'center',
-                    textAlign: 'center',
-                    fontSize: 22,
-                    fontWeight: 400,
-                    lineHeight: 1.35,
-                    color: '#57534e',
-                    maxWidth: 940,
-                  },
-                  subtitle
-                ),
-              ]
-            : []),
+          // Row 3: Footer
+          el(
+            'div',
+            {
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              width: CONTENT_WIDTH,
+              height: 46,
+              marginTop: 18,
+              paddingTop: 14,
+              borderTop: '1px solid #e9e0d5',
+              flexShrink: 0,
+            },
+            [
+              footerTags.length > 0
+                ? el(
+                    'div',
+                    {
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      maxWidth: FOOTER_TAGS_MAX_WIDTH,
+                      overflow: 'hidden',
+                    },
+                    footerTags.map((tag) =>
+                      el(
+                        'div',
+                        {
+                          display: 'flex',
+                          alignItems: 'center',
+                          padding: '5px 14px',
+                          borderRadius: 999,
+                          backgroundColor: '#f3ece4',
+                          border: '1px solid #e7ddd1',
+                          fontSize: 18,
+                          fontWeight: 600,
+                          color: '#4b4640',
+                        },
+                        tag
+                      )
+                    )
+                  )
+                : el(
+                    'div',
+                    {
+                      display: 'flex',
+                      fontSize: 18,
+                      fontWeight: 400,
+                      color: '#78716c',
+                    },
+                    'Civic Tech & Open Data · Karlsruhe'
+                  ),
+              el(
+                'div',
+                {
+                  display: 'flex',
+                  fontSize: 20,
+                  fontWeight: 600,
+                  color: '#57534e',
+                },
+                'ok-lab-karlsruhe.de'
+              ),
+            ]
+          ),
         ]
       ),
-      bottomFrame,
     ]
   );
 }
@@ -441,7 +1093,7 @@ export function buildOgCardVNode(
 /** Renders an OpenGraph card directly into a 1200×630 PNG buffer. */
 export async function renderOgCardPng(card: OgCardInput): Promise<Buffer> {
   const [imageDataUri, logoDataUri] = await Promise.all([
-    loadPreviewImageDataUri(card.image),
+    loadPreviewImageDataUri(card.image, card.imageCrop ?? 'top'),
     loadLogoDataUri(),
   ]);
   const vnode = buildOgCardVNode(card, imageDataUri, logoDataUri);
