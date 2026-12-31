@@ -9,7 +9,7 @@ image: /assets/images/projects/karlsunruh/image.webp
 imageAlt: Screenshot des Veranstaltungskalenders KarlsUNRUH (karlsunruh.org)
 scope: external
 status: active
-category: 'Kultur & Stadtgesellschaft'
+category: 'Kultur & Stadt'
 tags:
   - Kalender
   - Events

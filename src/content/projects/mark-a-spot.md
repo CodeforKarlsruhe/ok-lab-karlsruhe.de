@@ -10,7 +10,7 @@ imageAlt: >-
   (© civicpatches / Mark-a-Spot)
 scope: external
 status: active
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - Open Source
   - Verwaltung

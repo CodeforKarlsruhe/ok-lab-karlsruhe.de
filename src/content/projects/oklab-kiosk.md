@@ -10,7 +10,7 @@ imageAlt: >-
   Lab Karlsruhe / Alexander Melde)
 scope: internal
 status: active
-category: 'Dateninfrastruktur & Werkzeuge'
+category: 'Daten & Tools'
 tags:
   - Kiosk
   - Events

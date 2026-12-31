@@ -6,7 +6,7 @@ image: /assets/images/projects/rogl/image.webp
 imageAlt: 'Projektbild zu ROGL – Regionale Open Government Labore (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - Open Government
   - Bürgerbeteiligung

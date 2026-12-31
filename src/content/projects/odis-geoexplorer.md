@@ -10,7 +10,7 @@ imageAlt: >-
   Technologiestiftung Berlin)
 scope: external
 status: active
-category: 'Dateninfrastruktur & Werkzeuge'
+category: 'Daten & Tools'
 tags:
   - Geodaten
   - KI

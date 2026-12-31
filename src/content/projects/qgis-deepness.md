@@ -10,7 +10,7 @@ imageAlt: >-
   Przemysław Aszkowski & Bartosz Ptak, Apache 2.0)
 scope: external
 status: active
-category: 'Dateninfrastruktur & Werkzeuge'
+category: 'Daten & Tools'
 tags:
   - QGIS
   - KI

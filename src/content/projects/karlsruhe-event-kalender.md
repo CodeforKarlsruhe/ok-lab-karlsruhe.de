@@ -9,7 +9,7 @@ image: /assets/images/projects/karlsruhe-event-kalender/image.webp
 imageAlt: Screenshot des offiziellen Veranstaltungskalenders der Stadt Karlsruhe (kalender.karlsruhe.de)
 scope: idea
 status: idea
-category: 'Kultur & Stadtgesellschaft'
+category: 'Kultur & Stadt'
 tags:
   - Kalender
   - Events

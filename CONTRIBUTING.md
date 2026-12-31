@@ -50,7 +50,7 @@ Alle Rasterbilder unter `public/assets/images/` (außer `.svg` und Favicons) sol
 
 ## Tags & Kategorien
 
-Jeder Eintrag behält genau **eine** kanonische `category` (Projekte: `Urban Data`, `Umwelt & Klima`, `Politik & Transparenz`, `Dateninfrastruktur & Werkzeuge`, `Kultur & Stadtgesellschaft`, `Barrierefreiheit`). Tags ergänzen den Eintrag um konkrete Themen (empfohlen: 2–5 spezifische Tags):
+Jeder Eintrag behält genau **eine** kanonische `category` (Projekte: `Urban Data`, `Umwelt & Klima`, `Politik`, `Daten & Tools`, `Kultur & Stadt`, `Barrierefreiheit`). Tags ergänzen den Eintrag um konkrete Themen (empfohlen: 2–5 spezifische Tags):
 
 - **Nicht als Tag vergeben (Stopp-Tags):** den Ortsnamen `Karlsruhe`, zu generische Begriffe wie `Daten`, `Projekte`, `Open Data` oder `Civic Tech` (beschreiben die Mission der gesamten Website statt eines einzelnen Eintrags), den redundanten Tag `Gastauftritt` (wird über externe `organizationIds` abgebildet) sowie die eigene `category` desselben Eintrags.
 - **Empfohlene Tag-Dimensionen:**

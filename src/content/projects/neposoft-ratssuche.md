@@ -10,7 +10,7 @@ imageAlt: >-
   / OK Lab Karlsruhe)
 scope: external
 status: active
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - RIS
   - Ratsinformationssystem

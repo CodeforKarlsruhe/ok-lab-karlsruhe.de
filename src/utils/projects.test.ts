@@ -34,8 +34,8 @@ function mockProject(
 describe('getRelatedProjects', () => {
   it('returns explicit related projects and title "Verknüpfte Projekte"', () => {
     const current = mockProject('p1', 'Urban Data', 'internal', ['p2', 'p3']);
-    const p2 = mockProject('p2', 'Dateninfrastruktur & Werkzeuge', 'internal');
-    const p3 = mockProject('p3', 'Politik & Transparenz', 'external');
+    const p2 = mockProject('p2', 'Daten & Tools', 'internal');
+    const p3 = mockProject('p3', 'Politik', 'external');
     const p4 = mockProject('p4', 'Urban Data', 'internal');
 
     const result = getRelatedProjects(current, [current, p2, p3, p4]);
@@ -49,7 +49,7 @@ describe('getRelatedProjects', () => {
     const current = mockProject('p1', 'Urban Data', 'internal');
     const p2 = mockProject('p2', 'Urban Data', 'internal');
     const p3 = mockProject('p3', 'Urban Data', 'external');
-    const p4 = mockProject('p4', 'Politik & Transparenz', 'internal');
+    const p4 = mockProject('p4', 'Politik', 'internal');
 
     const result = getRelatedProjects(current, [current, p2, p3, p4]);
 
@@ -61,7 +61,7 @@ describe('getRelatedProjects', () => {
   it('falls back to other projects and title "Weitere Projekte" if no project in the same category exists', () => {
     const current = mockProject('p1', 'Urban Data', 'internal');
     const p2 = mockProject('p2', 'Umwelt & Klima', 'internal');
-    const p3 = mockProject('p3', 'Politik & Transparenz', 'external');
+    const p3 = mockProject('p3', 'Politik', 'external');
 
     const result = getRelatedProjects(current, [current, p2, p3]);
 
@@ -83,9 +83,9 @@ describe('getRelatedProjects', () => {
   });
 
   it('falls back to any ideas with title "Weitere Ideen" if no same category idea exists', () => {
-    const currentIdea = mockProject('i1', 'Dateninfrastruktur & Werkzeuge', 'idea');
-    const otherIdea = mockProject('i2', 'Politik & Transparenz', 'idea');
-    const regularProject = mockProject('p1', 'Dateninfrastruktur & Werkzeuge', 'internal');
+    const currentIdea = mockProject('i1', 'Daten & Tools', 'idea');
+    const otherIdea = mockProject('i2', 'Politik', 'idea');
+    const regularProject = mockProject('p1', 'Daten & Tools', 'internal');
 
     const result = getRelatedProjects(currentIdea, [currentIdea, otherIdea, regularProject]);
 
@@ -96,7 +96,7 @@ describe('getRelatedProjects', () => {
 
   it('returns explicit related projects for ideas too', () => {
     const currentIdea = mockProject('i1', 'Urban Data', 'idea', ['p2']);
-    const p2 = mockProject('p2', 'Dateninfrastruktur & Werkzeuge', 'internal');
+    const p2 = mockProject('p2', 'Daten & Tools', 'internal');
     const result = getRelatedProjects(currentIdea, [currentIdea, p2]);
 
     expect(result.type).toBe('explicit');
@@ -105,10 +105,10 @@ describe('getRelatedProjects', () => {
   });
 
   it('respects the limit argument', () => {
-    const current = mockProject('p1', 'Kultur & Stadtgesellschaft', 'internal');
-    const p2 = mockProject('p2', 'Kultur & Stadtgesellschaft', 'internal');
-    const p3 = mockProject('p3', 'Kultur & Stadtgesellschaft', 'internal');
-    const p4 = mockProject('p4', 'Kultur & Stadtgesellschaft', 'internal');
+    const current = mockProject('p1', 'Kultur & Stadt', 'internal');
+    const p2 = mockProject('p2', 'Kultur & Stadt', 'internal');
+    const p3 = mockProject('p3', 'Kultur & Stadt', 'internal');
+    const p4 = mockProject('p4', 'Kultur & Stadt', 'internal');
 
     const result = getRelatedProjects(current, [current, p2, p3, p4], 2);
 
@@ -125,8 +125,8 @@ describe('getRelatedProjects', () => {
 
   it('resolves incoming backlinks bidirectionally even when current project has no outgoing links', () => {
     const p1 = mockProject('p1', 'Urban Data', 'internal', ['p2']);
-    const p2 = mockProject('p2', 'Dateninfrastruktur & Werkzeuge', 'internal', []);
-    const p3 = mockProject('p3', 'Kultur & Stadtgesellschaft', 'internal', [
+    const p2 = mockProject('p2', 'Daten & Tools', 'internal', []);
+    const p3 = mockProject('p3', 'Kultur & Stadt', 'internal', [
       { collection: 'projects', id: 'p2' },
     ]);
 
@@ -139,10 +139,10 @@ describe('getRelatedProjects', () => {
 
   it('merges outgoing links first, deduplicates mutual links, and does not cap curated explicit links by limit', () => {
     const p1 = mockProject('p1', 'Urban Data', 'internal', ['p2', 'p3']);
-    const p2 = mockProject('p2', 'Dateninfrastruktur & Werkzeuge', 'internal', ['p1']);
-    const p3 = mockProject('p3', 'Politik & Transparenz', 'external');
-    const p4 = mockProject('p4', 'Kultur & Stadtgesellschaft', 'internal', ['p1']);
-    const p5 = mockProject('p5', 'Kultur & Stadtgesellschaft', 'internal', ['p1']);
+    const p2 = mockProject('p2', 'Daten & Tools', 'internal', ['p1']);
+    const p3 = mockProject('p3', 'Politik', 'external');
+    const p4 = mockProject('p4', 'Kultur & Stadt', 'internal', ['p1']);
+    const p5 = mockProject('p5', 'Kultur & Stadt', 'internal', ['p1']);
 
     const result = getRelatedProjects(p1, [p1, p2, p3, p4, p5], 3);
 
@@ -153,33 +153,21 @@ describe('getRelatedProjects', () => {
   it('ranks tag-overlapping projects case-insensitively with deterministic id tie-break', () => {
     const current = mockProject(
       'p1',
-      'Politik & Transparenz',
+      'Politik',
       'internal',
       [],
       ['RIS', 'Open Government', 'Transparenz']
     );
-    const pLow = mockProject(
-      'p-low',
-      'Kultur & Stadtgesellschaft',
-      'internal',
-      [],
-      ['open government']
-    );
-    const pHighB = mockProject(
-      'p-b',
-      'Dateninfrastruktur & Werkzeuge',
-      'external',
-      [],
-      ['ris', 'open government']
-    );
+    const pLow = mockProject('p-low', 'Kultur & Stadt', 'internal', [], ['open government']);
+    const pHighB = mockProject('p-b', 'Daten & Tools', 'external', [], ['ris', 'open government']);
     const pHighA = mockProject(
       'p-a',
-      'Dateninfrastruktur & Werkzeuge',
+      'Daten & Tools',
       'internal',
       [],
       ['RIS', 'Open Government', 'open government']
     );
-    const pSameCatNoTag = mockProject('p-cat', 'Politik & Transparenz', 'internal', [], []);
+    const pSameCatNoTag = mockProject('p-cat', 'Politik', 'internal', [], []);
 
     const result = getRelatedProjects(current, [current, pLow, pHighB, pHighA, pSameCatNoTag], 3);
 
@@ -189,15 +177,9 @@ describe('getRelatedProjects', () => {
   });
 
   it('matches scope for tag-overlap tier and returns "Ähnliche Ideen" for ideas', () => {
-    const currentIdea = mockProject('i1', 'Politik & Transparenz', 'idea', [], ['OParl', 'RIS']);
-    const matchingIdea = mockProject('i2', 'Dateninfrastruktur & Werkzeuge', 'idea', [], ['ris']);
-    const regularProject = mockProject(
-      'p1',
-      'Politik & Transparenz',
-      'internal',
-      [],
-      ['OParl', 'RIS']
-    );
+    const currentIdea = mockProject('i1', 'Politik', 'idea', [], ['OParl', 'RIS']);
+    const matchingIdea = mockProject('i2', 'Daten & Tools', 'idea', [], ['ris']);
+    const regularProject = mockProject('p1', 'Politik', 'internal', [], ['OParl', 'RIS']);
 
     const result = getRelatedProjects(currentIdea, [currentIdea, matchingIdea, regularProject]);
 
@@ -207,24 +189,18 @@ describe('getRelatedProjects', () => {
   });
 
   it('prefers explicit links over tag overlap and caps tag matches by limit', () => {
-    const current = mockProject(
-      'p1',
-      'Politik & Transparenz',
-      'internal',
-      ['p-exp'],
-      ['RIS', 'OParl']
-    );
-    const pExp = mockProject('p-exp', 'Kultur & Stadtgesellschaft', 'internal', [], []);
-    const pTag = mockProject('p-tag', 'Politik & Transparenz', 'internal', [], ['RIS', 'OParl']);
+    const current = mockProject('p1', 'Politik', 'internal', ['p-exp'], ['RIS', 'OParl']);
+    const pExp = mockProject('p-exp', 'Kultur & Stadt', 'internal', [], []);
+    const pTag = mockProject('p-tag', 'Politik', 'internal', [], ['RIS', 'OParl']);
 
     const explicitResult = getRelatedProjects(current, [current, pExp, pTag]);
     expect(explicitResult.type).toBe('explicit');
     expect(explicitResult.projects.map((p) => p.id)).toEqual(['p-exp']);
 
-    const currentNoExplicit = mockProject('p2', 'Politik & Transparenz', 'internal', [], ['RIS']);
-    const t1 = mockProject('t1', 'Dateninfrastruktur & Werkzeuge', 'internal', [], ['ris']);
-    const t2 = mockProject('t2', 'Dateninfrastruktur & Werkzeuge', 'internal', [], ['RIS']);
-    const t3 = mockProject('t3', 'Dateninfrastruktur & Werkzeuge', 'internal', [], ['ris']);
+    const currentNoExplicit = mockProject('p2', 'Politik', 'internal', [], ['RIS']);
+    const t1 = mockProject('t1', 'Daten & Tools', 'internal', [], ['ris']);
+    const t2 = mockProject('t2', 'Daten & Tools', 'internal', [], ['RIS']);
+    const t3 = mockProject('t3', 'Daten & Tools', 'internal', [], ['ris']);
 
     const limitedResult = getRelatedProjects(currentNoExplicit, [currentNoExplicit, t3, t1, t2], 2);
     expect(limitedResult.type).toBe('tags');
@@ -235,9 +211,9 @@ describe('getRelatedProjects', () => {
 describe('getLighthouseProjects', () => {
   it('selects configured projects first and fills remaining slots with newest featured ones', () => {
     const makeProj = (id: string, featured = false, date?: string) => ({
-      ...mockProject(id, 'Kultur & Stadtgesellschaft', 'internal'),
+      ...mockProject(id, 'Kultur & Stadt', 'internal'),
       data: {
-        ...mockProject(id, 'Kultur & Stadtgesellschaft', 'internal').data,
+        ...mockProject(id, 'Kultur & Stadt', 'internal').data,
         featured,
         date,
       },

@@ -159,10 +159,10 @@ describe('generateProjectList', () => {
   it('maps categories correctly to codefor taxonomy', () => {
     const projects = [
       mockProject('p-umwelt', { category: 'Umwelt & Klima' }),
-      mockProject('p-politik', { category: 'Politik & Transparenz' }),
+      mockProject('p-politik', { category: 'Politik' }),
       mockProject('p-barrier', { category: 'Barrierefreiheit' }),
-      mockProject('p-infra', { category: 'Dateninfrastruktur & Werkzeuge' }),
-      mockProject('p-kultur', { category: 'Kultur & Stadtgesellschaft' }),
+      mockProject('p-infra', { category: 'Daten & Tools' }),
+      mockProject('p-kultur', { category: 'Kultur & Stadt' }),
     ];
 
     const payload = generateProjectList({

@@ -6,7 +6,7 @@ image: /assets/images/projects/desinformationssystem/image.webp
 imageAlt: Screenshot DIS
 scope: external
 status: active
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - RIS
   - Ratsinformationssystem

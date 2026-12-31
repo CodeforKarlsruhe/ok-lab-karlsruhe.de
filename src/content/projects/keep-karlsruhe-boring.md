@@ -8,7 +8,7 @@ image: /assets/images/projects/keep-karlsruhe-boring/image.webp
 imageAlt: Screenshot des Veranstaltungskalenders Keep Karlsruhe Boring (keepkarlsruheboring.org)
 scope: external
 status: active
-category: 'Kultur & Stadtgesellschaft'
+category: 'Kultur & Stadt'
 tags:
   - Kalender
   - Events

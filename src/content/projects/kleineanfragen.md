@@ -9,7 +9,7 @@ image: /assets/images/projects/kleineanfragen/image.webp
 imageAlt: Kleine Anfragen Portal Live
 scope: external
 status: completed
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - Parlament
   - Recherche

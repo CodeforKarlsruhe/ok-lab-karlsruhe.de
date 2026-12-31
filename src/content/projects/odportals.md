@@ -9,7 +9,7 @@ image: /assets/images/projects/odportals/image.webp
 imageAlt: 'Kartenübersicht der Open-Data-Portale (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
-category: 'Dateninfrastruktur & Werkzeuge'
+category: 'Daten & Tools'
 tags:
   - CKAN
   - Portale

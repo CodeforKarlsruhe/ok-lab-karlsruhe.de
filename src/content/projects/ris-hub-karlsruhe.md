@@ -11,7 +11,7 @@ imageAlt: >-
   (sitzungskalender.karlsruhe.de)
 scope: idea
 status: idea
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - RIS
   - Ratsinformationssystem

@@ -8,7 +8,7 @@ image: /assets/images/projects/gemeinderats-radar/image.webp
 imageAlt: Screenshot Gemeinderatradar
 scope: external
 status: active
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - RIS
   - Ratsinformationssystem

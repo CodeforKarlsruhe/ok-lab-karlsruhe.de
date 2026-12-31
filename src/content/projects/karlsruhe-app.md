@@ -10,7 +10,7 @@ imageAlt: >-
   WagnerWagner)
 scope: external
 status: active
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - Smart City
   - Digitales Rathaus

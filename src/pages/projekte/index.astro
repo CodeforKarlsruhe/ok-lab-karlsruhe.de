@@ -25,9 +25,9 @@ const categories = [
   'Alle',
   'Urban Data',
   'Umwelt & Klima',
-  'Politik & Transparenz',
-  'Dateninfrastruktur & Werkzeuge',
-  'Kultur & Stadtgesellschaft',
+  'Politik',
+  'Daten & Tools',
+  'Kultur & Stadt',
   'Barrierefreiheit',
 ];
 
@@ -162,23 +162,24 @@ const tabs = [
       const direct = categories.find((c) => c.toLowerCase() === normalized);
       if (direct) return direct;
 
-      if (normalized.includes('politik') || normalized.includes('transparenz'))
-        return 'Politik & Transparenz';
+      if (normalized.includes('politik') || normalized.includes('transparenz')) return 'Politik';
       if (normalized.includes('klima') || normalized.includes('umwelt')) return 'Umwelt & Klima';
       if (normalized.includes('barriere')) return 'Barrierefreiheit';
       if (normalized.includes('urban')) return 'Urban Data';
       if (
         normalized.includes('infra') ||
         normalized.includes('werkzeug') ||
+        normalized.includes('tool') ||
         normalized.includes('open')
       )
-        return 'Dateninfrastruktur & Werkzeuge';
+        return 'Daten & Tools';
       if (
         normalized.includes('kultur') ||
+        normalized.includes('stadt') ||
         normalized.includes('gesellschaft') ||
         normalized.includes('civic')
       )
-        return 'Kultur & Stadtgesellschaft';
+        return 'Kultur & Stadt';
 
       return null;
     }

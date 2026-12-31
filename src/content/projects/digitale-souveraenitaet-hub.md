@@ -9,7 +9,7 @@ imageAlt: >-
   Screenshot der Kampagnenseite Digital Independence Day (© DIDay / Save Social)
 scope: idea
 status: idea
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - Digitale Souveränität
   - Open Source

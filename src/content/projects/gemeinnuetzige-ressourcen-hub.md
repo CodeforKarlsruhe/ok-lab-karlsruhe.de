@@ -9,7 +9,7 @@ imageAlt: >-
   Screenshot der Deutschen Stiftung für Engagement und Ehrenamt (© DSEE)
 scope: idea
 status: idea
-category: 'Kultur & Stadtgesellschaft'
+category: 'Kultur & Stadt'
 tags:
   - Verein
   - Non-Profit

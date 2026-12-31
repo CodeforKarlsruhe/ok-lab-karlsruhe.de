@@ -6,7 +6,7 @@ image: /assets/images/projects/ka-kommunale-haushalte-bw/image.webp
 imageAlt: 'Vorschaubild zum Projekt Kommunale Haushalte Baden-Württemberg (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
-category: 'Politik & Transparenz'
+category: 'Politik'
 tags:
   - Haushalt
   - BW
