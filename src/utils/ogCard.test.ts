@@ -181,4 +181,28 @@ describe('ogCard utilities', () => {
     expect(eventPng.readUInt32BE(16)).toBe(OG_CARD_WIDTH);
     expect(eventPng.readUInt32BE(20)).toBe(OG_CARD_HEIGHT);
   });
+
+  it('renders plain footerText without pill and leaves footer blank when footerText is empty', () => {
+    const withAuthor = buildOgCardVNode({
+      title: 'Neposoft Ratssuche',
+      badge: 'Empfehlung · Politik',
+      footerText: 'Wolfgang Radke',
+      tags: ['ShouldBeIgnored'],
+    });
+    const withAuthorStr = JSON.stringify(withAuthor);
+    expect(withAuthorStr).toContain('Wolfgang Radke');
+    expect(withAuthorStr).not.toContain('ShouldBeIgnored');
+    expect(withAuthorStr).not.toContain('Civic Tech & Open Data · Karlsruhe');
+
+    const withoutAuthor = buildOgCardVNode({
+      title: 'Strabfahrt',
+      badge: 'Empfehlung · Urban Data',
+      footerText: '',
+      tags: ['ShouldBeIgnored'],
+    });
+    const withoutAuthorStr = JSON.stringify(withoutAuthor);
+    expect(withoutAuthorStr).not.toContain('ShouldBeIgnored');
+    expect(withoutAuthorStr).not.toContain('Civic Tech & Open Data · Karlsruhe');
+    expect(withoutAuthorStr).toContain('ok-lab-karlsruhe.de');
+  });
 });

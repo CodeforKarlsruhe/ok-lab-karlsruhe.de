@@ -46,8 +46,10 @@ export interface OgCardInput {
   publisherLabel?: string;
   /** Prominent data format chips for dataset detail pages (e.g. ["CSV", "GEOJSON"]). */
   formats?: string[];
-  /** Tags or contributors/organizations for the guaranteed single-line footer bar. */
+  /** Tags for the guaranteed single-line footer bar (ignored when footerText is defined). */
   tags?: string[];
+  /** Plain text shown on the left side of the footer without a pill (empty string keeps it blank). */
+  footerText?: string;
   image?: string | null;
   /** 'attention' for photos (events/blog/home/about), 'top' for screenshots (projects/datasets/portals). */
   imageCrop?: 'attention' | 'top';
@@ -698,7 +700,10 @@ export function buildOgCardVNode(
     }
   }
 
-  const footerTags = selectFittingTags(card.tags, FOOTER_TAGS_MAX_WIDTH, 18, 32);
+  const footerTags =
+    card.footerText !== undefined
+      ? []
+      : selectFittingTags(card.tags, FOOTER_TAGS_MAX_WIDTH, 18, 32);
   const fallbackChips = formats.length > 0 ? formats : footerTags.slice(0, 4);
 
   const leftChildren: SatoriVNode[] = [];
@@ -1086,44 +1091,59 @@ export function buildOgCardVNode(
               flexShrink: 0,
             },
             [
-              footerTags.length > 0
-                ? el(
-                    'div',
-                    {
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 10,
-                      maxWidth: FOOTER_TAGS_MAX_WIDTH,
-                      overflow: 'hidden',
-                    },
-                    footerTags.map((tag) =>
-                      el(
-                        'div',
-                        {
-                          display: 'flex',
-                          alignItems: 'center',
-                          padding: '5px 14px',
-                          borderRadius: 999,
-                          backgroundColor: '#f3ece4',
-                          border: '1px solid #e7ddd1',
-                          fontSize: 18,
-                          fontWeight: 600,
-                          color: '#4b4640',
-                        },
-                        tag
+              card.footerText !== undefined
+                ? normalizeOgText(card.footerText)
+                  ? el(
+                      'div',
+                      {
+                        display: 'flex',
+                        fontSize: 20,
+                        fontWeight: 600,
+                        color: '#4b4640',
+                        maxWidth: FOOTER_TAGS_MAX_WIDTH,
+                        overflow: 'hidden',
+                      },
+                      truncateText(card.footerText, 64)
+                    )
+                  : el('div', { display: 'flex', width: 1, height: 1 })
+                : footerTags.length > 0
+                  ? el(
+                      'div',
+                      {
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 10,
+                        maxWidth: FOOTER_TAGS_MAX_WIDTH,
+                        overflow: 'hidden',
+                      },
+                      footerTags.map((tag) =>
+                        el(
+                          'div',
+                          {
+                            display: 'flex',
+                            alignItems: 'center',
+                            padding: '5px 14px',
+                            borderRadius: 999,
+                            backgroundColor: '#f3ece4',
+                            border: '1px solid #e7ddd1',
+                            fontSize: 18,
+                            fontWeight: 600,
+                            color: '#4b4640',
+                          },
+                          tag
+                        )
                       )
                     )
-                  )
-                : el(
-                    'div',
-                    {
-                      display: 'flex',
-                      fontSize: 18,
-                      fontWeight: 400,
-                      color: '#78716c',
-                    },
-                    'Civic Tech & Open Data · Karlsruhe'
-                  ),
+                  : el(
+                      'div',
+                      {
+                        display: 'flex',
+                        fontSize: 18,
+                        fontWeight: 400,
+                        color: '#78716c',
+                      },
+                      'Civic Tech & Open Data · Karlsruhe'
+                    ),
               el(
                 'div',
                 {

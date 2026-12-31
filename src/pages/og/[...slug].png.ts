@@ -262,13 +262,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
     const projectTags = (project.data.tags || []).filter(
       (t): t is string => Boolean(t) && t.trim().toLowerCase() !== categoryLower
     );
-    const contributors =
-      project.data.scope === 'external'
-        ? resolveNames(
-            [...(project.data.organizationIds || []), ...(project.data.personIds || [])],
-            new Map([...orgById, ...personById])
-          )
-        : [];
+    const isExternal = project.data.scope === 'external';
+    const contributors = isExternal
+      ? resolveNames(
+          [...(project.data.organizationIds || []), ...(project.data.personIds || [])],
+          new Map([...orgById, ...personById])
+        )
+      : [];
     paths.push({
       params: { slug: `projekte/${project.id}` },
       props: {
@@ -276,7 +276,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: project.data.title,
           subtitle: project.data.teaser || stripMarkdown(project.body || ''),
           badge: formatProjectBadge(project.data.scope, project.data.category),
-          tags: contributors.length > 0 ? contributors : projectTags,
+          ...(isExternal
+            ? { footerText: contributors.join(' · '), tags: [] }
+            : { tags: projectTags }),
           image: project.data.image,
           imageCrop: 'top',
         },
