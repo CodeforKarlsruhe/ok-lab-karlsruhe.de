@@ -82,9 +82,9 @@ Website und E-Mail-Postfächer werden bei der **STRATO GmbH**, Otto-Ostrowski-St
 
 Beim Aufruf unserer Website erhebt und speichert der Webserver von STRATO automatisch technische Zugriffsdaten in sogenannten Server-Logfiles (IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene URL, HTTP-Statuscode, übertragene Datenmenge, Referrer-URL sowie Browser- und Betriebssysteminformationen). Diese Verarbeitung dient der technischen Auslieferung, Betriebssicherheit und Abwehr von Angriffen (**Art. 6 Abs. 1 lit. f DSGVO**). Laut STRATO werden IP-Adressen zur Missbrauchs- und Störungsbeseitigung gespeichert und spätestens nach 7 Tagen anonymisiert bzw. gelöscht.
 
-### 4. Lokale Speicherung für das Farbschema (`localStorage`)
+### 4. Lokale Speicherung im Browser (`localStorage`)
 
-Wenn du auf der Website manuell zwischen hellem und dunklem Farbschema wechselst, speichert dein Browser diese Auswahl lokal unter dem Schlüssel `theme` im `localStorage`. Es findet keine Übertragung an unseren Server oder an Dritte statt (**§ 25 Abs. 2 Nr. 2 TDDDG**; Einstellung lässt sich über den Design-Schalter oder die Browser-Einstellungen jederzeit löschen).
+Wenn du auf der Website manuell zwischen hellem und dunklem Farbschema wechselst, speichert dein Browser diese Auswahl lokal unter dem Schlüssel `theme` im `localStorage`. Ebenso speichert der Browser optional deine lokal gemerkten Story-Highlights (`oklab_saved_stories`) und den Gesehen-Status einzelner Story-Karten (`oklab_seen_stories`). Es findet keine Übertragung an unseren Server oder an Dritte statt (**§ 25 Abs. 2 Nr. 2 TDDDG**; alle Einträge lassen sich jederzeit über die Website oder die Browser-Einstellungen löschen).
 
 ### 5. Standortkarte (OpenStreetMap – 2-Klick-Lösung)
 

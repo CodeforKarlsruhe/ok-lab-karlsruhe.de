@@ -291,6 +291,76 @@ export default config({
             itemLabel: (props) => props.fields.title.value,
           }
         ),
+        storyHighlights: fields.object(
+          {
+            enabled: fields.checkbox({
+              label: 'Story-Highlights auf der Startseite anzeigen',
+              defaultValue: true,
+            }),
+            circles: fields.array(
+              fields.object({
+                id: fields.text({
+                  label: 'ID (URL-Slug, z. B. festivals)',
+                  validation: { isRequired: true },
+                }),
+                label: fields.text({
+                  label: 'Beschriftung (1–2 Wörter)',
+                  validation: { isRequired: true },
+                }),
+                mode: fields.select({
+                  label: 'Füllmodus',
+                  options: [
+                    { label: 'Automatisch: Neueste', value: 'auto-recent' },
+                    { label: 'Kuratierte Auswahl', value: 'curated' },
+                    { label: 'Nach Tags / Festivals', value: 'tag' },
+                    { label: 'Nach Sammlung', value: 'collection' },
+                    { label: 'Archiv (tägliche Rotation)', value: 'evergreen-daily' },
+                  ],
+                  defaultValue: 'auto-recent',
+                }),
+                limit: fields.integer({
+                  label: 'Max. Einträge',
+                  defaultValue: 8,
+                }),
+                items: fields.array(
+                  fields.text({
+                    label: 'Eintrag (z. B. project:ris-ki, event:odd26)',
+                  }),
+                  {
+                    label: 'Kuratierte Einträge (nur bei „Kuratierte Auswahl“)',
+                    itemLabel: (props) => props.value || 'Eintrag',
+                  }
+                ),
+                tags: fields.array(fields.text({ label: 'Tag / Kategorie' }), {
+                  label: 'Filter-Tags (nur bei „Nach Tags / Festivals“)',
+                  itemLabel: (props) => props.value || 'Tag',
+                }),
+                collections: fields.multiselect({
+                  label: 'Sammlungen (nur bei „Nach Sammlung“)',
+                  options: [
+                    { label: 'Projekte', value: 'projects' },
+                    { label: 'Termine', value: 'events' },
+                    { label: 'Blog', value: 'blog' },
+                    { label: 'Datenportale', value: 'portale' },
+                    { label: 'Datensätze', value: 'datasets' },
+                  ],
+                }),
+                minAgeDays: fields.integer({
+                  label: 'Mindestalter in Tagen (nur bei „Archiv“)',
+                  defaultValue: 180,
+                }),
+              }),
+              {
+                label: 'Story-Kreise',
+                itemLabel: (props) => props.fields.label.value || props.fields.id.value || 'Kreis',
+              }
+            ),
+          },
+          {
+            label: 'Story-Highlights (Startseite)',
+            description: 'Runde Highlight-Kreise direkt unter dem Hero.',
+          }
+        ),
         sectionTexts: fields.object(
           {
             eventsTitle: fields.text({

@@ -57,6 +57,60 @@
       "projects": []
     }
   ],
+  "storyHighlights": {
+    "enabled": true,
+    "circles": [
+      { "id": "aktuelles", "label": "Aktuelles", "mode": "auto-recent", "limit": 8 },
+      {
+        "id": "best-of",
+        "label": "Best of",
+        "mode": "curated",
+        "items": [
+          "project:ris-ki",
+          "project:platachat",
+          "event:odd26",
+          "project:klimadashboard",
+          "event:fest24",
+          "project:rollirad24"
+        ]
+      },
+      {
+        "id": "festivals",
+        "label": "Festivals",
+        "mode": "tag",
+        "tags": ["Hackathon", "Festival"],
+        "limit": 10
+      },
+      {
+        "id": "projekte",
+        "label": "Projekte",
+        "mode": "collection",
+        "collections": ["projects"],
+        "limit": 10
+      },
+      {
+        "id": "news",
+        "label": "News",
+        "mode": "collection",
+        "collections": ["blog"],
+        "limit": 8
+      },
+      {
+        "id": "portale",
+        "label": "Portale",
+        "mode": "collection",
+        "collections": ["portale", "datasets"],
+        "limit": 10
+      },
+      {
+        "id": "archiv",
+        "label": "Archiv",
+        "mode": "evergreen-daily",
+        "minAgeDays": 180,
+        "limit": 6
+      }
+    ]
+  },
   "sectionTexts": {
     "eventsTitle": "Termine",
     "projectsTitle": "Ausgewählte Projekte",
