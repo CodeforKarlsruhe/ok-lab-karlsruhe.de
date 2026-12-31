@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import satori, { type Font } from 'satori';
@@ -7,6 +8,13 @@ import { groupConsecutiveDateStrings, parseDateSafe } from './events';
 
 export const OG_CARD_WIDTH = 1200;
 export const OG_CARD_HEIGHT = 630;
+export const DEFAULT_OG_CACHE_DIR = path.join(process.cwd(), '.cache', 'og-cards');
+const OG_CACHE_SCHEMA_VERSION = 'v1';
+
+/** Returns true when OG social card generation should be skipped (e.g. branch CI / pre-push). */
+export function shouldSkipOgImages(env: Record<string, string | undefined> = process.env): boolean {
+  return env.SKIP_OG_IMAGES === '1' || env.SKIP_OG_IMAGES === 'true';
+}
 
 const OUTER_PAD_X = 48;
 const OUTER_PAD_TOP = 32;
@@ -358,11 +366,24 @@ export function buildEventOgSchedule(event: {
   };
 }
 
-/** Loads and fits a local public/ image into a 480×308 JPEG data URI for Satori without clipping text on screenshots or wide banners. */
-export async function loadPreviewImageDataUri(
-  imagePath: string | null | undefined,
-  crop: 'attention' | 'top' = 'top'
-): Promise<string | null> {
+let cachedRendererFingerprint: string | null = null;
+
+function getRendererFingerprint(): string {
+  if (cachedRendererFingerprint) return cachedRendererFingerprint;
+  const hash = createHash('sha256');
+  hash.update(OG_CACHE_SCHEMA_VERSION);
+  for (const rel of ['src/utils/ogCard.ts', 'public/assets/images/okl.svg']) {
+    const abs = path.join(process.cwd(), rel);
+    if (fs.existsSync(abs)) {
+      hash.update(rel);
+      hash.update(fs.readFileSync(abs));
+    }
+  }
+  cachedRendererFingerprint = hash.digest('hex');
+  return cachedRendererFingerprint;
+}
+
+function resolveLocalPublicImageBuffer(imagePath: string | null | undefined): Buffer | null {
   if (!imagePath || typeof imagePath !== 'string') return null;
   const trimmed = imagePath.trim();
   if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.startsWith('/og/')) {
@@ -374,20 +395,47 @@ export async function loadPreviewImageDataUri(
     return null;
   }
   try {
-    const pipeline = sharp(absPath);
-    const meta = await pipeline.metadata();
+    return fs.readFileSync(absPath);
+  } catch {
+    return null;
+  }
+}
+
+/** Computes a deterministic SHA-256 cache key for an OG card from renderer version, metadata, and source image bytes. */
+export function computeOgCardCacheKey(
+  card: OgCardInput,
+  options: { imageBuffer?: Buffer | null; rendererFingerprint?: string } = {}
+): string {
+  const hash = createHash('sha256');
+  hash.update(options.rendererFingerprint ?? getRendererFingerprint());
+  hash.update('\0');
+  hash.update(JSON.stringify(card));
+  hash.update('\0');
+  if (options.imageBuffer) {
+    hash.update(options.imageBuffer);
+  }
+  return hash.digest('hex').slice(0, 32);
+}
+
+async function loadPreviewImageFromBuffer(
+  sourceBuffer: Buffer | null,
+  crop: 'attention' | 'top' = 'top'
+): Promise<string | null> {
+  if (!sourceBuffer) return null;
+  try {
+    const meta = await sharp(sourceBuffer).metadata();
     const ratio = meta.width && meta.height ? meta.width / meta.height : 1.5;
     // Screenshots and very wide graphics/banners (ratio > 1.75) keep all edges intact with contain.
     const useContain = crop === 'top' || ratio > 1.75;
     const buf = useContain
-      ? await sharp(absPath)
+      ? await sharp(sourceBuffer)
           .resize(IMG_WIDTH, IMG_HEIGHT, {
             fit: 'contain',
             background: { r: 255, g: 255, b: 255, alpha: 1 },
           })
           .jpeg({ quality: 86, mozjpeg: true })
           .toBuffer()
-      : await sharp(absPath)
+      : await sharp(sourceBuffer)
           .resize(IMG_WIDTH, IMG_HEIGHT, { fit: 'cover', position: 'attention' })
           .jpeg({ quality: 86, mozjpeg: true })
           .toBuffer();
@@ -395,6 +443,14 @@ export async function loadPreviewImageDataUri(
   } catch {
     return null;
   }
+}
+
+/** Loads and fits a local public/ image into a 480×308 JPEG data URI for Satori without clipping text on screenshots or wide banners. */
+export async function loadPreviewImageDataUri(
+  imagePath: string | null | undefined,
+  crop: 'attention' | 'top' = 'top'
+): Promise<string | null> {
+  return loadPreviewImageFromBuffer(resolveLocalPublicImageBuffer(imagePath), crop);
 }
 
 function el(
@@ -1118,10 +1174,30 @@ export function buildOgCardVNode(
   );
 }
 
-/** Renders an OpenGraph card directly into a 1200×630 PNG buffer. */
-export async function renderOgCardPng(card: OgCardInput): Promise<Buffer> {
+/** Renders an OpenGraph card directly into a 1200×630 PNG buffer, using a SHA-256 disk cache by default. */
+export async function renderOgCardPng(
+  card: OgCardInput,
+  options: { cacheDir?: string | null } = {}
+): Promise<Buffer> {
+  const cacheDir =
+    options.cacheDir === undefined
+      ? process.env.OG_CACHE === '0'
+        ? null
+        : DEFAULT_OG_CACHE_DIR
+      : options.cacheDir;
+  const imageBuffer = resolveLocalPublicImageBuffer(card.image);
+  let cacheFile: string | null = null;
+
+  if (cacheDir) {
+    const key = computeOgCardCacheKey(card, { imageBuffer });
+    cacheFile = path.join(cacheDir, `${key}.png`);
+    if (fs.existsSync(cacheFile)) {
+      return fs.readFileSync(cacheFile);
+    }
+  }
+
   const [imageDataUri, logoDataUri] = await Promise.all([
-    loadPreviewImageDataUri(card.image, card.imageCrop ?? 'top'),
+    loadPreviewImageFromBuffer(imageBuffer, card.imageCrop ?? 'top'),
     loadLogoDataUri(),
   ]);
   const vnode = buildOgCardVNode(card, imageDataUri, logoDataUri);
@@ -1132,5 +1208,16 @@ export async function renderOgCardPng(card: OgCardInput): Promise<Buffer> {
     fonts: loadFonts(),
   });
   const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: OG_CARD_WIDTH } });
-  return Buffer.from(resvg.render().asPng());
+  const png = Buffer.from(resvg.render().asPng());
+
+  if (cacheFile && cacheDir) {
+    try {
+      fs.mkdirSync(cacheDir, { recursive: true });
+      fs.writeFileSync(cacheFile, png);
+    } catch {
+      // Cache write errors should never fail the build.
+    }
+  }
+
+  return png;
 }

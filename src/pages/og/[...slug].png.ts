@@ -1,6 +1,11 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection, getEntry } from 'astro:content';
-import { buildEventOgSchedule, renderOgCardPng, type OgCardInput } from '../../utils/ogCard';
+import {
+  buildEventOgSchedule,
+  renderOgCardPng,
+  shouldSkipOgImages,
+  type OgCardInput,
+} from '../../utils/ogCard';
 import { stripMarkdown } from '../../utils/qrcode';
 import { parseDateSafe } from '../../utils/events';
 import { DEFAULT_DESCRIPTION } from '../../utils/seo';
@@ -30,6 +35,10 @@ function resolveNames(ids: string[] | undefined, lookup: Map<string, string>): s
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
+  if (shouldSkipOgImages()) {
+    return [];
+  }
+
   const [
     projects,
     events,
