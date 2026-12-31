@@ -6,7 +6,7 @@
   "image": "/assets/images/portale/geoportal-karlsruhe/image.webp",
   "imageAlt": "Übersichtsseite des Geoportals Karlsruhe auf karlsruhe.de (© Stadt Karlsruhe, Liegenschaftsamt)",
   "tags": ["Geodaten", "Karte", "3D", "Stadtplanung"],
-  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-liegenschaftsamt"],
+  "organizationIds": ["stadt-karlsruhe-liegenschaftsamt"],
   "relatedProjectIds": ["karlsruhe-3d", "baumkataster", "stadtplan-heisse-tage", "ka-accessmap"],
   "subItems": [
     {

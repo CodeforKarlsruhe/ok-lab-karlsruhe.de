@@ -30,7 +30,7 @@ personIds:
 organizationIds:
   - ok-lab-karlsruhe
   - zkm
-  - stadt-karlsruhe
+  - stadt-karlsruhe-it
 projectIds: []
 datasetIds: []
 externalLinks:

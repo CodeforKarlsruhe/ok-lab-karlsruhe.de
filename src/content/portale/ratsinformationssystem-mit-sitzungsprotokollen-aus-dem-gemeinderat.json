@@ -6,7 +6,7 @@
   "image": "/assets/images/portale/ratsinformationssystem-mit-sitzungsprotokollen-aus-dem-gemeinderat/image.webp",
   "imageAlt": "Startseite des Ratsinformationssystems der Stadt Karlsruhe mit Sitzungskalender, Gremien und Recherche (© Stadt Karlsruhe)",
   "tags": ["Ratsinformationssystem", "RIS", "Stadtrat", "Kommunalpolitik", "Transparenz"],
-  "organizationIds": ["stadt-karlsruhe"],
+  "organizationIds": ["stadt-karlsruhe-hauptamt"],
   "relatedProjectIds": [
     "ris-hub-karlsruhe",
     "ris-ki",

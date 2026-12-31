@@ -20,7 +20,7 @@ projectUrl: https://co2runter.karlsruhe.de/
 repoUrl: https://github.com/stadt-karlsruhe/CO2-Runter
 personIds: []
 organizationIds:
-  - stadt-karlsruhe
+  - stadt-karlsruhe-umwelt
 datasetIds:
   - ka-klimadashboard-data
   - ka-umweltdaten
