@@ -6,7 +6,7 @@ image: /assets/images/projects/karlsruhe-btw2017-stadtteile/image.webp
 imageAlt: 'Grafische Auswertung der Bundestagswahl 2017 in den Karlsruher Stadtteilen (© OK Lab Karlsruhe)'
 scope: internal
 status: completed
-category: Politik
+category: 'Politik'
 tags:
   - Wahlen
   - Stadtteile

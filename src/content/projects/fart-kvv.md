@@ -16,7 +16,6 @@ tags:
   - Mobilität
   - Echtzeitdaten
   - KVV
-  - Karlsruhe
 projectUrl: https://fart.somethings.dev/
 repoUrl: https://github.com/demartinomarco/F.A.R.T.
 personIds: []

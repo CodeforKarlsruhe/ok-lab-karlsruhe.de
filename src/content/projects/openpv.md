@@ -14,7 +14,6 @@ tags:
   - Solar
   - Energie
   - 3D
-  - Open Data
   - Open Source
   - Klimaschutz
 projectUrl: https://www.openpv.de/

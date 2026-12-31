@@ -14,7 +14,6 @@ status: active
 category: Umwelt & Klima
 tags:
   - Sensoren
-  - Open Data
   - Citizen Science
   - Feinstaub
   - Umwelt

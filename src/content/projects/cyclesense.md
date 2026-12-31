@@ -18,8 +18,6 @@ tags:
   - Radverkehr
   - Mobilität
   - Citizen Science
-  - Karlsruhe
-  - Open Data
 projectUrl: https://cyclesense.de/
 personIds: []
 organizationIds:

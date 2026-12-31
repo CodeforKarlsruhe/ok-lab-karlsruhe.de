@@ -7,10 +7,9 @@ teaser: >-
   Lösungen für Karlsruhe.
 category: Hackathon
 tags:
-  - Open Data
-  - Hackathon
-  - Civic Tech
-  - Workshops
+  - Workshop
+  - Datenkompetenz
+  - Aktionstag
 isRegularMeeting: false
 dates:
   - 2027-03-06

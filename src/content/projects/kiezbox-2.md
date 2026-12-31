@@ -10,7 +10,7 @@ imageAlt: >-
   Technologiestiftung Berlin)
 scope: external
 status: completed
-category: Civic Tech
+category: 'Umwelt & Klima'
 tags:
   - Sensoren
   - Open Hardware

@@ -11,7 +11,6 @@ scope: external
 status: active
 category: Barrierefreiheit
 tags:
-  - Barrierefreiheit
   - Inklusion
   - OpenStreetMap
   - Crowdsourcing

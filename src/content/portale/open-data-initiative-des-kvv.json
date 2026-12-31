@@ -5,7 +5,7 @@
   "description": "Offene Soll-Fahrplandaten (GTFS, CC0) und TRIAS-Echtzeitschnittstelle des Karlsruher Verkehrsverbunds.",
   "image": "/assets/images/portale/open-data-initiative-des-kvv/image.webp",
   "imageAlt": "Open-Data-Übersichtsseite des Karlsruher Verkehrsverbunds (© KVV GmbH)",
-  "tags": ["KVV", "ÖPNV", "GTFS", "Echtzeitdaten", "Open Data", "Karlsruhe"],
+  "tags": ["KVV", "ÖPNV", "GTFS", "Echtzeitdaten"],
   "organizationIds": [],
   "relatedProjectIds": [
     "kvv-bahn-hub-karlsruhe",

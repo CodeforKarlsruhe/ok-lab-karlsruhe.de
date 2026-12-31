@@ -4,8 +4,8 @@
   "description": "Im Aufbau befindliche urbane Open-Source-Datenplattform der Stadt Karlsruhe auf Basis von piveau (DCAT-AP), Apache Airflow, Trino und Apache Superset.",
   "image": "/assets/images/portale/datenraum-karlsruhe/image.webp",
   "imageAlt": "Übersichtsseite der Datensätze im DATEN:RAUM:KARLSRUHE auf Basis von piveau Hub-UI (© Stadt Karlsruhe)",
-  "tags": ["Open Data", "Geodaten", "Karlsruhe", "Verwaltung", "Portale"],
-  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-it", "stadt-karlsruhe-stadtentwicklung"],
+  "tags": ["Geodaten", "DCAT-AP", "Dateninfrastruktur", "Verwaltung", "Portale"],
+  "organizationIds": ["stadt-karlsruhe-it", "stadt-karlsruhe-stadtentwicklung"],
   "relatedProjectIds": ["sensorcity", "opendata-karlsruhe", "odportals"],
   "region": "karlsruhe",
   "subItems": [

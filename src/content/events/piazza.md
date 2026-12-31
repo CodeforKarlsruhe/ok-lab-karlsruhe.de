@@ -8,7 +8,6 @@ category: Vortrag
 tags:
   - Haushalt
   - Konferenz
-  - Open Data
 dates:
   - '2021-12-02'
 location: Online (Piazza Konferenz)

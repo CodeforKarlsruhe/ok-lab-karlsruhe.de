@@ -10,7 +10,7 @@ category: Urban Data
 tags:
   - Mietpreise
   - Visualisierung
-  - Map
+  - Karte
 projectUrl: https://codeforkarlsruhe.github.io/mietmap
 repoUrl: https://github.com/CodeforKarlsruhe/mietmap
 personIds:

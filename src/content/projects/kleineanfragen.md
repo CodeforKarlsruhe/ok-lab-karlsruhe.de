@@ -9,12 +9,10 @@ image: /assets/images/projects/kleineanfragen/image.webp
 imageAlt: Kleine Anfragen Portal Live
 scope: external
 status: completed
-category: Politik
+category: 'Politik'
 tags:
   - Parlament
-  - Politik
   - Recherche
-  - Open Data
   - Open Government
 projectUrl: https://kleineanfragen.de/
 repoUrl: https://github.com/robbi5/kleineanfragen

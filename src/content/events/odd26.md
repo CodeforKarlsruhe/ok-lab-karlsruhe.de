@@ -4,9 +4,8 @@ series: odd
 teaser: 'HackDays: Open Data for Urban Future.'
 category: Hackathon
 tags:
-  - Open Data
-  - Hackathon
   - Umwelt
+  - Aktionstag
 isRegularMeeting: false
 dates:
   - 2026-03-14
@@ -58,14 +57,10 @@ galleryImages:
   - image: /assets/images/events/odd26/galleryImages/0/image.webp
   - image: /assets/images/events/odd26/galleryImages/1/image.webp
 facts:
-  - key: Thema
-    value: Umwelttransparenz
   - key: Teilnehmer
     value: ~60 erwartet
   - key: Verpflegung
     value: Getränke, Obst und Verpflegung an beiden Tagen
-  - key: Tickets
-    value: '2 Varianten: Ticket to Hack & Ticket to Learn'
   - key: Ausrüstung
     value: Laptop und USB-Stick mitbringen
 schedule:
@@ -164,6 +159,8 @@ Hier finden die HackDays: Open Data for Urban Future statt. Gemeinsam wollen wir
 Der Open Data Hack Day ist nicht nur für Hacker oder IT-Profis! Wir orientieren uns an der Wikipedia-Definition von „Hacking“ – es geht darum, mit kreativen Methoden Lösungen für Herausforderungen zu finden. Jede:r kann mitmachen – egal ob Anfänger:in oder Expert:in, unabhängig von Alter und technischer Erfahrung!
 
 Wir werden noch weitere Infos zu den Datenbereichen bereitstellen, schau gelegentlich an den angegebenen URLs nach. Wenn Du ein Ticket hast, informieren wir Dich über Neuigkeiten.
+
+Schwerpunkt der HackDays 2026 war das Thema **Umwelttransparenz**. Die Anmeldung erfolgte über zwei Ticket-Varianten: **Ticket to Hack** und **Ticket to Learn**.
 
 Zusätzlich wurde bei Interesse eine ca. einstündige **Führung durch das FZI House of Living Labs** angeboten (über 2.000 m² Forschungsumgebung mit Einblicken in Forschungsprojekte und Real-Life-Szenarien).
 

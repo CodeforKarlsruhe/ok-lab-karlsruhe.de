@@ -11,9 +11,8 @@ scope: internal
 status: active
 category: Barrierefreiheit
 tags:
-  - Nahverkehr
-  - Barrierefreiheit
-  - Map
+  - ÖPNV
+  - Karte
 projectUrl: https://accessmap.karlsruhe.codefor.de/
 repoUrl: https://github.com/CodeforKarlsruhe/access_map_ka
 personIds:

@@ -11,11 +11,10 @@ imageAlt: >-
   Karlsruhe)
 scope: internal
 status: active
-category: Open Data
+category: 'Daten & Tools'
 tags:
-  - Open Data
   - Bildung
-  - Data Literacy
+  - Datenkompetenz
   - Open Source
   - Ressourcen
 repoUrl: https://codeberg.org/MarWe/opendata-seminar

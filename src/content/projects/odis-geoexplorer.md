@@ -10,12 +10,11 @@ imageAlt: >-
   Technologiestiftung Berlin)
 scope: external
 status: active
-category: Open Data
+category: 'Daten & Tools'
 tags:
   - Geodaten
   - KI
   - Suche
-  - Open Data
   - Open Source
   - OGC API
 projectUrl: https://geoexplorer.odis-berlin.de/

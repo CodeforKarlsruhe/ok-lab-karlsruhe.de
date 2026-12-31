@@ -4,7 +4,6 @@ series: odd
 teaser: Internationaler Aktionstag für offene Daten am ZKM Karlsruhe.
 category: Vortrag
 tags:
-  - Open Data
   - ZKM
   - Aktionstag
 isRegularMeeting: false

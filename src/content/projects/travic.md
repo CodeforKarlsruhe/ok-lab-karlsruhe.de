@@ -9,7 +9,7 @@ image: /assets/images/projects/travic/image.webp
 imageAlt: TRAVIC Transit Live-Visualisierung
 scope: external
 status: active
-category: Open Data
+category: Urban Data
 tags:
   - ÖPNV
   - GTFS

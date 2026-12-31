@@ -14,7 +14,6 @@ category: Umwelt & Klima
 tags:
   - Sensoren
   - SensorCity
-  - Open Data
   - Karte
   - Temperatur
 projectUrl: https://neposoft2.de/oklab/sensor/heatmap

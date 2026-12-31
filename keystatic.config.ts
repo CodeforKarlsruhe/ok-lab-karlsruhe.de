@@ -257,8 +257,11 @@ export default config({
                 { label: 'Barrierefreiheit', value: 'Barrierefreiheit' },
                 { label: 'Politik', value: 'Politik' },
                 { label: 'Urban Data', value: 'Urban Data' },
-                { label: 'Open Data', value: 'Open Data' },
-                { label: 'Civic Tech', value: 'Civic Tech' },
+                {
+                  label: 'Daten & Tools',
+                  value: 'Daten & Tools',
+                },
+                { label: 'Kultur & Stadt', value: 'Kultur & Stadt' },
               ],
               defaultValue: 'Politik',
             }),
@@ -541,11 +544,14 @@ export default config({
           label: 'Kategorie',
           options: [
             { label: 'Urban Data', value: 'Urban Data' },
-            { label: 'Barrierefreiheit', value: 'Barrierefreiheit' },
-            { label: 'Politik', value: 'Politik' },
             { label: 'Umwelt & Klima', value: 'Umwelt & Klima' },
-            { label: 'Open Data', value: 'Open Data' },
-            { label: 'Civic Tech', value: 'Civic Tech' },
+            { label: 'Politik', value: 'Politik' },
+            {
+              label: 'Daten & Tools',
+              value: 'Daten & Tools',
+            },
+            { label: 'Kultur & Stadt', value: 'Kultur & Stadt' },
+            { label: 'Barrierefreiheit', value: 'Barrierefreiheit' },
           ],
           defaultValue: 'Urban Data',
         }),
@@ -1065,7 +1071,8 @@ export default config({
         facts: fields.array(
           fields.object({
             key: fields.text({
-              label: 'Attribut (z. B. Thema, Teilnehmer, Verpflegung, Tickets)',
+              label:
+                'Attribut (z. B. Ausrüstung, Verpflegung, Kosten, Zielgruppe, Teilnehmende, Format)',
               validation: { isRequired: true },
             }),
             value: fields.text({
@@ -1075,6 +1082,8 @@ export default config({
           }),
           {
             label: 'Termin-Fakten (Infobox)',
+            description:
+              'Nur praktische Teilnahme-Infos (keine Doppelungen zu Veranstalter, Ort, Datum, Uhrzeit, Dauer, Anmeldung, Tickets oder Thema).',
             itemLabel: (props) => `${props.fields.key.value}: ${props.fields.value.value}`,
           }
         ),

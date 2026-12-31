@@ -13,8 +13,6 @@ tags:
   - Sensoren
   - Feinstaub
   - SensorCity
-  - Open Data
-  - Karlsruhe
 projectUrl: https://maxliesegang.github.io/ka-sensorcity-explorer/
 repoUrl: https://github.com/maxliesegang/ka-sensorcity-explorer
 personIds:

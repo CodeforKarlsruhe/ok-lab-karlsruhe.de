@@ -5,7 +5,7 @@
   "description": "Nationaler Zugangspunkt des BMV für Mobilitätsdaten in Deutschland mit knapp 13.000 Angeboten (DATEX II, GTFS, SIRI, NeTEx).",
   "image": "/assets/images/portale/mobilithek/image.webp",
   "imageAlt": "Startseite der Mobilithek des Bundesministeriums für Verkehr (© BMV)",
-  "tags": ["Mobilität", "ÖPNV", "GTFS", "Echtzeitdaten", "Verkehr", "Open Data"],
+  "tags": ["Mobilität", "ÖPNV", "GTFS", "Echtzeitdaten", "Verkehr"],
   "organizationIds": [],
   "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "bike-parking"],
   "subItems": [
