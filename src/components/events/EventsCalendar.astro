@@ -380,11 +380,71 @@ const { calendarEvents } = Astro.props;
 
   /* Month view: spanning multi-day bars match single-day block tiles */
   .calendar-card
-    :global(.fc-dayGridMonth-view .fc-daygrid-event-harness-abs .fc-daygrid-block-event) {
+    :global(.fc-dayGridMonth-view .fc-daygrid-event-harness-abs .fc-daygrid-block-event),
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(
+          > .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px'])
+        )
+        .fc-daygrid-block-event
+    ) {
     border-radius: 5px;
-    padding: 0.2rem 0.45rem;
+    padding: 0.15rem 0.4rem;
     font-size: 0.78rem;
     font-weight: 600;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(
+          > .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px'])
+        )
+        .fc-event-main-frame
+    ) {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(
+          > .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px'])
+        )
+        .fc-event-time
+    ) {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(
+          > .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px'])
+        )
+        .fc-event-title-container
+    ) {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .calendar-card
+    :global(
+      .fc-dayGridMonth-view
+        .fc-daygrid-day-events:has(
+          > .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px'])
+        )
+        .fc-event-title
+    ) {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* Year list view design-system adaptation */
@@ -456,7 +516,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
     ) {
     position: relative;
     flex: 1 1 auto;
@@ -478,7 +540,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         + .fc-daygrid-day-bottom:empty
     ) {
     display: none;
@@ -494,7 +558,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         > .fc-daygrid-event-harness
     ) {
     flex: 1 1 0;
@@ -514,7 +580,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-daygrid-event
     ) {
     flex: 1 1 auto;
@@ -537,7 +605,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-event-main
     ) {
     display: flex;
@@ -556,7 +626,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-event-main-frame
     ) {
     display: flex;
@@ -578,7 +650,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-event-time
     ) {
     font-size: 0.72rem;
@@ -600,7 +674,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-event-title-container
     ) {
     min-width: 0;
@@ -617,7 +693,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-event-title
     ) {
     white-space: normal;
@@ -638,7 +716,9 @@ const { calendarEvents } = Astro.props;
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness):not(
           :has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness ~ .fc-daygrid-event-harness)
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-daygrid-event
     ) {
     padding: 0.18rem 0.35rem;
@@ -649,7 +729,9 @@ const { calendarEvents } = Astro.props;
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness):not(
           :has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness ~ .fc-daygrid-event-harness)
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-event-main-frame
     ) {
     justify-content: center;
@@ -660,7 +742,9 @@ const { calendarEvents } = Astro.props;
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness):not(
           :has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness ~ .fc-daygrid-event-harness)
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-event-title
     ) {
     display: block;
@@ -683,7 +767,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-daygrid-event
     ) {
     padding: 0.1rem 0.35rem;
@@ -701,7 +787,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-event-main-frame
     ) {
     flex-direction: row;
@@ -721,7 +809,9 @@ const { calendarEvents } = Astro.props;
               ~ .fc-daygrid-event-harness
               ~ .fc-daygrid-event-harness
           )
-        ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+        ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+          :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+        ):not(:has(.fc-daygrid-more-link))
         .fc-event-title
     ) {
     display: block;
@@ -768,7 +858,9 @@ const { calendarEvents } = Astro.props;
                 ~ .fc-daygrid-event-harness
                 ~ .fc-daygrid-event-harness
             )
-          ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+          ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+            :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+          ):not(:has(.fc-daygrid-more-link))
           .fc-daygrid-event
       ) {
       padding: 0.15rem 0.2rem;
@@ -784,7 +876,9 @@ const { calendarEvents } = Astro.props;
                 ~ .fc-daygrid-event-harness
                 ~ .fc-daygrid-event-harness
             )
-          ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+          ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+            :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+          ):not(:has(.fc-daygrid-more-link))
           .fc-event-time
       ) {
       font-size: 0.62rem;
@@ -800,7 +894,9 @@ const { calendarEvents } = Astro.props;
                 ~ .fc-daygrid-event-harness
                 ~ .fc-daygrid-event-harness
             )
-          ):not(:has(> .fc-daygrid-event-harness-abs)):not(:has(.fc-daygrid-more-link))
+          ):not(:has(> .fc-daygrid-event-harness-abs)):not(
+            :has(> .fc-daygrid-event-harness[style*='margin-top']:not([style*='margin-top: 0px']))
+          ):not(:has(.fc-daygrid-more-link))
           .fc-event-title
       ) {
       font-size: 0.68rem;
