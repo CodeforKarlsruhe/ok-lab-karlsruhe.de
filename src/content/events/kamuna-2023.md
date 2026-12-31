@@ -29,11 +29,6 @@ projectIds: []
 externalLinks:
   - name: KAMUNA – Karlsruher Museumsnacht
     url: https://www.kamuna.de/
-facts:
-  - key: Format
-    value: Stand, Demos & Panel-Gespräch im Rahmen der Museumsnacht
-  - key: Ort
-    value: ZKM | Zentrum für Kunst und Medien
 ---
 
 Bei der **Karlsruher Museumsnacht (KAMUNA)** am **5. August 2023** war das OK Lab Karlsruhe mit einem eigenen Stand und einem **Panel-Gespräch mit Alistair Hudson** (ZKM) zu Zukunft, Ideen und Forderungen vertreten.

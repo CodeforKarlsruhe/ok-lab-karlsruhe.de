@@ -58,6 +58,7 @@ Jeder Eintrag behält genau **eine** kanonische `category` (Projekte: `Urban Dat
   - **Blog:** Beitragstyp (`Ankündigung`, `Rückblick`, `Impuls`, `Projekt-Update`) plus konkretes Thema (`Sensoren`, `Hackathon`, `RIS`, `Transparenz`, `Open Government`, `Datenkompetenz`, `Dateninfrastruktur`).
 - **Einheitliche Schreibweisen nutzen:** `Karte` (statt `Map`), `Workshop` (statt `Workshops`), `ÖPNV` (statt `Nahverkehr`), `Bürgerbeteiligung` (statt `Beteiligung`), `Datenkompetenz` (statt `Data Literacy`).
 - **Keine Dubletten:** Groß-/Kleinschreibung und Doppelungen werden automatisch in `src/utils/contentIntegrity.test.ts` geprüft.
+- **Termin-Fakten (`facts`):** Bei Events ausschließlich für praktische Teilnahme-Infos nutzen (z. B. `Ausrüstung`, `Verpflegung`, `Kosten`, `Zielgruppe`, `Teilnehmer`, `Format`) — keine Doppelungen zu Strukturfeldern wie `Veranstalter`, `Ort`, `Datum`, `Uhrzeit`, `Dauer`, `Anmeldung`, `Tickets`, `Thema`, `Session` oder `Slot`.
 
 ## Lizenzierung von Beiträgen
 
