@@ -6,7 +6,7 @@
   "image": "/assets/images/portale/transparenzportal-der-stadt-karlsruhe/image.webp",
   "imageAlt": "Info-Bereich zu Open Data und dem Transparenzportal auf karlsruhe.de (© Stadt Karlsruhe)",
   "tags": ["Open Government", "Transparenz", "CKAN", "Verwaltung"],
-  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-it"],
+  "organizationIds": ["stadt-karlsruhe-it"],
   "relatedProjectIds": [
     "opendata-karlsruhe",
     "odportals",

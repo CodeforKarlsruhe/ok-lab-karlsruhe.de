@@ -5,7 +5,7 @@
   "image": "/assets/images/portale/datenraum-karlsruhe/image.webp",
   "imageAlt": "Übersichtsseite der Datensätze im DATEN:RAUM:KARLSRUHE auf Basis von piveau Hub-UI (© Stadt Karlsruhe)",
   "tags": ["Geodaten", "DCAT-AP", "Dateninfrastruktur", "Verwaltung", "Portale"],
-  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-it", "stadt-karlsruhe-stadtentwicklung"],
+  "organizationIds": ["stadt-karlsruhe-it", "stadt-karlsruhe-stadtentwicklung"],
   "relatedProjectIds": ["sensorcity", "opendata-karlsruhe", "odportals"],
   "region": "karlsruhe",
   "subItems": [

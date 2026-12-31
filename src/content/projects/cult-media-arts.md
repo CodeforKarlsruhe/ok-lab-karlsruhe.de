@@ -23,7 +23,6 @@ organizationIds:
   - ok-lab-karlsruhe
   - kulturbuero-karlsruhe
   - unesco-creative-cities-network
-  - stadt-karlsruhe
 datasetIds:
   - zkm-besucherpfade
   - inxr-reality

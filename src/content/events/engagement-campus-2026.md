@@ -24,7 +24,7 @@ personIds:
   - jasmin-kunchiwala
   - ruby-morgan-voigt
 organizationIds:
-  - stadt-karlsruhe
+  - stadt-karlsruhe-bbe
 projectIds:
   - ris-ki
   - desinformationssystem

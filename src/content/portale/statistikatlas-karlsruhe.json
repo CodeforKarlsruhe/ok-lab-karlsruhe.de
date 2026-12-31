@@ -6,7 +6,7 @@
   "image": "/assets/images/portale/statistikatlas-karlsruhe/image.webp",
   "imageAlt": "Karten- und Tabellenansicht des Karlsruher Statistikatlas (© Stadt Karlsruhe, Amt für Stadtentwicklung / OpenStreetMap-Mitwirkende)",
   "tags": ["Statistik", "Demografie", "Stadtteile", "Visualisierung"],
-  "organizationIds": ["stadt-karlsruhe", "stadt-karlsruhe-stadtentwicklung"],
+  "organizationIds": ["stadt-karlsruhe-stadtentwicklung"],
   "relatedProjectIds": [
     "opendata-karlsruhe",
     "karlsruhe-btw2017-stadtteile",

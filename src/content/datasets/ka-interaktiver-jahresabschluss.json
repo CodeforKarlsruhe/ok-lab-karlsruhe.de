@@ -2,7 +2,7 @@
   "title": "Interaktiver Jahresabschluss der Stadt Karlsruhe (2018–2021)",
   "teaser": "Interaktive Auswertung von Produkthaushalt, Ergebnisrechnung, Finanzrechnung und Bilanz der Stadt Karlsruhe für 2018–2021.",
   "description": "Die von Axians IKVS betriebene Anwendung bereitet den Gesamthaushalt und die 30 Teilhaushalte der Stadt Karlsruhe (1000 Hauptverwaltung bis 8800 Hochbau und Gebäudewirtschaft) für die Jahre 2018 bis 2021 interaktiv auf. Enthalten sind Ergebnisrechnung (Plan/Ist mit Abweichungen), Finanzrechnung, Investitionsmaßnahmen, Bilanz sowie Kennzahlen und ein Jahresabschluss-PDF-Link (für 2020); CSV- oder Excel-Exporte bietet die Oberfläche nicht. Die Parameter jahr, kid und typ sind in der URL Pflicht. Neuere Jahresabschlüsse (2022–2024) veröffentlicht die Stadt Karlsruhe als PDF auf https://www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/stadtfinanzen.",
-  "publisherIds": ["stadt-karlsruhe"],
+  "publisherIds": ["stadt-karlsruhe-stadtkaemmerei"],
   "url": "https://primary.axians-ikvs.de/sj/Produkthaushalt.xhtml?jahr=2021&kid=185b19qf18jl18cg18jl185b185b185b185b185b185b185b185b185b185b18jh18ce18jh19pz185b&typ=19x419xk19x219xi",
   "portalId": "transparenzportal-der-stadt-karlsruhe",
   "tags": ["Haushalt", "Politik", "Transparenz"],
