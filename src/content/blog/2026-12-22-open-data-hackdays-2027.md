@@ -11,10 +11,10 @@ eventIds:
   - odd27
 datasetIds: []
 tags:
-  - Open Data
+  - Ankündigung
   - Hackathon
-  - Civic Tech
-  - Workshops
+  - Workshop
+  - Datenkompetenz
 ---
 
 Am **6. und 7. März 2027** kommen die Open Data HackDays zurück nach Karlsruhe. Zwei Tage lang arbeiten wir unter dem Motto „Open Data for Urban Future“ im FZI House of Living Labs mit offenen Daten an Ideen für die Stadt.

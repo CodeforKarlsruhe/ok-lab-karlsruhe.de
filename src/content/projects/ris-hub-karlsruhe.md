@@ -11,16 +11,13 @@ imageAlt: >-
   (sitzungskalender.karlsruhe.de)
 scope: idea
 status: idea
-category: Politik
+category: 'Politik'
 tags:
   - RIS
   - Ratsinformationssystem
   - OParl
   - Transparenz
   - Hub
-  - Open Data
-  - Civic Tech
-  - Karlsruhe
 personIds: []
 organizationIds: []
 datasetIds:

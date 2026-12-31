@@ -8,7 +8,7 @@ image: /assets/images/projects/cult-media-arts/image.webp
 imageAlt: © Stadt Karlsruhe, Kulturamt
 scope: internal
 status: completed
-category: Civic Tech
+category: 'Kultur & Stadt'
 tags:
   - UNESCO
   - Media Arts
@@ -23,7 +23,6 @@ organizationIds:
   - ok-lab-karlsruhe
   - kulturbuero-karlsruhe
   - unesco-creative-cities-network
-  - stadt-karlsruhe
 datasetIds:
   - zkm-besucherpfade
   - inxr-reality

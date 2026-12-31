@@ -14,7 +14,6 @@ tags:
   - Stadtmodell
   - Geodaten
   - Laserscan
-  - Karlsruhe
   - Stadtplanung
   - Digital Twin
   - Mini-City

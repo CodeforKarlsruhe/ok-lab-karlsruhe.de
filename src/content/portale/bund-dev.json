@@ -4,7 +4,7 @@
   "description": "Zivilgesellschaftlich kuratiertes Verzeichnis mit 47 dokumentierten APIs deutscher Bundes- und Landesbehörden (OpenAPI / GitHub).",
   "image": "/assets/images/portale/bund-dev/image.webp",
   "imageAlt": "Startseite der API-Übersicht bund.dev (© bund.dev / Zivilgesellschaft)",
-  "tags": ["Open Data", "Open Government", "Verwaltung", "Civic Tech", "Portale"],
+  "tags": ["Open Government", "API", "Dateninfrastruktur", "Verwaltung", "Portale"],
   "organizationIds": [],
   "relatedProjectIds": ["ris-hub-karlsruhe", "opendata-karlsruhe"],
   "region": "deutschland",

@@ -6,7 +6,6 @@ category: Workshop
 tags:
   - KI
   - Coding
-  - Daten
 isRegularMeeting: false
 dates:
   - '2023-08-23'

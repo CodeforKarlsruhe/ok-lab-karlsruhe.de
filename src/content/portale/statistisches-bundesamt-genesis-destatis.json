@@ -5,7 +5,7 @@
   "description": "Zentrale Bundesstatistik-Datenbank von Destatis mit kostenfreiem Zugang, CSV/XLSX-Downloads und REST-API (dl-de/by-2-0).",
   "image": "/assets/images/portale/statistisches-bundesamt-genesis-destatis/image.webp",
   "imageAlt": "Startseite von GENESIS-Online beim Statistischen Bundesamt (© Destatis)",
-  "tags": ["Open Data", "Demografie", "Wirtschaft", "Verwaltung"],
+  "tags": ["Statistik", "Demografie", "Wirtschaft", "API", "Verwaltung"],
   "organizationIds": [],
   "relatedProjectIds": ["opendata-karlsruhe"],
   "subItems": [

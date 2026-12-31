@@ -16,8 +16,6 @@ tags:
   - Mobilität
   - GTFS
   - KVV
-  - Karlsruhe
-  - Open Data
 projectUrl: https://maxliesegang.github.io/faecherklang/
 repoUrl: https://github.com/maxliesegang/faecherklang
 personIds:

@@ -8,8 +8,9 @@ projectIds:
 eventIds: []
 datasetIds: []
 tags:
-  - Civic Tech
+  - Impuls
   - Ratsinformationssystem
+  - Transparenz
 ---
 
 Spannender Fund zum Thema kommunale Transparenz: Mit dem [Verwaltungstracker](https://verwaltungstracker.de/) gibt es eine starke Perspektive darauf, wie sich Beschlussvorlagen und Anträge automatisch über Kommunen hinweg auswerten lassen. Passt direkt zu unseren Ideen rund um das Karlsruher Ratsinformationssystem!

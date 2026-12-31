@@ -16,7 +16,6 @@ tags:
   - Mobilität
   - Echtzeitdaten
   - KVV
-  - Karlsruhe
 projectUrl: https://maxliesegang.github.io/karla/
 repoUrl: https://github.com/maxliesegang/karla
 personIds:

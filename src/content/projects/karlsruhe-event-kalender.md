@@ -9,14 +9,11 @@ image: /assets/images/projects/karlsruhe-event-kalender/image.webp
 imageAlt: Screenshot des offiziellen Veranstaltungskalenders der Stadt Karlsruhe (kalender.karlsruhe.de)
 scope: idea
 status: idea
-category: Open Data
+category: 'Kultur & Stadt'
 tags:
   - Kalender
   - Events
-  - Open Data
   - Fediverse
-  - Civic Tech
-  - Karlsruhe
 personIds: []
 organizationIds: []
 datasetIds: []

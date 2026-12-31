@@ -6,7 +6,6 @@ category: Vortrag
 tags:
   - Klimaschutz
   - Nachhaltigkeit
-  - Open Data
 dates:
   - '2022-09-01'
 startTime: '10:00'

@@ -5,7 +5,7 @@
   "description": "Gemeinschaftlich betriebener Open-Source-ÖPNV-Routing-Dienst auf Basis von MOTIS 2, offenen GTFS-Feeds und OpenStreetMap.",
   "image": "/assets/images/portale/transitous/image.webp",
   "imageAlt": "Startseite von Transitous mit ÖPNV-Verbindungssuche (© Transitous / MOTIS)",
-  "tags": ["ÖPNV", "GTFS", "OpenStreetMap", "Open Source", "Mobilität", "Open Data"],
+  "tags": ["ÖPNV", "GTFS", "OpenStreetMap", "Open Source", "Mobilität"],
   "organizationIds": ["openstreetmap"],
   "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "travic"],
   "subItems": [

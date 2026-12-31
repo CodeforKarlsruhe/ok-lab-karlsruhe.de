@@ -6,7 +6,6 @@ teaser: >-
   Marktplatz.
 category: Festival
 tags:
-  - Festival
   - Digitalisierung
   - Sensoren
 dates:

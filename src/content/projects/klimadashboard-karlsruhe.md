@@ -15,7 +15,6 @@ tags:
   - Klima
   - Klimaschutz
   - Dashboard
-  - Open Data
   - Vue
 projectUrl: https://dashboard.daten.city/
 repoUrl: https://github.com/digital-codes/klimaDashboard

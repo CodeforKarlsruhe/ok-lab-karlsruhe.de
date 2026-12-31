@@ -6,7 +6,6 @@ teaser: >-
   Digitalisierung.
 category: Festival
 tags:
-  - Festival
   - Digitalisierung
   - Sensoren
 isRegularMeeting: false

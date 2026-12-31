@@ -19,8 +19,6 @@ tags:
   - Stadtklima
   - IoT
   - LoRaWAN
-  - Open Data
-  - Karlsruhe
 projectUrl: https://geoportal.karlsruhe.de/sensorcity/Dashboard/
 personIds: []
 organizationIds:

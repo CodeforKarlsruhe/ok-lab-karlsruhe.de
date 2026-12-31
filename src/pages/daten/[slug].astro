@@ -92,6 +92,7 @@ const dImg = rawImg ? (rawImg.startsWith('/') ? rawImg : `/${rawImg}`) : null;
   title={dataset.data.title}
   description={dataset.data.teaser || dataset.data.description}
   image={dImg}
+  ogImage={`/og/daten/${dataset.id}.png`}
   imageAlt={dataset.data.imageAlt || dataset.data.title}
   activeNav="daten"
   jsonLd={[

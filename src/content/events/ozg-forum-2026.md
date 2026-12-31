@@ -6,11 +6,9 @@ teaser: >-
 category: Vortrag
 tags:
   - Konferenz
-  - Open Data
-  - Civic Tech
+  - Open Government
   - Verwaltung
   - Digitalisierung
-  - Gastauftritt
 isRegularMeeting: false
 dates:
   - '2026-11-03'
@@ -26,7 +24,8 @@ pinned: false
 registrationOpen: false
 personIds:
   - andreas-kugel
-organizationIds: []
+organizationIds:
+  - gemeinde-reichenau
 projectIds:
   - ris-ki
   - klimadashboard
@@ -40,14 +39,9 @@ galleryImages:
     imageAlt: >-
       Gruppenbild der Teilnehmenden auf der Bühne der OZG-Taskforce Konferenz
       2026 in Ettlingen (© Jens Rentschler, OZG Taskforce)
-facts:
-  - key: Format
-    value: Fachkonferenz & Ausstellermesse
-  - key: Slot
-    value: 14:30 Uhr – Datenportal des Landes, Open Data in der Praxis und für Kommunen
 ---
 
-Auf der **OZG-Taskforce Konferenz 2026** in Ettlingen (Tagesprogramm von 08:30 bis 16:15 Uhr, u. a. mit Themen zu OpenDesk, der Deutschen Verwaltungscloud und kommunaler Digitalisierung) war **Dr. Andreas Kugel** für das OK Lab Karlsruhe gemeinsam mit Britta Birkle und Julia Breitfeld (Open-Data-Team, Ministerium des Inneren, für Digitalisierung und Europa BW) im Slot _„Datenportal des Landes, Open Data in der Praxis und für Kommunen“_ beteiligt.
+Auf der **OZG-Taskforce Konferenz 2026** (Fachkonferenz & Ausstellermesse) in Ettlingen (Tagesprogramm von 08:30 bis 16:15 Uhr, u. a. mit Themen zu OpenDesk, der Deutschen Verwaltungscloud und kommunaler Digitalisierung) war **Dr. Andreas Kugel** für das OK Lab Karlsruhe gemeinsam mit Britta Birkle und Julia Breitfeld (Open-Data-Team, Ministerium des Inneren, für Digitalisierung und Europa BW) im Slot _„Datenportal des Landes, Open Data in der Praxis und für Kommunen“_ beteiligt.
 
 ### Schwerpunkte des OK-Lab-Beitrags
 

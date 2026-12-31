@@ -17,7 +17,6 @@ tags:
   - GTFS
   - KVV
   - Echtzeitdaten
-  - Open Data
   - Hub
 personIds: []
 organizationIds:

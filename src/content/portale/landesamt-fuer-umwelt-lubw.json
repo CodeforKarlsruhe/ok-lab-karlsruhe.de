@@ -5,7 +5,7 @@
   "description": "Umweltdaten, Pegel- und Luftmesswerte sowie Karten- und OGC-Dienste des Landes Baden-Württemberg (Umweltportal BW und UDO).",
   "image": "/assets/images/portale/landesamt-fuer-umwelt-lubw/image.webp",
   "imageAlt": "Interaktive Kartenansicht des Umweltportals Baden-Württemberg (© Umweltministerium BW / LUBW, BKG dl-de/by-2-0)",
-  "tags": ["Umweltdaten", "Naturschutz", "Open Data", "Geodaten", "Baden-Württemberg"],
+  "tags": ["Umweltdaten", "Naturschutz", "Geodaten", "Baden-Württemberg"],
   "organizationIds": ["lubw"],
   "relatedProjectIds": ["auenlaend", "klimakonzept", "klimadashboard", "stadtplan-heisse-tage"],
   "subItems": [

@@ -9,7 +9,7 @@ image: /assets/images/projects/delphi-tools/image.webp
 imageAlt: 'Screenshot der Startseite von Delphi Tools mit Suchfeld und Werkzeugkategorien (© Ruby Morgan Voigt)'
 scope: external
 status: active
-category: Civic Tech
+category: 'Daten & Tools'
 tags:
   - Open Source
   - Werkzeuge

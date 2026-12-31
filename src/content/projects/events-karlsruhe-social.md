@@ -8,14 +8,13 @@ image: /assets/images/projects/events-karlsruhe-social/image.webp
 imageAlt: Screenshot von Events Karlsruhe Social (events.karlsruhe-social.de)
 scope: external
 status: active
-category: Civic Tech
+category: 'Kultur & Stadt'
 tags:
   - Kalender
   - Events
   - Fediverse
   - Gancio
   - Open Source
-  - Karlsruhe
 projectUrl: https://events.karlsruhe-social.de/
 personIds: []
 organizationIds: []

@@ -4,7 +4,6 @@ series: odd
 teaser: Online-Aktionstag für offene Daten mit Fokus auf den Haushaltsplan.
 category: Vortrag
 tags:
-  - Open Data
   - Haushalt
   - Online
 dates:

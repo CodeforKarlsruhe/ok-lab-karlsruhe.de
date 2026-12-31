@@ -5,9 +5,7 @@ teaser: Grundlegende Datenkompetenz und Data Literacy auf einfache Art vermittel
 category: Workshop
 tags:
   - Datenkompetenz
-  - Data Literacy
   - Bildung
-  - Workshop
   - ZKM
   - Useum
   - No-Code

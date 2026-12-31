@@ -38,8 +38,8 @@ const CATEGORY_MAP: Record<string, string[]> = {
   Politik: ['politics'],
   Barrierefreiheit: ['society', 'mobility'],
   'Urban Data': ['mobility', 'society'],
-  'Open Data': ['politics', 'society'],
-  'Civic Tech': ['politics', 'society'],
+  'Daten & Tools': ['politics', 'society'],
+  'Kultur & Stadt': ['society'],
 };
 
 function formatItemDate(dateVal?: string | Date | null): { year: string; date: string } {
