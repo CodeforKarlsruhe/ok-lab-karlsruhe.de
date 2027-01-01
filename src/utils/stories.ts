@@ -311,26 +311,16 @@ function toProjectBadge(data: StoryProjectSource['data']): string {
   return 'OK Lab Projekt';
 }
 
-function buildCandidates(sources: StoryBuildSources): Map<
-  string,
-  StoryItem & {
-    featured?: boolean;
-    scope?: string;
-    category?: string;
-    series?: string;
-    slug: string;
-  }
-> {
-  const map = new Map<
-    string,
-    StoryItem & {
-      featured?: boolean;
-      scope?: string;
-      category?: string;
-      series?: string;
-      slug: string;
-    }
-  >();
+type CandidateItem = StoryItem & {
+  featured?: boolean;
+  scope?: string;
+  category?: string;
+  series?: string;
+  slug: string;
+};
+
+function buildCandidates(sources: StoryBuildSources): Map<string, CandidateItem> {
+  const map = new Map<string, CandidateItem>();
 
   for (const p of sources.projects) {
     const videoUrl = extractFirstVideoSrc(p.body);
@@ -464,7 +454,74 @@ function buildCandidates(sources: StoryBuildSources): Map<
   return map;
 }
 
-const FESTIVAL_SLUG_PATTERN = /^(odd|fest|kamuna|bunte-nacht)/i;
+const FESTIVAL_SLUG_PATTERN = /(?:^|-)(odd\d*|fest\d*|das-?fest|kamuna|bunte-nacht)/i;
+const EXPIRED_ANNOUNCEMENT_DAYS = 45;
+const EXPIRED_ANNOUNCEMENT_PATTERN =
+  /\b(anmeldung|einladung|invite|save[\s-]the[\s-]date|dieses\s+wochenende|wir\s+laden\s+ein)\b/i;
+const RECURRING_MEETUP_SLUGS = new Set(['open-lab', 'okl-hackt']);
+
+function isRecurringMeetup(slug: string): boolean {
+  return RECURRING_MEETUP_SLUGS.has(slug.toLowerCase());
+}
+
+function isExpiredAnnouncementBlog(item: CandidateItem, todayMs: number): boolean {
+  if (item.type !== 'blog' || !item.date) return false;
+  const itemMs = new Date(`${item.date}T00:00:00Z`).getTime();
+  return (
+    todayMs - itemMs > EXPIRED_ANNOUNCEMENT_DAYS * 86_400_000 &&
+    (EXPIRED_ANNOUNCEMENT_PATTERN.test(item.slug) || EXPIRED_ANNOUNCEMENT_PATTERN.test(item.title))
+  );
+}
+
+function normalizeEditionKey(item: CandidateItem): string {
+  const haystack = `${item.slug} ${item.title}`;
+  const oddMatch = haystack.match(
+    /(?:open\s+data\s+(?:hack\s*)?days?|\bodd)[\s-]*(?:20)?(\d{2})\b/i
+  );
+  if (oddMatch) return `odd:20${oddMatch[1]}`;
+  const festMatch = haystack.match(/(?:das[\s-]?fest|\bfest)[\s-]*(?:20)?(\d{2})\b/i);
+  if (festMatch) return `fest:20${festMatch[1]}`;
+  const bunteMatch = haystack.match(/bunte[\s-]nacht[^\d]*(?:20)?(\d{2})\b/i);
+  if (bunteMatch) return `bunte-nacht:20${bunteMatch[1]}`;
+  return item.title
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüß]+/g, ' ')
+    .trim();
+}
+
+function mediaBasename(url: string): string {
+  const idx = url.lastIndexOf('/');
+  return (idx >= 0 ? url.slice(idx + 1) : url).toLowerCase();
+}
+
+function dedupeCircleItems(items: CandidateItem[]): CandidateItem[] {
+  const seenKeys = new Set<string>();
+  const seenMediaUrls = new Set<string>();
+  const seenVideoFiles = new Set<string>();
+  const seenEditions = new Set<string>();
+  const result: CandidateItem[] = [];
+
+  for (const item of items) {
+    const mediaKey = item.mediaUrl.toLowerCase();
+    const videoFile = item.mediaType === 'video' ? mediaBasename(item.mediaUrl) : null;
+    const editionKey = normalizeEditionKey(item);
+    if (
+      seenKeys.has(item.key) ||
+      seenMediaUrls.has(mediaKey) ||
+      seenEditions.has(editionKey) ||
+      (videoFile !== null && seenVideoFiles.has(videoFile))
+    ) {
+      continue;
+    }
+    seenKeys.add(item.key);
+    seenMediaUrls.add(mediaKey);
+    seenEditions.add(editionKey);
+    if (videoFile !== null) seenVideoFiles.add(videoFile);
+    result.push(item);
+  }
+
+  return result;
+}
 
 function normalizeCoverTopic(title: string): string {
   return title
@@ -478,15 +535,11 @@ function compareDateDesc(a?: { date?: string }, b?: { date?: string }): number {
   return (b?.date || '0000-00-00').localeCompare(a?.date || '0000-00-00');
 }
 
-function toPublicItem(
-  item: StoryItem & {
-    featured?: boolean;
-    scope?: string;
-    category?: string;
-    series?: string;
-    slug: string;
-  }
-): StoryItem {
+function compareDateAsc(a?: { date?: string }, b?: { date?: string }): number {
+  return (a?.date || '9999-99-99').localeCompare(b?.date || '9999-99-99');
+}
+
+function toPublicItem(item: CandidateItem): StoryItem {
   return {
     key: item.key,
     type: item.type,
@@ -520,6 +573,13 @@ export function buildStoriesData(
   const allList = [...candidates.values()];
   const todayIso = now.toISOString().slice(0, 10);
   const todayMs = new Date(`${todayIso}T00:00:00Z`).getTime();
+  const curatedKeys = new Set<string>();
+  for (const circle of config.circles) {
+    if (circle.mode !== 'curated') continue;
+    for (const key of circle.items || []) {
+      if (candidates.has(key)) curatedKeys.add(key);
+    }
+  }
 
   const summaries: StoryCircleSummary[] = [];
   const circlePayloads: StoriesCirclePayload[] = [];
@@ -544,36 +604,47 @@ export function buildStoriesData(
     if (circle.mode === 'curated') {
       itemKeys = (circle.items || []).filter((k) => candidates.has(k));
     } else if (circle.mode === 'auto-recent') {
-      const recentBlog = allList
-        .filter((i) => i.type === 'blog')
-        .sort(compareDateDesc)
-        .slice(0, 3);
-      const recentEvents = allList
-        .filter((i) => i.type === 'event')
-        .sort(compareDateDesc)
-        .slice(0, 3);
-      const recentProjects = allList
-        .filter((i) => i.type === 'project')
+      const upcomingEvents = allList
+        .filter((i) => i.type === 'event' && i.date && i.date >= todayIso)
         .sort(
           (a, b) =>
-            Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || compareDateDesc(a, b)
-        )
+            Number(b.mediaType === 'video') - Number(a.mediaType === 'video') ||
+            Number(isRecurringMeetup(a.slug)) - Number(isRecurringMeetup(b.slug)) ||
+            compareDateAsc(a, b)
+        );
+      const recentEvents =
+        upcomingEvents.length > 0
+          ? upcomingEvents.slice(0, 3)
+          : allList
+              .filter((i) => i.type === 'event' && !isRecurringMeetup(i.slug))
+              .sort(compareDateDesc)
+              .slice(0, 3);
+      const recentBlog = allList
+        .filter((i) => i.type === 'blog' && !isExpiredAnnouncementBlog(i, todayMs))
+        .sort(compareDateDesc)
         .slice(0, 4);
-      const interleaved: string[] = [];
-      const seen = new Set<string>();
+      const internalProjects = allList.filter(
+        (i) => i.type === 'project' && i.scope === 'internal'
+      );
+      const recentProjects = (
+        internalProjects.length > 0 ? internalProjects : allList.filter((i) => i.type === 'project')
+      )
+        .sort(compareDateDesc)
+        .slice(0, 4);
+      const interleaved: CandidateItem[] = [];
       for (let idx = 0; idx < 4; idx++) {
-        for (const group of [recentBlog, recentEvents, recentProjects]) {
+        for (const group of [recentEvents, recentBlog, recentProjects]) {
           const item = group[idx];
-          if (item && !seen.has(item.key)) {
-            seen.add(item.key);
-            interleaved.push(item.key);
-          }
+          if (item) interleaved.push(item);
         }
       }
-      itemKeys = interleaved.slice(0, limit);
+      itemKeys = dedupeCircleItems(interleaved)
+        .slice(0, limit)
+        .map((i) => i.key);
     } else if (circle.mode === 'tag') {
       const targetTags = new Set((circle.tags || []).map((t) => t.trim().toLowerCase()));
       const matching = allList.filter((item) => {
+        if (isExpiredAnnouncementBlog(item, todayMs)) return false;
         const tagHit = item.tags.some((t) => targetTags.has(t.toLowerCase()));
         const catHit = item.category ? targetTags.has(item.category.toLowerCase()) : false;
         const slugHit =
@@ -587,7 +658,9 @@ export function buildStoriesData(
         (a, b) =>
           Number(b.mediaType === 'video') - Number(a.mediaType === 'video') || compareDateDesc(a, b)
       );
-      itemKeys = matching.slice(0, limit).map((i) => i.key);
+      itemKeys = dedupeCircleItems(matching)
+        .slice(0, limit)
+        .map((i) => i.key);
     } else if (circle.mode === 'collection') {
       const cols = new Set(circle.collections || []);
       const typeMap: Record<string, StoryEntityType> = {
@@ -603,33 +676,36 @@ export function buildStoriesData(
           .filter((i) => i.type === 'project' && i.scope === 'internal')
           .sort(
             (a, b) =>
-              Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || compareDateDesc(a, b)
+              Number(curatedKeys.has(a.key)) - Number(curatedKeys.has(b.key)) ||
+              Number(b.mediaType === 'video') - Number(a.mediaType === 'video') ||
+              Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+              compareDateDesc(a, b)
           );
         const external = allList
           .filter((i) => i.type === 'project' && i.scope !== 'internal')
           .sort(compareDateDesc);
-        const mixed: string[] = [];
-        const maxLen = Math.max(internal.length, external.length);
-        for (let idx = 0; idx < maxLen && mixed.length < limit; idx++) {
-          if (internal[idx]) mixed.push(internal[idx].key);
-          if (mixed.length < limit && external[idx]) mixed.push(external[idx].key);
-        }
-        itemKeys = mixed;
+        itemKeys = dedupeCircleItems([...internal, ...external])
+          .slice(0, limit)
+          .map((i) => i.key);
       } else {
         const matching = allList
-          .filter((i) => wantedTypes.has(i.type))
+          .filter((i) => wantedTypes.has(i.type) && !isExpiredAnnouncementBlog(i, todayMs))
           .sort((a, b) =>
             wantedTypes.has('blog')
               ? compareDateDesc(a, b)
               : Number(b.mediaType === 'video') - Number(a.mediaType === 'video') ||
                 compareDateDesc(a, b)
           );
-        itemKeys = matching.slice(0, limit).map((i) => i.key);
+        itemKeys = dedupeCircleItems(matching)
+          .slice(0, limit)
+          .map((i) => i.key);
       }
     } else if (circle.mode === 'evergreen-daily') {
       const minAgeMs = (circle.minAgeDays ?? 180) * 86_400_000;
       const pool = allList
         .filter((i) => {
+          if (i.type !== 'project' && i.type !== 'event' && i.type !== 'blog') return false;
+          if (isExpiredAnnouncementBlog(i, todayMs) || isRecurringMeetup(i.slug)) return false;
           if (!i.date) return false;
           const itemMs = new Date(`${i.date}T00:00:00Z`).getTime();
           return todayMs - itemMs >= minAgeMs;

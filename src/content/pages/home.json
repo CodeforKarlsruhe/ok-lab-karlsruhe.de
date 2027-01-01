@@ -60,18 +60,18 @@
   "storyHighlights": {
     "enabled": true,
     "circles": [
-      { "id": "aktuelles", "label": "Neu", "mode": "auto-recent", "limit": 8 },
+      { "id": "aktuelles", "label": "Neu", "mode": "auto-recent", "limit": 5 },
       {
         "id": "best-of",
         "label": "Best of",
         "mode": "curated",
         "items": [
-          "project:ris-ki",
+          "project:rollirad24",
           "project:platachat",
           "event:odd26",
           "project:klimadashboard",
-          "event:fest24",
-          "project:rollirad24"
+          "project:ris-ki",
+          "event:fest24"
         ]
       },
       {
@@ -79,28 +79,33 @@
         "label": "Projekte",
         "mode": "collection",
         "collections": ["projects"],
-        "limit": 10
+        "limit": 6
       },
       {
         "id": "festivals",
         "label": "Events",
         "mode": "tag",
         "tags": ["Hackathon", "Festival"],
-        "limit": 10
+        "limit": 6
       },
       {
         "id": "portale",
         "label": "Offene Daten",
-        "mode": "collection",
-        "collections": ["portale", "datasets"],
-        "limit": 10
+        "mode": "curated",
+        "items": [
+          "dataset:ka-baumkataster-data",
+          "dataset:ka-3d-model",
+          "dataset:ka-fahrradunfaelle",
+          "dataset:ka-nextbike",
+          "portal:datenraum-karlsruhe"
+        ]
       },
       {
         "id": "archiv",
         "label": "Rückblick",
         "mode": "evergreen-daily",
         "minAgeDays": 180,
-        "limit": 6
+        "limit": 5
       }
     ]
   },

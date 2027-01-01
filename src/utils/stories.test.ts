@@ -350,7 +350,294 @@ describe('stories utilities', () => {
     );
 
     expect(summaries).toHaveLength(2);
-    expect(summaries[0].coverUrl).toBe('/assets/images/blog/odd27/image.webp');
+    expect(summaries[0].coverUrl).toBe('/assets/images/events/odd27/image.webp');
     expect(summaries[1].coverUrl).toBe('/assets/images/events/fest24/image.webp');
+  });
+
+  it('excludes expired announcements from automatic circles and keeps fresh ones and recaps', () => {
+    const sources: StoryBuildSources = {
+      projects: [],
+      events: [],
+      portale: [],
+      datasets: [],
+      blog: [
+        {
+          id: '2026-02-13-anmeldung-odd26',
+          body: 'Melde dich jetzt für die Open Data HackDays 2026 an.',
+          data: {
+            title: 'Anmeldung jetzt möglich!',
+            date: '2026-02-13',
+            image: '/assets/images/blog/old-invite/image.webp',
+            imageAlt: 'Alte Einladung',
+            tags: ['Hackathon'],
+          },
+        },
+        {
+          id: '2026-12-22-open-data-hackdays-2027',
+          body: 'Save the Date für März 2027.',
+          data: {
+            title: 'Open Data HackDays 2027 – Save the Date',
+            date: '2026-12-22',
+            image: '/assets/images/blog/fresh-invite/image.webp',
+            imageAlt: 'Neue Einladung',
+            tags: ['Hackathon'],
+          },
+        },
+        {
+          id: '2024-03-01-odd24-recap',
+          body: 'Rückblick.\n{% video src="/assets/videos/blog/odd24-recap.mp4" %}',
+          data: {
+            title: 'Day 1 Recap: Open Data HackDays 2024',
+            date: '2024-03-01',
+            image: '/assets/images/blog/odd24-recap/image.webp',
+            imageAlt: 'Recap 2024',
+          },
+        },
+      ],
+    };
+
+    const { payload } = buildStoriesData(
+      sources,
+      {
+        enabled: true,
+        circles: [
+          { id: 'aktuelles', label: 'Neu', mode: 'auto-recent', limit: 5 },
+          { id: 'festivals', label: 'Events', mode: 'tag', tags: ['Hackathon'], limit: 5 },
+          { id: 'archiv', label: 'Rückblick', mode: 'evergreen-daily', minAgeDays: 180, limit: 5 },
+        ],
+      },
+      new Date('2027-01-02T12:00:00Z')
+    );
+
+    const neu = payload.circles.find((c) => c.id === 'aktuelles')?.itemKeys || [];
+    const events = payload.circles.find((c) => c.id === 'festivals')?.itemKeys || [];
+    const archiv = payload.circles.find((c) => c.id === 'archiv')?.evergreenPoolKeys || [];
+
+    expect(neu).not.toContain('blog:2026-02-13-anmeldung-odd26');
+    expect(neu).toContain('blog:2026-12-22-open-data-hackdays-2027');
+    expect(events).not.toContain('blog:2026-02-13-anmeldung-odd26');
+    expect(events).toContain('blog:2026-12-22-open-data-hackdays-2027');
+    expect(events).toContain('blog:2024-03-01-odd24-recap');
+    expect(archiv).not.toContain('blog:2026-02-13-anmeldung-odd26');
+    expect(archiv).toContain('blog:2024-03-01-odd24-recap');
+  });
+
+  it('deduplicates editions and video basenames within a circle while matching dated recap slugs', () => {
+    const sources: StoryBuildSources = {
+      projects: [],
+      portale: [],
+      datasets: [],
+      events: [
+        {
+          id: 'odd27',
+          body: 'Kommendes Event.\n{% video src="/assets/videos/events/odd27/odd26recap.mp4" %}',
+          data: {
+            title: 'Open Data HackDays 2027',
+            dates: ['2027-03-06'],
+            image: '/assets/images/events/odd27/image.webp',
+            imageAlt: 'Poster 2027',
+            tags: ['Hackathon'],
+          },
+        },
+        {
+          id: 'odd26',
+          body: 'Vergangenes Event.\n{% video src="/assets/videos/events/odd26/odd26recap.mp4" %}',
+          data: {
+            title: 'Open Data HackDays 2026',
+            dates: ['2026-03-14'],
+            image: '/assets/images/events/odd26/image.webp',
+            imageAlt: 'Poster 2026',
+            tags: ['Hackathon'],
+          },
+        },
+        {
+          id: 'odd25',
+          body: 'ODD 2025.\n{% video src="/assets/videos/events/odd25/odd25-day1.mp4" %}',
+          data: {
+            title: 'Open Data HackDays 2025',
+            dates: ['2025-03-14'],
+            image: '/assets/images/events/odd25/image.webp',
+            imageAlt: 'Poster 2025',
+            tags: ['Hackathon'],
+          },
+        },
+      ],
+      blog: [
+        {
+          id: '2026-12-22-open-data-hackdays-2027',
+          body: 'Save the Date.',
+          data: {
+            title: 'Open Data HackDays 2027 – Save the Date',
+            date: '2026-12-22',
+            image: '/assets/images/blog/odd27/image.webp',
+            imageAlt: 'Blog Poster 2027',
+          },
+        },
+        {
+          id: '2024-07-das-fest',
+          body: 'Festival.\n{% video src="/assets/videos/blog/2024-07-das-fest/dasfest24.mp4" %}',
+          data: {
+            title: 'DAS FEST trifft Open Data!',
+            date: '2024-07-30',
+          },
+        },
+        {
+          id: '2024-06-07-bunte-nacht',
+          body: 'Rückblick.\n{% video src="/assets/videos/blog/2024-06-07-bunte-nacht/bunte-nacht-24.mp4" %}',
+          data: {
+            title: 'Rückblick: Bunte Nacht der Digitalisierung 2024',
+            date: '2024-06-07',
+          },
+        },
+        {
+          id: '2024-03-01-odd24-recap',
+          body: 'Recap.\n{% video src="/assets/videos/blog/2024-03-01-odd24-recap/odd24-recap.mp4" %}',
+          data: {
+            title: 'Day 1 Recap: Open Data HackDays 2024',
+            date: '2024-03-01',
+          },
+        },
+      ],
+    };
+
+    const { payload } = buildStoriesData(
+      sources,
+      {
+        enabled: true,
+        circles: [
+          { id: 'aktuelles', label: 'Neu', mode: 'auto-recent', limit: 5 },
+          {
+            id: 'festivals',
+            label: 'Events',
+            mode: 'tag',
+            tags: ['Hackathon', 'Festival'],
+            limit: 6,
+          },
+        ],
+      },
+      new Date('2027-01-02T12:00:00Z')
+    );
+
+    const neu = payload.circles.find((c) => c.id === 'aktuelles')?.itemKeys || [];
+    const events = payload.circles.find((c) => c.id === 'festivals')?.itemKeys || [];
+
+    // event:odd27 beats duplicate blog:2026-12-22-open-data-hackdays-2027
+    expect(neu).toContain('event:odd27');
+    expect(neu).not.toContain('blog:2026-12-22-open-data-hackdays-2027');
+
+    // Duplicate odd26recap.mp4 collapsed; distinct years and dated blog recaps kept
+    expect(events).toEqual([
+      'event:odd27',
+      'event:odd25',
+      'blog:2024-07-das-fest',
+      'blog:2024-06-07-bunte-nacht',
+      'blog:2024-03-01-odd24-recap',
+    ]);
+  });
+
+  it('prefers internal non-curated projects in Projekte circle and skips recurring meetups in Rückblick', () => {
+    const sources: StoryBuildSources = {
+      projects: [
+        {
+          id: 'curated-one',
+          data: {
+            title: 'Kuratiertes Projekt',
+            date: '2026-11-01',
+            teaser: 'Bereits im Best of.',
+            image: '/assets/images/projects/c1/image.webp',
+            imageAlt: 'C1',
+            scope: 'internal',
+            featured: true,
+          },
+        },
+        {
+          id: 'fresh-internal',
+          data: {
+            title: 'Eigenes Projekt',
+            date: '2026-09-01',
+            teaser: 'Eigenes OK-Lab-Projekt.',
+            image: '/assets/images/projects/f1/image.webp',
+            imageAlt: 'F1',
+            scope: 'internal',
+          },
+        },
+        {
+          id: 'ext-one',
+          data: {
+            title: 'Externes Projekt',
+            date: '2026-12-01',
+            teaser: 'Fremdprojekt.',
+            image: '/assets/images/projects/e1/image.webp',
+            imageAlt: 'E1',
+            scope: 'external',
+          },
+        },
+        {
+          id: 'old-internal',
+          data: {
+            title: 'Altes Projekt',
+            date: '2024-01-01',
+            teaser: 'Rückblick-Projekt.',
+            image: '/assets/images/projects/o1/image.webp',
+            imageAlt: 'O1',
+            scope: 'internal',
+          },
+        },
+      ],
+      events: [
+        {
+          id: 'open-lab',
+          data: {
+            title: 'Open Lab',
+            dates: ['2024-02-01'],
+            teaser: 'Reguläres Treffen.',
+            image: '/assets/images/events/open-lab/image.webp',
+            imageAlt: 'Open Lab',
+          },
+        },
+        {
+          id: 'okl-hackt',
+          data: {
+            title: 'OK Lab HACKT@Entropia',
+            dates: ['2024-03-01'],
+            teaser: 'Regulärer Abend.',
+            image: '/assets/images/events/hackt/image.webp',
+            imageAlt: 'Hackt',
+          },
+        },
+      ],
+      blog: [],
+      portale: [],
+      datasets: [],
+    };
+
+    const { payload } = buildStoriesData(
+      sources,
+      {
+        enabled: true,
+        circles: [
+          { id: 'best-of', label: 'Best of', mode: 'curated', items: ['project:curated-one'] },
+          {
+            id: 'projekte',
+            label: 'Projekte',
+            mode: 'collection',
+            collections: ['projects'],
+            limit: 3,
+          },
+          { id: 'archiv', label: 'Rückblick', mode: 'evergreen-daily', minAgeDays: 180, limit: 5 },
+        ],
+      },
+      new Date('2027-01-02T12:00:00Z')
+    );
+
+    const projekte = payload.circles.find((c) => c.id === 'projekte')?.itemKeys || [];
+    expect(projekte).toEqual([
+      'project:fresh-internal',
+      'project:old-internal',
+      'project:curated-one',
+    ]);
+
+    const archiv = payload.circles.find((c) => c.id === 'archiv')?.evergreenPoolKeys || [];
+    expect(archiv).toEqual(['project:old-internal']);
   });
 });
