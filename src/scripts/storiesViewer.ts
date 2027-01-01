@@ -82,10 +82,13 @@ export function initStoriesViewer(): void {
   const progressNextEl = dialog.querySelector<HTMLElement>('[data-stories-progress-next]');
   const circleLabelNextEl = dialog.querySelector<HTMLElement>('[data-stories-circle-label-next]');
   const liveEl = dialog.querySelector<HTMLElement>('[data-stories-live]');
+  const topbarEl = dialog.querySelector<HTMLElement>('[data-stories-topbar]');
+  const shellEl = dialog.querySelector<HTMLElement>('[data-stories-shell]');
   const cardEl = dialog.querySelector<HTMLElement>('[data-stories-card]');
   const stageEl = dialog.querySelector<HTMLElement>('[data-stories-stage]');
   const cubeViewportEl = dialog.querySelector<HTMLElement>('[data-stories-cube-viewport]');
   const trackWrapEl = dialog.querySelector<HTMLElement>('[data-stories-track-wrap]');
+  const slideCurrentEl = dialog.querySelector<HTMLElement>('[data-stories-slide-current]');
   const backdropPrevEl = dialog.querySelector<HTMLElement>('[data-stories-backdrop-prev]');
   const imgPrevEl = dialog.querySelector<HTMLImageElement>('[data-stories-img-prev]');
   const backdropNextEl = dialog.querySelector<HTMLElement>('[data-stories-backdrop-next]');
@@ -94,7 +97,6 @@ export function initStoriesViewer(): void {
   const imgEl = dialog.querySelector<HTMLImageElement>('[data-stories-img]');
   const videoEl = dialog.querySelector<HTMLVideoElement>('[data-stories-video]');
   const trackEl = dialog.querySelector<HTMLTrackElement>('[data-stories-track]');
-  const playBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-play]');
   const muteBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-mute]');
   const closeMobileBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-close-mobile]');
   const centerControlsEl = dialog.querySelector<HTMLElement>('[data-stories-center-controls]');
@@ -110,6 +112,35 @@ export function initStoriesViewer(): void {
   const panelEl = dialog.querySelector<HTMLElement>('[data-stories-panel]');
   const helpOverlayEl = dialog.querySelector<HTMLElement>('[data-stories-help]');
 
+  const peekPrevEls = {
+    backdrop: backdropPrevEl,
+    img: imgPrevEl,
+    progressWrap: dialog.querySelector<HTMLElement>('[data-stories-progress-wrap-prev]'),
+    progress: progressPrevEl,
+    label: circleLabelPrevEl,
+    actions: dialog.querySelector<HTMLElement>('[data-stories-peek-actions-prev]'),
+    save: dialog.querySelector<HTMLElement>('[data-stories-peek-save-prev]'),
+    panel: dialog.querySelector<HTMLElement>('[data-stories-peek-panel-prev]'),
+    badge: dialog.querySelector<HTMLElement>('[data-stories-badge-prev]'),
+    date: dialog.querySelector<HTMLElement>('[data-stories-date-prev]'),
+    title: dialog.querySelector<HTMLElement>('[data-stories-title-prev]'),
+    teaser: dialog.querySelector<HTMLElement>('[data-stories-teaser-prev]'),
+  };
+  const peekNextEls = {
+    backdrop: backdropNextEl,
+    img: imgNextEl,
+    progressWrap: dialog.querySelector<HTMLElement>('[data-stories-progress-wrap-next]'),
+    progress: progressNextEl,
+    label: circleLabelNextEl,
+    actions: dialog.querySelector<HTMLElement>('[data-stories-peek-actions-next]'),
+    save: dialog.querySelector<HTMLElement>('[data-stories-peek-save-next]'),
+    panel: dialog.querySelector<HTMLElement>('[data-stories-peek-panel-next]'),
+    badge: dialog.querySelector<HTMLElement>('[data-stories-badge-next]'),
+    date: dialog.querySelector<HTMLElement>('[data-stories-date-next]'),
+    title: dialog.querySelector<HTMLElement>('[data-stories-title-next]'),
+    teaser: dialog.querySelector<HTMLElement>('[data-stories-teaser-next]'),
+  };
+
   const badgeEl = dialog.querySelector<HTMLElement>('[data-stories-badge]');
   const dateEl = dialog.querySelector<HTMLElement>('[data-stories-date]');
   const locationEl = dialog.querySelector<HTMLElement>('[data-stories-location]');
@@ -120,7 +151,6 @@ export function initStoriesViewer(): void {
   const detailLink = dialog.querySelector<HTMLAnchorElement>('[data-stories-detail]');
   const saveBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-save]');
   const shareBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-share]');
-  const discussLink = dialog.querySelector<HTMLAnchorElement>('[data-stories-discuss]');
 
   let payload: StoriesIndexPayload | null = null;
   let loadPromise: Promise<StoriesIndexPayload | null> | null = null;
@@ -353,6 +383,17 @@ export function initStoriesViewer(): void {
     return window.innerWidth >= 768;
   }
 
+  function syncPanelMount(): void {
+    if (!panelEl) return;
+    if (isDesktopMode()) {
+      if (cardEl && panelEl.parentElement !== cardEl) {
+        cardEl.insertBefore(panelEl, helpOverlayEl || null);
+      }
+    } else if (slideCurrentEl && panelEl.parentElement !== slideCurrentEl) {
+      slideCurrentEl.appendChild(panelEl);
+    }
+  }
+
   function cancelFlipAnims(): void {
     for (const anim of activeFlipAnims) {
       try {
@@ -429,19 +470,12 @@ export function initStoriesViewer(): void {
 
   function syncPlaybackControls(): void {
     const isVideo = Boolean(videoEl && !videoEl.hidden);
-    const isPaused =
-      isManualPaused || Boolean(isVideo && videoEl && (videoEl.paused || videoEl.ended));
 
     for (const btn of [muteBtn, centerMuteBtn]) {
       if (!btn) continue;
       btn.hidden = !isVideo;
       btn.dataset.muted = String(state.muted);
       btn.setAttribute('aria-label', state.muted ? 'Ton einschalten' : 'Ton ausschalten');
-    }
-
-    if (playBtn) {
-      playBtn.setAttribute('aria-label', isPaused ? 'Fortsetzen' : 'Pausieren');
-      playBtn.dataset.playing = String(!isPaused);
     }
 
     if (centerControlsEl) {
@@ -510,29 +544,52 @@ export function initStoriesViewer(): void {
     });
   }
 
+  type PeekSlideEls = typeof peekPrevEls;
+
   function populatePeekSlide(
-    backdrop: HTMLElement | null,
-    img: HTMLImageElement | null,
-    progressContainer: HTMLElement | null,
-    labelEl: HTMLElement | null,
+    els: PeekSlideEls,
     target: AdjacentStoryTarget | null,
     circles: StoriesCirclePayload[]
   ): void {
     const item = target && payload ? payload.items[target.itemKey] : undefined;
     const src = item ? item.posterUrl || (item.mediaType === 'image' ? item.mediaUrl : '') : '';
-    if (backdrop) {
-      backdrop.style.backgroundImage = src ? `url("${src}")` : 'none';
+    if (els.backdrop) {
+      els.backdrop.style.backgroundImage = src ? `url("${src}")` : 'none';
     }
-    if (img) {
+    if (els.img) {
       if (src) {
-        img.src = src;
-        img.hidden = false;
+        els.img.src = src;
+        els.img.hidden = false;
       } else {
-        img.hidden = true;
-        img.removeAttribute('src');
+        els.img.hidden = true;
+        els.img.removeAttribute('src');
       }
     }
-    renderPeekProgress(progressContainer, labelEl, target, circles);
+    if (els.progressWrap) els.progressWrap.hidden = !item;
+    renderPeekProgress(els.progress, els.label, target, circles);
+
+    if (els.actions) els.actions.hidden = !item;
+    if (els.panel) els.panel.hidden = !item;
+    if (!item) return;
+
+    const saved = savedSet.has(item.key);
+    if (els.save) {
+      els.save.dataset.saved = String(saved);
+      const saveLabel = els.save.querySelector<HTMLElement>('[data-btn-label]');
+      if (saveLabel) saveLabel.textContent = saved ? 'Gemerkt' : 'Merken';
+    }
+    if (els.badge) els.badge.textContent = item.badge;
+    if (els.date) {
+      els.date.textContent = item.dateLabel || '';
+      els.date.hidden = !item.dateLabel;
+    }
+    if (els.title) els.title.textContent = item.title;
+    if (els.teaser) els.teaser.textContent = item.teaser;
+  }
+
+  function syncPeekSlides(circles: StoriesCirclePayload[]): void {
+    populatePeekSlide(peekPrevEls, getAdjacentCircleTarget(circles, state.circleId, -1), circles);
+    populatePeekSlide(peekNextEls, getAdjacentCircleTarget(circles, state.circleId, 1), circles);
   }
 
   function isCubeMode(): boolean {
@@ -806,37 +863,12 @@ export function initStoriesViewer(): void {
       tagsEl.hidden = item.tags.length === 0;
     }
     if (detailLink) detailLink.href = item.href;
-    if (discussLink) {
-      if (item.discussionUrl) {
-        discussLink.href = item.discussionUrl;
-        discussLink.hidden = false;
-      } else {
-        discussLink.hidden = true;
-      }
-    }
     updateSaveButton(item.key);
 
     setSheetOpen(state.sheetOpen);
 
-    // Peek slides show adjacent highlights (with their progress bars) so swiping rotates them live.
-    const prevCircleTarget = getAdjacentCircleTarget(circles, state.circleId, -1);
-    const nextCircleTarget = getAdjacentCircleTarget(circles, state.circleId, 1);
-    populatePeekSlide(
-      backdropPrevEl,
-      imgPrevEl,
-      progressPrevEl,
-      circleLabelPrevEl,
-      prevCircleTarget,
-      circles
-    );
-    populatePeekSlide(
-      backdropNextEl,
-      imgNextEl,
-      progressNextEl,
-      circleLabelNextEl,
-      nextCircleTarget,
-      circles
-    );
+    // Peek slides show adjacent highlights (with progress, actions & caption) so the whole cube face rotates.
+    syncPeekSlides(circles);
     renderSidePreviews(circles);
     resetTrackPosition();
 
@@ -868,6 +900,7 @@ export function initStoriesViewer(): void {
     state.index = foundIdx >= 0 ? foundIdx : 0;
 
     const wasClosed = !dialog.open;
+    syncPanelMount();
     if (wasClosed) {
       resetCardVerticalOffset();
       dialog.showModal();
@@ -989,25 +1022,7 @@ export function initStoriesViewer(): void {
       return;
     }
     const circles = getResolvedCircles();
-    if (delta > 0) {
-      populatePeekSlide(
-        backdropNextEl,
-        imgNextEl,
-        progressNextEl,
-        circleLabelNextEl,
-        target,
-        circles
-      );
-    } else {
-      populatePeekSlide(
-        backdropPrevEl,
-        imgPrevEl,
-        progressPrevEl,
-        circleLabelPrevEl,
-        target,
-        circles
-      );
-    }
+    populatePeekSlide(delta > 0 ? peekNextEls : peekPrevEls, target, circles);
 
     const width = stageEl.clientWidth || window.innerWidth || 360;
     const onTransitionEnd = (e: TransitionEvent) => {
@@ -1072,6 +1087,7 @@ export function initStoriesViewer(): void {
     keys.forEach((k) => savedSet.add(k));
     updateStripState();
     updateSaveButton(itemKey);
+    syncPeekSlides(getResolvedCircles());
     renderSidePreviews(getResolvedCircles());
   }
 
@@ -1143,11 +1159,6 @@ export function initStoriesViewer(): void {
     }
   });
 
-  playBtn?.addEventListener('click', () => {
-    markHelpSeen();
-    toggleManualPause();
-  });
-
   centerPlayBtn?.addEventListener('click', () => {
     markHelpSeen();
     toggleManualPause();
@@ -1170,7 +1181,7 @@ export function initStoriesViewer(): void {
     const target = e.target as Element | null;
     if (
       target?.closest(
-        'button, a, [data-stories-overlay-actions], [data-stories-stage-controls], [data-stories-center-controls], [data-stories-progress], [data-stories-help]'
+        'button, a, [data-stories-overlay-actions], [data-stories-stage-controls], [data-stories-center-controls], [data-stories-progress], [data-stories-panel], [data-stories-help]'
       )
     ) {
       return;
@@ -1214,6 +1225,7 @@ export function initStoriesViewer(): void {
   });
 
   window.addEventListener('resize', () => {
+    syncPanelMount();
     if (dialog.open && !isDragging && !pendingSlide) {
       resetTrackPosition();
     }
@@ -1229,7 +1241,7 @@ export function initStoriesViewer(): void {
   });
 
   dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) {
+    if (e.target === dialog || e.target === topbarEl || e.target === shellEl) {
       closeViewer(false);
     }
   });
@@ -1272,7 +1284,8 @@ export function initStoriesViewer(): void {
       toggleSaveCurrent();
     } else if (e.key === ' ' && !onInteractive && videoEl && !videoEl.hidden) {
       e.preventDefault();
-      playBtn?.click();
+      markHelpSeen();
+      toggleManualPause();
     }
   });
 
@@ -1465,6 +1478,7 @@ export function initStoriesViewer(): void {
     updateStripState();
     if (dialog.open) {
       const circles = getResolvedCircles();
+      syncPeekSlides(circles);
       renderSidePreviews(circles);
       const circle = circles.find((c) => c.id === state.circleId);
       const itemKey = circle?.itemKeys[state.index];
