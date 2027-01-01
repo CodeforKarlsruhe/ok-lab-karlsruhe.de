@@ -1,8 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import {
   buildStoriesData,
+  clampProgress,
   extractFirstVideoSrc,
+  getAdjacentCircleTarget,
   getAdjacentStoryTarget,
+  getHighlightPreviewList,
   normalizeStoryTeaser,
   selectDailyEvergreenKeys,
   type StoryBuildSources,
@@ -224,5 +227,62 @@ describe('stories utilities', () => {
     });
     expect(getAdjacentStoryTarget(circles, 'c2', 1, 1)).toBeNull();
     expect(getAdjacentStoryTarget(circles, 'unknown', 0, 1)).toBeNull();
+  });
+
+  it('clamps progress ratios and resolves adjacent highlight circles', () => {
+    expect(clampProgress(-50, 1000)).toBe(0);
+    expect(clampProgress(500, 1000)).toBe(0.5);
+    expect(clampProgress(2000, 1000)).toBe(1);
+    expect(clampProgress(100, 0)).toBe(0);
+
+    const circles = [
+      { id: 'c1', label: 'Eins', mode: 'curated' as const, limit: 2, itemKeys: ['a', 'b'] },
+      { id: 'c2', label: 'Zwei', mode: 'curated' as const, limit: 2, itemKeys: ['c', 'd'] },
+    ];
+    expect(getAdjacentCircleTarget(circles, 'c1', -1)).toBeNull();
+    expect(getAdjacentCircleTarget(circles, 'c1', 1)).toEqual({
+      circleId: 'c2',
+      index: 0,
+      itemKey: 'c',
+    });
+    expect(getAdjacentCircleTarget(circles, 'c2', -1)).toEqual({
+      circleId: 'c1',
+      index: 0,
+      itemKey: 'a',
+    });
+    expect(getAdjacentCircleTarget(circles, 'c2', 1)).toBeNull();
+  });
+
+  it('builds left-to-right desktop preview lists around the active highlight', () => {
+    const circles = ['c1', 'c2', 'c3', 'c4', 'c5'].map((id) => ({
+      id,
+      label: id.toUpperCase(),
+      mode: 'curated' as const,
+      limit: 1,
+      itemKeys: [`project:${id}`],
+    }));
+    const start = getHighlightPreviewList(circles, 'c1', 2);
+    expect(start.prev).toEqual([]);
+    expect(start.next.map((e) => [e.circle.id, e.distance])).toEqual([
+      ['c2', 1],
+      ['c3', 2],
+    ]);
+
+    const mid = getHighlightPreviewList(circles, 'c3', 2);
+    expect(mid.prev.map((e) => [e.circle.id, e.distance])).toEqual([
+      ['c1', 2],
+      ['c2', 1],
+    ]);
+    expect(mid.next.map((e) => [e.circle.id, e.distance])).toEqual([
+      ['c4', 1],
+      ['c5', 2],
+    ]);
+
+    const end = getHighlightPreviewList(circles, 'c5', 2);
+    expect(end.prev.map((e) => [e.circle.id, e.distance])).toEqual([
+      ['c3', 2],
+      ['c4', 1],
+    ]);
+    expect(end.next).toEqual([]);
   });
 });

@@ -95,6 +95,12 @@ const { circles } = Astro.props;
       </div>
 
       <div class="stories-shell">
+        <div
+          class="stories-side-previews stories-side-previews--prev"
+          data-stories-previews-prev
+          aria-label="Vorherige Highlights"
+        ></div>
+
         <button
           type="button"
           class="stories-side-arrow stories-side-prev"
@@ -104,7 +110,7 @@ const { circles } = Astro.props;
           ‹
         </button>
 
-        <div class="stories-card">
+        <div class="stories-card" data-stories-card data-hold-paused="false" data-dragging="false">
           <div class="stories-stage" data-stories-stage data-has-video="false">
             <div class="stories-track" data-stories-track-wrap>
               <div
@@ -130,7 +136,6 @@ const { circles } = Astro.props;
                   data-stories-video
                   muted
                   playsinline
-                  loop
                   preload="none"
                   hidden
                 >
@@ -161,19 +166,6 @@ const { circles } = Astro.props;
                 <span class="stories-counter" data-stories-counter></span>
               </div>
             </div>
-
-            <button
-              type="button"
-              class="stories-tap-zone stories-tap-prev"
-              data-stories-tap="prev"
-              aria-label="Vorheriger Beitrag"
-            ></button>
-            <button
-              type="button"
-              class="stories-tap-zone stories-tap-next"
-              data-stories-tap="next"
-              aria-label="Nächster Beitrag"
-            ></button>
 
             <div class="stories-video-controls" data-stories-video-controls hidden>
               <button
@@ -328,32 +320,169 @@ const { circles } = Astro.props;
             </div>
 
             <div class="stories-panel-extra" data-stories-extra>
-              <div class="stories-tags" data-stories-tags hidden></div>
-              <a
-                class="stories-discuss-link"
-                data-stories-discuss
-                target="_blank"
-                rel="noopener noreferrer"
-                hidden
-              >
-                Zur Diskussion ↗
-              </a>
-
-              <div class="stories-actions">
-                <a class="stories-cta-primary" data-stories-detail href="/">
+              <div class="stories-detail-row">
+                <a class="stories-detail-link" data-stories-detail href="/">
                   Zur Detailseite →
                 </a>
-                <button
-                  type="button"
-                  class="stories-sheet-toggle"
-                  data-stories-sheet-toggle
-                  aria-expanded="true"
+                <a
+                  class="stories-discuss-link"
+                  data-stories-discuss
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hidden
                 >
-                  Weniger
-                </button>
+                  Zur Diskussion ↗
+                </a>
               </div>
+              <div class="stories-tags" data-stories-tags hidden></div>
             </div>
           </aside>
+
+          <div
+            class="stories-help-overlay"
+            data-stories-help
+            role="dialog"
+            aria-labelledby="stories-help-title"
+            tabindex="-1"
+            hidden
+          >
+            <div class="stories-help-inner">
+              <div class="stories-help-head">
+                <h3 id="stories-help-title" class="stories-help-title">
+                  Stories ansehen
+                </h3>
+                <p class="stories-help-subtitle">Mit diesen Gesten steuerst du die Wiedergabe.</p>
+              </div>
+
+              <ul class="stories-help-list">
+                <li class="stories-help-item">
+                  <span class="stories-help-icon" aria-hidden="true">
+                    <svg
+                      width="34"
+                      height="34"
+                      viewBox="0 0 36 36"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <line x1="18" y1="4" x2="18" y2="7"></line>
+                      <line x1="11.5" y1="6.5" x2="13.5" y2="9"></line>
+                      <line x1="24.5" y1="6.5" x2="22.5" y2="9"></line>
+                      <path d="M15.5 22v-9.5a2.5 2.5 0 0 1 5 0V19"></path>
+                      <path d="M20.5 18a2 2 0 0 1 4 0v2.5"></path>
+                      <path d="M24.5 19.5a2 2 0 0 1 3.5 1.3V24a7 7 0 0 1-7 7h-2a6.5 6.5 0 0 1-5.8-3.6l-2.6-5.2a2.2 2.2 0 0 1 3.8-2.2l1.1 2"></path>
+                    </svg>
+                  </span>
+                  <span class="stories-help-copy">
+                    <strong>Weiter</strong>
+                    <span>Rechts tippen</span>
+                  </span>
+                </li>
+                <li class="stories-help-item">
+                  <span class="stories-help-icon" aria-hidden="true">
+                    <svg
+                      width="34"
+                      height="34"
+                      viewBox="0 0 36 36"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="18" cy="12" r="7.5" stroke-opacity="0.55"></circle>
+                      <circle cx="18" cy="12" r="4.2"></circle>
+                      <path d="M15.5 22v-9.5a2.5 2.5 0 0 1 5 0V19"></path>
+                      <path d="M20.5 18a2 2 0 0 1 4 0v2.5"></path>
+                      <path d="M24.5 19.5a2 2 0 0 1 3.5 1.3V24a7 7 0 0 1-7 7h-2a6.5 6.5 0 0 1-5.8-3.6l-2.6-5.2a2.2 2.2 0 0 1 3.8-2.2l1.1 2"></path>
+                    </svg>
+                  </span>
+                  <span class="stories-help-copy">
+                    <strong>Pausieren</strong>
+                    <span>Gedrückt halten</span>
+                  </span>
+                </li>
+                <li class="stories-help-item">
+                  <span class="stories-help-icon" aria-hidden="true">
+                    <svg
+                      width="34"
+                      height="34"
+                      viewBox="0 0 36 36"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <line x1="7" y1="6" x2="7" y2="26"></line>
+                      <line x1="11" y1="12" x2="14" y2="10"></line>
+                      <line x1="11" y1="16" x2="14" y2="16"></line>
+                      <line x1="11" y1="20" x2="14" y2="22"></line>
+                      <path d="M16 17l7.5-3.2a2.2 2.2 0 0 1 1.7 4L20 20.4"></path>
+                      <path d="M22.5 20.5l4.2 1.8a2.2 2.2 0 0 1 1.2 3.1l-1.5 3.1a5 5 0 0 1-6.5 2.4l-5.2-2.4a5 5 0 0 1-2.6-6.2l.8-2.2"></path>
+                    </svg>
+                  </span>
+                  <span class="stories-help-copy">
+                    <strong>Zurück</strong>
+                    <span>Links tippen</span>
+                  </span>
+                </li>
+                <li class="stories-help-item">
+                  <span class="stories-help-icon" aria-hidden="true">
+                    <svg
+                      width="34"
+                      height="34"
+                      viewBox="0 0 36 36"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M7 9h20"></path>
+                      <polyline points="11 5.5 7 9 11 12.5"></polyline>
+                      <polyline points="23 5.5 27 9 23 12.5"></polyline>
+                      <path d="M15.5 24v-8.5a2.3 2.3 0 0 1 4.6 0V21"></path>
+                      <path d="M20.1 19.5a2 2 0 0 1 3.8 0v2"></path>
+                      <path d="M23.9 20.8a2 2 0 0 1 3.3 1.4V25a6.5 6.5 0 0 1-6.5 6.5h-1.8a6 6 0 0 1-5.4-3.3l-2.3-4.6a2 2 0 0 1 3.4-2l.9 1.7"></path>
+                    </svg>
+                  </span>
+                  <span class="stories-help-copy">
+                    <strong>Highlights wechseln</strong>
+                    <span>Links oder rechts wischen</span>
+                  </span>
+                </li>
+                <li class="stories-help-item">
+                  <span class="stories-help-icon" aria-hidden="true">
+                    <svg
+                      width="34"
+                      height="34"
+                      viewBox="0 0 36 36"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <line x1="18" y1="6" x2="18" y2="27"></line>
+                      <polyline points="12.5 11.5 18 6 23.5 11.5"></polyline>
+                      <polyline points="12.5 21.5 18 27 23.5 21.5"></polyline>
+                    </svg>
+                  </span>
+                  <span class="stories-help-copy">
+                    <strong>Mehr lesen &amp; Schließen</strong>
+                    <span>Hoch oder runter wischen</span>
+                  </span>
+                </li>
+              </ul>
+
+              <button type="button" class="stories-help-dismiss" data-stories-help-dismiss>
+                Tippen zum Weiterschauen
+              </button>
+            </div>
+          </div>
         </div>
 
         <button
@@ -364,6 +493,12 @@ const { circles } = Astro.props;
         >
           ›
         </button>
+
+        <div
+          class="stories-side-previews stories-side-previews--next"
+          data-stories-previews-next
+          aria-label="Nächste Highlights"
+        ></div>
       </div>
     </dialog>
   </section>
@@ -602,8 +737,8 @@ const { circles } = Astro.props;
   .stories-ctrl-btn:focus-visible,
   .stories-overlay-btn:focus-visible,
   .stories-readmore-btn:focus-visible,
-  .stories-cta-primary:focus-visible,
-  .stories-sheet-toggle:focus-visible {
+  .stories-detail-link:focus-visible,
+  .stories-help-dismiss:focus-visible {
     outline: 2px solid #ffffff;
     outline-offset: 2px;
   }
@@ -630,21 +765,25 @@ const { circles } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 0.75rem;
     width: 100%;
-    max-width: 1140px;
+    max-width: 1480px;
     flex: 0 1 auto;
+  }
+
+  .stories-side-previews {
+    display: none;
   }
 
   .stories-side-arrow {
     flex: 0 0 auto;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.28);
     background: rgba(255, 255, 255, 0.12);
     color: #ffffff;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     line-height: 1;
     cursor: pointer;
     display: inline-flex;
@@ -662,16 +801,165 @@ const { circles } = Astro.props;
   }
 
   .stories-card {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+    grid-template-columns: minmax(0, 1.32fr) minmax(290px, 0.88fr);
+    flex: 1 1 auto;
     width: 100%;
-    max-width: 1040px;
+    max-width: 860px;
     height: min(620px, 82vh);
     border-radius: 16px;
     overflow: hidden;
     background: var(--color-surface-raised);
     border: 1px solid var(--color-border);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  @media (min-width: 1120px) {
+    .stories-side-previews {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 0 0 126px;
+    }
+
+    .stories-side-previews--prev {
+      justify-content: flex-end;
+    }
+
+    .stories-side-previews--next {
+      justify-content: flex-start;
+    }
+
+    .stories-dialog :global(.stories-preview-card[data-distance='2']) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1520px) {
+    .stories-card {
+      max-width: 900px;
+    }
+
+    .stories-side-previews {
+      flex-basis: 264px;
+    }
+
+    .stories-dialog :global(.stories-preview-card[data-distance='2']) {
+      display: flex;
+      transform: scale(0.9);
+      opacity: 0.72;
+    }
+  }
+
+  .stories-dialog :global(.stories-preview-card) {
+    position: relative;
+    width: 126px;
+    height: 224px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #181614;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      opacity 180ms ease;
+  }
+
+  .stories-dialog :global(.stories-preview-card:hover) {
+    transform: scale(1.03);
+    border-color: rgba(255, 255, 255, 0.34);
+    opacity: 1;
+  }
+
+  .stories-dialog :global(.stories-preview-card:focus-visible) {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  .stories-dialog :global(.stories-preview-bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.42) blur(1px);
+    transform: scale(1.06);
+    transition: filter 180ms ease;
+    pointer-events: none;
+  }
+
+  .stories-dialog :global(.stories-preview-card:hover .stories-preview-bg) {
+    filter: brightness(0.6) blur(0.5px);
+  }
+
+  .stories-dialog :global(.stories-preview-content) {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+  }
+
+  .stories-dialog :global(.stories-preview-avatar) {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    padding: 2px;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    background: #141210;
+    overflow: hidden;
+  }
+
+  .stories-dialog :global(.stories-preview-avatar[data-unread='true']) {
+    border-color: var(--color-primary);
+  }
+
+  .stories-dialog :global(.stories-preview-avatar img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 999px;
+    display: block;
+  }
+
+  .stories-dialog :global(.stories-preview-label) {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    line-height: 1.2;
+  }
+
+  .stories-dialog :global(.stories-preview-count) {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  }
+
+  .stories-card.is-y-animating {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease;
+  }
+
+  .stories-card[data-hold-paused='true'] .stories-progress-wrap,
+  .stories-card[data-hold-paused='true'] .stories-overlay-actions,
+  .stories-card[data-hold-paused='true'] .stories-video-controls {
+    opacity: 0.35;
   }
 
   .stories-stage {
@@ -683,9 +971,10 @@ const { circles } = Astro.props;
     overflow: hidden;
     min-width: 0;
     min-height: 0;
-    touch-action: pan-y;
+    touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .stories-stage[data-has-video='true'] {
@@ -743,6 +1032,7 @@ const { circles } = Astro.props;
     padding: 0.8rem 0.9rem 0.65rem;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.62), transparent);
     pointer-events: none;
+    transition: opacity 160ms ease;
   }
 
   .stories-progress {
@@ -753,6 +1043,8 @@ const { circles } = Astro.props;
   }
 
   .stories-dialog :global(.stories-progress-seg) {
+    position: relative;
+    overflow: hidden;
     flex: 1 1 0;
     height: 4px;
     border: 0;
@@ -760,15 +1052,30 @@ const { circles } = Astro.props;
     padding: 0;
     background: rgba(255, 255, 255, 0.32);
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .stories-dialog :global(.stories-progress-seg[data-state='done']),
-  .stories-dialog :global(.stories-progress-seg[data-state='active']) {
+  .stories-dialog :global(.stories-progress-fill) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
     background: #ffffff;
+    transform-origin: left center;
+    transform: scaleX(0);
   }
 
-  .stories-dialog :global(.stories-progress-seg[data-state='active']) {
+  .stories-dialog :global(.stories-progress-seg[data-state='done'] .stories-progress-fill) {
+    transform: scaleX(1);
+  }
+
+  .stories-dialog :global(.stories-progress-seg[data-state='active'] .stories-progress-fill) {
     background: var(--color-primary);
+    transform: scaleX(var(--story-progress, 0));
+  }
+
+  .stories-dialog :global(.stories-progress-seg[data-state='todo'] .stories-progress-fill) {
+    transform: scaleX(0);
   }
 
   .stories-stage-meta {
@@ -799,26 +1106,6 @@ const { circles } = Astro.props;
     display: none;
   }
 
-  .stories-tap-zone {
-    position: absolute;
-    top: 56px;
-    bottom: 72px;
-    width: 24%;
-    z-index: 3;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    padding: 0;
-  }
-
-  .stories-tap-prev {
-    left: 0;
-  }
-
-  .stories-tap-next {
-    right: 0;
-  }
-
   .stories-video-controls {
     position: absolute;
     top: 56px;
@@ -827,6 +1114,7 @@ const { circles } = Astro.props;
     display: flex;
     align-items: center;
     gap: 0.4rem;
+    transition: opacity 160ms ease;
   }
 
   .stories-ctrl-btn {
@@ -844,6 +1132,7 @@ const { circles } = Astro.props;
     font-size: 0.76rem;
     font-weight: 600;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
     transition:
       background-color 150ms ease,
       border-color 150ms ease;
@@ -876,6 +1165,7 @@ const { circles } = Astro.props;
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
+    transition: opacity 160ms ease;
   }
 
   .stories-overlay-btn {
@@ -889,6 +1179,7 @@ const { circles } = Astro.props;
     color: #ffffff;
     font-family: inherit;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .stories-overlay-icon {
@@ -946,6 +1237,7 @@ const { circles } = Astro.props;
     flex-direction: column;
     gap: 0.65rem;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .stories-panel-head {
@@ -1000,6 +1292,7 @@ const { circles } = Astro.props;
     font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .stories-readmore-btn:hover {
@@ -1010,7 +1303,27 @@ const { circles } = Astro.props;
     display: none;
     flex-direction: column;
     gap: 0.75rem;
-    flex: 1 1 auto;
+  }
+
+  .stories-detail-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .stories-detail-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .stories-detail-link:hover {
+    text-decoration: underline;
   }
 
   .stories-panel[data-sheet-open='true'] .stories-teaser {
@@ -1060,52 +1373,105 @@ const { circles } = Astro.props;
     text-decoration: underline;
   }
 
-  .stories-actions {
-    margin-top: auto;
+  .stories-help-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border-subtle);
-  }
-
-  .stories-cta-primary {
-    flex: 1 1 100%;
-    display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.65rem 1rem;
-    border-radius: 8px;
-    background: var(--color-primary);
+    padding: 1.5rem;
+    background: rgba(12, 10, 9, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     color: #ffffff;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .stories-cta-primary:hover {
-    filter: brightness(0.94);
+  .stories-help-overlay[hidden] {
+    display: none;
   }
 
-  .stories-sheet-toggle {
-    flex: 1 1 100%;
+  .stories-help-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.35rem;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .stories-help-head {
+    text-align: center;
+  }
+
+  .stories-help-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .stories-help-subtitle {
+    margin: 0.35rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .stories-help-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    width: 100%;
+  }
+
+  .stories-help-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .stories-help-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.48rem 0.75rem;
-    border-radius: 8px;
-    border: 1px solid var(--color-border);
-    background: var(--color-surface-sunken);
-    color: var(--color-text-secondary);
-    font-family: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
+    color: #ffffff;
   }
 
-  .stories-sheet-toggle:hover {
-    color: var(--color-text);
-    border-color: var(--color-border-strong);
+  .stories-help-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.84rem;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  .stories-help-copy strong {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .stories-help-dismiss {
+    margin-top: 0.35rem;
+    padding: 0.45rem 0.9rem;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Mobile fullscreen viewer with expandable bottom sheet */
@@ -1147,6 +1513,43 @@ const { circles } = Astro.props;
     .stories-stage {
       width: 100%;
       height: 100%;
+      perspective: 1100px;
+      perspective-origin: 50% 50%;
+      background: #0a0908;
+    }
+
+    .stories-track {
+      transform-style: preserve-3d;
+      transform: translateZ(calc(var(--cube-half, 187.5px) * -1)) rotateY(0deg);
+    }
+
+    .stories-track.is-animating {
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stories-slide {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .stories-slide--prev {
+      transform: rotateY(-90deg) translateZ(var(--cube-half, 187.5px));
+    }
+
+    .stories-slide--current {
+      transform: rotateY(0deg) translateZ(var(--cube-half, 187.5px));
+    }
+
+    .stories-slide--next {
+      transform: rotateY(90deg) translateZ(var(--cube-half, 187.5px));
+    }
+
+    .stories-card[data-dragging='true'] .stories-panel,
+    .stories-card[data-dragging='true'] .stories-overlay-actions,
+    .stories-card[data-dragging='true'] .stories-progress-wrap {
+      opacity: 0.4;
+      transition: opacity 120ms ease;
     }
 
     .stories-progress-wrap {
@@ -1184,60 +1587,70 @@ const { circles } = Astro.props;
       box-shadow: none;
     }
 
-    .stories-panel[data-sheet-open='false'] .stories-title {
+    .stories-panel .stories-title {
+      font-size: 1.12rem;
       color: #ffffff;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
 
-    .stories-panel[data-sheet-open='false'] .stories-teaser {
-      color: rgba(255, 255, 255, 0.86);
-      -webkit-line-clamp: 2;
-      font-size: 0.86rem;
+    .stories-panel .stories-teaser {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.88rem;
     }
 
-    .stories-panel[data-sheet-open='false'] .stories-meta {
+    .stories-panel[data-sheet-open='false'] .stories-teaser {
+      -webkit-line-clamp: 2;
+    }
+
+    .stories-panel .stories-meta {
       color: rgba(255, 255, 255, 0.78);
     }
 
-    .stories-panel[data-sheet-open='false'] .stories-badge {
-      background: rgba(234, 88, 12, 0.28);
+    .stories-panel .stories-badge {
+      background: rgba(234, 88, 12, 0.32);
       color: #ffedd5;
     }
 
-    .stories-panel[data-sheet-open='false'] .stories-readmore-btn {
+    .stories-panel .stories-readmore-btn,
+    .stories-panel .stories-detail-link,
+    .stories-panel .stories-discuss-link {
       color: #fdba74;
     }
 
     .stories-panel[data-sheet-open='true'] {
-      z-index: 18;
-      padding: 1rem 1.1rem 1.25rem;
-      border-top-left-radius: 18px;
-      border-top-right-radius: 18px;
-      border-top: 1px solid var(--color-border);
-      background: var(--color-surface-raised);
-      box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.45);
+      padding-top: 3rem;
+      background: linear-gradient(
+        to top,
+        rgba(12, 10, 9, 0.96) 0%,
+        rgba(12, 10, 9, 0.84) 74%,
+        transparent 100%
+      );
     }
 
-    .stories-title {
-      font-size: 1.12rem;
+    .stories-panel[data-sheet-open='true'] .stories-teaser {
+      max-height: 44dvh;
+      overflow-y: auto;
+      touch-action: pan-y;
     }
 
-    .stories-actions {
-      margin-top: 0.25rem;
-      padding-top: 0.5rem;
-    }
-
-    .stories-cta-primary {
-      flex: 1 1 100%;
-      padding: 0.55rem 0.85rem;
-      font-size: 0.86rem;
+    .stories-panel :global(.stories-tag) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: rgba(255, 255, 255, 0.9);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .story-ring,
     .stories-track.is-animating,
+    .stories-card.is-y-animating,
     .stories-overlay-icon,
+    .stories-progress-wrap,
+    .stories-overlay-actions,
+    .stories-video-controls,
+    .stories-panel,
+    .stories-dialog :global(.stories-preview-card),
+    .stories-dialog :global(.stories-preview-bg),
     .stories-dialog :global(.stories-tab-btn) {
       transition: none;
     }

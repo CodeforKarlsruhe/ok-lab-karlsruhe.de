@@ -192,10 +192,66 @@ function fnv1aHash(str: string): number {
   return hash >>> 0;
 }
 
+export const STORY_AUTO_ADVANCE_MS = 6500;
+export const STORY_HELP_IDLE_MS = 3500;
+
+/** Clamps playback progress to [0, 1]. */
+export function clampProgress(elapsedMs: number, durationMs: number): number {
+  if (!Number.isFinite(elapsedMs) || !Number.isFinite(durationMs) || durationMs <= 0) return 0;
+  return Math.max(0, Math.min(1, elapsedMs / durationMs));
+}
+
 export interface AdjacentStoryTarget {
   circleId: string;
   index: number;
   itemKey: string;
+}
+
+export interface HighlightPreviewEntry {
+  circle: StoriesCirclePayload;
+  distance: 1 | 2;
+}
+
+/** Returns up to `maxPerSide` previous/next highlight circles ordered left-to-right for desktop previews. */
+export function getHighlightPreviewList(
+  circles: StoriesCirclePayload[],
+  circleId: string,
+  maxPerSide = 2
+): { prev: HighlightPreviewEntry[]; next: HighlightPreviewEntry[] } {
+  const idx = circles.findIndex((c) => c.id === circleId);
+  if (idx === -1) return { prev: [], next: [] };
+  const limit = Math.max(0, Math.min(2, maxPerSide));
+
+  const prev: HighlightPreviewEntry[] = [];
+  for (let d = limit; d >= 1; d--) {
+    const circle = circles[idx - d];
+    if (circle && circle.itemKeys.length > 0) {
+      prev.push({ circle, distance: d as 1 | 2 });
+    }
+  }
+
+  const next: HighlightPreviewEntry[] = [];
+  for (let d = 1; d <= limit; d++) {
+    const circle = circles[idx + d];
+    if (circle && circle.itemKeys.length > 0) {
+      next.push({ circle, distance: d as 1 | 2 });
+    }
+  }
+
+  return { prev, next };
+}
+
+/** Returns the first item of the previous/next highlight circle, or null at the ends. */
+export function getAdjacentCircleTarget(
+  circles: StoriesCirclePayload[],
+  circleId: string,
+  delta: -1 | 1
+): AdjacentStoryTarget | null {
+  const circleIdx = circles.findIndex((c) => c.id === circleId);
+  if (circleIdx === -1) return null;
+  const targetCircle = circles[circleIdx + delta];
+  if (!targetCircle || targetCircle.itemKeys.length === 0) return null;
+  return { circleId: targetCircle.id, index: 0, itemKey: targetCircle.itemKeys[0] };
 }
 
 /** Returns the previous/next story item, crossing circle boundaries when needed. */

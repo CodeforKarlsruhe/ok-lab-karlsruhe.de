@@ -1,5 +1,10 @@
 import {
+  STORY_AUTO_ADVANCE_MS,
+  STORY_HELP_IDLE_MS,
+  clampProgress,
+  getAdjacentCircleTarget,
   getAdjacentStoryTarget,
+  getHighlightPreviewList,
   selectDailyEvergreenKeys,
   type AdjacentStoryTarget,
   type StoriesCirclePayload,
@@ -9,6 +14,8 @@ import {
 
 const SAVED_KEY = 'oklab_saved_stories';
 const SEEN_KEY = 'oklab_seen_stories';
+const HELP_SEEN_KEY = 'oklab_stories_help_seen';
+const HOLD_DELAY_MS = 180;
 const GEMERKT_ID = 'gemerkt';
 
 interface ActiveState {
@@ -68,6 +75,7 @@ export function initStoriesViewer(): void {
   const counterEl = dialog.querySelector<HTMLElement>('[data-stories-counter]');
   const circleLabelEl = dialog.querySelector<HTMLElement>('[data-stories-circle-label]');
   const liveEl = dialog.querySelector<HTMLElement>('[data-stories-live]');
+  const cardEl = dialog.querySelector<HTMLElement>('[data-stories-card]');
   const stageEl = dialog.querySelector<HTMLElement>('[data-stories-stage]');
   const trackWrapEl = dialog.querySelector<HTMLElement>('[data-stories-track-wrap]');
   const backdropPrevEl = dialog.querySelector<HTMLElement>('[data-stories-backdrop-prev]');
@@ -83,13 +91,13 @@ export function initStoriesViewer(): void {
   const muteBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-mute]');
   const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-prev]');
   const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-next]');
+  const previewsPrevEl = dialog.querySelector<HTMLElement>('[data-stories-previews-prev]');
+  const previewsNextEl = dialog.querySelector<HTMLElement>('[data-stories-previews-next]');
   const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-close]');
-  const tapPrev = dialog.querySelector<HTMLButtonElement>('[data-stories-tap="prev"]');
-  const tapNext = dialog.querySelector<HTMLButtonElement>('[data-stories-tap="next"]');
   const captionEl = dialog.querySelector<HTMLElement>('[data-stories-caption]');
   const readMoreBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-readmore]');
-  const sheetToggleBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-sheet-toggle]');
   const panelEl = dialog.querySelector<HTMLElement>('[data-stories-panel]');
+  const helpOverlayEl = dialog.querySelector<HTMLElement>('[data-stories-help]');
 
   const badgeEl = dialog.querySelector<HTMLElement>('[data-stories-badge]');
   const metaEl = dialog.querySelector<HTMLElement>('[data-stories-meta]');
@@ -108,8 +116,25 @@ export function initStoriesViewer(): void {
   let pushedHistory = false;
   let shareResetTimer: number | null = null;
   let suppressClickUntil = 0;
-  let pendingSlideFinish: (() => void) | null = null;
-  let slideTimer: number | null = null;
+  let pendingSlide: {
+    target: AdjacentStoryTarget;
+    onTransitionEnd: (e: TransitionEvent) => void;
+    timer: number;
+  } | null = null;
+
+  let autoElapsedMs = 0;
+  let autoLastTick = 0;
+  let autoRafId: number | null = null;
+  let isManualPaused = false;
+  let isHoldPaused = false;
+  let isDragging = false;
+  let holdTimer: number | null = null;
+  let videoWasPlayingBeforeHold = false;
+  let activeProgressSeg: HTMLElement | null = null;
+
+  let isHelpOpen = false;
+  let helpIdleTimer: number | null = null;
+  let videoWasPlayingBeforeHelp = false;
 
   const state: ActiveState = {
     circleId: '',
@@ -206,7 +231,171 @@ export function initStoriesViewer(): void {
     state.sheetOpen = open;
     if (panelEl) panelEl.dataset.sheetOpen = String(open);
     if (readMoreBtn) readMoreBtn.setAttribute('aria-expanded', String(open));
-    if (sheetToggleBtn) sheetToggleBtn.setAttribute('aria-expanded', String(open));
+    autoLastTick = performance.now();
+  }
+
+  function hasSeenHelp(): boolean {
+    try {
+      return window.localStorage.getItem(HELP_SEEN_KEY) === '1';
+    } catch {
+      return true;
+    }
+  }
+
+  function clearHelpIdleTimer(): void {
+    if (helpIdleTimer !== null) {
+      window.clearTimeout(helpIdleTimer);
+      helpIdleTimer = null;
+    }
+  }
+
+  function markHelpSeen(): void {
+    clearHelpIdleTimer();
+    try {
+      window.localStorage.setItem(HELP_SEEN_KEY, '1');
+    } catch {
+      // Ignore storage quota or private-mode errors
+    }
+  }
+
+  function openHelpOverlay(): void {
+    if (!dialog.open || isHelpOpen || state.sheetOpen || isHoldPaused || isDragging) return;
+    isHelpOpen = true;
+    markHelpSeen();
+    videoWasPlayingBeforeHelp = Boolean(
+      videoEl && !videoEl.hidden && !videoEl.paused && !videoEl.ended
+    );
+    if (videoWasPlayingBeforeHelp) {
+      videoEl?.pause();
+    }
+    if (helpOverlayEl) {
+      helpOverlayEl.hidden = false;
+      helpOverlayEl.focus();
+    }
+  }
+
+  function closeHelpOverlay(): void {
+    if (!isHelpOpen) return;
+    isHelpOpen = false;
+    if (helpOverlayEl) {
+      helpOverlayEl.hidden = true;
+    }
+    suppressClickUntil = Date.now() + 350;
+    autoLastTick = performance.now();
+    if (videoWasPlayingBeforeHelp && !isManualPaused && videoEl && !videoEl.hidden) {
+      void videoEl.play().catch(() => {});
+    }
+  }
+
+  function scheduleHelpIfFirstTime(): void {
+    if (hasSeenHelp() || isHelpOpen || !dialog.open) return;
+    clearHelpIdleTimer();
+    helpIdleTimer = window.setTimeout(() => {
+      helpIdleTimer = null;
+      openHelpOverlay();
+    }, STORY_HELP_IDLE_MS);
+  }
+
+  function clearHoldTimer(): void {
+    if (holdTimer !== null) {
+      window.clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+  }
+
+  function startHoldPause(): void {
+    if (!dialog.open || isHelpOpen || isDragging || isHoldPaused) return;
+    isHoldPaused = true;
+    markHelpSeen();
+    if (cardEl) cardEl.dataset.holdPaused = 'true';
+    videoWasPlayingBeforeHold = Boolean(
+      videoEl && !videoEl.hidden && !videoEl.paused && !videoEl.ended
+    );
+    if (videoWasPlayingBeforeHold) {
+      videoEl?.pause();
+    }
+  }
+
+  function endHoldPause(): void {
+    clearHoldTimer();
+    if (!isHoldPaused) return;
+    isHoldPaused = false;
+    if (cardEl) cardEl.dataset.holdPaused = 'false';
+    suppressClickUntil = Date.now() + 400;
+    autoLastTick = performance.now();
+    if (videoWasPlayingBeforeHold && !isManualPaused && videoEl && !videoEl.hidden) {
+      void videoEl.play().catch(() => {});
+    }
+  }
+
+  function stopAutoLoop(): void {
+    if (autoRafId !== null) {
+      window.cancelAnimationFrame(autoRafId);
+      autoRafId = null;
+    }
+  }
+
+  function shouldAutoAdvancePause(): boolean {
+    return (
+      !dialog.open ||
+      state.sheetOpen ||
+      isHelpOpen ||
+      isHoldPaused ||
+      isManualPaused ||
+      isDragging ||
+      document.visibilityState === 'hidden' ||
+      prefersReducedMotion() ||
+      Boolean(pendingSlide)
+    );
+  }
+
+  function tickAutoAdvance(now: number): void {
+    autoRafId = null;
+    if (!dialog.open) return;
+
+    const isVideo = Boolean(videoEl && !videoEl.hidden);
+    if (isVideo && videoEl) {
+      const progress =
+        videoEl.duration > 0 ? clampProgress(videoEl.currentTime, videoEl.duration) : 0;
+      activeProgressSeg?.style.setProperty('--story-progress', String(progress));
+      autoLastTick = now;
+    } else {
+      if (!shouldAutoAdvancePause()) {
+        autoElapsedMs += Math.max(0, Math.min(now - autoLastTick, 100));
+      }
+      autoLastTick = now;
+      const progress = clampProgress(autoElapsedMs, STORY_AUTO_ADVANCE_MS);
+      activeProgressSeg?.style.setProperty('--story-progress', String(progress));
+      if (autoElapsedMs >= STORY_AUTO_ADVANCE_MS) {
+        const next = getAdjacentStoryTarget(getResolvedCircles(), state.circleId, state.index, 1);
+        if (next) {
+          stepItem(1);
+          return;
+        }
+        return;
+      }
+    }
+
+    autoRafId = window.requestAnimationFrame(tickAutoAdvance);
+  }
+
+  function startAutoLoop(resetElapsed: boolean): void {
+    stopAutoLoop();
+    if (resetElapsed) {
+      autoElapsedMs = 0;
+      isManualPaused = false;
+      activeProgressSeg?.style.setProperty('--story-progress', '0');
+    }
+    if (!dialog.open) return;
+    autoLastTick = performance.now();
+    autoRafId = window.requestAnimationFrame(tickAutoAdvance);
+  }
+
+  function resetCardVerticalOffset(): void {
+    if (!cardEl) return;
+    cardEl.classList.remove('is-y-animating');
+    cardEl.style.transform = '';
+    cardEl.style.opacity = '';
   }
 
   function updateVideoControlLabels(): void {
@@ -257,21 +446,117 @@ export function initStoriesViewer(): void {
     }
   }
 
+  function isCubeMode(): boolean {
+    return window.innerWidth <= 767 && !prefersReducedMotion();
+  }
+
+  function setTrackOffset(dx: number, width: number): void {
+    if (!trackWrapEl) return;
+    if (isCubeMode()) {
+      const w = Math.max(1, width);
+      const half = w / 2;
+      stageEl?.style.setProperty('--cube-half', `${half}px`);
+      const ratio = Math.max(-1, Math.min(1, dx / w));
+      trackWrapEl.style.transform = `translateZ(${-half}px) rotateY(${ratio * 90}deg)`;
+      return;
+    }
+    trackWrapEl.style.transform = `translate3d(${dx}px, 0, 0)`;
+  }
+
   function resetTrackPosition(): void {
+    if (cardEl) cardEl.dataset.dragging = 'false';
     if (!trackWrapEl) return;
     trackWrapEl.classList.remove('is-animating');
-    trackWrapEl.style.transform = 'translate3d(0, 0, 0)';
+    setTrackOffset(0, stageEl?.clientWidth || window.innerWidth || 375);
+  }
+
+  function renderSidePreviews(circles: StoriesCirclePayload[]): void {
+    if (!previewsPrevEl && !previewsNextEl) return;
+    const { prev, next } = getHighlightPreviewList(circles, state.circleId, 2);
+
+    const fillContainer = (
+      container: HTMLElement | null,
+      entries: typeof prev,
+      direction: -1 | 1
+    ) => {
+      if (!container) return;
+      container.replaceChildren();
+      for (const entry of entries) {
+        const firstKey = entry.circle.itemKeys[0];
+        const item = firstKey && payload ? payload.items[firstKey] : undefined;
+        const coverSrc = item
+          ? item.posterUrl || (item.mediaType === 'image' ? item.mediaUrl : '')
+          : '';
+        const hasUnread = entry.circle.itemKeys.some((k) => !seenSet.has(k));
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'stories-preview-card';
+        card.dataset.distance = String(entry.distance);
+        card.setAttribute('aria-label', `Highlight ${entry.circle.label} öffnen`);
+
+        if (coverSrc) {
+          const bg = document.createElement('img');
+          bg.className = 'stories-preview-bg';
+          bg.src = coverSrc;
+          bg.alt = '';
+          bg.decoding = 'async';
+          bg.draggable = false;
+          card.appendChild(bg);
+        }
+
+        const content = document.createElement('span');
+        content.className = 'stories-preview-content';
+
+        const avatar = document.createElement('span');
+        avatar.className = 'stories-preview-avatar';
+        avatar.dataset.unread = String(hasUnread);
+        if (coverSrc) {
+          const avImg = document.createElement('img');
+          avImg.src = coverSrc;
+          avImg.alt = '';
+          avImg.decoding = 'async';
+          avImg.draggable = false;
+          avatar.appendChild(avImg);
+        }
+        content.appendChild(avatar);
+
+        const label = document.createElement('span');
+        label.className = 'stories-preview-label';
+        label.textContent = entry.circle.label;
+        content.appendChild(label);
+
+        const count = document.createElement('span');
+        count.className = 'stories-preview-count';
+        const n = entry.circle.itemKeys.length;
+        count.textContent = `${n} ${n === 1 ? 'Beitrag' : 'Beiträge'}`;
+        content.appendChild(count);
+
+        card.appendChild(content);
+        card.addEventListener('click', () => {
+          markHelpSeen();
+          if (entry.distance === 1) {
+            stepHighlight(direction);
+          } else {
+            openCircle(entry.circle.id, undefined, 'replace');
+          }
+        });
+        container.appendChild(card);
+      }
+    };
+
+    fillContainer(previewsPrevEl, prev, -1);
+    fillContainer(previewsNextEl, next, 1);
   }
 
   function finishPendingSlide(): void {
-    if (!pendingSlideFinish) return;
-    const fn = pendingSlideFinish;
-    pendingSlideFinish = null;
-    if (slideTimer !== null) {
-      window.clearTimeout(slideTimer);
-      slideTimer = null;
-    }
-    fn();
+    if (!pendingSlide) return;
+    const { target, onTransitionEnd, timer } = pendingSlide;
+    pendingSlide = null;
+    window.clearTimeout(timer);
+    trackWrapEl?.removeEventListener('transitionend', onTransitionEnd);
+    resetTrackPosition();
+    applyTarget(target);
   }
 
   function updateUrl(mode: 'push' | 'replace' | 'clear', itemKey?: string): void {
@@ -299,32 +584,51 @@ export function initStoriesViewer(): void {
   function renderTabs(circles: StoriesCirclePayload[]): void {
     if (!tabsEl) return;
     tabsEl.replaceChildren();
+    let activeBtn: HTMLButtonElement | null = null;
     for (const c of circles) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'stories-tab-btn';
       btn.textContent = c.label;
       btn.dataset.circleTab = c.id;
-      btn.setAttribute('aria-pressed', String(c.id === state.circleId));
+      const isActive = c.id === state.circleId;
+      btn.setAttribute('aria-pressed', String(isActive));
+      if (isActive) activeBtn = btn;
       btn.addEventListener('click', () => {
+        markHelpSeen();
         openCircle(c.id, undefined, 'replace');
       });
       tabsEl.appendChild(btn);
+    }
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      activeBtn.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
     }
   }
 
   function renderProgress(circle: StoriesCirclePayload): void {
     if (!progressEl) return;
     progressEl.replaceChildren();
+    activeProgressSeg = null;
     circle.itemKeys.forEach((key, idx) => {
       const seg = document.createElement('button');
       seg.type = 'button';
       seg.className = 'stories-progress-seg';
       seg.setAttribute('aria-label', `Beitrag ${idx + 1} von ${circle.itemKeys.length}`);
+      const fill = document.createElement('span');
+      fill.className = 'stories-progress-fill';
+      seg.appendChild(fill);
       if (idx < state.index) seg.dataset.state = 'done';
-      else if (idx === state.index) seg.dataset.state = 'active';
-      else seg.dataset.state = 'todo';
+      else if (idx === state.index) {
+        seg.dataset.state = 'active';
+        seg.style.setProperty('--story-progress', '0');
+        activeProgressSeg = seg;
+      } else seg.dataset.state = 'todo';
       seg.addEventListener('click', () => {
+        markHelpSeen();
         finishPendingSlide();
         state.index = idx;
         setSheetOpen(false);
@@ -450,15 +754,20 @@ export function initStoriesViewer(): void {
 
     setSheetOpen(state.sheetOpen);
 
-    const prevTarget = getAdjacentStoryTarget(circles, state.circleId, state.index, -1);
-    const nextTarget = getAdjacentStoryTarget(circles, state.circleId, state.index, 1);
-    populatePeekSlide(backdropPrevEl, imgPrevEl, prevTarget);
-    populatePeekSlide(backdropNextEl, imgNextEl, nextTarget);
+    // Peek slides show adjacent highlights so horizontal swiping reveals the next category.
+    const prevCircleTarget = getAdjacentCircleTarget(circles, state.circleId, -1);
+    const nextCircleTarget = getAdjacentCircleTarget(circles, state.circleId, 1);
+    populatePeekSlide(backdropPrevEl, imgPrevEl, prevCircleTarget);
+    populatePeekSlide(backdropNextEl, imgNextEl, nextCircleTarget);
+    renderSidePreviews(circles);
     resetTrackPosition();
 
-    if (prevBtn) prevBtn.disabled = !prevTarget;
-    if (nextBtn) nextBtn.disabled = !nextTarget;
+    const prevItemTarget = getAdjacentStoryTarget(circles, state.circleId, state.index, -1);
+    const nextItemTarget = getAdjacentStoryTarget(circles, state.circleId, state.index, 1);
+    if (prevBtn) prevBtn.disabled = !prevItemTarget;
+    if (nextBtn) nextBtn.disabled = !nextItemTarget;
 
+    startAutoLoop(true);
     updateUrl(urlMode, item.key);
   }
 
@@ -479,16 +788,30 @@ export function initStoriesViewer(): void {
     const foundIdx = targetItemKey ? circle.itemKeys.indexOf(targetItemKey) : -1;
     state.index = foundIdx >= 0 ? foundIdx : 0;
 
-    if (!dialog.open) {
+    const wasClosed = !dialog.open;
+    if (wasClosed) {
+      resetCardVerticalOffset();
       dialog.showModal();
       document.documentElement.classList.add('stories-modal-open');
     }
     renderCurrent(urlMode);
+    if (wasClosed) {
+      scheduleHelpIfFirstTime();
+    }
   }
 
   function closeViewer(fromPopState = false): void {
+    clearHelpIdleTimer();
+    clearHoldTimer();
+    stopAutoLoop();
     finishPendingSlide();
     resetTrackPosition();
+    resetCardVerticalOffset();
+    isHelpOpen = false;
+    isHoldPaused = false;
+    isDragging = false;
+    if (helpOverlayEl) helpOverlayEl.hidden = true;
+    if (cardEl) cardEl.dataset.holdPaused = 'false';
     stopVideo();
     if (dialog.open) {
       dialog.close();
@@ -511,36 +834,55 @@ export function initStoriesViewer(): void {
     renderCurrent('replace');
   }
 
-  function animateStep(delta: -1 | 1): void {
-    if (pendingSlideFinish) {
-      finishPendingSlide();
+  function animateToTarget(target: AdjacentStoryTarget, delta: -1 | 1): void {
+    finishPendingSlide();
+    if (prefersReducedMotion() || !trackWrapEl || !stageEl) {
+      applyTarget(target);
+      return;
     }
+    if (delta > 0) {
+      populatePeekSlide(backdropNextEl, imgNextEl, target);
+    } else {
+      populatePeekSlide(backdropPrevEl, imgPrevEl, target);
+    }
+
+    const width = stageEl.clientWidth || window.innerWidth || 360;
+    const onTransitionEnd = (e: TransitionEvent) => {
+      if (e.target === trackWrapEl) {
+        finishPendingSlide();
+      }
+    };
+    const timer = window.setTimeout(finishPendingSlide, isCubeMode() ? 330 : 260);
+    pendingSlide = { target, onTransitionEnd, timer };
+    trackWrapEl.addEventListener('transitionend', onTransitionEnd);
+    trackWrapEl.classList.add('is-animating');
+    setTrackOffset(delta > 0 ? -width : width, width);
+  }
+
+  function stepItem(delta: -1 | 1): void {
+    finishPendingSlide();
     const target = getAdjacentStoryTarget(getResolvedCircles(), state.circleId, state.index, delta);
     if (!target) {
       resetTrackPosition();
       return;
     }
-    if (prefersReducedMotion() || !trackWrapEl || !stageEl) {
+    if (target.circleId === state.circleId) {
       applyTarget(target);
+    } else {
+      animateToTarget(target, delta);
+    }
+  }
+
+  function stepHighlight(delta: -1 | 1): void {
+    const target = getAdjacentCircleTarget(getResolvedCircles(), state.circleId, delta);
+    if (!target) {
+      if (trackWrapEl) {
+        trackWrapEl.classList.add('is-animating');
+        setTrackOffset(0, stageEl?.clientWidth || window.innerWidth || 360);
+      }
       return;
     }
-
-    const width = stageEl.clientWidth || 360;
-    const done = () => {
-      if (!pendingSlideFinish) return;
-      pendingSlideFinish = null;
-      if (slideTimer !== null) {
-        window.clearTimeout(slideTimer);
-        slideTimer = null;
-      }
-      resetTrackPosition();
-      applyTarget(target);
-    };
-    pendingSlideFinish = done;
-    trackWrapEl.addEventListener('transitionend', done, { once: true });
-    slideTimer = window.setTimeout(done, 280);
-    trackWrapEl.classList.add('is-animating');
-    trackWrapEl.style.transform = `translate3d(${delta > 0 ? -width : width}px, 0, 0)`;
+    animateToTarget(target, delta);
   }
 
   function stepCircle(delta: number): void {
@@ -564,7 +906,9 @@ export function initStoriesViewer(): void {
     writeStringList(SAVED_KEY, [...savedSet]);
     updateStripState();
     updateSaveButton(itemKey);
-    renderTabs(getResolvedCircles());
+    const updatedCircles = getResolvedCircles();
+    renderTabs(updatedCircles);
+    renderSidePreviews(updatedCircles);
   }
 
   async function shareCurrent(): Promise<void> {
@@ -604,70 +948,116 @@ export function initStoriesViewer(): void {
   });
 
   closeBtn?.addEventListener('click', () => closeViewer(false));
-  prevBtn?.addEventListener('click', () => animateStep(-1));
-  nextBtn?.addEventListener('click', () => animateStep(1));
-  tapPrev?.addEventListener('click', () => {
-    if (Date.now() < suppressClickUntil) return;
-    animateStep(-1);
+  helpOverlayEl?.addEventListener('click', () => closeHelpOverlay());
+  prevBtn?.addEventListener('click', () => {
+    markHelpSeen();
+    stepItem(-1);
   });
-  tapNext?.addEventListener('click', () => {
-    if (Date.now() < suppressClickUntil) return;
-    animateStep(1);
+  nextBtn?.addEventListener('click', () => {
+    markHelpSeen();
+    stepItem(1);
   });
-  saveBtn?.addEventListener('click', toggleSaveCurrent);
+  saveBtn?.addEventListener('click', () => {
+    markHelpSeen();
+    toggleSaveCurrent();
+  });
   shareBtn?.addEventListener('click', () => {
+    markHelpSeen();
     void shareCurrent();
   });
   captionEl?.addEventListener('click', (e) => {
+    if (isHelpOpen) return;
     if ((e.target as Element | null)?.closest('a')) return;
     if (window.getSelection()?.toString()) return;
+    if (Date.now() < suppressClickUntil) return;
+    markHelpSeen();
     if (!state.sheetOpen) {
       setSheetOpen(true);
     } else if (e.target === readMoreBtn || !(e.target as Element | null)?.closest('button')) {
       setSheetOpen(false);
     }
   });
-  sheetToggleBtn?.addEventListener('click', () => {
-    setSheetOpen(false);
-  });
 
   playBtn?.addEventListener('click', () => {
     if (!videoEl || videoEl.hidden) return;
+    markHelpSeen();
     if (videoEl.paused || videoEl.ended) {
+      isManualPaused = false;
       void videoEl.play().catch(() => {});
     } else {
+      isManualPaused = true;
       videoEl.pause();
     }
     updateVideoControlLabels();
   });
 
-  muteBtn?.addEventListener('click', toggleMute);
+  muteBtn?.addEventListener('click', () => {
+    markHelpSeen();
+    toggleMute();
+  });
+
+  stageEl?.addEventListener('contextmenu', (e) => e.preventDefault());
 
   stageEl?.addEventListener('click', (e) => {
-    if (Date.now() < suppressClickUntil) return;
+    if (isHelpOpen || Date.now() < suppressClickUntil) return;
     const target = e.target as Element | null;
     if (
       target?.closest(
-        'button, a, [data-stories-overlay-actions], [data-stories-video-controls], [data-stories-progress]'
+        'button, a, [data-stories-overlay-actions], [data-stories-video-controls], [data-stories-progress], [data-stories-help]'
       )
     ) {
       return;
     }
-    if (state.sheetOpen && window.innerWidth < 768) {
+    if (state.sheetOpen) {
       setSheetOpen(false);
       return;
     }
-    if (videoEl && !videoEl.hidden) {
+    const rect = stageEl.getBoundingClientRect();
+    const relX = rect.width > 0 ? (e.clientX - rect.left) / rect.width : 0.5;
+    if (relX < 0.25) {
+      markHelpSeen();
+      stepItem(-1);
+    } else if (relX > 0.75) {
+      markHelpSeen();
+      stepItem(1);
+    } else if (videoEl && !videoEl.hidden) {
+      markHelpSeen();
       toggleMute();
     }
   });
 
   videoEl?.addEventListener('play', updateVideoControlLabels);
   videoEl?.addEventListener('pause', updateVideoControlLabels);
-  videoEl?.addEventListener('ended', updateVideoControlLabels);
+  videoEl?.addEventListener('ended', () => {
+    updateVideoControlLabels();
+    if (!shouldAutoAdvancePause()) {
+      const next = getAdjacentStoryTarget(getResolvedCircles(), state.circleId, state.index, 1);
+      if (next) {
+        stepItem(1);
+      } else {
+        activeProgressSeg?.style.setProperty('--story-progress', '1');
+      }
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      autoLastTick = performance.now();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (dialog.open && !isDragging && !pendingSlide) {
+      resetTrackPosition();
+    }
+  });
 
   dialog.addEventListener('cancel', (e) => {
     e.preventDefault();
+    if (isHelpOpen) {
+      closeHelpOverlay();
+      return;
+    }
     closeViewer(false);
   });
 
@@ -679,26 +1069,39 @@ export function initStoriesViewer(): void {
 
   dialog.addEventListener('keydown', (e) => {
     if (!dialog.open) return;
+    if (isHelpOpen) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        closeHelpOverlay();
+      }
+      return;
+    }
     const activeTag = (document.activeElement?.tagName || '').toLowerCase();
     const onInteractive = activeTag === 'button' || activeTag === 'a' || activeTag === 'input';
 
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      animateStep(1);
+      markHelpSeen();
+      stepItem(1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      animateStep(-1);
+      markHelpSeen();
+      stepItem(-1);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
+      markHelpSeen();
       stepCircle(1);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
+      markHelpSeen();
       stepCircle(-1);
     } else if ((e.key === 'm' || e.key === 'M') && videoEl && !videoEl.hidden) {
       e.preventDefault();
-      muteBtn?.click();
+      markHelpSeen();
+      toggleMute();
     } else if (e.key === 'b' || e.key === 'B') {
       e.preventDefault();
+      markHelpSeen();
       toggleSaveCurrent();
     } else if (e.key === ' ' && !onInteractive && videoEl && !videoEl.hidden) {
       e.preventDefault();
@@ -706,7 +1109,7 @@ export function initStoriesViewer(): void {
     }
   });
 
-  if (stageEl) {
+  if (cardEl) {
     let activePointerId: number | null = null;
     let startX = 0;
     let startY = 0;
@@ -714,18 +1117,20 @@ export function initStoriesViewer(): void {
     let dragDx = 0;
     let dragDy = 0;
     let axis: 'x' | 'y' | null = null;
+    let startedInPanel = false;
 
-    stageEl.addEventListener('pointerdown', (e) => {
+    cardEl.addEventListener('pointerdown', (e) => {
+      if (isHelpOpen) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       const target = e.target as Element | null;
       if (
         target?.closest(
-          '[data-stories-overlay-actions], [data-stories-video-controls], [data-stories-progress], [data-stories-panel]'
+          'button, a, [data-stories-overlay-actions], [data-stories-video-controls], [data-stories-progress], [data-stories-help]'
         )
       ) {
         return;
       }
-      if (pendingSlideFinish) {
+      if (pendingSlide) {
         finishPendingSlide();
       }
       activePointerId = e.pointerId;
@@ -735,37 +1140,56 @@ export function initStoriesViewer(): void {
       dragDx = 0;
       dragDy = 0;
       axis = null;
+      startedInPanel = Boolean(target?.closest('[data-stories-panel]'));
+
+      if (!startedInPanel && stageEl && stageEl.contains(target)) {
+        clearHoldTimer();
+        holdTimer = window.setTimeout(() => {
+          holdTimer = null;
+          startHoldPause();
+        }, HOLD_DELAY_MS);
+      }
     });
 
-    stageEl.addEventListener('pointermove', (e) => {
+    cardEl.addEventListener('pointermove', (e) => {
       if (activePointerId !== e.pointerId) return;
       dragDx = e.clientX - startX;
       dragDy = e.clientY - startY;
 
       if (!axis) {
         if (Math.hypot(dragDx, dragDy) < 8) return;
+        clearHoldTimer();
+        if (isHoldPaused) return;
         axis = Math.abs(dragDx) >= Math.abs(dragDy) ? 'x' : 'y';
         if (axis === 'x') {
+          isDragging = true;
           try {
-            stageEl.setPointerCapture(e.pointerId);
+            cardEl.setPointerCapture(e.pointerId);
           } catch {
             // Ignore capture failures on synthetic pointers
           }
           trackWrapEl?.classList.remove('is-animating');
+        } else if (axis === 'y' && !state.sheetOpen && dragDy > 0) {
+          isDragging = true;
+          cardEl.classList.remove('is-y-animating');
         }
       }
 
       if (axis === 'x' && trackWrapEl) {
+        cardEl.dataset.dragging = 'true';
         const dir: -1 | 1 = dragDx < 0 ? 1 : -1;
-        const hasNeighbor = Boolean(
-          getAdjacentStoryTarget(getResolvedCircles(), state.circleId, state.index, dir)
+        const hasNeighborCircle = Boolean(
+          getAdjacentCircleTarget(getResolvedCircles(), state.circleId, dir)
         );
-        const offset = hasNeighbor ? dragDx : dragDx * 0.28;
-        trackWrapEl.style.transform = `translate3d(${offset}px, 0, 0)`;
+        const offset = hasNeighborCircle ? dragDx : dragDx * 0.28;
+        setTrackOffset(offset, stageEl?.clientWidth || window.innerWidth || 360);
+      } else if (axis === 'y' && !state.sheetOpen && dragDy > 0) {
+        cardEl.style.transform = `translate3d(0, ${dragDy}px, 0)`;
+        cardEl.style.opacity = String(Math.max(0.45, 1 - dragDy / 420));
       }
     });
 
-    stageEl.addEventListener(
+    cardEl.addEventListener(
       'touchmove',
       (e) => {
         if (axis === 'x') {
@@ -781,44 +1205,76 @@ export function initStoriesViewer(): void {
       const dx = dragDx;
       const dy = dragDy;
       const dt = Math.max(1, performance.now() - startTime);
+      const fromPanel = startedInPanel;
       activePointerId = null;
       axis = null;
+      isDragging = false;
+      clearHoldTimer();
+
+      if (isHoldPaused) {
+        endHoldPause();
+        return;
+      }
 
       if (lockedAxis === 'x') {
+        cardEl.dataset.dragging = 'false';
         suppressClickUntil = Date.now() + 350;
-        const width = stageEl.clientWidth || 360;
-        const threshold = Math.min(width * 0.22, 80);
+        const width = stageEl?.clientWidth || window.innerWidth || 360;
+        const threshold = Math.min(width * 0.2, 72);
         const velocity = dx / dt;
         const dir: -1 | 1 = dx < 0 ? 1 : -1;
-        const hasNeighbor = Boolean(
-          getAdjacentStoryTarget(getResolvedCircles(), state.circleId, state.index, dir)
+        const hasNeighborCircle = Boolean(
+          getAdjacentCircleTarget(getResolvedCircles(), state.circleId, dir)
         );
         const shouldAdvance =
           !cancelled &&
-          hasNeighbor &&
-          (Math.abs(dx) >= threshold || (Math.abs(velocity) > 0.45 && Math.abs(dx) > 20));
+          hasNeighborCircle &&
+          (Math.abs(dx) >= threshold || (Math.abs(velocity) > 0.4 && Math.abs(dx) > 18));
 
         if (shouldAdvance) {
-          animateStep(dir);
+          markHelpSeen();
+          stepHighlight(dir);
         } else if (trackWrapEl) {
           trackWrapEl.classList.add('is-animating');
-          trackWrapEl.style.transform = 'translate3d(0, 0, 0)';
+          setTrackOffset(0, width);
         }
         return;
       }
 
-      if (!cancelled && lockedAxis === 'y') {
-        suppressClickUntil = Date.now() + 350;
-        if (dy <= -55 && !state.sheetOpen) {
-          setSheetOpen(true);
-        } else if (dy >= 55 && state.sheetOpen) {
-          setSheetOpen(false);
+      if (lockedAxis === 'y') {
+        const velocityY = dy / dt;
+        if (!cancelled) {
+          if (state.sheetOpen && fromPanel && panelEl && panelEl.scrollTop > 0) {
+            return;
+          }
+          if (dy <= -45 && !state.sheetOpen) {
+            suppressClickUntil = Date.now() + 350;
+            markHelpSeen();
+            setSheetOpen(true);
+            return;
+          }
+          if (dy >= 45 && state.sheetOpen) {
+            suppressClickUntil = Date.now() + 350;
+            setSheetOpen(false);
+            return;
+          }
+          if (!state.sheetOpen && (dy >= 80 || (velocityY > 0.45 && dy > 35))) {
+            suppressClickUntil = Date.now() + 350;
+            markHelpSeen();
+            closeViewer(false);
+            return;
+          }
+        }
+        if (!state.sheetOpen && dy > 0) {
+          cardEl.classList.add('is-y-animating');
+          cardEl.style.transform = '';
+          cardEl.style.opacity = '';
         }
       }
     };
 
-    stageEl.addEventListener('pointerup', (e) => endDrag(e, false));
-    stageEl.addEventListener('pointercancel', (e) => endDrag(e, true));
+    cardEl.addEventListener('pointerup', (e) => endDrag(e, false));
+    cardEl.addEventListener('pointercancel', (e) => endDrag(e, true));
   }
 
   window.addEventListener('popstate', () => {
