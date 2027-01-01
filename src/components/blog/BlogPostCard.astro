@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import SideCard from '../cards/SideCard.astro';
+import ArrowRight from '../ui/ArrowRight.astro';
 import Button from '../ui/Button.astro';
 import LightboxImage from '../ui/LightboxImage.astro';
 import TagPill from '../ui/TagPill.astro';
@@ -9,6 +10,7 @@ import {
   FEDIVERSE_PROFILE_URL,
   getDiscussionLabels,
 } from '../../utils/blog';
+import { normalizeStoryTeaser } from '../../utils/stories';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -18,7 +20,7 @@ interface Props {
   linkedDatasets?: CollectionEntry<'datasets'>[];
   formattedDate: string;
   discussionUrl: string;
-  mode?: 'feed' | 'detail';
+  mode?: 'feed' | 'detail' | 'preview';
   showDiscussionCta?: boolean;
 }
 
@@ -34,7 +36,9 @@ const {
   showDiscussionCta = false,
 } = Astro.props;
 
-const { Content } = await render(post);
+const isPreview = mode === 'preview';
+const Content = isPreview ? null : (await render(post)).Content;
+const previewExcerpt = isPreview ? normalizeStoryTeaser(post.body, 220) : '';
 const { feedLabel, ctaLabel } = getDiscussionLabels(discussionUrl);
 const hasTitle = Boolean(post.data.title && post.data.title.trim().length > 0);
 const authorImg = author?.data.image
@@ -42,9 +46,10 @@ const authorImg = author?.data.image
   : '/assets/images/okl.svg';
 const showEntityPills = mode === 'feed';
 const hasRelations =
-  (showEntityPills &&
+  !isPreview &&
+  ((showEntityPills &&
     (linkedProjects.length > 0 || linkedEvents.length > 0 || linkedDatasets.length > 0)) ||
-  (post.data.tags || []).length > 0;
+    (post.data.tags || []).length > 0);
 ---
 
 <SideCard class:list={['blog-card', `mode-${mode}`]}>
@@ -92,32 +97,57 @@ const hasRelations =
   </header>
 
   {hasTitle &&
-    (mode === 'feed' ? (
+    (mode === 'detail' ? (
+      <h1 class="card-title post-title detail-title">{post.data.title}</h1>
+    ) : isPreview ? (
+      <h3 class="card-title post-title preview-title">
+        <a href={`/blog/${post.id}`}>{post.data.title}</a>
+      </h3>
+    ) : (
       <h2 class="card-title post-title">
         <a href={`/blog/${post.id}`}>{post.data.title}</a>
       </h2>
-    ) : (
-      <h1 class="card-title post-title detail-title">{post.data.title}</h1>
     ))}
 
   {post.data.image && (
     <div class="post-media">
-      <LightboxImage
-        src={'/' + post.data.image.replace(/^\//, '')}
-        alt={post.data.imageAlt || post.data.title || `Bild vom ${formattedDate}`}
-        metadata={
-          post.data.imageAlt && post.data.imageAlt !== post.data.title
-            ? post.data.imageAlt
-            : undefined
-        }
-        loading="lazy"
-      />
+      {isPreview ? (
+        <a href={`/blog/${post.id}`} class="post-media-link" tabindex="-1" aria-hidden="true">
+          <img
+            src={'/' + post.data.image.replace(/^\//, '')}
+            alt={post.data.imageAlt || post.data.title || `Bild vom ${formattedDate}`}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      ) : (
+        <LightboxImage
+          src={'/' + post.data.image.replace(/^\//, '')}
+          alt={post.data.imageAlt || post.data.title || `Bild vom ${formattedDate}`}
+          metadata={
+            post.data.imageAlt && post.data.imageAlt !== post.data.title
+              ? post.data.imageAlt
+              : undefined
+          }
+          loading="lazy"
+        />
+      )}
     </div>
   )}
 
-  <div class="markdown-body post-content">
-    <Content />
-  </div>
+  {isPreview ? (
+    <>
+      {previewExcerpt && <p class="post-excerpt">{previewExcerpt}</p>}
+      <div class="post-preview-footer">
+        <a href={`/blog/${post.id}`} class="link-action">
+          <span>Beitrag lesen</span>
+          <ArrowRight />
+        </a>
+      </div>
+    </>
+  ) : (
+    <div class="markdown-body post-content">{Content && <Content />}</div>
+  )}
 
   {hasRelations && (
     <div class="tags-wrapper post-relations">
@@ -186,6 +216,50 @@ const hasRelations =
 <style>
   .blog-card.mode-detail {
     padding: 2rem;
+  }
+
+  .blog-card.mode-preview {
+    height: 100%;
+    min-width: 0;
+  }
+
+  .blog-card.mode-preview :global(.side-card-body) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .post-media-link {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+
+  .blog-card.mode-preview .post-media :global(img) {
+    max-height: 200px;
+  }
+
+  .post-title.preview-title {
+    font-size: var(--text-lg);
+    margin-bottom: 0.75rem;
+  }
+
+  .post-excerpt {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: break-word;
+  }
+
+  .post-preview-footer {
+    margin-top: auto;
+    padding-top: 0.9rem;
   }
 
   header {

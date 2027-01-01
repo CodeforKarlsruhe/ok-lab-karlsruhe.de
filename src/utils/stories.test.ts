@@ -285,4 +285,72 @@ describe('stories utilities', () => {
     ]);
     expect(end.next).toEqual([]);
   });
+
+  it('prefers distinct normalized cover topics across circles when another candidate exists', () => {
+    const { summaries } = buildStoriesData(
+      {
+        projects: [],
+        blog: [
+          {
+            id: 'odd27-blog',
+            body: 'Ankündigung für die Open Data HackDays 2027 in Karlsruhe.',
+            data: {
+              title: 'Open Data HackDays 2027',
+              date: '2026-12-22',
+              image: '/assets/images/blog/odd27/image.webp',
+              imageAlt: 'Poster 2027',
+            },
+          },
+        ],
+        events: [
+          {
+            id: 'odd27',
+            body: 'Großes Open-Data-Event in Karlsruhe.',
+            data: {
+              title: 'Open Data HackDays 2027',
+              dates: ['2027-03-06'],
+              image: '/assets/images/events/odd27/image.webp',
+              imageAlt: 'Event Poster 2027',
+              tags: ['Hackathon'],
+            },
+          },
+          {
+            id: 'odd26',
+            body: 'Rückblick Open Data HackDays 2026.',
+            data: {
+              title: 'Open Data HackDays 2026',
+              dates: ['2026-03-14'],
+              image: '/assets/images/events/odd26/image.webp',
+              imageAlt: 'Event Poster 2026',
+              tags: ['Hackathon'],
+            },
+          },
+          {
+            id: 'fest24',
+            body: 'Mitmach-Stand beim Fest Karlsruhe.',
+            data: {
+              title: 'DAS FEST 2024',
+              dates: ['2024-07-20'],
+              image: '/assets/images/events/fest24/image.webp',
+              imageAlt: 'Fest Stand',
+              tags: ['Festival'],
+            },
+          },
+        ],
+        portale: [],
+        datasets: [],
+      },
+      {
+        enabled: true,
+        circles: [
+          { id: 'aktuelles', label: 'Neu', mode: 'auto-recent', limit: 1 },
+          { id: 'events', label: 'Events', mode: 'tag', tags: ['Hackathon', 'Festival'], limit: 3 },
+        ],
+      }
+    );
+
+    expect(summaries).toHaveLength(2);
+    expect(summaries[0].coverUrl).toBe('/assets/images/blog/odd27/image.webp');
+    expect(summaries[1].coverUrl).toBe('/assets/images/events/fest24/image.webp');
+  });
 });

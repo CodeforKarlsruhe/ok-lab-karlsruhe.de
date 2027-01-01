@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import EventCard from '../cards/EventCard.astro';
-import Button from '../ui/Button.astro';
+import ArrowRight from '../ui/ArrowRight.astro';
 import { formatEventTime, isEventUpcoming, selectHomeMeetupEvents } from '../../utils/events';
 
 interface Props {
@@ -51,6 +51,10 @@ function serializeDates(ev: CollectionEntry<'events'>): string {
   <div class="section-container">
     <div class="section-header">
       <h2>{title}</h2>
+      <a href="/events" class="link-action">
+        <span>Alle Termine</span>
+        <ArrowRight />
+      </a>
     </div>
 
     <div class="meetups-grid" data-home-meetups-grid>
@@ -73,12 +77,6 @@ function serializeDates(ev: CollectionEntry<'events'>): string {
           </div>
         );
       })}
-    </div>
-
-    <div class="center-actions">
-      <Button href="/events" variant="outline" size="md">
-        Alle Termine im Kalender anzeigen
-      </Button>
     </div>
   </div>
 </section>
@@ -115,10 +113,6 @@ function serializeDates(ev: CollectionEntry<'events'>): string {
 
     .home-meetups-section .meetups-grid {
       gap: 0.75rem;
-    }
-
-    .home-meetups-section .center-actions {
-      margin-top: 1.25rem;
     }
 
     .home-meetups-section :global(.entity-card-header) {
@@ -191,7 +185,7 @@ function serializeDates(ev: CollectionEntry<'events'>): string {
 
   @media (max-width: 349px) {
     .home-meetups-section .meetups-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

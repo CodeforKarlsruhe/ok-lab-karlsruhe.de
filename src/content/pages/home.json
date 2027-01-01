@@ -60,7 +60,7 @@
   "storyHighlights": {
     "enabled": true,
     "circles": [
-      { "id": "aktuelles", "label": "Aktuelles", "mode": "auto-recent", "limit": 8 },
+      { "id": "aktuelles", "label": "Neu", "mode": "auto-recent", "limit": 8 },
       {
         "id": "best-of",
         "label": "Best of",
@@ -75,13 +75,6 @@
         ]
       },
       {
-        "id": "festivals",
-        "label": "Festivals",
-        "mode": "tag",
-        "tags": ["Hackathon", "Festival"],
-        "limit": 10
-      },
-      {
         "id": "projekte",
         "label": "Projekte",
         "mode": "collection",
@@ -89,22 +82,22 @@
         "limit": 10
       },
       {
-        "id": "news",
-        "label": "News",
-        "mode": "collection",
-        "collections": ["blog"],
-        "limit": 8
+        "id": "festivals",
+        "label": "Events",
+        "mode": "tag",
+        "tags": ["Hackathon", "Festival"],
+        "limit": 10
       },
       {
         "id": "portale",
-        "label": "Portale",
+        "label": "Offene Daten",
         "mode": "collection",
         "collections": ["portale", "datasets"],
         "limit": 10
       },
       {
         "id": "archiv",
-        "label": "Archiv",
+        "label": "Rückblick",
         "mode": "evergreen-daily",
         "minAgeDays": 180,
         "limit": 6

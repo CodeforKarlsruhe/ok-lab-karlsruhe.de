@@ -466,6 +466,14 @@ function buildCandidates(sources: StoryBuildSources): Map<
 
 const FESTIVAL_SLUG_PATTERN = /^(odd|fest|kamuna|bunte-nacht)/i;
 
+function normalizeCoverTopic(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/\b20\d{2}\b/g, '')
+    .replace(/[^a-z0-9äöüß]+/g, ' ')
+    .trim();
+}
+
 function compareDateDesc(a?: { date?: string }, b?: { date?: string }): number {
   return (b?.date || '0000-00-00').localeCompare(a?.date || '0000-00-00');
 }
@@ -517,6 +525,7 @@ export function buildStoriesData(
   const circlePayloads: StoriesCirclePayload[] = [];
   const usedItems: Record<string, StoryItem> = {};
   const usedCoverUrls = new Set<string>();
+  const usedCoverTopics = new Set<string>();
 
   const recordKeys = (keys: string[]) => {
     for (const key of keys) {
@@ -641,11 +650,21 @@ export function buildStoriesData(
         Boolean(item && (item.posterUrl?.endsWith('.webp') || item.mediaUrl.endsWith('.webp')))
       );
     const coverCandidate =
+      coverCandidates.find((item) => {
+        const url = item.posterUrl || item.mediaUrl;
+        const topic = normalizeCoverTopic(item.title);
+        const altTopic = normalizeCoverTopic(item.mediaAlt);
+        return (
+          !usedCoverUrls.has(url) && !usedCoverTopics.has(topic) && !usedCoverTopics.has(altTopic)
+        );
+      }) ||
       coverCandidates.find((item) => !usedCoverUrls.has(item.posterUrl || item.mediaUrl)) ||
       coverCandidates[0];
     if (!coverCandidate) continue;
     const coverUrl = coverCandidate.posterUrl || coverCandidate.mediaUrl;
     usedCoverUrls.add(coverUrl);
+    usedCoverTopics.add(normalizeCoverTopic(coverCandidate.title));
+    usedCoverTopics.add(normalizeCoverTopic(coverCandidate.mediaAlt));
     summaries.push({
       id: circle.id,
       label: circle.label,
