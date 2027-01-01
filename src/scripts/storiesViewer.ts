@@ -1490,6 +1490,10 @@ export function initStoriesViewer(): void {
       dragDy = 0;
       axis = null;
       startedInPanel = Boolean(target?.closest('[data-stories-panel]'));
+      if (startedInPanel && isDesktopMode()) {
+        activePointerId = null;
+        return;
+      }
 
       if (!startedInPanel && stageEl && stageEl.contains(target)) {
         clearHoldTimer();
@@ -1509,7 +1513,13 @@ export function initStoriesViewer(): void {
         if (Math.hypot(dragDx, dragDy) < 8) return;
         clearHoldTimer();
         if (isHoldPaused) return;
-        axis = Math.abs(dragDx) >= Math.abs(dragDy) ? 'x' : 'y';
+        const candidateAxis: 'x' | 'y' = Math.abs(dragDx) >= Math.abs(dragDy) ? 'x' : 'y';
+        if (candidateAxis === 'x' && isDesktopMode()) {
+          activePointerId = null;
+          suppressClickUntil = Date.now() + 200;
+          return;
+        }
+        axis = candidateAxis;
         if (axis === 'x') {
           isDragging = true;
           try {
