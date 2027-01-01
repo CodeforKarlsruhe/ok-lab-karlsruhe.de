@@ -20,7 +20,6 @@ export interface StoryItem {
   badge: string;
   tags: string[];
   href: string;
-  discussionUrl?: string;
 }
 
 export interface StoryCircleConfig {
@@ -416,7 +415,6 @@ function buildCandidates(sources: StoryBuildSources): Map<
       badge: 'News',
       tags: (b.data.tags || []).slice(0, 5),
       href: `/blog/${b.id}`,
-      discussionUrl: b.data.fediverseUrl || b.data.instagramUrl || undefined,
     });
   }
 
@@ -497,7 +495,6 @@ function toPublicItem(
     badge: item.badge,
     tags: item.tags,
     href: item.href,
-    ...(item.discussionUrl ? { discussionUrl: item.discussionUrl } : {}),
   };
 }
 

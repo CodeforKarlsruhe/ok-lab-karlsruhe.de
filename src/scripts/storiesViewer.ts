@@ -66,10 +66,16 @@ function prefersReducedMotion(): boolean {
   );
 }
 
+function isSafeBackdropUrl(src: string): boolean {
+  return src.startsWith('/') && !src.startsWith('//') && !/["'()\r\n]/.test(src);
+}
+
 export function initStoriesViewer(): void {
   const barNode = document.querySelector<HTMLElement>('[data-stories-bar]');
   const dialogNode = document.getElementById('stories-viewer') as HTMLDialogElement | null;
   if (!barNode || !dialogNode) return;
+  if (dialogNode.dataset.initialized === 'true') return;
+  dialogNode.dataset.initialized = 'true';
   const bar: HTMLElement = barNode;
   const dialog: HTMLDialogElement = dialogNode;
 
@@ -179,6 +185,8 @@ export function initStoriesViewer(): void {
   let helpIdleTimer: number | null = null;
   let videoWasPlayingBeforeHelp = false;
   let activeFlipAnims: Animation[] = [];
+  let isClosing = false;
+  let closeTimer: number | null = null;
 
   const state: ActiveState = {
     circleId: '',
@@ -466,6 +474,7 @@ export function initStoriesViewer(): void {
     cardEl.classList.remove('is-y-animating');
     cardEl.style.transform = '';
     cardEl.style.opacity = '';
+    cardEl.style.borderRadius = '';
   }
 
   function syncPlaybackControls(): void {
@@ -554,7 +563,7 @@ export function initStoriesViewer(): void {
     const item = target && payload ? payload.items[target.itemKey] : undefined;
     const src = item ? item.posterUrl || (item.mediaType === 'image' ? item.mediaUrl : '') : '';
     if (els.backdrop) {
-      els.backdrop.style.backgroundImage = src ? `url("${src}")` : 'none';
+      els.backdrop.style.backgroundImage = isSafeBackdropUrl(src) ? `url("${src}")` : 'none';
     }
     if (els.img) {
       if (src) {
@@ -799,7 +808,9 @@ export function initStoriesViewer(): void {
 
     const backdropSrc = item.posterUrl || (item.mediaType === 'image' ? item.mediaUrl : '');
     if (backdropEl) {
-      backdropEl.style.backgroundImage = backdropSrc ? `url("${backdropSrc}")` : 'none';
+      backdropEl.style.backgroundImage = isSafeBackdropUrl(backdropSrc)
+        ? `url("${backdropSrc}")`
+        : 'none';
     }
     if (stageEl) {
       stageEl.dataset.hasVideo = String(item.mediaType === 'video');
@@ -882,6 +893,94 @@ export function initStoriesViewer(): void {
     updateUrl(urlMode, item.key);
   }
 
+  function getCircleOriginRect(circleId: string): DOMRect | null {
+    if (!circleId) return null;
+    const escaped =
+      typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
+        ? CSS.escape(circleId)
+        : circleId.replace(/["\\]/g, '\\$&');
+    const btn = bar.querySelector<HTMLElement>(`[data-story-circle="${escaped}"]`);
+    if (!btn || btn.hidden) return null;
+    const target = btn.querySelector<HTMLElement>('.story-ring') || btn;
+    const rect = target.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    const intersects =
+      rect.bottom > 0 &&
+      rect.top < window.innerHeight &&
+      rect.right > 0 &&
+      rect.left < window.innerWidth;
+    return intersects ? rect : null;
+  }
+
+  function getChromeEls(): HTMLElement[] {
+    return [topbarEl, prevBtn, nextBtn, previewsPrevEl, previewsNextEl].filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+  }
+
+  function animateOpenFromCircle(circleId: string): void {
+    if (prefersReducedMotion() || !cardEl || typeof cardEl.animate !== 'function') return;
+    const ringRect = getCircleOriginRect(circleId);
+    if (!ringRect) return;
+    const cardRect = cardEl.getBoundingClientRect();
+    if (cardRect.width <= 0 || cardRect.height <= 0) return;
+
+    const dx = ringRect.left + ringRect.width / 2 - (cardRect.left + cardRect.width / 2);
+    const dy = ringRect.top + ringRect.height / 2 - (cardRect.top + cardRect.height / 2);
+    const scale = Math.max(
+      0.08,
+      Math.min(ringRect.width / cardRect.width, ringRect.height / cardRect.height)
+    );
+    const endRadius = isDesktopMode() ? '16px' : '0px';
+
+    activeFlipAnims.push(
+      cardEl.animate(
+        [
+          {
+            transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`,
+            opacity: 0.25,
+            borderRadius: '50%',
+          },
+          {
+            transform: 'translate3d(0, 0, 0) scale(1)',
+            opacity: 1,
+            borderRadius: endRadius,
+          },
+        ],
+        { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      )
+    );
+
+    for (const el of getChromeEls()) {
+      if (typeof el.animate !== 'function') continue;
+      activeFlipAnims.push(
+        el.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 200,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        })
+      );
+    }
+  }
+
+  function finalizeClose(): void {
+    if (closeTimer !== null) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    isClosing = false;
+    cancelFlipAnims();
+    finishPendingSlide();
+    resetTrackPosition();
+    resetCardVerticalOffset();
+    if (dialog.open) {
+      dialog.close();
+    }
+    document.documentElement.classList.remove('stories-modal-open');
+    if (savedCircleBtn && state.circleId === GEMERKT_ID && savedSet.size === 0) {
+      savedCircleBtn.hidden = true;
+    }
+  }
+
   async function openCircle(
     circleId: string,
     targetItemKey?: string,
@@ -893,6 +992,9 @@ export function initStoriesViewer(): void {
     const circle = circles.find((c) => c.id === circleId) || circles[0];
     if (!circle || circle.itemKeys.length === 0) return;
 
+    if (isClosing) {
+      finalizeClose();
+    }
     finishPendingSlide();
     state.circleId = circle.id;
     state.sheetOpen = false;
@@ -908,18 +1010,23 @@ export function initStoriesViewer(): void {
     }
     renderCurrent(urlMode);
     if (wasClosed) {
+      if (urlMode === 'push') {
+        animateOpenFromCircle(circle.id);
+      }
       scheduleHelpIfFirstTime();
     }
   }
 
   function closeViewer(fromPopState = false): void {
+    if (isClosing) {
+      if (fromPopState) finalizeClose();
+      return;
+    }
     clearHelpIdleTimer();
     clearHoldTimer();
     stopAutoLoop();
     cancelFlipAnims();
     finishPendingSlide();
-    resetTrackPosition();
-    resetCardVerticalOffset();
     isHelpOpen = false;
     isHoldPaused = false;
     isManualPaused = false;
@@ -928,18 +1035,71 @@ export function initStoriesViewer(): void {
     if (centerControlsEl) centerControlsEl.hidden = true;
     if (cardEl) cardEl.dataset.holdPaused = 'false';
     stopVideo();
-    if (dialog.open) {
-      dialog.close();
-    }
-    document.documentElement.classList.remove('stories-modal-open');
     if (!fromPopState) {
       updateUrl('clear');
     } else {
       pushedHistory = false;
     }
-    if (savedCircleBtn && state.circleId === GEMERKT_ID && savedSet.size === 0) {
-      savedCircleBtn.hidden = true;
+
+    if (
+      !fromPopState &&
+      dialog.open &&
+      !prefersReducedMotion() &&
+      cardEl &&
+      typeof cardEl.animate === 'function'
+    ) {
+      const ringRect = getCircleOriginRect(state.circleId);
+      if (ringRect) {
+        isClosing = true;
+        const currentTransform = cardEl.style.transform || 'translate3d(0, 0, 0) scale(1)';
+        const currentOpacity = Number(cardEl.style.opacity || '1');
+        const currentRadius = cardEl.style.borderRadius || (isDesktopMode() ? '16px' : '0px');
+        cardEl.classList.remove('is-y-animating');
+        cardEl.style.transform = '';
+        const baseRect = cardEl.getBoundingClientRect();
+        if (baseRect.width > 0 && baseRect.height > 0) {
+          const dx = ringRect.left + ringRect.width / 2 - (baseRect.left + baseRect.width / 2);
+          const dy = ringRect.top + ringRect.height / 2 - (baseRect.top + baseRect.height / 2);
+          const scale = Math.max(
+            0.08,
+            Math.min(ringRect.width / baseRect.width, ringRect.height / baseRect.height)
+          );
+          const cardAnim = cardEl.animate(
+            [
+              {
+                transform: currentTransform,
+                opacity: Number.isFinite(currentOpacity) ? currentOpacity : 1,
+                borderRadius: currentRadius,
+              },
+              {
+                transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`,
+                opacity: 0.15,
+                borderRadius: '50%',
+              },
+            ],
+            { duration: 230, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+          );
+          activeFlipAnims.push(cardAnim);
+
+          for (const el of getChromeEls()) {
+            if (typeof el.animate !== 'function') continue;
+            activeFlipAnims.push(
+              el.animate([{ opacity: 1 }, { opacity: 0 }], {
+                duration: 150,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                fill: 'forwards',
+              })
+            );
+          }
+
+          closeTimer = window.setTimeout(finalizeClose, 260);
+          void cardAnim.finished.then(finalizeClose, finalizeClose);
+          return;
+        }
+      }
     }
+
+    finalizeClose();
   }
 
   function applyTarget(target: AdjacentStoryTarget): void {
@@ -1003,11 +1163,19 @@ export function initStoriesViewer(): void {
 
     dialog.querySelectorAll<HTMLElement>('.stories-preview-card').forEach((preview) => {
       if (preview === outgoingEl || typeof preview.animate !== 'function') return;
+      const isOuter = preview.dataset.distance === '2';
+      const startScale = isOuter ? 0.84 : 0.96;
+      const endScale = isOuter ? 0.9 : 1;
+      const startOpacity = isOuter ? 0.35 : 0.6;
+      const endOpacity = isOuter ? 0.72 : 1;
       activeFlipAnims.push(
         preview.animate(
           [
-            { transform: `translate3d(${delta * 36}px, 0, 0)`, opacity: 0.6 },
-            { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+            {
+              transform: `translate3d(${delta * 36}px, 0, 0) scale(${startScale})`,
+              opacity: startOpacity,
+            },
+            { transform: `translate3d(0, 0, 0) scale(${endScale})`, opacity: endOpacity },
           ],
           { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
         )
@@ -1087,8 +1255,9 @@ export function initStoriesViewer(): void {
     keys.forEach((k) => savedSet.add(k));
     updateStripState();
     updateSaveButton(itemKey);
-    syncPeekSlides(getResolvedCircles());
-    renderSidePreviews(getResolvedCircles());
+    const nextCircles = getResolvedCircles();
+    syncPeekSlides(nextCircles);
+    renderSidePreviews(nextCircles);
   }
 
   async function shareCurrent(): Promise<void> {
@@ -1365,8 +1534,12 @@ export function initStoriesViewer(): void {
         setTrackOffset(offset, stageEl?.clientWidth || window.innerWidth || 360);
       } else if (axis === 'y' && !state.sheetOpen && dragDy > 14) {
         const effectiveDy = dragDy - 14;
-        cardEl.style.transform = `translate3d(0, ${effectiveDy}px, 0)`;
+        const scale = Math.max(0.95, 1 - effectiveDy / 2800);
+        cardEl.style.transform = `translate3d(0, ${effectiveDy}px, 0) scale(${scale})`;
         cardEl.style.opacity = String(Math.max(0.45, 1 - effectiveDy / 420));
+        if (!isDesktopMode()) {
+          cardEl.style.borderRadius = `${Math.min(16, effectiveDy / 10)}px`;
+        }
       }
     });
 
@@ -1464,6 +1637,7 @@ export function initStoriesViewer(): void {
           cardEl.classList.add('is-y-animating');
           cardEl.style.transform = '';
           cardEl.style.opacity = '';
+          cardEl.style.borderRadius = '';
         }
       }
     };

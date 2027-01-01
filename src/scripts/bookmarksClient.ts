@@ -17,7 +17,7 @@ import {
   type BookmarkEntityType,
   type BookmarkRecord,
 } from '../utils/bookmarks';
-import type { SearchDoc } from '../utils/search';
+import { sanitizeUrl, type SearchDoc } from '../utils/search';
 
 let cachedDocs: SearchDoc[] | null = null;
 let docsPromise: Promise<SearchDoc[]> | null = null;
@@ -76,7 +76,7 @@ function createBookmarkItemElement(
 
   const link = document.createElement('a');
   link.className = 'bookmark-item-link';
-  link.href = record.url;
+  link.href = sanitizeUrl(record.url);
 
   const media = document.createElement('div');
   media.className = 'bookmark-item-thumb';
@@ -138,6 +138,8 @@ function createBookmarkItemElement(
 export function initBookmarks(): void {
   const dialogEl = document.getElementById('bookmarks-dialog') as HTMLDialogElement | null;
   if (!dialogEl) return;
+  if (dialogEl.dataset.initialized === 'true') return;
+  dialogEl.dataset.initialized = 'true';
   const dialog: HTMLDialogElement = dialogEl;
 
   const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-bookmarks-close]');
@@ -168,7 +170,16 @@ export function initBookmarks(): void {
   let activeFilter: BookmarkEntityType | 'all' = 'all';
   let sharedKeys: string[] | null = null;
   let clearConfirmTimer: number | null = null;
+  let renderSeq = 0;
   const feedbackTimers = new WeakMap<HTMLButtonElement, number>();
+
+  function setExportControlsDisabled(disabled: boolean): void {
+    if (shareBtn) shareBtn.disabled = disabled;
+    if (copyMdBtn) copyMdBtn.disabled = disabled;
+    if (downloadMdBtn) downloadMdBtn.disabled = disabled;
+    if (downloadJsonBtn) downloadJsonBtn.disabled = disabled;
+    if (clearBtn) clearBtn.disabled = disabled;
+  }
 
   function announce(msg: string): void {
     if (!liveEl) return;
@@ -294,6 +305,7 @@ export function initBookmarks(): void {
 
   async function renderDrawer(): Promise<void> {
     if (!listEl || !emptyEl || !loadingEl || !footerEl) return;
+    const seq = ++renderSeq;
     const isSharedMode = sharedKeys !== null;
     const keys = getDisplayedKeys();
 
@@ -314,11 +326,7 @@ export function initBookmarks(): void {
       if (filtersEl) filtersEl.hidden = true;
       emptyEl.hidden = false;
       footerEl.hidden = true;
-      if (shareBtn) shareBtn.disabled = true;
-      if (copyMdBtn) copyMdBtn.disabled = true;
-      if (downloadMdBtn) downloadMdBtn.disabled = true;
-      if (downloadJsonBtn) downloadJsonBtn.disabled = true;
-      if (clearBtn) clearBtn.disabled = true;
+      setExportControlsDisabled(true);
       return;
     }
 
@@ -326,6 +334,7 @@ export function initBookmarks(): void {
     emptyEl.hidden = true;
 
     const docs = await loadSearchDocs();
+    if (seq !== renderSeq) return;
     const records = resolveBookmarkRecords(keys, docs);
     loadingEl.hidden = true;
 
@@ -339,11 +348,7 @@ export function initBookmarks(): void {
       if (filtersEl) filtersEl.hidden = true;
       emptyEl.hidden = false;
       footerEl.hidden = true;
-      if (shareBtn) shareBtn.disabled = true;
-      if (copyMdBtn) copyMdBtn.disabled = true;
-      if (downloadMdBtn) downloadMdBtn.disabled = true;
-      if (downloadJsonBtn) downloadJsonBtn.disabled = true;
-      if (clearBtn) clearBtn.disabled = true;
+      setExportControlsDisabled(true);
       return;
     }
 
@@ -363,11 +368,7 @@ export function initBookmarks(): void {
     listEl.hidden = false;
     footerEl.hidden = isSharedMode;
 
-    if (shareBtn) shareBtn.disabled = false;
-    if (copyMdBtn) copyMdBtn.disabled = false;
-    if (downloadMdBtn) downloadMdBtn.disabled = false;
-    if (downloadJsonBtn) downloadJsonBtn.disabled = false;
-    if (clearBtn) clearBtn.disabled = false;
+    setExportControlsDisabled(false);
   }
 
   function clearSharedQueryParam(): void {
