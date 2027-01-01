@@ -326,6 +326,25 @@ export const collections = {
             })
           )
           .optional(),
+        storyHighlights: z
+          .object({
+            enabled: z.boolean().default(true),
+            circles: z.array(
+              z.object({
+                id: z.string(),
+                label: z.string(),
+                mode: z.enum(['auto-recent', 'curated', 'tag', 'collection', 'evergreen-daily']),
+                limit: z.number().optional(),
+                items: z.array(z.string()).optional(),
+                tags: z.array(z.string()).optional(),
+                collections: z
+                  .array(z.enum(['projects', 'events', 'blog', 'portale', 'datasets']))
+                  .optional(),
+                minAgeDays: z.number().optional(),
+              })
+            ),
+          })
+          .optional(),
         sectionTexts: z
           .object({
             eventsTitle: z.string(),

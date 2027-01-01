@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import BookmarkButton from '../../components/ui/BookmarkButton.astro';
 import DatasetCard from '../../components/cards/DatasetCard.astro';
 import EventCard from '../../components/cards/EventCard.astro';
 import ProjectCard from '../../components/cards/ProjectCard.astro';
@@ -188,7 +189,9 @@ const eventTimeText =
   ]}
 >
   <div class="container event-detail-page">
-    <Breadcrumb href="/events" label="Zurück zur Terminübersicht" />
+    <Breadcrumb href="/events" label="Zurück zur Terminübersicht">
+      <BookmarkButton itemKey={`event:${event.id}`} />
+    </Breadcrumb>
 
     <EventDetailHeader
       event={event}

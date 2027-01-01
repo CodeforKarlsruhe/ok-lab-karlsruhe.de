@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ProjectCard from '../cards/ProjectCard.astro';
-import Button from '../ui/Button.astro';
+import ArrowRight from '../ui/ArrowRight.astro';
 import { getLighthouseProjects } from '../../utils/projects';
 
 interface Props {
@@ -14,10 +14,14 @@ const { projects, title, featuredProjectIds } = Astro.props;
 const lighthouseProjects = getLighthouseProjects(projects, featuredProjectIds);
 ---
 
-<section class="page-section" id="projekte">
+<section class="page-section home-projects-section" id="projekte">
   <div class="section-container">
     <div class="section-header">
       <h2>{title}</h2>
+      <a href="/projekte" class="link-action">
+        <span>Alle Projekte</span>
+        <ArrowRight />
+      </a>
     </div>
 
     <div class="projects-grid">
@@ -27,11 +31,49 @@ const lighthouseProjects = getLighthouseProjects(projects, featuredProjectIds);
         </div>
       ))}
     </div>
-
-    <div class="center-actions">
-      <Button href="/projekte" variant="outline" size="md">
-        Alle Projekte und Ideen anzeigen
-      </Button>
-    </div>
   </div>
 </section>
+
+<style>
+  @media (max-width: 767px) {
+    .home-projects-section {
+      padding: 2rem 1rem 2.25rem;
+    }
+
+    .home-projects-section .section-header {
+      margin-bottom: 1rem;
+    }
+
+    .home-projects-section .section-header h2 {
+      font-size: 1.45rem;
+    }
+
+    .home-projects-section :global(.entity-card-header) {
+      height: 132px;
+    }
+
+    .home-projects-section :global(.card-body) {
+      padding: 0.9rem;
+    }
+
+    .home-projects-section :global(.card-description) {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+
+    .home-projects-section :global(.tags-wrapper),
+    .home-projects-section :global(.card-bottom) {
+      display: none;
+    }
+
+    .home-projects-section :global(.card-title a::after) {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+</style>

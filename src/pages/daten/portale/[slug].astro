@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import BookmarkButton from '../../../components/ui/BookmarkButton.astro';
 import DetailHeader from '../../../components/layout/DetailHeader.astro';
 import Button from '../../../components/ui/Button.astro';
 import DatasetCard from '../../../components/cards/DatasetCard.astro';
@@ -74,7 +75,9 @@ const pImg = portal.data.image
   )}
 >
   <div class="dataset-detail-container">
-    <Breadcrumb href="/daten#portale" label="Zurück zu allen Datenportalen" />
+    <Breadcrumb href="/daten#portale" label="Zurück zu allen Datenportalen">
+      <BookmarkButton itemKey={`portal:${portal.id}`} />
+    </Breadcrumb>
 
     <DetailHeader
       title={portal.data.title}

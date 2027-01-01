@@ -1,0 +1,80 @@
+---
+interface Props {
+  itemKey: string;
+  label?: string;
+  savedLabel?: string;
+  class?: string;
+}
+
+const { itemKey, label = 'Merken', savedLabel = 'Gemerkt', class: className = '' } = Astro.props;
+---
+
+<button
+  type="button"
+  class={`bookmark-btn ${className}`.trim()}
+  data-bookmark-toggle={itemKey}
+  data-bookmark-label={label}
+  data-bookmark-saved-label={savedLabel}
+  aria-pressed="false"
+  title="Zur Merkliste hinzufügen oder entfernen"
+>
+  <svg
+    class="bookmark-icon"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+  </svg>
+  <span class="bookmark-btn-label">{label}</span>
+</button>
+
+<style>
+  .bookmark-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.35rem 0.8rem;
+    cursor: pointer;
+    transition:
+      color var(--transition-fast),
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .bookmark-btn:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+  }
+
+  .bookmark-btn[aria-pressed='true'] {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    font-weight: var(--font-semibold);
+  }
+
+  .bookmark-btn[aria-pressed='true'] .bookmark-icon {
+    fill: currentColor;
+  }
+
+  @media print {
+    .bookmark-btn {
+      display: none !important;
+    }
+  }
+</style>
