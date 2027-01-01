@@ -1,15 +1,20 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   OG_CARD_HEIGHT,
   OG_CARD_WIDTH,
   buildEventOgSchedule,
   buildOgCardVNode,
+  computeOgCardCacheKey,
   fitTextToLines,
   formatShortLocation,
   normalizeOgText,
   pickTitleFontSize,
   renderOgCardPng,
   selectFittingTags,
+  shouldSkipOgImages,
   truncateText,
 } from './ogCard';
 
@@ -149,32 +154,38 @@ describe('ogCard utilities', () => {
   });
 
   it('renders valid 1200×630 PNG buffers for fallback dataset and recurring event cards', async () => {
-    const fallbackPng = await renderOgCardPng({
-      title: 'CO₂ runter – Klima-Dashboard',
-      subtitle: 'Persönlichen Fußabdruck berechnen und mit Stadtteilen vergleichen.',
-      badge: 'Datensatz',
-      publisherLabel: 'Herausgeber',
-      publisherLine: 'Stadt Karlsruhe',
-      formats: ['CSV', 'GEOJSON'],
-      tags: ['Klima', 'Dashboard'],
-    });
+    const fallbackPng = await renderOgCardPng(
+      {
+        title: 'CO₂ runter – Klima-Dashboard',
+        subtitle: 'Persönlichen Fußabdruck berechnen und mit Stadtteilen vergleichen.',
+        badge: 'Datensatz',
+        publisherLabel: 'Herausgeber',
+        publisherLine: 'Stadt Karlsruhe',
+        formats: ['CSV', 'GEOJSON'],
+        tags: ['Klima', 'Dashboard'],
+      },
+      { cacheDir: null }
+    );
     expect(fallbackPng.subarray(0, 8)).toEqual(
       Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
     );
     expect(fallbackPng.readUInt32BE(16)).toBe(OG_CARD_WIDTH);
     expect(fallbackPng.readUInt32BE(20)).toBe(OG_CARD_HEIGHT);
 
-    const eventPng = await renderOgCardPng({
-      title: 'OK Lab HACKT@Entropia',
-      subtitle: 'Offener Community-Coding-Workshop in den Räumen von Entropia.',
-      badge: 'Workshop',
-      eventSchedule: {
-        isRecurring: true,
-        primaryLine: 'Jeden 3. Dienstag im Monat',
-        locationLine: 'Entropia e.V., Karlsruhe',
+    const eventPng = await renderOgCardPng(
+      {
+        title: 'OK Lab HACKT@Entropia',
+        subtitle: 'Offener Community-Coding-Workshop in den Räumen von Entropia.',
+        badge: 'Workshop',
+        eventSchedule: {
+          isRecurring: true,
+          primaryLine: 'Jeden 3. Dienstag im Monat',
+          locationLine: 'Entropia e.V., Karlsruhe',
+        },
+        tags: ['Anmeldung offen', 'Community', 'Coding'],
       },
-      tags: ['Anmeldung offen', 'Community', 'Coding'],
-    });
+      { cacheDir: null }
+    );
     expect(eventPng.subarray(0, 8)).toEqual(
       Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
     );
@@ -219,5 +230,58 @@ describe('ogCard utilities', () => {
     // Title appears once; duplicate badge pill matching title is suppressed.
     expect(str.match(/"children":"Suche"/gi)).toHaveLength(1);
     expect(str).not.toContain('"children":"suche"');
+  });
+
+  it('detects SKIP_OG_IMAGES env flags correctly', () => {
+    expect(shouldSkipOgImages({ SKIP_OG_IMAGES: '1' })).toBe(true);
+    expect(shouldSkipOgImages({ SKIP_OG_IMAGES: 'true' })).toBe(true);
+    expect(shouldSkipOgImages({ SKIP_OG_IMAGES: '0' })).toBe(false);
+    expect(shouldSkipOgImages({})).toBe(false);
+  });
+
+  it('computes deterministic cache keys that invalidate on metadata or image changes', () => {
+    const base = { title: 'RIS-KI', badge: 'Projekt · Politik' };
+    const k1 = computeOgCardCacheKey(base, {
+      imageBuffer: Buffer.from('img-a'),
+      rendererFingerprint: 'fp-1',
+    });
+    const k2 = computeOgCardCacheKey(base, {
+      imageBuffer: Buffer.from('img-a'),
+      rendererFingerprint: 'fp-1',
+    });
+    const kTitle = computeOgCardCacheKey(
+      { ...base, title: 'RIS-KI v2' },
+      { imageBuffer: Buffer.from('img-a'), rendererFingerprint: 'fp-1' }
+    );
+    const kImg = computeOgCardCacheKey(base, {
+      imageBuffer: Buffer.from('img-b'),
+      rendererFingerprint: 'fp-1',
+    });
+    const kRenderer = computeOgCardCacheKey(base, {
+      imageBuffer: Buffer.from('img-a'),
+      rendererFingerprint: 'fp-2',
+    });
+    expect(k1).toBe(k2);
+    expect(k1).not.toBe(kTitle);
+    expect(k1).not.toBe(kImg);
+    expect(k1).not.toBe(kRenderer);
+  });
+
+  it('reuses cached PNG bytes from cacheDir without regenerating', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'og-cache-test-'));
+    try {
+      const card = { title: 'Cache Test', badge: 'Übersicht' };
+      const first = await renderOgCardPng(card, { cacheDir: tmpDir });
+      const files = fs.readdirSync(tmpDir);
+      expect(files).toHaveLength(1);
+      const cachedPath = path.join(tmpDir, files[0]);
+      const mtimeFirst = fs.statSync(cachedPath).mtimeMs;
+
+      const second = await renderOgCardPng(card, { cacheDir: tmpDir });
+      expect(second.equals(first)).toBe(true);
+      expect(fs.statSync(cachedPath).mtimeMs).toBe(mtimeFirst);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

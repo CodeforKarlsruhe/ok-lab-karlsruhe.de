@@ -119,10 +119,20 @@ jobs:
       - name: 🔍 TypeScript & Astro-Templates prüfen
         run: pnpm run check
 
+      - name: 💾 OG-Social-Card-Cache wiederherstellen
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: actions/cache@v6
+        with:
+          path: .cache/og-cards
+          key: og-cards-v1-${{ hashFiles('src/utils/ogCard.ts', 'public/assets/images/okl.svg') }}-${{ github.sha }}
+          restore-keys: |
+            og-cards-v1-${{ hashFiles('src/utils/ogCard.ts', 'public/assets/images/okl.svg') }}-
+
       - name: 🏗️ Astro-Projekt bauen
         run: pnpm run build
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
+          SKIP_OG_IMAGES: ${{ (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && '0' || '1' }}
 
       - name: 🌐 Externe Subresource-Requests im Build prüfen
         run: pnpm run check:external-requests
