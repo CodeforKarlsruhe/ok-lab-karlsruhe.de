@@ -178,15 +178,6 @@ function serializeDates(ev: CollectionEntry<'events'>): string {
       z-index: 1;
     }
 
-    .home-meetups-section :global(.entity-card-time-inline) {
-      display: block;
-      margin: 0;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--color-primary);
-      line-height: 1.25;
-    }
-
     .home-meetups-section :global(.card-description) {
       font-size: 0.78rem;
       line-height: 1.4;
@@ -195,6 +186,12 @@ function serializeDates(ev: CollectionEntry<'events'>): string {
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+  }
+
+  @media (max-width: 349px) {
+    .home-meetups-section .meetups-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

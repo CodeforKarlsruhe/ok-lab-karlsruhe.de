@@ -170,8 +170,6 @@ const titleTail = titleSplitIdx >= 0 ? title.slice(titleSplitIdx + 1) : title;
       </div>
     </div>
 
-    {date && topRight && <p class="entity-card-time-inline">{topRight}</p>}
-
     {description && <p class="card-description">{description}</p>}
 
     <slot name="extra" />
@@ -278,10 +276,6 @@ const titleTail = titleSplitIdx >= 0 ? title.slice(titleSplitIdx + 1) : title;
 
   .entity-card:hover .entity-card-header img {
     opacity: 0.96;
-  }
-
-  .entity-card-time-inline {
-    display: none;
   }
 
   /* --- Header (image mode) --- */
