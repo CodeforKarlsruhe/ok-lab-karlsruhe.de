@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SplitHero from '../components/layout/SplitHero.astro';
-import Button from '../components/ui/Button.astro';
 import HomeMeetupsSection from '../components/home/HomeMeetupsSection.astro';
 import HomeStoriesBar from '../components/home/HomeStoriesBar.astro';
 import HomeProjectsSection from '../components/home/HomeProjectsSection.astro';
@@ -47,30 +46,10 @@ const { summaries: storyCircles } = await getHomeStoriesData();
     lead={homeData.hero.lead}
     image={homeData.hero.image}
     imageAlt={homeData.hero.imageAlt}
+    compactMobileFloat={true}
   >
-    <Button href="#termine" variant="primary" size="lg">
-      {homeData.hero.primaryButtonText}
-      <svg
-        slot="icon-right"
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M5 12h14"></path>
-        <path d="m12 5 7 7-7 7"></path>
-      </svg>
-    </Button>
-    <Button href="#projekte" variant="secondary" size="lg">
-      {homeData.hero.secondaryButtonText}
-    </Button>
+    <HomeStoriesBar circles={storyCircles} embedded={true} slot="stories" />
   </SplitHero>
-
-  <HomeStoriesBar circles={storyCircles} />
 
   <HomeMeetupsSection
     rawEvents={rawEvents}
