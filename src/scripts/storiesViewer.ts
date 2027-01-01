@@ -1465,7 +1465,7 @@ export function initStoriesViewer(): void {
     updateStripState();
     if (dialog.open) {
       const circles = getResolvedCircles();
-      renderTabs(circles);
+      renderSidePreviews(circles);
       const circle = circles.find((c) => c.id === state.circleId);
       const itemKey = circle?.itemKeys[state.index];
       if (itemKey) updateSaveButton(itemKey);
