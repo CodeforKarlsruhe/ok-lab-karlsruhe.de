@@ -70,13 +70,16 @@ export function initStoriesViewer(): void {
 
   const savedCircleBtn = bar.querySelector<HTMLButtonElement>('[data-story-circle="gemerkt"]');
   const savedCountEl = bar.querySelector<HTMLElement>('[data-saved-count]');
-  const tabsEl = dialog.querySelector<HTMLElement>('[data-stories-tabs]');
   const progressEl = dialog.querySelector<HTMLElement>('[data-stories-progress]');
-  const counterEl = dialog.querySelector<HTMLElement>('[data-stories-counter]');
   const circleLabelEl = dialog.querySelector<HTMLElement>('[data-stories-circle-label]');
+  const progressPrevEl = dialog.querySelector<HTMLElement>('[data-stories-progress-prev]');
+  const circleLabelPrevEl = dialog.querySelector<HTMLElement>('[data-stories-circle-label-prev]');
+  const progressNextEl = dialog.querySelector<HTMLElement>('[data-stories-progress-next]');
+  const circleLabelNextEl = dialog.querySelector<HTMLElement>('[data-stories-circle-label-next]');
   const liveEl = dialog.querySelector<HTMLElement>('[data-stories-live]');
   const cardEl = dialog.querySelector<HTMLElement>('[data-stories-card]');
   const stageEl = dialog.querySelector<HTMLElement>('[data-stories-stage]');
+  const cubeViewportEl = dialog.querySelector<HTMLElement>('[data-stories-cube-viewport]');
   const trackWrapEl = dialog.querySelector<HTMLElement>('[data-stories-track-wrap]');
   const backdropPrevEl = dialog.querySelector<HTMLElement>('[data-stories-backdrop-prev]');
   const imgPrevEl = dialog.querySelector<HTMLImageElement>('[data-stories-img-prev]');
@@ -86,9 +89,12 @@ export function initStoriesViewer(): void {
   const imgEl = dialog.querySelector<HTMLImageElement>('[data-stories-img]');
   const videoEl = dialog.querySelector<HTMLVideoElement>('[data-stories-video]');
   const trackEl = dialog.querySelector<HTMLTrackElement>('[data-stories-track]');
-  const videoControlsEl = dialog.querySelector<HTMLElement>('[data-stories-video-controls]');
   const playBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-play]');
   const muteBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-mute]');
+  const closeMobileBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-close-mobile]');
+  const centerControlsEl = dialog.querySelector<HTMLElement>('[data-stories-center-controls]');
+  const centerMuteBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-center-mute]');
+  const centerPlayBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-center-play]');
   const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-prev]');
   const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-next]');
   const previewsPrevEl = dialog.querySelector<HTMLElement>('[data-stories-previews-prev]');
@@ -100,7 +106,9 @@ export function initStoriesViewer(): void {
   const helpOverlayEl = dialog.querySelector<HTMLElement>('[data-stories-help]');
 
   const badgeEl = dialog.querySelector<HTMLElement>('[data-stories-badge]');
-  const metaEl = dialog.querySelector<HTMLElement>('[data-stories-meta]');
+  const dateEl = dialog.querySelector<HTMLElement>('[data-stories-date]');
+  const locationEl = dialog.querySelector<HTMLElement>('[data-stories-location]');
+  const locationTextEl = dialog.querySelector<HTMLElement>('[data-location-text]');
   const titleEl = dialog.querySelector<HTMLElement>('[data-stories-title]');
   const teaserEl = dialog.querySelector<HTMLElement>('[data-stories-teaser]');
   const tagsEl = dialog.querySelector<HTMLElement>('[data-stories-tags]');
@@ -135,6 +143,7 @@ export function initStoriesViewer(): void {
   let isHelpOpen = false;
   let helpIdleTimer: number | null = null;
   let videoWasPlayingBeforeHelp = false;
+  let activeFlipAnims: Animation[] = [];
 
   const state: ActiveState = {
     circleId: '',
@@ -335,10 +344,25 @@ export function initStoriesViewer(): void {
     }
   }
 
+  function isDesktopMode(): boolean {
+    return window.innerWidth >= 768;
+  }
+
+  function cancelFlipAnims(): void {
+    for (const anim of activeFlipAnims) {
+      try {
+        anim.cancel();
+      } catch {
+        // Ignore already-finished animations
+      }
+    }
+    activeFlipAnims = [];
+  }
+
   function shouldAutoAdvancePause(): boolean {
     return (
       !dialog.open ||
-      state.sheetOpen ||
+      (!isDesktopMode() && state.sheetOpen) ||
       isHelpOpen ||
       isHoldPaused ||
       isManualPaused ||
@@ -398,37 +422,96 @@ export function initStoriesViewer(): void {
     cardEl.style.opacity = '';
   }
 
-  function updateVideoControlLabels(): void {
-    if (!videoEl) return;
-    const playing = !videoEl.paused && !videoEl.ended;
+  function syncPlaybackControls(): void {
+    const isVideo = Boolean(videoEl && !videoEl.hidden);
+    const isPaused =
+      isManualPaused || Boolean(isVideo && videoEl && (videoEl.paused || videoEl.ended));
+
+    for (const btn of [muteBtn, centerMuteBtn]) {
+      if (!btn) continue;
+      btn.hidden = !isVideo;
+      btn.dataset.muted = String(state.muted);
+      btn.setAttribute('aria-label', state.muted ? 'Ton einschalten' : 'Ton ausschalten');
+    }
+
     if (playBtn) {
-      playBtn.setAttribute('aria-label', playing ? 'Video pausieren' : 'Video abspielen');
-      playBtn.dataset.playing = String(playing);
+      playBtn.setAttribute('aria-label', isPaused ? 'Fortsetzen' : 'Pausieren');
+      playBtn.dataset.playing = String(!isPaused);
     }
-    if (muteBtn) {
-      muteBtn.setAttribute('aria-label', state.muted ? 'Ton einschalten' : 'Ton ausschalten');
-      muteBtn.dataset.muted = String(state.muted);
-      setBtnLabel(muteBtn, state.muted ? 'Ton aktivieren' : 'Ton an');
+
+    if (centerControlsEl) {
+      centerControlsEl.hidden = !isManualPaused;
     }
+  }
+
+  function setManualPaused(paused: boolean): void {
+    isManualPaused = paused;
+    const isVideo = Boolean(videoEl && !videoEl.hidden);
+    if (isVideo && videoEl) {
+      if (paused) {
+        videoEl.pause();
+      } else {
+        void videoEl.play().catch(() => {});
+      }
+    }
+    if (!paused) {
+      autoLastTick = performance.now();
+    }
+    syncPlaybackControls();
+    if (liveEl) {
+      liveEl.textContent = paused ? 'Wiedergabe pausiert' : 'Wiedergabe fortgesetzt';
+    }
+  }
+
+  function toggleManualPause(): void {
+    setManualPaused(!isManualPaused);
   }
 
   function toggleMute(): void {
     if (!videoEl || videoEl.hidden) return;
     state.muted = !state.muted;
     videoEl.muted = state.muted;
-    if (!state.muted && (videoEl.paused || videoEl.ended)) {
-      void videoEl.play().catch(() => {});
-    }
-    updateVideoControlLabels();
+    syncPlaybackControls();
     if (liveEl) {
       liveEl.textContent = state.muted ? 'Ton ausgeschaltet' : 'Ton eingeschaltet';
     }
   }
 
+  function renderPeekProgress(
+    container: HTMLElement | null,
+    labelEl: HTMLElement | null,
+    target: AdjacentStoryTarget | null,
+    circles: StoriesCirclePayload[]
+  ): void {
+    if (container) container.replaceChildren();
+    if (labelEl) labelEl.textContent = '';
+    if (!target) return;
+    const targetCircle = circles.find((c) => c.id === target.circleId);
+    if (!targetCircle) return;
+    if (labelEl) labelEl.textContent = targetCircle.label;
+    if (!container) return;
+    targetCircle.itemKeys.forEach((_key, idx) => {
+      const seg = document.createElement('span');
+      seg.className = 'stories-progress-seg';
+      const fill = document.createElement('span');
+      fill.className = 'stories-progress-fill';
+      seg.appendChild(fill);
+      if (idx < target.index) seg.dataset.state = 'done';
+      else if (idx === target.index) {
+        seg.dataset.state = 'active';
+        seg.style.setProperty('--story-progress', '0');
+      } else seg.dataset.state = 'todo';
+      container.appendChild(seg);
+    });
+  }
+
   function populatePeekSlide(
     backdrop: HTMLElement | null,
     img: HTMLImageElement | null,
-    target: AdjacentStoryTarget | null
+    progressContainer: HTMLElement | null,
+    labelEl: HTMLElement | null,
+    target: AdjacentStoryTarget | null,
+    circles: StoriesCirclePayload[]
   ): void {
     const item = target && payload ? payload.items[target.itemKey] : undefined;
     const src = item ? item.posterUrl || (item.mediaType === 'image' ? item.mediaUrl : '') : '';
@@ -444,6 +527,7 @@ export function initStoriesViewer(): void {
         img.removeAttribute('src');
       }
     }
+    renderPeekProgress(progressContainer, labelEl, target, circles);
   }
 
   function isCubeMode(): boolean {
@@ -455,7 +539,7 @@ export function initStoriesViewer(): void {
     if (isCubeMode()) {
       const w = Math.max(1, width);
       const half = w / 2;
-      stageEl?.style.setProperty('--cube-half', `${half}px`);
+      (cubeViewportEl || stageEl)?.style.setProperty('--cube-half', `${half}px`);
       const ratio = Math.max(-1, Math.min(1, dx / w));
       trackWrapEl.style.transform = `translateZ(${-half}px) rotateY(${ratio * 90}deg)`;
       return;
@@ -536,9 +620,14 @@ export function initStoriesViewer(): void {
         card.addEventListener('click', () => {
           markHelpSeen();
           if (entry.distance === 1) {
-            stepHighlight(direction);
+            stepHighlight(direction, card);
           } else {
-            openCircle(entry.circle.id, undefined, 'replace');
+            const target: AdjacentStoryTarget = {
+              circleId: entry.circle.id,
+              index: 0,
+              itemKey: entry.circle.itemKeys[0],
+            };
+            animateDesktopHighlightFlip(target, direction, card);
           }
         });
         container.appendChild(card);
@@ -578,34 +667,6 @@ export function initStoriesViewer(): void {
       window.history.pushState({ storyOpen: true }, '', target);
     } else {
       window.history.replaceState({ storyOpen: true }, '', target);
-    }
-  }
-
-  function renderTabs(circles: StoriesCirclePayload[]): void {
-    if (!tabsEl) return;
-    tabsEl.replaceChildren();
-    let activeBtn: HTMLButtonElement | null = null;
-    for (const c of circles) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'stories-tab-btn';
-      btn.textContent = c.label;
-      btn.dataset.circleTab = c.id;
-      const isActive = c.id === state.circleId;
-      btn.setAttribute('aria-pressed', String(isActive));
-      if (isActive) activeBtn = btn;
-      btn.addEventListener('click', () => {
-        markHelpSeen();
-        openCircle(c.id, undefined, 'replace');
-      });
-      tabsEl.appendChild(btn);
-    }
-    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
-      activeBtn.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        inline: 'center',
-        block: 'nearest',
-      });
     }
   }
 
@@ -667,11 +728,9 @@ export function initStoriesViewer(): void {
     writeStringList(SEEN_KEY, [...seenSet]);
     updateStripState();
 
-    renderTabs(circles);
     renderProgress(circle);
 
     if (circleLabelEl) circleLabelEl.textContent = circle.label;
-    if (counterEl) counterEl.textContent = `${state.index + 1} / ${circle.itemKeys.length}`;
     if (liveEl) {
       liveEl.textContent = `${circle.label}, Beitrag ${state.index + 1} von ${circle.itemKeys.length}: ${item.title}`;
     }
@@ -703,30 +762,30 @@ export function initStoriesViewer(): void {
         videoEl.src = item.mediaUrl;
         videoEl.load();
       }
-      if (videoControlsEl) videoControlsEl.hidden = false;
       if (!prefersReducedMotion()) {
         const playPromise = videoEl.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
-            updateVideoControlLabels();
+            syncPlaybackControls();
           });
         }
       }
-      updateVideoControlLabels();
     } else if (imgEl && videoEl) {
       stopVideo();
       videoEl.hidden = true;
-      if (videoControlsEl) videoControlsEl.hidden = true;
       imgEl.hidden = false;
       imgEl.src = item.mediaUrl;
       imgEl.alt = item.mediaAlt;
     }
 
     if (badgeEl) badgeEl.textContent = item.badge;
-    if (metaEl) {
-      const metaParts = [item.dateLabel, item.location].filter(Boolean);
-      metaEl.textContent = metaParts.join(' · ');
-      metaEl.hidden = metaParts.length === 0;
+    if (dateEl) {
+      dateEl.textContent = item.dateLabel || '';
+      dateEl.hidden = !item.dateLabel;
+    }
+    if (locationEl && locationTextEl) {
+      locationTextEl.textContent = item.location || '';
+      locationEl.hidden = !item.location;
     }
     if (titleEl) titleEl.textContent = item.title;
     if (teaserEl) teaserEl.textContent = item.teaser;
@@ -754,11 +813,25 @@ export function initStoriesViewer(): void {
 
     setSheetOpen(state.sheetOpen);
 
-    // Peek slides show adjacent highlights so horizontal swiping reveals the next category.
+    // Peek slides show adjacent highlights (with their progress bars) so swiping rotates them live.
     const prevCircleTarget = getAdjacentCircleTarget(circles, state.circleId, -1);
     const nextCircleTarget = getAdjacentCircleTarget(circles, state.circleId, 1);
-    populatePeekSlide(backdropPrevEl, imgPrevEl, prevCircleTarget);
-    populatePeekSlide(backdropNextEl, imgNextEl, nextCircleTarget);
+    populatePeekSlide(
+      backdropPrevEl,
+      imgPrevEl,
+      progressPrevEl,
+      circleLabelPrevEl,
+      prevCircleTarget,
+      circles
+    );
+    populatePeekSlide(
+      backdropNextEl,
+      imgNextEl,
+      progressNextEl,
+      circleLabelNextEl,
+      nextCircleTarget,
+      circles
+    );
     renderSidePreviews(circles);
     resetTrackPosition();
 
@@ -768,6 +841,7 @@ export function initStoriesViewer(): void {
     if (nextBtn) nextBtn.disabled = !nextItemTarget;
 
     startAutoLoop(true);
+    syncPlaybackControls();
     updateUrl(urlMode, item.key);
   }
 
@@ -804,13 +878,16 @@ export function initStoriesViewer(): void {
     clearHelpIdleTimer();
     clearHoldTimer();
     stopAutoLoop();
+    cancelFlipAnims();
     finishPendingSlide();
     resetTrackPosition();
     resetCardVerticalOffset();
     isHelpOpen = false;
     isHoldPaused = false;
+    isManualPaused = false;
     isDragging = false;
     if (helpOverlayEl) helpOverlayEl.hidden = true;
+    if (centerControlsEl) centerControlsEl.hidden = true;
     if (cardEl) cardEl.dataset.holdPaused = 'false';
     stopVideo();
     if (dialog.open) {
@@ -834,16 +911,97 @@ export function initStoriesViewer(): void {
     renderCurrent('replace');
   }
 
+  function animateDesktopHighlightFlip(
+    target: AdjacentStoryTarget,
+    delta: -1 | 1,
+    sourcePreviewEl?: HTMLElement | null
+  ): void {
+    cancelFlipAnims();
+    if (prefersReducedMotion() || !cardEl || typeof cardEl.animate !== 'function') {
+      applyTarget(target);
+      return;
+    }
+    const cardBefore = cardEl.getBoundingClientRect();
+    const fallbackSource = (
+      delta > 0 ? previewsNextEl : previewsPrevEl
+    )?.querySelector<HTMLElement>('.stories-preview-card[data-distance="1"]');
+    const sourceBefore = (sourcePreviewEl || fallbackSource)?.getBoundingClientRect() || null;
+
+    applyTarget(target);
+
+    const cardAfter = cardEl.getBoundingClientRect();
+    const cardCenterAfter = cardAfter.left + cardAfter.width / 2;
+    const dx = sourceBefore
+      ? (sourceBefore.left + sourceBefore.width / 2 - cardCenterAfter) * 0.55
+      : delta * 120;
+
+    activeFlipAnims.push(
+      cardEl.animate(
+        [
+          { transform: `translate3d(${dx}px, 0, 0) scale(0.76)`, opacity: 0.55 },
+          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+        ],
+        { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      )
+    );
+
+    const outgoingEl = (delta > 0 ? previewsPrevEl : previewsNextEl)?.querySelector<HTMLElement>(
+      '.stories-preview-card[data-distance="1"]'
+    );
+    if (outgoingEl && typeof outgoingEl.animate === 'function') {
+      const outAfter = outgoingEl.getBoundingClientRect();
+      const outDx =
+        (cardBefore.left + cardBefore.width / 2 - (outAfter.left + outAfter.width / 2)) * 0.55;
+      activeFlipAnims.push(
+        outgoingEl.animate(
+          [
+            { transform: `translate3d(${outDx}px, 0, 0) scale(1.55)`, opacity: 0.7 },
+            { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+          ],
+          { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        )
+      );
+    }
+
+    dialog.querySelectorAll<HTMLElement>('.stories-preview-card').forEach((preview) => {
+      if (preview === outgoingEl || typeof preview.animate !== 'function') return;
+      activeFlipAnims.push(
+        preview.animate(
+          [
+            { transform: `translate3d(${delta * 36}px, 0, 0)`, opacity: 0.6 },
+            { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+          ],
+          { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        )
+      );
+    });
+  }
+
   function animateToTarget(target: AdjacentStoryTarget, delta: -1 | 1): void {
     finishPendingSlide();
     if (prefersReducedMotion() || !trackWrapEl || !stageEl) {
       applyTarget(target);
       return;
     }
+    const circles = getResolvedCircles();
     if (delta > 0) {
-      populatePeekSlide(backdropNextEl, imgNextEl, target);
+      populatePeekSlide(
+        backdropNextEl,
+        imgNextEl,
+        progressNextEl,
+        circleLabelNextEl,
+        target,
+        circles
+      );
     } else {
-      populatePeekSlide(backdropPrevEl, imgPrevEl, target);
+      populatePeekSlide(
+        backdropPrevEl,
+        imgPrevEl,
+        progressPrevEl,
+        circleLabelPrevEl,
+        target,
+        circles
+      );
     }
 
     const width = stageEl.clientWidth || window.innerWidth || 360;
@@ -868,12 +1026,14 @@ export function initStoriesViewer(): void {
     }
     if (target.circleId === state.circleId) {
       applyTarget(target);
+    } else if (isDesktopMode()) {
+      animateDesktopHighlightFlip(target, delta);
     } else {
       animateToTarget(target, delta);
     }
   }
 
-  function stepHighlight(delta: -1 | 1): void {
+  function stepHighlight(delta: -1 | 1, sourcePreviewEl?: HTMLElement | null): void {
     const target = getAdjacentCircleTarget(getResolvedCircles(), state.circleId, delta);
     if (!target) {
       if (trackWrapEl) {
@@ -882,7 +1042,11 @@ export function initStoriesViewer(): void {
       }
       return;
     }
-    animateToTarget(target, delta);
+    if (isDesktopMode()) {
+      animateDesktopHighlightFlip(target, delta, sourcePreviewEl);
+    } else {
+      animateToTarget(target, delta);
+    }
   }
 
   function stepCircle(delta: number): void {
@@ -906,9 +1070,7 @@ export function initStoriesViewer(): void {
     writeStringList(SAVED_KEY, [...savedSet]);
     updateStripState();
     updateSaveButton(itemKey);
-    const updatedCircles = getResolvedCircles();
-    renderTabs(updatedCircles);
-    renderSidePreviews(updatedCircles);
+    renderSidePreviews(getResolvedCircles());
   }
 
   async function shareCurrent(): Promise<void> {
@@ -948,6 +1110,7 @@ export function initStoriesViewer(): void {
   });
 
   closeBtn?.addEventListener('click', () => closeViewer(false));
+  closeMobileBtn?.addEventListener('click', () => closeViewer(false));
   helpOverlayEl?.addEventListener('click', () => closeHelpOverlay());
   prevBtn?.addEventListener('click', () => {
     markHelpSeen();
@@ -966,7 +1129,7 @@ export function initStoriesViewer(): void {
     void shareCurrent();
   });
   captionEl?.addEventListener('click', (e) => {
-    if (isHelpOpen) return;
+    if (isDesktopMode() || isHelpOpen) return;
     if ((e.target as Element | null)?.closest('a')) return;
     if (window.getSelection()?.toString()) return;
     if (Date.now() < suppressClickUntil) return;
@@ -979,19 +1142,21 @@ export function initStoriesViewer(): void {
   });
 
   playBtn?.addEventListener('click', () => {
-    if (!videoEl || videoEl.hidden) return;
     markHelpSeen();
-    if (videoEl.paused || videoEl.ended) {
-      isManualPaused = false;
-      void videoEl.play().catch(() => {});
-    } else {
-      isManualPaused = true;
-      videoEl.pause();
-    }
-    updateVideoControlLabels();
+    toggleManualPause();
+  });
+
+  centerPlayBtn?.addEventListener('click', () => {
+    markHelpSeen();
+    toggleManualPause();
   });
 
   muteBtn?.addEventListener('click', () => {
+    markHelpSeen();
+    toggleMute();
+  });
+
+  centerMuteBtn?.addEventListener('click', () => {
     markHelpSeen();
     toggleMute();
   });
@@ -1003,12 +1168,12 @@ export function initStoriesViewer(): void {
     const target = e.target as Element | null;
     if (
       target?.closest(
-        'button, a, [data-stories-overlay-actions], [data-stories-video-controls], [data-stories-progress], [data-stories-help]'
+        'button, a, [data-stories-overlay-actions], [data-stories-stage-controls], [data-stories-center-controls], [data-stories-progress], [data-stories-help]'
       )
     ) {
       return;
     }
-    if (state.sheetOpen) {
+    if (!isDesktopMode() && state.sheetOpen) {
       setSheetOpen(false);
       return;
     }
@@ -1020,16 +1185,16 @@ export function initStoriesViewer(): void {
     } else if (relX > 0.75) {
       markHelpSeen();
       stepItem(1);
-    } else if (videoEl && !videoEl.hidden) {
+    } else {
       markHelpSeen();
-      toggleMute();
+      toggleManualPause();
     }
   });
 
-  videoEl?.addEventListener('play', updateVideoControlLabels);
-  videoEl?.addEventListener('pause', updateVideoControlLabels);
+  videoEl?.addEventListener('play', syncPlaybackControls);
+  videoEl?.addEventListener('pause', syncPlaybackControls);
   videoEl?.addEventListener('ended', () => {
-    updateVideoControlLabels();
+    syncPlaybackControls();
     if (!shouldAutoAdvancePause()) {
       const next = getAdjacentStoryTarget(getResolvedCircles(), state.circleId, state.index, 1);
       if (next) {
@@ -1125,7 +1290,7 @@ export function initStoriesViewer(): void {
       const target = e.target as Element | null;
       if (
         target?.closest(
-          'button, a, [data-stories-overlay-actions], [data-stories-video-controls], [data-stories-progress], [data-stories-help]'
+          'a, [data-stories-overlay-actions], [data-stories-stage-controls], [data-stories-center-controls], [data-stories-progress], [data-stories-help]'
         )
       ) {
         return;
@@ -1183,9 +1348,10 @@ export function initStoriesViewer(): void {
         );
         const offset = hasNeighborCircle ? dragDx : dragDx * 0.28;
         setTrackOffset(offset, stageEl?.clientWidth || window.innerWidth || 360);
-      } else if (axis === 'y' && !state.sheetOpen && dragDy > 0) {
-        cardEl.style.transform = `translate3d(0, ${dragDy}px, 0)`;
-        cardEl.style.opacity = String(Math.max(0.45, 1 - dragDy / 420));
+      } else if (axis === 'y' && !state.sheetOpen && dragDy > 14) {
+        const effectiveDy = dragDy - 14;
+        cardEl.style.transform = `translate3d(0, ${effectiveDy}px, 0)`;
+        cardEl.style.opacity = String(Math.max(0.45, 1 - effectiveDy / 420));
       }
     });
 
@@ -1193,6 +1359,11 @@ export function initStoriesViewer(): void {
       'touchmove',
       (e) => {
         if (axis === 'x') {
+          e.preventDefault();
+        } else if (
+          axis === 'y' &&
+          (!state.sheetOpen || !startedInPanel || (panelEl && panelEl.scrollTop <= 0 && dragDy > 0))
+        ) {
           e.preventDefault();
         }
       },
@@ -1244,21 +1415,30 @@ export function initStoriesViewer(): void {
       if (lockedAxis === 'y') {
         const velocityY = dy / dt;
         if (!cancelled) {
-          if (state.sheetOpen && fromPanel && panelEl && panelEl.scrollTop > 0) {
-            return;
+          if (!isDesktopMode()) {
+            if (state.sheetOpen && fromPanel && panelEl && panelEl.scrollTop > 0) {
+              return;
+            }
+            if (dy <= -55 || (velocityY < -0.5 && dy <= -35)) {
+              if (!state.sheetOpen) {
+                suppressClickUntil = Date.now() + 350;
+                markHelpSeen();
+                setSheetOpen(true);
+                return;
+              }
+            }
+            if (state.sheetOpen && (dy >= 55 || (velocityY > 0.5 && dy >= 35))) {
+              suppressClickUntil = Date.now() + 350;
+              setSheetOpen(false);
+              return;
+            }
           }
-          if (dy <= -45 && !state.sheetOpen) {
-            suppressClickUntil = Date.now() + 350;
-            markHelpSeen();
-            setSheetOpen(true);
-            return;
-          }
-          if (dy >= 45 && state.sheetOpen) {
-            suppressClickUntil = Date.now() + 350;
-            setSheetOpen(false);
-            return;
-          }
-          if (!state.sheetOpen && (dy >= 80 || (velocityY > 0.45 && dy > 35))) {
+
+          const closeThreshold = Math.max(
+            120,
+            (cardEl.clientHeight || window.innerHeight || 700) * 0.18
+          );
+          if (!state.sheetOpen && (dy >= closeThreshold || (velocityY > 0.65 && dy >= 85))) {
             suppressClickUntil = Date.now() + 350;
             markHelpSeen();
             closeViewer(false);

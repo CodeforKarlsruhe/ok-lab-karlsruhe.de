@@ -70,7 +70,6 @@ const { circles } = Astro.props;
       <div class="stories-live-sr" data-stories-live aria-live="polite"></div>
 
       <div class="stories-topbar">
-        <div class="stories-tabs" data-stories-tabs role="tablist" aria-label="Kategorien"></div>
         <button
           type="button"
           class="stories-close-btn"
@@ -112,73 +111,180 @@ const { circles } = Astro.props;
 
         <div class="stories-card" data-stories-card data-hold-paused="false" data-dragging="false">
           <div class="stories-stage" data-stories-stage data-has-video="false">
-            <div class="stories-track" data-stories-track-wrap>
-              <div
-                class="stories-slide stories-slide--prev"
-                data-stories-slide-prev
-                aria-hidden="true"
-              >
-                <div class="stories-backdrop" data-stories-backdrop-prev></div>
-                <img
-                  class="stories-media-img"
-                  data-stories-img-prev
-                  alt=""
-                  draggable="false"
-                  hidden
-                />
-              </div>
-
-              <div class="stories-slide stories-slide--current" data-stories-slide-current>
-                <div class="stories-backdrop" data-stories-backdrop aria-hidden="true"></div>
-                <img class="stories-media-img" data-stories-img alt="" draggable="false" hidden />
-                <video
-                  class="stories-media-video"
-                  data-stories-video
-                  muted
-                  playsinline
-                  preload="none"
-                  hidden
+            <div class="stories-cube-viewport" data-stories-cube-viewport>
+              <div class="stories-track" data-stories-track-wrap>
+                <div
+                  class="stories-slide stories-slide--prev"
+                  data-stories-slide-prev
+                  aria-hidden="true"
                 >
-                  <track kind="captions" srclang="de" label="Deutsch" data-stories-track />
-                </video>
-              </div>
+                  <div class="stories-backdrop" data-stories-backdrop-prev></div>
+                  <img
+                    class="stories-media-img"
+                    data-stories-img-prev
+                    alt=""
+                    draggable="false"
+                    hidden
+                  />
+                  <div class="stories-progress-wrap stories-progress-wrap--peek" aria-hidden="true">
+                    <div class="stories-progress" data-stories-progress-prev></div>
+                    <div class="stories-stage-meta">
+                      <span class="stories-circle-label" data-stories-circle-label-prev></span>
+                    </div>
+                  </div>
+                </div>
 
-              <div
-                class="stories-slide stories-slide--next"
-                data-stories-slide-next
-                aria-hidden="true"
-              >
-                <div class="stories-backdrop" data-stories-backdrop-next></div>
-                <img
-                  class="stories-media-img"
-                  data-stories-img-next
-                  alt=""
-                  draggable="false"
-                  hidden
-                />
+                <div class="stories-slide stories-slide--current" data-stories-slide-current>
+                  <div class="stories-backdrop" data-stories-backdrop aria-hidden="true"></div>
+                  <img class="stories-media-img" data-stories-img alt="" draggable="false" hidden />
+                  <video
+                    class="stories-media-video"
+                    data-stories-video
+                    muted
+                    playsinline
+                    preload="none"
+                    hidden
+                  >
+                    <track kind="captions" srclang="de" label="Deutsch" data-stories-track />
+                  </video>
+
+                  <div class="stories-progress-wrap">
+                    <div class="stories-progress" data-stories-progress></div>
+                    <div class="stories-stage-meta">
+                      <span class="stories-circle-label" data-stories-circle-label></span>
+                      <div class="stories-stage-controls" data-stories-stage-controls>
+                        <button
+                          type="button"
+                          class="stories-stage-icon-btn stories-ctrl-mute"
+                          data-stories-mute
+                          data-muted="true"
+                          aria-label="Ton einschalten"
+                          hidden
+                        >
+                          <svg
+                            class="stories-icon-muted"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                          </svg>
+                          <svg
+                            class="stories-icon-unmuted"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                          </svg>
+                        </button>
+                        <button
+                          type="button"
+                          class="stories-stage-icon-btn stories-ctrl-play"
+                          data-stories-play
+                          data-playing="true"
+                          aria-label="Pausieren"
+                        >
+                          <svg
+                            class="stories-icon-pause"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                          </svg>
+                          <svg
+                            class="stories-icon-play"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                          </svg>
+                        </button>
+                        <button
+                          type="button"
+                          class="stories-stage-icon-btn stories-mobile-close-btn"
+                          data-stories-close-mobile
+                          aria-label="Story-Viewer schließen"
+                        >
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="stories-slide stories-slide--next"
+                  data-stories-slide-next
+                  aria-hidden="true"
+                >
+                  <div class="stories-backdrop" data-stories-backdrop-next></div>
+                  <img
+                    class="stories-media-img"
+                    data-stories-img-next
+                    alt=""
+                    draggable="false"
+                    hidden
+                  />
+                  <div class="stories-progress-wrap stories-progress-wrap--peek" aria-hidden="true">
+                    <div class="stories-progress" data-stories-progress-next></div>
+                    <div class="stories-stage-meta">
+                      <span class="stories-circle-label" data-stories-circle-label-next></span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="stories-progress-wrap">
-              <div class="stories-progress" data-stories-progress></div>
-              <div class="stories-stage-meta">
-                <span class="stories-circle-label" data-stories-circle-label></span>
-                <span class="stories-counter" data-stories-counter></span>
-              </div>
-            </div>
-
-            <div class="stories-video-controls" data-stories-video-controls hidden>
+            <div class="stories-center-controls" data-stories-center-controls hidden>
               <button
                 type="button"
-                class="stories-ctrl-btn stories-ctrl-mute"
-                data-stories-mute
+                class="stories-center-btn stories-center-mute"
+                data-stories-center-mute
                 data-muted="true"
                 aria-label="Ton einschalten"
+                hidden
               >
                 <svg
                   class="stories-icon-muted"
-                  width="15"
-                  height="15"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -193,8 +299,8 @@ const { circles } = Astro.props;
                 </svg>
                 <svg
                   class="stories-icon-unmuted"
-                  width="15"
-                  height="15"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -207,35 +313,21 @@ const { circles } = Astro.props;
                   <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                   <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                 </svg>
-                <span data-btn-label>Ton aktivieren</span>
               </button>
               <button
                 type="button"
-                class="stories-ctrl-btn stories-ctrl-play"
-                data-stories-play
-                data-playing="true"
-                aria-label="Video pausieren"
+                class="stories-center-btn stories-center-play"
+                data-stories-center-play
+                aria-label="Fortsetzen"
               >
                 <svg
-                  class="stories-icon-pause"
-                  width="14"
-                  height="14"
+                  width="28"
+                  height="28"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
                 >
-                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-                </svg>
-                <svg
-                  class="stories-icon-play"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  <polygon points="7 4 21 12 7 20 7 4"></polygon>
                 </svg>
               </button>
             </div>
@@ -304,7 +396,7 @@ const { circles } = Astro.props;
             <div class="stories-caption" data-stories-caption>
               <div class="stories-panel-head">
                 <span class="stories-badge" data-stories-badge></span>
-                <span class="stories-meta" data-stories-meta hidden></span>
+                <span class="stories-date" data-stories-date hidden></span>
               </div>
 
               <h2 class="stories-title" data-stories-title></h2>
@@ -320,6 +412,23 @@ const { circles } = Astro.props;
             </div>
 
             <div class="stories-panel-extra" data-stories-extra>
+              <p class="stories-location" data-stories-location hidden>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span data-location-text></span>
+              </p>
               <div class="stories-detail-row">
                 <a class="stories-detail-link" data-stories-detail href="/">
                   Zur Detailseite →
@@ -686,55 +795,16 @@ const { circles } = Astro.props;
   .stories-topbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 0.75rem;
     width: 100%;
-    max-width: 1040px;
+    max-width: 860px;
   }
 
-  .stories-tabs {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-
-  .stories-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .stories-dialog :global(.stories-tab-btn) {
-    flex: 0 0 auto;
-    padding: 0.4rem 0.85rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.1);
-    color: #f5f5f4;
-    font-family: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-      background-color 150ms ease,
-      border-color 150ms ease;
-  }
-
-  .stories-dialog :global(.stories-tab-btn:hover) {
-    background: rgba(255, 255, 255, 0.2);
-  }
-
-  .stories-dialog :global(.stories-tab-btn[aria-pressed='true']) {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: #ffffff;
-  }
-
-  .stories-dialog :global(.stories-tab-btn:focus-visible),
   .stories-close-btn:focus-visible,
   .stories-side-arrow:focus-visible,
-  .stories-ctrl-btn:focus-visible,
+  .stories-stage-icon-btn:focus-visible,
+  .stories-center-btn:focus-visible,
   .stories-overlay-btn:focus-visible,
   .stories-readmore-btn:focus-visible,
   .stories-detail-link:focus-visible,
@@ -957,8 +1027,7 @@ const { circles } = Astro.props;
   }
 
   .stories-card[data-hold-paused='true'] .stories-progress-wrap,
-  .stories-card[data-hold-paused='true'] .stories-overlay-actions,
-  .stories-card[data-hold-paused='true'] .stories-video-controls {
+  .stories-card[data-hold-paused='true'] .stories-overlay-actions {
     opacity: 0.35;
   }
 
@@ -979,6 +1048,12 @@ const { circles } = Astro.props;
 
   .stories-stage[data-has-video='true'] {
     cursor: pointer;
+  }
+
+  .stories-cube-viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
   }
 
   .stories-track {
@@ -1082,10 +1157,54 @@ const { circles } = Astro.props;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 0.5rem;
     margin-top: 0.45rem;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .stories-circle-label {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  }
+
+  .stories-stage-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    pointer-events: auto;
+  }
+
+  .stories-stage-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(15, 13, 11, 0.56);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .stories-stage-icon-btn:hover {
+    background: rgba(15, 13, 11, 0.82);
+    border-color: rgba(255, 255, 255, 0.52);
+  }
+
+  .stories-stage-icon-btn[hidden] {
+    display: none;
+  }
+
+  .stories-mobile-close-btn {
+    display: none;
   }
 
   .stories-media-img,
@@ -1101,56 +1220,66 @@ const { circles } = Astro.props;
   }
 
   .stories-media-img[hidden],
-  .stories-media-video[hidden],
-  .stories-video-controls[hidden] {
+  .stories-media-video[hidden] {
     display: none;
   }
 
-  .stories-video-controls {
+  .stories-center-controls {
     position: absolute;
-    top: 56px;
-    right: 0.75rem;
-    z-index: 6;
+    inset: 0;
+    z-index: 12;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
-    transition: opacity 160ms ease;
+    justify-content: center;
+    gap: 0.75rem;
+    pointer-events: none;
   }
 
-  .stories-ctrl-btn {
+  .stories-center-controls[hidden] {
+    display: none;
+  }
+
+  .stories-center-btn {
+    pointer-events: auto;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(15, 13, 11, 0.62);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
-    padding: 0.38rem 0.72rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    background: rgba(15, 13, 11, 0.68);
-    backdrop-filter: blur(8px);
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 0.76rem;
-    font-weight: 600;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background-color 150ms ease,
-      border-color 150ms ease;
+      transform 140ms ease,
+      background-color 140ms ease;
   }
 
-  .stories-ctrl-btn:hover {
-    background: rgba(15, 13, 11, 0.86);
-    border-color: rgba(255, 255, 255, 0.52);
+  .stories-center-btn:hover {
+    transform: scale(1.06);
+    background: rgba(15, 13, 11, 0.8);
   }
 
-  .stories-ctrl-play {
-    width: 32px;
-    height: 32px;
-    padding: 0;
+  .stories-center-mute {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stories-center-mute[hidden] {
+    display: none;
+  }
+
+  .stories-center-play {
+    width: 64px;
+    height: 64px;
   }
 
   .stories-ctrl-mute[data-muted='true'] .stories-icon-unmuted,
   .stories-ctrl-mute[data-muted='false'] .stories-icon-muted,
+  .stories-center-mute[data-muted='true'] .stories-icon-unmuted,
+  .stories-center-mute[data-muted='false'] .stories-icon-muted,
   .stories-ctrl-play[data-playing='true'] .stories-icon-play,
   .stories-ctrl-play[data-playing='false'] .stories-icon-pause {
     display: none;
@@ -1258,10 +1387,25 @@ const { circles } = Astro.props;
     font-weight: 700;
   }
 
-  .stories-meta {
+  .stories-date {
     font-size: 0.8rem;
     color: var(--color-text-secondary);
     font-weight: 500;
+  }
+
+  .stories-location {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+
+  .stories-location[hidden],
+  .stories-date[hidden] {
+    display: none;
   }
 
   .stories-title {
@@ -1474,7 +1618,27 @@ const { circles } = Astro.props;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Mobile fullscreen viewer with expandable bottom sheet */
+  @media (min-width: 768px) {
+    .stories-caption {
+      cursor: default;
+    }
+
+    .stories-teaser {
+      display: block;
+      overflow: visible;
+      -webkit-line-clamp: unset;
+    }
+
+    .stories-readmore-btn {
+      display: none;
+    }
+
+    .stories-panel-extra {
+      display: flex;
+    }
+  }
+
+  /* Mobile fullscreen viewer with expandable scrim caption */
   @media (max-width: 767px) {
     .stories-dialog[open] {
       padding: 0;
@@ -1482,13 +1646,11 @@ const { circles } = Astro.props;
     }
 
     .stories-topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      padding: 0.55rem 0.65rem;
-      background: linear-gradient(to bottom, rgba(12, 10, 9, 0.85), rgba(12, 10, 9, 0.35));
+      display: none;
+    }
+
+    .stories-mobile-close-btn {
+      display: inline-flex;
     }
 
     .stories-side-arrow {
@@ -1513,6 +1675,10 @@ const { circles } = Astro.props;
     .stories-stage {
       width: 100%;
       height: 100%;
+      background: #0a0908;
+    }
+
+    .stories-cube-viewport {
       perspective: 1100px;
       perspective-origin: 50% 50%;
       background: #0a0908;
@@ -1546,19 +1712,13 @@ const { circles } = Astro.props;
     }
 
     .stories-card[data-dragging='true'] .stories-panel,
-    .stories-card[data-dragging='true'] .stories-overlay-actions,
-    .stories-card[data-dragging='true'] .stories-progress-wrap {
+    .stories-card[data-dragging='true'] .stories-overlay-actions {
       opacity: 0.4;
       transition: opacity 120ms ease;
     }
 
     .stories-progress-wrap {
-      top: 52px;
-    }
-
-    .stories-video-controls {
-      top: 108px;
-      right: 0.75rem;
+      padding-top: max(0.75rem, env(safe-area-inset-top));
     }
 
     .stories-overlay-actions {
@@ -1578,6 +1738,7 @@ const { circles } = Astro.props;
       gap: 0.55rem;
       border-radius: 0;
       border: 0;
+      pointer-events: none;
       background: linear-gradient(
         to top,
         rgba(12, 10, 9, 0.92) 0%,
@@ -1585,6 +1746,15 @@ const { circles } = Astro.props;
         transparent 100%
       );
       box-shadow: none;
+    }
+
+    .stories-panel .stories-caption,
+    .stories-panel .stories-panel-extra {
+      pointer-events: auto;
+    }
+
+    .stories-panel[data-sheet-open='false'] .stories-caption {
+      touch-action: none;
     }
 
     .stories-panel .stories-title {
@@ -1602,8 +1772,9 @@ const { circles } = Astro.props;
       -webkit-line-clamp: 2;
     }
 
-    .stories-panel .stories-meta {
-      color: rgba(255, 255, 255, 0.78);
+    .stories-panel .stories-date,
+    .stories-panel .stories-location {
+      color: rgba(255, 255, 255, 0.8);
     }
 
     .stories-panel .stories-badge {
@@ -1628,7 +1799,7 @@ const { circles } = Astro.props;
     }
 
     .stories-panel[data-sheet-open='true'] .stories-teaser {
-      max-height: 44dvh;
+      max-height: 40dvh;
       overflow-y: auto;
       touch-action: pan-y;
     }
@@ -1647,11 +1818,11 @@ const { circles } = Astro.props;
     .stories-overlay-icon,
     .stories-progress-wrap,
     .stories-overlay-actions,
-    .stories-video-controls,
+    .stories-stage-icon-btn,
+    .stories-center-btn,
     .stories-panel,
     .stories-dialog :global(.stories-preview-card),
-    .stories-dialog :global(.stories-preview-bg),
-    .stories-dialog :global(.stories-tab-btn) {
+    .stories-dialog :global(.stories-preview-bg) {
       transition: none;
     }
   }
