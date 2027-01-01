@@ -1,5 +1,7 @@
 import {
+  getAdjacentStoryTarget,
   selectDailyEvergreenKeys,
+  type AdjacentStoryTarget,
   type StoriesCirclePayload,
   type StoriesIndexPayload,
   type StoryItem,
@@ -67,6 +69,11 @@ export function initStoriesViewer(): void {
   const circleLabelEl = dialog.querySelector<HTMLElement>('[data-stories-circle-label]');
   const liveEl = dialog.querySelector<HTMLElement>('[data-stories-live]');
   const stageEl = dialog.querySelector<HTMLElement>('[data-stories-stage]');
+  const trackWrapEl = dialog.querySelector<HTMLElement>('[data-stories-track-wrap]');
+  const backdropPrevEl = dialog.querySelector<HTMLElement>('[data-stories-backdrop-prev]');
+  const imgPrevEl = dialog.querySelector<HTMLImageElement>('[data-stories-img-prev]');
+  const backdropNextEl = dialog.querySelector<HTMLElement>('[data-stories-backdrop-next]');
+  const imgNextEl = dialog.querySelector<HTMLImageElement>('[data-stories-img-next]');
   const backdropEl = dialog.querySelector<HTMLElement>('[data-stories-backdrop]');
   const imgEl = dialog.querySelector<HTMLImageElement>('[data-stories-img]');
   const videoEl = dialog.querySelector<HTMLVideoElement>('[data-stories-video]');
@@ -79,6 +86,8 @@ export function initStoriesViewer(): void {
   const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-close]');
   const tapPrev = dialog.querySelector<HTMLButtonElement>('[data-stories-tap="prev"]');
   const tapNext = dialog.querySelector<HTMLButtonElement>('[data-stories-tap="next"]');
+  const captionEl = dialog.querySelector<HTMLElement>('[data-stories-caption]');
+  const readMoreBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-readmore]');
   const sheetToggleBtn = dialog.querySelector<HTMLButtonElement>('[data-stories-sheet-toggle]');
   const panelEl = dialog.querySelector<HTMLElement>('[data-stories-panel]');
 
@@ -98,6 +107,9 @@ export function initStoriesViewer(): void {
   const seenSet = new Set<string>(readStringList(SEEN_KEY));
   let pushedHistory = false;
   let shareResetTimer: number | null = null;
+  let suppressClickUntil = 0;
+  let pendingSlideFinish: (() => void) | null = null;
+  let slideTimer: number | null = null;
 
   const state: ActiveState = {
     circleId: '',
@@ -183,19 +195,83 @@ export function initStoriesViewer(): void {
     videoEl.load();
   }
 
+  function setBtnLabel(btn: HTMLButtonElement | null, text: string): void {
+    if (!btn) return;
+    const label = btn.querySelector<HTMLElement>('[data-btn-label]');
+    if (label) label.textContent = text;
+    else btn.textContent = text;
+  }
+
+  function setSheetOpen(open: boolean): void {
+    state.sheetOpen = open;
+    if (panelEl) panelEl.dataset.sheetOpen = String(open);
+    if (readMoreBtn) readMoreBtn.setAttribute('aria-expanded', String(open));
+    if (sheetToggleBtn) sheetToggleBtn.setAttribute('aria-expanded', String(open));
+  }
+
   function updateVideoControlLabels(): void {
     if (!videoEl) return;
     const playing = !videoEl.paused && !videoEl.ended;
     if (playBtn) {
       playBtn.setAttribute('aria-label', playing ? 'Video pausieren' : 'Video abspielen');
       playBtn.dataset.playing = String(playing);
-      playBtn.textContent = playing ? 'Pause' : 'Play';
     }
     if (muteBtn) {
       muteBtn.setAttribute('aria-label', state.muted ? 'Ton einschalten' : 'Ton ausschalten');
       muteBtn.dataset.muted = String(state.muted);
-      muteBtn.textContent = state.muted ? 'Ton aus' : 'Ton an';
+      setBtnLabel(muteBtn, state.muted ? 'Ton aktivieren' : 'Ton an');
     }
+  }
+
+  function toggleMute(): void {
+    if (!videoEl || videoEl.hidden) return;
+    state.muted = !state.muted;
+    videoEl.muted = state.muted;
+    if (!state.muted && (videoEl.paused || videoEl.ended)) {
+      void videoEl.play().catch(() => {});
+    }
+    updateVideoControlLabels();
+    if (liveEl) {
+      liveEl.textContent = state.muted ? 'Ton ausgeschaltet' : 'Ton eingeschaltet';
+    }
+  }
+
+  function populatePeekSlide(
+    backdrop: HTMLElement | null,
+    img: HTMLImageElement | null,
+    target: AdjacentStoryTarget | null
+  ): void {
+    const item = target && payload ? payload.items[target.itemKey] : undefined;
+    const src = item ? item.posterUrl || (item.mediaType === 'image' ? item.mediaUrl : '') : '';
+    if (backdrop) {
+      backdrop.style.backgroundImage = src ? `url("${src}")` : 'none';
+    }
+    if (img) {
+      if (src) {
+        img.src = src;
+        img.hidden = false;
+      } else {
+        img.hidden = true;
+        img.removeAttribute('src');
+      }
+    }
+  }
+
+  function resetTrackPosition(): void {
+    if (!trackWrapEl) return;
+    trackWrapEl.classList.remove('is-animating');
+    trackWrapEl.style.transform = 'translate3d(0, 0, 0)';
+  }
+
+  function finishPendingSlide(): void {
+    if (!pendingSlideFinish) return;
+    const fn = pendingSlideFinish;
+    pendingSlideFinish = null;
+    if (slideTimer !== null) {
+      window.clearTimeout(slideTimer);
+      slideTimer = null;
+    }
+    fn();
   }
 
   function updateUrl(mode: 'push' | 'replace' | 'clear', itemKey?: string): void {
@@ -249,8 +325,9 @@ export function initStoriesViewer(): void {
       else if (idx === state.index) seg.dataset.state = 'active';
       else seg.dataset.state = 'todo';
       seg.addEventListener('click', () => {
+        finishPendingSlide();
         state.index = idx;
-        state.sheetOpen = false;
+        setSheetOpen(false);
         renderCurrent('replace');
       });
       progressEl.appendChild(seg);
@@ -263,7 +340,8 @@ export function initStoriesViewer(): void {
     const saved = savedSet.has(itemKey);
     saveBtn.setAttribute('aria-pressed', String(saved));
     saveBtn.dataset.saved = String(saved);
-    saveBtn.textContent = saved ? 'Gemerkt' : 'Merken';
+    saveBtn.setAttribute('aria-label', saved ? 'Aus Merkliste entfernen' : 'Merken');
+    setBtnLabel(saveBtn, saved ? 'Gemerkt' : 'Merken');
   }
 
   function renderCurrent(urlMode: 'push' | 'replace' = 'replace'): void {
@@ -297,6 +375,9 @@ export function initStoriesViewer(): void {
     const backdropSrc = item.posterUrl || (item.mediaType === 'image' ? item.mediaUrl : '');
     if (backdropEl) {
       backdropEl.style.backgroundImage = backdropSrc ? `url("${backdropSrc}")` : 'none';
+    }
+    if (stageEl) {
+      stageEl.dataset.hasVideo = String(item.mediaType === 'video');
     }
 
     if (item.mediaType === 'video' && videoEl && imgEl) {
@@ -367,14 +448,16 @@ export function initStoriesViewer(): void {
     }
     updateSaveButton(item.key);
 
-    if (panelEl) panelEl.dataset.sheetOpen = String(state.sheetOpen);
-    if (sheetToggleBtn) {
-      sheetToggleBtn.setAttribute('aria-expanded', String(state.sheetOpen));
-      sheetToggleBtn.textContent = state.sheetOpen ? 'Weniger' : 'Mehr lesen';
-    }
+    setSheetOpen(state.sheetOpen);
 
-    if (prevBtn) prevBtn.disabled = state.index === 0;
-    if (nextBtn) nextBtn.disabled = state.index >= circle.itemKeys.length - 1;
+    const prevTarget = getAdjacentStoryTarget(circles, state.circleId, state.index, -1);
+    const nextTarget = getAdjacentStoryTarget(circles, state.circleId, state.index, 1);
+    populatePeekSlide(backdropPrevEl, imgPrevEl, prevTarget);
+    populatePeekSlide(backdropNextEl, imgNextEl, nextTarget);
+    resetTrackPosition();
+
+    if (prevBtn) prevBtn.disabled = !prevTarget;
+    if (nextBtn) nextBtn.disabled = !nextTarget;
 
     updateUrl(urlMode, item.key);
   }
@@ -390,6 +473,7 @@ export function initStoriesViewer(): void {
     const circle = circles.find((c) => c.id === circleId) || circles[0];
     if (!circle || circle.itemKeys.length === 0) return;
 
+    finishPendingSlide();
     state.circleId = circle.id;
     state.sheetOpen = false;
     const foundIdx = targetItemKey ? circle.itemKeys.indexOf(targetItemKey) : -1;
@@ -403,6 +487,8 @@ export function initStoriesViewer(): void {
   }
 
   function closeViewer(fromPopState = false): void {
+    finishPendingSlide();
+    resetTrackPosition();
     stopVideo();
     if (dialog.open) {
       dialog.close();
@@ -418,30 +504,43 @@ export function initStoriesViewer(): void {
     }
   }
 
-  function stepItem(delta: number): void {
-    const circles = getResolvedCircles();
-    const circleIdx = circles.findIndex((c) => c.id === state.circleId);
-    if (circleIdx === -1) return;
-    const circle = circles[circleIdx];
-    const nextIdx = state.index + delta;
-    if (nextIdx >= 0 && nextIdx < circle.itemKeys.length) {
-      state.index = nextIdx;
-      state.sheetOpen = false;
-      renderCurrent('replace');
+  function applyTarget(target: AdjacentStoryTarget): void {
+    state.circleId = target.circleId;
+    state.index = target.index;
+    state.sheetOpen = false;
+    renderCurrent('replace');
+  }
+
+  function animateStep(delta: -1 | 1): void {
+    if (pendingSlideFinish) {
+      finishPendingSlide();
+    }
+    const target = getAdjacentStoryTarget(getResolvedCircles(), state.circleId, state.index, delta);
+    if (!target) {
+      resetTrackPosition();
       return;
     }
-    if (delta > 0 && circleIdx < circles.length - 1) {
-      state.circleId = circles[circleIdx + 1].id;
-      state.index = 0;
-      state.sheetOpen = false;
-      renderCurrent('replace');
-    } else if (delta < 0 && circleIdx > 0) {
-      const prevCircle = circles[circleIdx - 1];
-      state.circleId = prevCircle.id;
-      state.index = prevCircle.itemKeys.length - 1;
-      state.sheetOpen = false;
-      renderCurrent('replace');
+    if (prefersReducedMotion() || !trackWrapEl || !stageEl) {
+      applyTarget(target);
+      return;
     }
+
+    const width = stageEl.clientWidth || 360;
+    const done = () => {
+      if (!pendingSlideFinish) return;
+      pendingSlideFinish = null;
+      if (slideTimer !== null) {
+        window.clearTimeout(slideTimer);
+        slideTimer = null;
+      }
+      resetTrackPosition();
+      applyTarget(target);
+    };
+    pendingSlideFinish = done;
+    trackWrapEl.addEventListener('transitionend', done, { once: true });
+    slideTimer = window.setTimeout(done, 280);
+    trackWrapEl.classList.add('is-animating');
+    trackWrapEl.style.transform = `translate3d(${delta > 0 ? -width : width}px, 0, 0)`;
   }
 
   function stepCircle(delta: number): void {
@@ -482,10 +581,10 @@ export function initStoriesViewer(): void {
     }
     try {
       await navigator.clipboard.writeText(url);
-      shareBtn.textContent = 'Link kopiert';
+      setBtnLabel(shareBtn, 'Kopiert');
       if (shareResetTimer !== null) window.clearTimeout(shareResetTimer);
       shareResetTimer = window.setTimeout(() => {
-        shareBtn.textContent = 'Teilen';
+        setBtnLabel(shareBtn, 'Teilen');
         shareResetTimer = null;
       }, 2000);
     } catch {
@@ -505,19 +604,31 @@ export function initStoriesViewer(): void {
   });
 
   closeBtn?.addEventListener('click', () => closeViewer(false));
-  prevBtn?.addEventListener('click', () => stepItem(-1));
-  nextBtn?.addEventListener('click', () => stepItem(1));
-  tapPrev?.addEventListener('click', () => stepItem(-1));
-  tapNext?.addEventListener('click', () => stepItem(1));
+  prevBtn?.addEventListener('click', () => animateStep(-1));
+  nextBtn?.addEventListener('click', () => animateStep(1));
+  tapPrev?.addEventListener('click', () => {
+    if (Date.now() < suppressClickUntil) return;
+    animateStep(-1);
+  });
+  tapNext?.addEventListener('click', () => {
+    if (Date.now() < suppressClickUntil) return;
+    animateStep(1);
+  });
   saveBtn?.addEventListener('click', toggleSaveCurrent);
   shareBtn?.addEventListener('click', () => {
     void shareCurrent();
   });
+  captionEl?.addEventListener('click', (e) => {
+    if ((e.target as Element | null)?.closest('a')) return;
+    if (window.getSelection()?.toString()) return;
+    if (!state.sheetOpen) {
+      setSheetOpen(true);
+    } else if (e.target === readMoreBtn || !(e.target as Element | null)?.closest('button')) {
+      setSheetOpen(false);
+    }
+  });
   sheetToggleBtn?.addEventListener('click', () => {
-    state.sheetOpen = !state.sheetOpen;
-    if (panelEl) panelEl.dataset.sheetOpen = String(state.sheetOpen);
-    sheetToggleBtn.setAttribute('aria-expanded', String(state.sheetOpen));
-    sheetToggleBtn.textContent = state.sheetOpen ? 'Weniger' : 'Mehr lesen';
+    setSheetOpen(false);
   });
 
   playBtn?.addEventListener('click', () => {
@@ -530,11 +641,25 @@ export function initStoriesViewer(): void {
     updateVideoControlLabels();
   });
 
-  muteBtn?.addEventListener('click', () => {
-    if (!videoEl) return;
-    state.muted = !state.muted;
-    videoEl.muted = state.muted;
-    updateVideoControlLabels();
+  muteBtn?.addEventListener('click', toggleMute);
+
+  stageEl?.addEventListener('click', (e) => {
+    if (Date.now() < suppressClickUntil) return;
+    const target = e.target as Element | null;
+    if (
+      target?.closest(
+        'button, a, [data-stories-overlay-actions], [data-stories-video-controls], [data-stories-progress]'
+      )
+    ) {
+      return;
+    }
+    if (state.sheetOpen && window.innerWidth < 768) {
+      setSheetOpen(false);
+      return;
+    }
+    if (videoEl && !videoEl.hidden) {
+      toggleMute();
+    }
   });
 
   videoEl?.addEventListener('play', updateVideoControlLabels);
@@ -559,10 +684,10 @@ export function initStoriesViewer(): void {
 
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      stepItem(1);
+      animateStep(1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      stepItem(-1);
+      animateStep(-1);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       stepCircle(1);
@@ -582,38 +707,118 @@ export function initStoriesViewer(): void {
   });
 
   if (stageEl) {
-    let touchStartX = 0;
-    let touchStartY = 0;
-    stageEl.addEventListener(
-      'touchstart',
-      (e) => {
-        const t = e.touches[0];
-        if (!t) return;
-        touchStartX = t.clientX;
-        touchStartY = t.clientY;
-      },
-      { passive: true }
-    );
-    stageEl.addEventListener(
-      'touchend',
-      (e) => {
-        const t = e.changedTouches[0];
-        if (!t) return;
-        const dx = t.clientX - touchStartX;
-        const dy = t.clientY - touchStartY;
-        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) {
-          stepItem(dx < 0 ? 1 : -1);
-        } else if (dy <= -60 && Math.abs(dy) > Math.abs(dx) && !state.sheetOpen) {
-          state.sheetOpen = true;
-          if (panelEl) panelEl.dataset.sheetOpen = 'true';
-          if (sheetToggleBtn) {
-            sheetToggleBtn.setAttribute('aria-expanded', 'true');
-            sheetToggleBtn.textContent = 'Weniger';
+    let activePointerId: number | null = null;
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let dragDx = 0;
+    let dragDy = 0;
+    let axis: 'x' | 'y' | null = null;
+
+    stageEl.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const target = e.target as Element | null;
+      if (
+        target?.closest(
+          '[data-stories-overlay-actions], [data-stories-video-controls], [data-stories-progress], [data-stories-panel]'
+        )
+      ) {
+        return;
+      }
+      if (pendingSlideFinish) {
+        finishPendingSlide();
+      }
+      activePointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTime = performance.now();
+      dragDx = 0;
+      dragDy = 0;
+      axis = null;
+    });
+
+    stageEl.addEventListener('pointermove', (e) => {
+      if (activePointerId !== e.pointerId) return;
+      dragDx = e.clientX - startX;
+      dragDy = e.clientY - startY;
+
+      if (!axis) {
+        if (Math.hypot(dragDx, dragDy) < 8) return;
+        axis = Math.abs(dragDx) >= Math.abs(dragDy) ? 'x' : 'y';
+        if (axis === 'x') {
+          try {
+            stageEl.setPointerCapture(e.pointerId);
+          } catch {
+            // Ignore capture failures on synthetic pointers
           }
+          trackWrapEl?.classList.remove('is-animating');
+        }
+      }
+
+      if (axis === 'x' && trackWrapEl) {
+        const dir: -1 | 1 = dragDx < 0 ? 1 : -1;
+        const hasNeighbor = Boolean(
+          getAdjacentStoryTarget(getResolvedCircles(), state.circleId, state.index, dir)
+        );
+        const offset = hasNeighbor ? dragDx : dragDx * 0.28;
+        trackWrapEl.style.transform = `translate3d(${offset}px, 0, 0)`;
+      }
+    });
+
+    stageEl.addEventListener(
+      'touchmove',
+      (e) => {
+        if (axis === 'x') {
+          e.preventDefault();
         }
       },
-      { passive: true }
+      { passive: false }
     );
+
+    const endDrag = (e: PointerEvent, cancelled: boolean) => {
+      if (activePointerId !== e.pointerId) return;
+      const lockedAxis = axis;
+      const dx = dragDx;
+      const dy = dragDy;
+      const dt = Math.max(1, performance.now() - startTime);
+      activePointerId = null;
+      axis = null;
+
+      if (lockedAxis === 'x') {
+        suppressClickUntil = Date.now() + 350;
+        const width = stageEl.clientWidth || 360;
+        const threshold = Math.min(width * 0.22, 80);
+        const velocity = dx / dt;
+        const dir: -1 | 1 = dx < 0 ? 1 : -1;
+        const hasNeighbor = Boolean(
+          getAdjacentStoryTarget(getResolvedCircles(), state.circleId, state.index, dir)
+        );
+        const shouldAdvance =
+          !cancelled &&
+          hasNeighbor &&
+          (Math.abs(dx) >= threshold || (Math.abs(velocity) > 0.45 && Math.abs(dx) > 20));
+
+        if (shouldAdvance) {
+          animateStep(dir);
+        } else if (trackWrapEl) {
+          trackWrapEl.classList.add('is-animating');
+          trackWrapEl.style.transform = 'translate3d(0, 0, 0)';
+        }
+        return;
+      }
+
+      if (!cancelled && lockedAxis === 'y') {
+        suppressClickUntil = Date.now() + 350;
+        if (dy <= -55 && !state.sheetOpen) {
+          setSheetOpen(true);
+        } else if (dy >= 55 && state.sheetOpen) {
+          setSheetOpen(false);
+        }
+      }
+    };
+
+    stageEl.addEventListener('pointerup', (e) => endDrag(e, false));
+    stageEl.addEventListener('pointercancel', (e) => endDrag(e, true));
   }
 
   window.addEventListener('popstate', () => {

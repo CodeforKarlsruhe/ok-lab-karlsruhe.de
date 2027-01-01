@@ -192,6 +192,45 @@ function fnv1aHash(str: string): number {
   return hash >>> 0;
 }
 
+export interface AdjacentStoryTarget {
+  circleId: string;
+  index: number;
+  itemKey: string;
+}
+
+/** Returns the previous/next story item, crossing circle boundaries when needed. */
+export function getAdjacentStoryTarget(
+  circles: StoriesCirclePayload[],
+  circleId: string,
+  index: number,
+  delta: -1 | 1
+): AdjacentStoryTarget | null {
+  const circleIdx = circles.findIndex((c) => c.id === circleId);
+  if (circleIdx === -1) return null;
+  const circle = circles[circleIdx];
+  if (!circle || circle.itemKeys.length === 0) return null;
+
+  const nextIdx = index + delta;
+  if (nextIdx >= 0 && nextIdx < circle.itemKeys.length) {
+    return { circleId: circle.id, index: nextIdx, itemKey: circle.itemKeys[nextIdx] };
+  }
+
+  if (delta > 0 && circleIdx < circles.length - 1) {
+    const nextCircle = circles[circleIdx + 1];
+    if (nextCircle && nextCircle.itemKeys.length > 0) {
+      return { circleId: nextCircle.id, index: 0, itemKey: nextCircle.itemKeys[0] };
+    }
+  } else if (delta < 0 && circleIdx > 0) {
+    const prevCircle = circles[circleIdx - 1];
+    if (prevCircle && prevCircle.itemKeys.length > 0) {
+      const lastIdx = prevCircle.itemKeys.length - 1;
+      return { circleId: prevCircle.id, index: lastIdx, itemKey: prevCircle.itemKeys[lastIdx] };
+    }
+  }
+
+  return null;
+}
+
 /** Deterministically selects `limit` keys for a given YYYY-MM-DD date seed. */
 export function selectDailyEvergreenKeys(
   poolKeys: string[],

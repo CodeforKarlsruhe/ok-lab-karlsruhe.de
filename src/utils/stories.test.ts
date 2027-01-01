@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   buildStoriesData,
   extractFirstVideoSrc,
+  getAdjacentStoryTarget,
   normalizeStoryTeaser,
   selectDailyEvergreenKeys,
   type StoryBuildSources,
@@ -198,5 +199,30 @@ describe('stories utilities', () => {
     expect(archiv?.evergreenPoolKeys).toContain('project:old-project');
     expect(archiv?.evergreenPoolKeys).toContain('event:fest24');
     expect(archiv?.itemKeys).toHaveLength(2);
+  });
+
+  it('resolves adjacent story targets within and across circles', () => {
+    const circles = [
+      { id: 'c1', label: 'Eins', mode: 'curated' as const, limit: 2, itemKeys: ['a', 'b'] },
+      { id: 'c2', label: 'Zwei', mode: 'curated' as const, limit: 2, itemKeys: ['c', 'd'] },
+    ];
+    expect(getAdjacentStoryTarget(circles, 'c1', 0, -1)).toBeNull();
+    expect(getAdjacentStoryTarget(circles, 'c1', 0, 1)).toEqual({
+      circleId: 'c1',
+      index: 1,
+      itemKey: 'b',
+    });
+    expect(getAdjacentStoryTarget(circles, 'c1', 1, 1)).toEqual({
+      circleId: 'c2',
+      index: 0,
+      itemKey: 'c',
+    });
+    expect(getAdjacentStoryTarget(circles, 'c2', 0, -1)).toEqual({
+      circleId: 'c1',
+      index: 1,
+      itemKey: 'b',
+    });
+    expect(getAdjacentStoryTarget(circles, 'c2', 1, 1)).toBeNull();
+    expect(getAdjacentStoryTarget(circles, 'unknown', 0, 1)).toBeNull();
   });
 });
