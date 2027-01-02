@@ -27,6 +27,7 @@ describe('content integrity', () => {
       footer,
       home,
       about,
+      presse,
       impressum,
       satzung,
       civicTechGuide,
@@ -46,6 +47,7 @@ describe('content integrity', () => {
       reader.singletons.footer.read(),
       reader.singletons.home.read(),
       reader.singletons.about.read(),
+      reader.singletons.presse.read(),
       reader.singletons.impressum.read(),
       reader.singletons.satzung.read(),
       reader.singletons['civic-tech-guide'].read(),
@@ -54,6 +56,7 @@ describe('content integrity', () => {
     expect(footer).not.toBeNull();
     expect(home).not.toBeNull();
     expect(about).not.toBeNull();
+    expect(presse).not.toBeNull();
     expect(impressum).not.toBeNull();
     expect(satzung).not.toBeNull();
     expect(civicTechGuide).not.toBeNull();
@@ -157,16 +160,18 @@ describe('content integrity', () => {
   });
 
   it('stores all Keystatic images on disk and under each collection entry slug directory', async () => {
-    const [projects, datasets, persons, events, blog, portale, home, about] = await Promise.all([
-      reader.collections.projects.all(),
-      reader.collections.datasets.all(),
-      reader.collections.persons.all(),
-      reader.collections.events.all(),
-      reader.collections.blog.all(),
-      reader.collections.portale.all(),
-      reader.singletons.home.read(),
-      reader.singletons.about.read(),
-    ]);
+    const [projects, datasets, persons, events, blog, portale, home, about, presse] =
+      await Promise.all([
+        reader.collections.projects.all(),
+        reader.collections.datasets.all(),
+        reader.collections.persons.all(),
+        reader.collections.events.all(),
+        reader.collections.blog.all(),
+        reader.collections.portale.all(),
+        reader.singletons.home.read(),
+        reader.singletons.about.read(),
+        reader.singletons.presse.read(),
+      ]);
 
     const invalid: string[] = [];
     const checkImage = (from: string, value: string | null | undefined, expectedPrefix: string) => {
@@ -207,6 +212,20 @@ describe('content integrity', () => {
     }
     checkImage('home.hero.image', home?.hero.image, '/assets/images/home/');
     checkImage('about.hero.image', about?.hero.image, '/assets/images/about/');
+    for (const logo of presse?.logos.items ?? []) {
+      checkImage(`presse.logos.${logo.downloadName}`, logo.src, '/assets/images/');
+      for (const dl of logo.downloads) {
+        checkImage(`presse.logos.${dl.filename}`, dl.url, '/assets/images/');
+      }
+    }
+    for (const photo of presse?.photos.items ?? []) {
+      checkImage(`presse.photos.${photo.downloadName}`, photo.src, '/assets/images/');
+    }
+    for (const font of presse?.typography.fonts ?? []) {
+      for (const dl of font.downloads) {
+        checkImage(`presse.typography.${dl.filename}`, dl.url, '/fonts/');
+      }
+    }
 
     expect(invalid).toEqual([]);
   });

@@ -9,6 +9,7 @@
 .protocols-page,
 .tooling-page,
 .blog-page,
+.presse-page,
 .search-page {
   background: var(--color-bg);
   min-height: 80vh;
