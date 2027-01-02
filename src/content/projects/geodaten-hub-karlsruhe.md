@@ -44,6 +44,7 @@ relatedProjectIds:
   - rad-qualitaetsindex
   - stadtplan-heisse-tage
   - baumkataster
+  - mobi-mapr
 externalLinks: []
 press: []
 featured: false
@@ -169,13 +170,13 @@ Offene Geodaten für Karlsruhe und Umgebung verteilen sich auf kommunale Angebot
 
 ---
 
-- [OpenDEM (OpenDTM-DE)](https://www.opendem.info/opendtm_de.html)
+- [OpenDEM (OpenDTM-DE)](/daten/portale/opendem)
 - Deutschland
 - Bundesweit zusammengefügtes 1-m-Geländemodell (`GeoTIFF` und 10-m-Höhenlinien; gemischte Landeslizenzen)
 
 ---
 
-- [IÖR-Forschungsdatenzentrum](https://data.fdz.ioer.de/)
+- [IÖR-Forschungsdatenzentrum](/daten/portale/ioer-fdz)
 - Deutschland
 - Flächennutzungsindikatoren, 3D-Baummodelle und Raumdaten
 
@@ -260,6 +261,12 @@ Offene Geodaten für Karlsruhe und Umgebung verteilen sich auf kommunale Angebot
 - [Panoramax](/projekte/panoramax)
 - Freie, föderierte Alternative für Straßen- und 360°-Fotos
 - Externes Projekt
+
+---
+
+- [mobi.mapr](/projekte/mobi-mapr)
+- Alltagsmobilität und Erreichbarkeitsbewertung auf Hexagon-Rasterkarten
+- Externes Angebot
 
 {% /table %}
 
