@@ -41,8 +41,47 @@ export interface CalendarEvent {
   allDay?: boolean;
   url: string;
   extendedProps?: {
+    eventId?: string;
     viewScope?: 'month-list' | 'week';
   };
+}
+
+export type EventsPageView = 'all' | 'month' | 'week' | 'year';
+export type FullCalendarViewType = 'dayGridMonth' | 'timeGridWeek' | 'listYear';
+
+/** Resolves the /events view mode from query params (?view=...) or legacy hash (#kalender). */
+export function resolveEventsPageView(
+  viewParam?: string | null,
+  hash?: string | null
+): EventsPageView {
+  const view = (viewParam || '').trim().toLowerCase();
+  if (view === 'month' || view === 'calendar') return 'month';
+  if (view === 'week') return 'week';
+  if (view === 'year') return 'year';
+  if (view === 'all' || view === 'cards' || view === 'overview') return 'all';
+
+  const h = (hash || '').trim().toLowerCase();
+  if (h === '#kalender' || h === '#calendar') return 'month';
+  return 'all';
+}
+
+/** Maps a calendar page view mode to its FullCalendar view identifier. */
+export function toFullCalendarView(view: Exclude<EventsPageView, 'all'>): FullCalendarViewType {
+  if (view === 'week') return 'timeGridWeek';
+  if (view === 'year') return 'listYear';
+  return 'dayGridMonth';
+}
+
+/** Filters expanded calendar events to those matching the allowed source event IDs. */
+export function filterCalendarEventsByIds(
+  events: CalendarEvent[],
+  visibleIds: ReadonlySet<string> | null
+): CalendarEvent[] {
+  if (visibleIds === null) return events;
+  return events.filter((ev) => {
+    const id = ev.extendedProps?.eventId;
+    return typeof id === 'string' && visibleIds.has(id);
+  });
 }
 
 export interface CalendarSourceEvent {
@@ -114,7 +153,10 @@ function buildTimedCalendarEvent(
     start,
     ...(end ? { end } : {}),
     url: `/events/${ev.id}`,
-    ...(viewScope ? { extendedProps: { viewScope } } : {}),
+    extendedProps: {
+      eventId: ev.id,
+      ...(viewScope ? { viewScope } : {}),
+    },
   };
 }
 
@@ -145,6 +187,7 @@ export function buildCalendarEvents(events: CalendarSourceEvent[]): CalendarEven
             start: dStr,
             allDay: true,
             url: `/events/${ev.id}`,
+            extendedProps: { eventId: ev.id },
           });
         }
         continue;
@@ -161,6 +204,7 @@ export function buildCalendarEvents(events: CalendarSourceEvent[]): CalendarEven
           end: endExcl,
           allDay: true,
           url: `/events/${ev.id}`,
+          extendedProps: { eventId: ev.id },
         });
       } else {
         calendarEvents.push({
@@ -170,7 +214,7 @@ export function buildCalendarEvents(events: CalendarSourceEvent[]): CalendarEven
           end: endExcl,
           allDay: true,
           url: `/events/${ev.id}`,
-          extendedProps: { viewScope: 'month-list' },
+          extendedProps: { eventId: ev.id, viewScope: 'month-list' },
         });
         for (const dStr of run) {
           calendarEvents.push(buildTimedCalendarEvent(ev, dStr, tStart, tEnd, 'week'));
@@ -806,65 +850,4 @@ export function getSeriesInfo(eventId: string, allEvents: EventLike[]): SeriesIn
       };
     }),
   };
-}
-
-/**
- * Calculates series grouping metadata to pick a representative event
- * (nearest upcoming event, or latest past event) for series display.
- */
-export function computeSeriesGrouped(
-  allEvents: EventLike[]
-): Map<string, { id: string; moreCount: number }> {
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  const grouped = new Map<string, EventLike[]>();
-
-  allEvents.forEach((e) => {
-    const s = unwrapEventData(e)?.series;
-    if (s) {
-      if (!grouped.has(s)) {
-        grouped.set(s, []);
-      }
-      grouped.get(s)!.push(e);
-    }
-  });
-
-  const representativeMap = new Map<string, { id: string; moreCount: number }>();
-
-  grouped.forEach((seriesEvents, seriesKey) => {
-    if (seriesEvents.length === 1) {
-      representativeMap.set(seriesKey, { id: getEventId(seriesEvents[0]), moreCount: 0 });
-      return;
-    }
-
-    const upcoming = seriesEvents.filter((e) => {
-      const eff = getEffectiveEventDate(e);
-      const d = eff ? parseDateSafe(eff) : new Date(0);
-      return d.getTime() >= now.getTime();
-    });
-
-    let selected: EventLike | null = null;
-    if (upcoming.length > 0) {
-      upcoming.sort(
-        (a, b) =>
-          parseDateSafe(getEffectiveEventDate(a) || 0).getTime() -
-          parseDateSafe(getEffectiveEventDate(b) || 0).getTime()
-      );
-      selected = upcoming[0];
-    } else {
-      seriesEvents.sort(
-        (a, b) =>
-          parseDateSafe(getEffectiveEventDate(b) || 0).getTime() -
-          parseDateSafe(getEffectiveEventDate(a) || 0).getTime()
-      );
-      selected = seriesEvents[0];
-    }
-
-    representativeMap.set(seriesKey, {
-      id: getEventId(selected),
-      moreCount: seriesEvents.length - 1,
-    });
-  });
-
-  return representativeMap;
 }

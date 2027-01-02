@@ -10,7 +10,6 @@ import {
   isEventUpcoming,
   splitUpcomingAndPastEvents,
   selectHomeMeetupEvents,
-  computeSeriesGrouped,
   parseEventDatesList,
   formatEventTime,
   parseEventTimeRange,
@@ -20,6 +19,9 @@ import {
   computeWeekTimeBounds,
   hasCalendarEventsInRange,
   findNextUpcomingCalendarEvent,
+  resolveEventsPageView,
+  toFullCalendarView,
+  filterCalendarEventsByIds,
 } from './events';
 
 describe('events utils', () => {
@@ -148,23 +150,6 @@ describe('events utils', () => {
     it('returns null if event id is not found', () => {
       const info = getSeriesInfo('nonexistent', mockEvents);
       expect(info).toBeNull();
-    });
-  });
-
-  describe('computeSeriesGrouped', () => {
-    it('groups events by series and identifies representatives with count', () => {
-      const mockEvents = [
-        { id: 'odd-26', series: 'odd', dates: ['2026-03-07'] },
-        { id: 'odd-25', series: 'odd', dates: ['2025-03-01'] },
-        { id: 'single', series: 'single-series', dates: ['2026-05-01'] },
-        { id: 'no-series', dates: ['2026-06-01'] },
-      ];
-
-      const repMap = computeSeriesGrouped(mockEvents);
-      expect(repMap.has('odd')).toBe(true);
-      expect(repMap.get('odd')?.moreCount).toBe(1);
-      expect(repMap.get('single-series')?.moreCount).toBe(0);
-      expect(repMap.has('no-series')).toBe(false);
     });
   });
 
@@ -351,7 +336,8 @@ describe('events utils', () => {
         end: '2026-11-16',
         allDay: true,
       });
-      expect(correl[0].extendedProps).toBeUndefined();
+      expect(correl[0].extendedProps?.eventId).toBe('correlcon');
+      expect(correl[0].extendedProps?.viewScope).toBeUndefined();
 
       // Timed multi-day: 1 month/list span + 4 per-day week timed entries
       const bfn = built.filter((e) => e.url === '/events/bfn');
@@ -488,6 +474,49 @@ describe('events utils', () => {
       expect(hasCalendarEventsInRange(events, new Date(2026, 11, 28), new Date(2027, 0, 4))).toBe(
         false
       );
+    });
+
+    it('resolves /events page views and maps calendar views cleanly', () => {
+      expect(resolveEventsPageView('month')).toBe('month');
+      expect(resolveEventsPageView('calendar')).toBe('month');
+      expect(resolveEventsPageView('week')).toBe('week');
+      expect(resolveEventsPageView('year')).toBe('year');
+      expect(resolveEventsPageView('all')).toBe('all');
+      expect(resolveEventsPageView('cards')).toBe('all');
+      expect(resolveEventsPageView('overview')).toBe('all');
+      expect(resolveEventsPageView(null, '#kalender')).toBe('month');
+      expect(resolveEventsPageView(null, '#calendar')).toBe('month');
+      expect(resolveEventsPageView('unknown', '')).toBe('all');
+
+      expect(toFullCalendarView('month')).toBe('dayGridMonth');
+      expect(toFullCalendarView('week')).toBe('timeGridWeek');
+      expect(toFullCalendarView('year')).toBe('listYear');
+    });
+
+    it('filters calendar events by source eventId including multi-day week entries', () => {
+      const events = buildCalendarEvents([
+        {
+          id: 'bfn',
+          title: 'BfN-Tagung',
+          dates: ['2026-11-02', '2026-11-03'],
+          startTime: '09:00',
+          endTime: '18:00',
+        },
+        {
+          id: 'open-lab',
+          title: 'Open Lab',
+          dates: ['2026-11-10'],
+          startTime: '19:00',
+          endTime: '21:00',
+        },
+      ]);
+
+      expect(filterCalendarEventsByIds(events, null)).toHaveLength(events.length);
+      expect(filterCalendarEventsByIds(events, new Set(['bfn']))).toHaveLength(3);
+      expect(filterCalendarEventsByIds(events, new Set(['open-lab'])).map((e) => e.url)).toEqual([
+        '/events/open-lab',
+      ]);
+      expect(filterCalendarEventsByIds(events, new Set())).toEqual([]);
     });
   });
 });

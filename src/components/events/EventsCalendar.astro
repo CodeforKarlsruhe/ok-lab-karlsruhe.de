@@ -9,7 +9,7 @@ interface Props {
 const { calendarEvents } = Astro.props;
 ---
 
-<section class="tab-view" id="view-calendar">
+<div class="events-calendar-panel" id="view-calendar" hidden>
   <div class="calendar-card">
     <header>
       <div>
@@ -53,7 +53,7 @@ const { calendarEvents } = Astro.props;
 
     <div id="calendar-root"></div>
   </div>
-</section>
+</div>
 
 <script is:inline define:vars={{ calendarEvents }}>
   window.__CALENDAR_EVENTS = calendarEvents;
@@ -67,8 +67,11 @@ const { calendarEvents } = Astro.props;
   } from '../../types/globals';
   import {
     computeWeekTimeBounds,
+    filterCalendarEventsByIds,
     findNextUpcomingCalendarEvent,
     hasCalendarEventsInRange,
+    type CalendarEvent,
+    type FullCalendarViewType,
   } from '../../utils/events';
 
   function loadScript(src: string) {
@@ -82,139 +85,227 @@ const { calendarEvents } = Astro.props;
   }
 
   let calendarInstance: FullCalendarInstance | null = null;
+  let initPromise: Promise<void> | null = null;
   let nextBarBound = false;
+  let allEvents: CalendarEvent[] = [];
+  let filteredAllEvents: CalendarEvent[] = [];
+  let filteredMonthListEvents: CalendarEvent[] = [];
+  let filteredWeekEvents: CalendarEvent[] = [];
+  let currentNextEvent: ReturnType<typeof findNextUpcomingCalendarEvent> = null;
+  let activeEventMode: 'week' | 'other' = 'other';
+  let lastSlotMin = '';
+  let lastSlotMax = '';
+  let lastContentHeight: number | 'auto' | undefined = undefined;
+  let lastFilterKey: string | null = null;
 
-  async function initCalendarIfNeeded() {
-    const calRoot = document.getElementById('calendar-root');
-    if (!calRoot) return;
-    if (calendarInstance && calRoot.children.length > 0) return;
+  function readTargetView(): FullCalendarViewType {
+    const raw = document.getElementById('view-calendar')?.dataset.calendarView;
+    if (raw === 'timeGridWeek' || raw === 'listYear') return raw;
+    return 'dayGridMonth';
+  }
 
-    if (typeof FullCalendar === 'undefined') {
-      try {
-        await loadScript('/assets/vendor/fullcalendar/index.global.min.js');
-        await loadScript('/assets/vendor/fullcalendar/de.global.min.js');
-      } catch (err) {
-        console.error(err);
-        return;
-      }
-    }
+  function computeFilteredSets(): boolean {
+    const visibleIds = window.__EVENTS_VISIBLE_IDS;
+    const filterKey = Array.isArray(visibleIds) ? visibleIds.join('\0') : '__ALL__';
+    if (filterKey === lastFilterKey) return false;
+    lastFilterKey = filterKey;
 
-    if (typeof FullCalendar === 'undefined') return;
+    const idSet = Array.isArray(visibleIds) ? new Set(visibleIds) : null;
+    filteredAllEvents = filterCalendarEventsByIds(allEvents, idSet);
+    filteredMonthListEvents = filteredAllEvents.filter(
+      (ev) => ev.extendedProps?.viewScope !== 'week'
+    );
+    filteredWeekEvents = filteredAllEvents.filter(
+      (ev) => ev.extendedProps?.viewScope !== 'month-list'
+    );
+    currentNextEvent = findNextUpcomingCalendarEvent(filteredAllEvents);
 
-    const allEvents = window.__CALENDAR_EVENTS || [];
-    const monthListEvents = allEvents.filter((ev) => ev.extendedProps?.viewScope !== 'week');
-    const weekEvents = allEvents.filter((ev) => ev.extendedProps?.viewScope !== 'month-list');
-    const nextEvent = findNextUpcomingCalendarEvent(allEvents);
-
-    const nextBar = document.getElementById('calendar-next-bar');
     const nextBtn = document.getElementById('calendar-next-btn');
     const nextLabel = document.getElementById('calendar-next-label');
-
-    if (nextEvent && nextBtn && nextLabel) {
-      nextLabel.textContent = `Nächster Termin am ${nextEvent.label} →`;
-      nextBtn.title = nextEvent.title;
-      if (!nextBarBound) {
-        nextBarBound = true;
-        nextBtn.addEventListener('click', () => {
-          calendarInstance?.gotoDate(nextEvent.date);
-        });
+    if (nextBtn && nextLabel) {
+      if (currentNextEvent) {
+        nextLabel.textContent = `Nächster Termin am ${currentNextEvent.label} →`;
+        nextBtn.title = currentNextEvent.title;
+      } else {
+        nextLabel.textContent = '';
+        nextBtn.title = '';
       }
     }
 
-    let activeEventMode: 'week' | 'other' = 'other';
-    let lastSlotMin = '';
-    let lastSlotMax = '';
-    let lastContentHeight: number | 'auto' | undefined = undefined;
-
-    calendarInstance = new FullCalendar.Calendar(calRoot, {
-      initialView: 'dayGridMonth',
-      locale: 'de',
-      headerToolbar: {
-        left: 'prev,next today',
-        center: 'title',
-        right: 'dayGridMonth,timeGridWeek,listYear',
-      },
-      buttonText: {
-        today: 'Heute',
-        month: 'Monat',
-        week: 'Woche',
-        listYear: 'Jahr',
-        list: 'Jahr',
-      },
-      eventDisplay: 'block',
-      events: monthListEvents,
-      eventColor:
-        getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() ||
-        '#e8581c',
-      eventClick: function (info: FullCalendarEventClickInfo) {
-        if (info.event.url) {
-          info.jsEvent.preventDefault();
-          window.location.href = info.event.url;
-        }
-      },
-      datesSet: function (info: FullCalendarDatesSetInfo) {
-        if (!calendarInstance) return;
-        const viewType = info.view.type;
-        const nextMode: 'week' | 'other' = viewType === 'timeGridWeek' ? 'week' : 'other';
-
-        if (nextMode !== activeEventMode) {
-          activeEventMode = nextMode;
-          calendarInstance.setOption('events', nextMode === 'week' ? weekEvents : monthListEvents);
-        }
-
-        if (viewType === 'timeGridWeek') {
-          const { slotMinTime, slotMaxTime } = computeWeekTimeBounds(
-            weekEvents,
-            info.start,
-            info.end
-          );
-          if (slotMinTime !== lastSlotMin) {
-            lastSlotMin = slotMinTime;
-            calendarInstance.setOption('slotMinTime', slotMinTime);
-          }
-          if (slotMaxTime !== lastSlotMax) {
-            lastSlotMax = slotMaxTime;
-            calendarInstance.setOption('slotMaxTime', slotMaxTime);
-          }
-        }
-
-        const targetContentHeight: 'auto' | undefined =
-          viewType === 'timeGridWeek' || viewType === 'dayGridMonth' ? 'auto' : undefined;
-        if (lastContentHeight !== targetContentHeight) {
-          lastContentHeight = targetContentHeight;
-          calendarInstance.setOption('contentHeight', targetContentHeight);
-        }
-
-        if (nextBar) {
-          const visibleEvents = viewType === 'timeGridWeek' ? weekEvents : monthListEvents;
-          const showNext =
-            Boolean(nextEvent) &&
-            (viewType === 'dayGridMonth' || viewType === 'timeGridWeek') &&
-            !hasCalendarEventsInRange(visibleEvents, info.start, info.end);
-          nextBar.hidden = !showNext;
-        }
-      },
-    });
-
-    calendarInstance.render();
+    return true;
   }
 
-  function initActiveCalendarView() {
-    const viewCalendar = document.getElementById('view-calendar');
-    if (viewCalendar?.classList.contains('active')) {
-      initCalendarIfNeeded();
+  function applyCalendarViewAndChrome(
+    viewType: string,
+    rangeStart: Date,
+    rangeEnd: Date,
+    forceEventRefresh: boolean
+  ) {
+    if (!calendarInstance) return;
+    const nextMode: 'week' | 'other' = viewType === 'timeGridWeek' ? 'week' : 'other';
+
+    if (nextMode !== activeEventMode || forceEventRefresh) {
+      activeEventMode = nextMode;
+      calendarInstance.setOption(
+        'events',
+        nextMode === 'week' ? filteredWeekEvents : filteredMonthListEvents
+      );
+    }
+
+    if (viewType === 'timeGridWeek') {
+      const { slotMinTime, slotMaxTime } = computeWeekTimeBounds(
+        filteredWeekEvents,
+        rangeStart,
+        rangeEnd
+      );
+      if (slotMinTime !== lastSlotMin) {
+        lastSlotMin = slotMinTime;
+        calendarInstance.setOption('slotMinTime', slotMinTime);
+      }
+      if (slotMaxTime !== lastSlotMax) {
+        lastSlotMax = slotMaxTime;
+        calendarInstance.setOption('slotMaxTime', slotMaxTime);
+      }
+    }
+
+    const targetContentHeight: 'auto' | undefined =
+      viewType === 'timeGridWeek' || viewType === 'dayGridMonth' ? 'auto' : undefined;
+    if (lastContentHeight !== targetContentHeight) {
+      lastContentHeight = targetContentHeight;
+      calendarInstance.setOption('contentHeight', targetContentHeight);
+    }
+
+    const nextBar = document.getElementById('calendar-next-bar');
+    if (nextBar) {
+      const visibleEvents =
+        viewType === 'timeGridWeek' ? filteredWeekEvents : filteredMonthListEvents;
+      const showNext =
+        Boolean(currentNextEvent) &&
+        (viewType === 'dayGridMonth' || viewType === 'timeGridWeek') &&
+        !hasCalendarEventsInRange(visibleEvents, rangeStart, rangeEnd);
+      nextBar.hidden = !showNext;
     }
   }
 
-  document.addEventListener('events:show-calendar', initCalendarIfNeeded);
+  function initCalendarIfNeeded(initialView: FullCalendarViewType): Promise<void> {
+    if (calendarInstance) return Promise.resolve();
+    if (initPromise) return initPromise;
+
+    initPromise = (async () => {
+      const calRoot = document.getElementById('calendar-root');
+      if (!calRoot) return;
+
+      if (typeof FullCalendar === 'undefined') {
+        try {
+          await loadScript('/assets/vendor/fullcalendar/index.global.min.js');
+          await loadScript('/assets/vendor/fullcalendar/de.global.min.js');
+        } catch (err) {
+          console.error(err);
+          initPromise = null;
+          return;
+        }
+      }
+
+      if (typeof FullCalendar === 'undefined') {
+        initPromise = null;
+        return;
+      }
+
+      allEvents = window.__CALENDAR_EVENTS || [];
+      lastFilterKey = null;
+      computeFilteredSets();
+
+      const nextBtn = document.getElementById('calendar-next-btn');
+      if (nextBtn && !nextBarBound) {
+        nextBarBound = true;
+        nextBtn.addEventListener('click', () => {
+          if (currentNextEvent) {
+            calendarInstance?.gotoDate(currentNextEvent.date);
+          }
+        });
+      }
+
+      activeEventMode = initialView === 'timeGridWeek' ? 'week' : 'other';
+      lastSlotMin = '';
+      lastSlotMax = '';
+      lastContentHeight = undefined;
+
+      calendarInstance = new FullCalendar.Calendar(calRoot, {
+        initialView,
+        locale: 'de',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: '',
+        },
+        buttonText: {
+          today: 'Heute',
+          month: 'Monat',
+          week: 'Woche',
+          listYear: 'Jahr',
+          list: 'Jahr',
+        },
+        eventDisplay: 'block',
+        events: activeEventMode === 'week' ? filteredWeekEvents : filteredMonthListEvents,
+        eventColor:
+          getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() ||
+          '#e8581c',
+        eventClick: function (info: FullCalendarEventClickInfo) {
+          if (info.event.url) {
+            info.jsEvent.preventDefault();
+            window.location.href = info.event.url;
+          }
+        },
+        datesSet: function (info: FullCalendarDatesSetInfo) {
+          applyCalendarViewAndChrome(info.view.type, info.start, info.end, false);
+        },
+      });
+
+      calendarInstance.render();
+    })();
+
+    return initPromise;
+  }
+
+  async function syncCalendar() {
+    const viewCalendar = document.getElementById('view-calendar');
+    if (!viewCalendar || viewCalendar.hidden) return;
+
+    const targetView = readTargetView();
+    await initCalendarIfNeeded(targetView);
+    if (!calendarInstance || viewCalendar.hidden) return;
+
+    const latestView = readTargetView();
+    const filterChanged = computeFilteredSets();
+    if (calendarInstance.view.type !== latestView) {
+      calendarInstance.changeView(latestView);
+    }
+    applyCalendarViewAndChrome(
+      calendarInstance.view.type,
+      calendarInstance.view.activeStart,
+      calendarInstance.view.activeEnd,
+      filterChanged
+    );
+    calendarInstance.updateSize();
+  }
+
+  document.addEventListener('events:calendar-sync', () => {
+    void syncCalendar();
+  });
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initActiveCalendarView);
+    document.addEventListener('DOMContentLoaded', () => {
+      void syncCalendar();
+    });
   } else {
-    initActiveCalendarView();
+    void syncCalendar();
   }
 </script>
 
 <style>
+  .events-calendar-panel[hidden] {
+    display: none;
+  }
+
   .calendar-card {
     background: var(--color-surface);
     border-radius: 12px;
@@ -344,14 +435,8 @@ const { calendarEvents } = Astro.props;
     color: var(--color-text-muted);
   }
 
-  /* Spacing between Monat / Woche / Jahr buttons */
-  .calendar-card :global(.fc .fc-toolbar-chunk:last-child .fc-button-group) {
-    gap: 0.35rem;
-  }
-
-  .calendar-card :global(.fc .fc-toolbar-chunk:last-child .fc-button-group > .fc-button) {
-    margin-left: 0;
-    border-radius: 6px;
+  .calendar-card :global(.fc .fc-toolbar-chunk:empty) {
+    display: none;
   }
 
   .calendar-card :global(.fc-theme-standard td),
@@ -833,6 +918,11 @@ const { calendarEvents } = Astro.props;
   }
 
   @media (max-width: 640px) {
+    .calendar-card :global(.fc .fc-header-toolbar) {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
     .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-body tbody tr .fc-daygrid-day-frame) {
       min-height: 90px;
     }
