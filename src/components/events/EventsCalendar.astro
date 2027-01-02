@@ -108,7 +108,6 @@ const { calendarEvents } = Astro.props;
   let activeEventMode: 'month' | 'week' | 'year' = 'month';
   let lastSlotMin = '';
   let lastSlotMax = '';
-  let lastContentHeight: number | 'auto' | undefined = undefined;
   let lastFilterKey: string | null = null;
   let lastTriggerEl: HTMLElement | null = null;
 
@@ -197,13 +196,6 @@ const { calendarEvents } = Astro.props;
         lastSlotMax = slotMaxTime;
         calendarInstance.setOption('slotMaxTime', slotMaxTime);
       }
-    }
-
-    const targetContentHeight: 'auto' | undefined =
-      viewType === 'timeGridWeek' || viewType === 'dayGridMonth' ? 'auto' : undefined;
-    if (lastContentHeight !== targetContentHeight) {
-      lastContentHeight = targetContentHeight;
-      calendarInstance.setOption('contentHeight', targetContentHeight);
     }
 
     const nextBar = document.getElementById('calendar-next-bar');
@@ -435,11 +427,11 @@ const { calendarEvents } = Astro.props;
       activeEventMode = viewTypeToMode(initialView);
       lastSlotMin = '';
       lastSlotMax = '';
-      lastContentHeight = undefined;
 
       calendarInstance = new FullCalendar.Calendar(calRoot, {
         initialView,
         locale: 'de',
+        contentHeight: 'auto',
         headerToolbar: {
           left: 'title',
           center: '',

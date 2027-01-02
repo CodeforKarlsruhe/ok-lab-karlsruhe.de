@@ -164,6 +164,18 @@ const {
             other.querySelector('.group-dropdown-btn')?.setAttribute('aria-expanded', 'false');
           }
         });
+        document.querySelectorAll('.radio-dropdown-wrap.is-open').forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.radio-dropdown-btn')?.setAttribute('aria-expanded', 'false');
+        });
+        const icsPopover = document.getElementById('ics-popover');
+        const icsBtn = document.getElementById('ics-subscribe-btn');
+        const icsMenu = document.getElementById('ics-popover-menu');
+        if (icsPopover && icsBtn && icsMenu && !icsMenu.hidden) {
+          icsPopover.classList.remove('is-open');
+          icsBtn.setAttribute('aria-expanded', 'false');
+          icsMenu.hidden = true;
+        }
 
         if (!isOpen) {
           wrap.classList.add('is-open');

@@ -140,7 +140,7 @@ if (linkedDatasets && linkedDatasets.length > 0) {
 }
 const showViewSelector = availableViews.length > 1;
 
-const parsedDates = parseEventDatesList(event);
+const parsedDates = parseEventDatesList(event, Astro.site?.toString());
 const upcomingDates = parsedDates
   .filter((d: ParsedEventDate) => d.isUpcoming)
   .sort((a: ParsedEventDate, b: ParsedEventDate) => a.timestamp - b.timestamp);

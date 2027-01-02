@@ -3,6 +3,7 @@ import {
   parseDateSafe,
   formatEventDates,
   createIcsDownload,
+  buildEventsIcsFeed,
   getSeriesInfo,
   getEventPrimaryDate,
   getEffectiveEventDate,
@@ -123,6 +124,35 @@ describe('events utils', () => {
       expect(decoded).toContain('DTSTART:20260314T190000');
       expect(decoded).toContain('DTEND:20260314T210000');
       expect(decoded).toContain('END:VCALENDAR');
+    });
+
+    it('appends the detail URL to DESCRIPTION and emits URL when provided', () => {
+      const icsUri = createIcsDownload(
+        'Open Lab',
+        'Offenes Treffen',
+        'Impact Hub',
+        '2027-01-12',
+        '19:00',
+        '21:00',
+        'https://ok-lab-karlsruhe.de/events/open-lab'
+      );
+      const decoded = decodeURIComponent(icsUri.replace('data:text/calendar;charset=utf-8,', ''));
+      expect(decoded).toContain(
+        'DESCRIPTION:Offenes Treffen\\n\\nMehr Infos: https://ok-lab-karlsruhe.de/events/open-lab'
+      );
+      expect(decoded).toContain('URL:https://ok-lab-karlsruhe.de/events/open-lab');
+
+      const parsed = parseEventDatesList({
+        id: 'open-lab',
+        title: 'Open Lab',
+        dates: ['2027-01-12'],
+        startTime: '19:00',
+      });
+      const parsedDecoded = decodeURIComponent(
+        parsed[0].icsUrl.replace('data:text/calendar;charset=utf-8,', '')
+      );
+      expect(parsedDecoded).toContain('Mehr Infos: https://ok-lab-karlsruhe.de/events/open-lab');
+      expect(parsedDecoded).toContain('URL:https://ok-lab-karlsruhe.de/events/open-lab');
     });
   });
 
@@ -545,6 +575,165 @@ describe('events utils', () => {
       expect(dimmed).toHaveLength(2);
       expect(dimmed[0].classNames).toEqual(['existing', 'fc-event-filtered-out']);
       expect(dimmed[1].classNames).toBeUndefined();
+    });
+  });
+
+  describe('buildEventsIcsFeed', () => {
+    const fixedNow = new Date('2027-01-02T01:23:45Z');
+    const unfold = (ics: string) => ics.replace(/\r\n /g, '');
+
+    it('emits valid RFC 5545 calendar headers, VTIMEZONE, CRLF, and subscription metadata', () => {
+      const ics = buildEventsIcsFeed([], 'https://ok-lab-karlsruhe.de/', fixedNow);
+
+      expect(ics.endsWith('\r\n')).toBe(true);
+      expect(ics.replace(/\r\n/g, '')).not.toContain('\n');
+      expect(ics).toContain('BEGIN:VCALENDAR\r\n');
+      expect(ics).toContain('VERSION:2.0\r\n');
+      expect(ics).toContain('PRODID:-//OK Lab Karlsruhe//Events//DE\r\n');
+      expect(ics).toContain('CALSCALE:GREGORIAN\r\n');
+      expect(ics).toContain('METHOD:PUBLISH\r\n');
+      expect(ics).toContain('NAME:OK Lab Karlsruhe\r\n');
+      expect(ics).toContain('X-WR-CALNAME:OK Lab Karlsruhe\r\n');
+      expect(ics).toContain('X-WR-TIMEZONE:Europe/Berlin\r\n');
+      expect(ics).toContain('REFRESH-INTERVAL;VALUE=DURATION:PT12H\r\n');
+      expect(ics).toContain('X-PUBLISHED-TTL:PT12H\r\n');
+      expect(ics).toContain('BEGIN:VTIMEZONE\r\nTZID:Europe/Berlin\r\n');
+      expect(ics).toContain('TZNAME:CEST\r\n');
+      expect(ics).toContain('TZNAME:CET\r\n');
+      expect(ics).toContain('END:VTIMEZONE\r\n');
+      expect(ics).toContain('END:VCALENDAR\r\n');
+    });
+
+    it('generates timed VEVENTs with stable UIDs, Europe/Berlin TZID, detail URL, and deterministic sorting', () => {
+      const ics = buildEventsIcsFeed(
+        [
+          {
+            id: 'open-lab',
+            data: {
+              title: 'Open Lab',
+              teaser: 'Treffen, Austausch; Orga \\ Planung\nMehr Infos',
+              location: 'Impact Hub, Kaiserstraße 97',
+              dates: ['2027-02-09', '2027-01-12', '2027-01-12'],
+              startTime: '19:00',
+              endTime: '21:00',
+            },
+          },
+          {
+            id: 'odd27',
+            data: {
+              title: 'Open Data Day 2027',
+              dates: ['2027-03-06', '2027-03-07'],
+              startTime: '10:00',
+              endTime: '18:00',
+            },
+          },
+          {
+            id: 'no-date',
+            data: {
+              title: 'Termin folgt',
+              dates: [],
+            },
+          },
+        ],
+        'https://ok-lab-karlsruhe.de/',
+        fixedNow
+      );
+
+      const unfolded = unfold(ics);
+      const uids = [...unfolded.matchAll(/^UID:(.+)$/gm)].map((m) => m[1]);
+      expect(uids).toEqual([
+        'open-lab-2027-01-12@ok-lab-karlsruhe.de',
+        'open-lab-2027-02-09@ok-lab-karlsruhe.de',
+        'odd27-2027-03-06@ok-lab-karlsruhe.de',
+        'odd27-2027-03-07@ok-lab-karlsruhe.de',
+      ]);
+      expect(unfolded).toContain('DTSTAMP:20270102T012345Z');
+      expect(unfolded).toContain('DTSTART;TZID=Europe/Berlin:20270112T190000');
+      expect(unfolded).toContain('DTEND;TZID=Europe/Berlin:20270112T210000');
+      expect(unfolded).toContain('URL:https://ok-lab-karlsruhe.de/events/open-lab');
+      expect(unfolded).toContain('URL:https://ok-lab-karlsruhe.de/events/odd27');
+      expect(unfolded).toContain(
+        'DESCRIPTION:Treffen\\, Austausch\\; Orga \\\\ Planung Mehr Infos\\n\\nMehr Infos: https://ok-lab-karlsruhe.de/events/open-lab'
+      );
+      expect(unfolded).toContain('LOCATION:Impact Hub\\, Kaiserstraße 97');
+      expect(unfolded).not.toContain('no-date');
+      // Events without teaser still include the detail link in DESCRIPTION and omit empty LOCATION.
+      const oddBlock = unfolded.split('BEGIN:VEVENT').find((b) => b.includes('odd27-2027-03-06'));
+      expect(oddBlock).toBeDefined();
+      expect(oddBlock).toContain(
+        'DESCRIPTION:Mehr Infos: https://ok-lab-karlsruhe.de/events/odd27'
+      );
+      expect(oddBlock).not.toContain('LOCATION:');
+    });
+
+    it('handles overnight events, missing endTime midnight rollover, and all-day date runs', () => {
+      const ics = buildEventsIcsFeed(
+        [
+          {
+            id: 'late-hack',
+            title: 'Late Hack',
+            dates: ['2026-11-10'],
+            startTime: '22:00',
+            endTime: '01:00',
+          },
+          {
+            id: 'midnight-default',
+            title: 'Default Duration',
+            dates: ['2026-11-11'],
+            startTime: '23:00',
+          },
+          {
+            id: 'multi-day',
+            title: 'GPN Festival',
+            dates: ['2026-06-04', '2026-06-05', '2026-06-06', '2026-06-07'],
+          },
+          {
+            id: 'single-allday',
+            title: 'Aktionstag',
+            date: '2026-06-20',
+          },
+        ],
+        'https://ok-lab-karlsruhe.de',
+        fixedNow
+      );
+
+      const unfolded = unfold(ics);
+      expect(unfolded).toContain('DTSTART;TZID=Europe/Berlin:20261110T220000');
+      expect(unfolded).toContain('DTEND;TZID=Europe/Berlin:20261111T010000');
+      expect(unfolded).toContain('DTSTART;TZID=Europe/Berlin:20261111T230000');
+      expect(unfolded).toContain('DTEND;TZID=Europe/Berlin:20261112T010000');
+      expect(unfolded).toContain('UID:multi-day-2026-06-04@ok-lab-karlsruhe.de');
+      expect(unfolded).toContain('DTSTART;VALUE=DATE:20260604');
+      expect(unfolded).toContain('DTEND;VALUE=DATE:20260608');
+      expect(unfolded).toContain('UID:single-allday-2026-06-20@ok-lab-karlsruhe.de');
+      expect(unfolded).toContain('DTSTART;VALUE=DATE:20260620');
+      expect(unfolded).toContain('DTEND;VALUE=DATE:20260621');
+    });
+
+    it('folds long UTF-8 lines to at most 75 octets without splitting characters', () => {
+      const longTeaser =
+        'Öffentliches Lab-Treffen für Bürger:innen – Daten, Civic Tech & Open Source! '.repeat(3);
+      const ics = buildEventsIcsFeed(
+        [
+          {
+            id: 'utf8-fold',
+            title: 'Übung & Einführung: Öffentliche Daten für Karlsruher Bürger:innen',
+            teaser: longTeaser,
+            dates: ['2027-04-01'],
+            startTime: '18:00',
+            endTime: '20:00',
+          },
+        ],
+        'https://ok-lab-karlsruhe.de',
+        fixedNow
+      );
+
+      const encoder = new TextEncoder();
+      const lines = ics.split('\r\n');
+      for (const line of lines) {
+        expect(encoder.encode(line).length).toBeLessThanOrEqual(75);
+      }
+      expect(unfold(ics)).toContain(`DESCRIPTION:${longTeaser.trim().replace(/,/g, '\\,')}`);
     });
   });
 });

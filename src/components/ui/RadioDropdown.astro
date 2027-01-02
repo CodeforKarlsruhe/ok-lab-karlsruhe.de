@@ -1,0 +1,359 @@
+---
+export interface RadioDropdownOption {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  options: RadioDropdownOption[];
+  activeValue: string;
+  defaultValue?: string;
+  showSelectedInLabel?: boolean;
+  iconPath?: string;
+  menuRight?: boolean;
+  wrapClass?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  options,
+  activeValue,
+  defaultValue,
+  showSelectedInLabel = false,
+  iconPath,
+  menuRight = false,
+  wrapClass = '',
+} = Astro.props;
+
+const activeOption = options.find((opt) => opt.id === activeValue) || options[0];
+const hasSelection = Boolean(defaultValue !== undefined && activeValue !== defaultValue);
+const buttonLabel = showSelectedInLabel
+  ? activeOption?.label || label
+  : hasSelection
+    ? `${label}:`
+    : label;
+const menuId = `radio-menu-${id}`;
+---
+
+<div
+  class:list={['radio-dropdown-wrap', wrapClass]}
+  data-radio-dropdown={id}
+  data-base-label={label}
+  data-default-value={defaultValue}
+  data-show-selected={showSelectedInLabel ? 'true' : 'false'}
+  id={`radio-dropdown-${id}`}
+>
+  <button
+    type="button"
+    class:list={['radio-dropdown-btn', { 'has-selection': hasSelection }]}
+    id={`btn-radio-${id}`}
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls={menuId}
+  >
+    {iconPath && (
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        set:html={iconPath}
+      />
+    )}
+    <span class="radio-btn-label">{buttonLabel}</span>
+    <span class:list={['radio-btn-selected', { hidden: showSelectedInLabel || !hasSelection }]}>
+      {!showSelectedInLabel && hasSelection ? activeOption?.label || activeValue : ''}
+    </span>
+    <svg
+      class="radio-dropdown-chevron"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  </button>
+
+  <div
+    class:list={['radio-dropdown-menu', { 'menu-right': menuRight }]}
+    id={menuId}
+    role="radiogroup"
+    aria-label={label}
+  >
+    {options.map((opt) => {
+      const checked = opt.id === activeValue;
+      return (
+        <label class="radio-dropdown-option">
+          <input type="radio" name={name} value={opt.id} checked={checked} data-label={opt.label} />
+          <span>{opt.label}</span>
+        </label>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  const initializedRadioDropdowns = new WeakSet<Element>();
+  let radioDocListenersBound = false;
+
+  function closeOtherMenus(except?: Element) {
+    document.querySelectorAll('.radio-dropdown-wrap.is-open').forEach((other) => {
+      if (other !== except) {
+        other.classList.remove('is-open');
+        other.querySelector('.radio-dropdown-btn')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.querySelectorAll('.filter-dropdown-wrap.is-open').forEach((other) => {
+      other.classList.remove('is-open');
+      other.querySelector('.group-dropdown-btn')?.setAttribute('aria-expanded', 'false');
+    });
+    const icsPopover = document.getElementById('ics-popover');
+    const icsBtn = document.getElementById('ics-subscribe-btn');
+    const icsMenu = document.getElementById('ics-popover-menu');
+    if (icsPopover && icsBtn && icsMenu && !icsMenu.hidden) {
+      icsPopover.classList.remove('is-open');
+      icsBtn.setAttribute('aria-expanded', 'false');
+      icsMenu.hidden = true;
+    }
+  }
+
+  function updateRadioDropdownUi(wrap: Element, value: string, optLabel?: string) {
+    const btn = wrap.querySelector('.radio-dropdown-btn');
+    const labelSpan = wrap.querySelector('.radio-btn-label');
+    const selectedSpan = wrap.querySelector('.radio-btn-selected');
+    const baseLabel = wrap.getAttribute('data-base-label') || '';
+    const defaultValue = wrap.getAttribute('data-default-value');
+    const showSelected = wrap.getAttribute('data-show-selected') === 'true';
+
+    let resolvedLabel = optLabel || '';
+    wrap.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((input) => {
+      const match = input.value === value;
+      input.checked = match;
+      if (match && !resolvedLabel) {
+        resolvedLabel = input.dataset.label || input.value;
+      }
+    });
+
+    if (showSelected) {
+      btn?.classList.remove('has-selection');
+      if (labelSpan) labelSpan.textContent = resolvedLabel || baseLabel;
+      if (selectedSpan) {
+        selectedSpan.textContent = '';
+        selectedSpan.classList.add('hidden');
+      }
+    } else if (defaultValue !== null && value !== defaultValue) {
+      btn?.classList.add('has-selection');
+      if (labelSpan) labelSpan.textContent = `${baseLabel}:`;
+      if (selectedSpan) {
+        selectedSpan.textContent = resolvedLabel || value;
+        selectedSpan.classList.remove('hidden');
+      }
+    } else {
+      btn?.classList.remove('has-selection');
+      if (labelSpan) labelSpan.textContent = baseLabel;
+      if (selectedSpan) {
+        selectedSpan.textContent = '';
+        selectedSpan.classList.add('hidden');
+      }
+    }
+  }
+
+  function setupRadioDropdowns() {
+    document.querySelectorAll('.radio-dropdown-wrap').forEach((wrap) => {
+      if (initializedRadioDropdowns.has(wrap)) return;
+      initializedRadioDropdowns.add(wrap);
+
+      const id = wrap.getAttribute('data-radio-dropdown') || '';
+      const btn = wrap.querySelector('.radio-dropdown-btn') as HTMLButtonElement | null;
+      const radios = wrap.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+
+      btn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = wrap.classList.contains('is-open');
+        closeOtherMenus(wrap);
+        wrap.classList.toggle('is-open', !isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      radios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          const val = radio.value;
+          const lbl = radio.dataset.label || val;
+          updateRadioDropdownUi(wrap, val, lbl);
+          wrap.classList.remove('is-open');
+          btn?.setAttribute('aria-expanded', 'false');
+          wrap.dispatchEvent(
+            new CustomEvent('radio-dropdown-change', {
+              bubbles: true,
+              detail: { id, value: val, label: lbl },
+            })
+          );
+        });
+      });
+
+      wrap.addEventListener('keydown', (e) => {
+        if ((e as KeyboardEvent).key === 'Escape' && wrap.classList.contains('is-open')) {
+          wrap.classList.remove('is-open');
+          btn?.setAttribute('aria-expanded', 'false');
+          btn?.focus();
+        }
+      });
+    });
+
+    if (!radioDocListenersBound) {
+      radioDocListenersBound = true;
+      document.addEventListener('click', (e) => {
+        if (!(e.target as Element | null)?.closest('.radio-dropdown-wrap')) {
+          document.querySelectorAll('.radio-dropdown-wrap.is-open').forEach((wrap) => {
+            wrap.classList.remove('is-open');
+            wrap.querySelector('.radio-dropdown-btn')?.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+    }
+  }
+
+  setupRadioDropdowns();
+  document.addEventListener('astro:page-load', setupRadioDropdowns);
+</script>
+
+<style>
+  .radio-dropdown-wrap {
+    position: relative;
+  }
+
+  .radio-dropdown-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 32px;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-md, 6px);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    box-sizing: border-box;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .radio-dropdown-btn:hover,
+  .radio-dropdown-wrap.is-open .radio-dropdown-btn {
+    border-color: var(--color-border-hover);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  .radio-dropdown-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .radio-dropdown-btn.has-selection {
+    background: var(--color-primary-light, rgba(232, 88, 28, 0.08));
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .radio-btn-selected {
+    font-weight: 600;
+  }
+
+  .radio-btn-selected.hidden {
+    display: none;
+  }
+
+  .radio-dropdown-chevron {
+    transition: transform 180ms ease;
+    opacity: 0.75;
+    flex-shrink: 0;
+  }
+
+  .radio-dropdown-wrap.is-open .radio-dropdown-chevron {
+    transform: rotate(180deg);
+  }
+
+  .radio-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 170px;
+    max-width: calc(100vw - 2rem);
+    background: var(--color-surface-raised, #ffffff);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: var(--shadow-popover);
+    padding: 0.4rem;
+    z-index: 60;
+    display: none;
+    flex-direction: column;
+    gap: 0.15rem;
+    text-align: left;
+  }
+
+  .radio-dropdown-menu.menu-right {
+    left: auto;
+    right: 0;
+  }
+
+  .radio-dropdown-wrap.is-open .radio-dropdown-menu {
+    display: flex;
+  }
+
+  .radio-dropdown-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    border-radius: 6px;
+    color: var(--color-text-secondary);
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+    white-space: nowrap;
+  }
+
+  .radio-dropdown-option:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+  }
+
+  .radio-dropdown-option:has(input:checked) {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .radio-dropdown-option input[type='radio'] {
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+  }
+</style>

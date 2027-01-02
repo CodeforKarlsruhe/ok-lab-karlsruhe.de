@@ -16,11 +16,10 @@ interface Props {
   participation?: AboutParticipation;
   openLabEvent?: CollectionEntry<'events'>;
   hacktEvent?: CollectionEntry<'events'>;
-  calendarFeedUrl: string;
   contactMail: string;
 }
 
-const { participation, openLabEvent, hacktEvent, calendarFeedUrl, contactMail } = Astro.props;
+const { participation, openLabEvent, hacktEvent, contactMail } = Astro.props;
 const regularEvents = [openLabEvent, hacktEvent].filter((e): e is CollectionEntry<'events'> =>
   Boolean(e)
 );
@@ -126,15 +125,6 @@ const showSection = Boolean(
                 Alle Termine im{' '}
                 <a href="/events" class="link-inline">
                   Termin-Kalender
-                </a>{' '}
-                oder als{' '}
-                <a
-                  href={calendarFeedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-inline"
-                >
-                  <span>iCal-Abonnement</span> <span class="link-arrow"></span>
                 </a>
                 .
               </p>
