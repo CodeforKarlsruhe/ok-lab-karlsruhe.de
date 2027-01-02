@@ -4,7 +4,7 @@
   "description": "Amtliche Ergebnisse des Zensus 2022 (und Vergleichsdaten 2011) zu Bevölkerung, Gebäuden, Wohnungen, Haushalten und Familien mit REST-API (dl-de/by-2-0).",
   "image": "/assets/images/portale/zensus-2022/image.webp",
   "imageAlt": "Startseite der Zensusdatenbank 2022 (© Statistische Ämter des Bundes und der Länder / Destatis, dl-de/by-2-0)",
-  "tags": ["Statistik", "Demografie", "API", "Portale"],
+  "tags": ["Statistik", "Demografie", "Geodaten", "API", "Portale"],
   "organizationIds": ["destatis"],
   "relatedProjectIds": ["heigit-climate-action-dashboard"],
   "region": "deutschland",
