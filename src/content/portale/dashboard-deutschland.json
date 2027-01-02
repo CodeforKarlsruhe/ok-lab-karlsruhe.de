@@ -1,7 +1,7 @@
 {
   "title": "Dashboard Deutschland",
   "url": "https://www.dashboard-deutschland.de/",
-  "description": "Interaktive Datenportale von Destatis (im Auftrag des BMI) zu Konjunktur und Integration mit Indikatoren aus Wirtschaft, Arbeitsmarkt und Energie.",
+  "description": "Interaktive Datenportale (im Auftrag des BMI) zu Konjunktur und Integration mit Indikatoren aus Wirtschaft, Arbeitsmarkt und Energie.",
   "image": "/assets/images/portale/dashboard-deutschland/image.webp",
   "imageAlt": "Startseite von Dashboard Deutschland (© Statistisches Bundesamt / Destatis)",
   "tags": ["Statistik", "Wirtschaft", "Visualisierung", "Portale"],
@@ -22,7 +22,7 @@
   "sections": [
     {
       "heading": "Überblick",
-      "text": "Dashboard Deutschland dient als Einstiegsseite des Statistischen Bundesamts (Destatis, im Auftrag des BMI) zu zwei thematischen Dashboards: Das Dashboard Konjunktur bündelt Indikatoren in zehn Bereichen (u. a. Gesamtwirtschaft, Preise, Arbeitsmarkt, Industrie und Energie). Das Dashboard Integration umfasst rund 60 Indikatoren, entwickelt gemeinsam mit dem DeZIM.",
+      "text": "Die Einstiegsseite (im Auftrag des BMI) führt zu zwei thematischen Dashboards: Das Dashboard Konjunktur bündelt Indikatoren in zehn Bereichen (u. a. Gesamtwirtschaft, Preise, Arbeitsmarkt, Industrie und Energie). Das Dashboard Integration umfasst rund 60 Indikatoren, entwickelt gemeinsam mit dem DeZIM.",
       "items": []
     },
     {

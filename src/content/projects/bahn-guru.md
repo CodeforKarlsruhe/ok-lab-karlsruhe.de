@@ -1,13 +1,13 @@
 ---
-title: bahn.guru (Bahn-Preiskalender)
+title: bahn.guru
 date: '2026-05-10'
 teaser: >-
-  Archivierter Open-Source-Preiskalender für Sparpreise der Deutschen Bahn
-  (derzeit außer Betrieb wegen abgeschalteter Schnittstelle).
+  Preiskalender für den Bahn-Fernverkehr: zeigt täglich die günstigsten
+  Sparpreise auf einer Strecke im Überblick (derzeit pausiert).
 image: /assets/images/projects/bahn-guru/image.webp
 imageAlt: >-
-  Screenshot des archivierten GitHub-Repositories juliuste/bahn.guru (© Julius
-  Tens, ISC-Lizenz)
+  Screenshot des Bahn-Preiskalenders bahn.guru mit Tagespreisen von Berlin Hbf
+  nach Hamburg Hbf (© Code for Germany / Julius Tens, CC BY 4.0)
 scope: external
 status: archived
 category: 'Daten & Tools'
@@ -23,16 +23,21 @@ personIds:
 organizationIds: []
 datasetIds: []
 relatedProjectIds: []
-externalLinks: []
+externalLinks:
+  - name: Direktverbindungen auf direkt.bahn.guru
+    url: https://direkt.bahn.guru/
 press: []
 featured: false
 ---
 
-**bahn.guru** ist ein von **Julius Tens** entwickelter Bahn-Preiskalender, der über Jahre hinweg die günstigsten Sparpreise der Deutschen Bahn für einen gewählten Zeitraum übersichtlich nebeneinanderstellte.
+**bahn.guru** ist ein werbefreier Sparpreiskalender für den Fernverkehr der Deutschen Bahn. Statt einzelne Reisetage mühsam nacheinander abzufragen, zeigt die Web-App für eine gewählte Strecke die jeweils günstigsten Tagespreise der kommenden Wochen auf einen Blick.
 
-### Aktueller Stand & Einschränkung
+### Funktionen & Anwendungsfall
 
-- **Außer Betrieb:** Ende 2024 wurde die inoffizielle Deutsche-Bahn-Schnittstelle abgeschaltet, auf der das Projekt beruhte. Auf der Website steht aktuell ein Hinweis zur laufenden ehrenamtlichen Anpassung ohne festes Rückkehrdatum.
-- **Archiviertes Repository:** Das öffentliche GitHub-Repository steht unter `ISC`-Lizenz und wurde am 10. Mai 2026 vom Autor schreibgeschützt archiviert (Hintergründe in [Issue #63 auf GitHub](https://github.com/juliuste/bahn.guru/issues/63)).
+- **Kalenderübersicht:** Farblich markierte Tageskacheln machen günstige und teurere Reisetage sofort sichtbar; ein Klick auf einen Tag listet die konkreten Verbindungen sortiert nach Preis.
+- **Filter:** BahnCard (25 oder 50) sowie 1. und 2. Klasse lassen sich direkt in die Preisberechnung einbeziehen.
+- **Unabhängig & ohne Affiliate-Links:** Entstanden im Umfeld von Code for Germany; als Schwesterkarte zeigt _direkt.bahn.guru_ zusätzlich alle umsteigefreien Direktverbindungen ab einem gewählten Bahnhof.
 
-Das Projekt bleibt als bekanntes Beispiel dafür dokumentiert, wie stark ehrenamtliche Mobilitätswerkzeuge von stabilen, offiziell unterstützten Schnittstellen abhängen.
+### Aktueller Stand
+
+Ende 2024 wurde die inoffizielle Deutsche-Bahn-Schnittstelle abgeschaltet, auf der die Preisabfrage beruhte. Der Dienst ist seither pausiert, eine ehrenamtliche Anpassung ohne festes Datum läuft; der Quellcode steht archiviert unter **ISC**-Lizenz ([Issue #63](https://github.com/juliuste/bahn.guru/issues/63)).

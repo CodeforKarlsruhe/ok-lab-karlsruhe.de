@@ -1,7 +1,7 @@
 {
   "title": "IÖR-Forschungsdatenzentrum (IÖR-FDZ)",
   "url": "https://data.fdz.ioer.de/",
-  "description": "Raumbezogene Forschungsdaten, Flächennutzungsindikatoren, 3D-Modelle und Werkzeuge des Leibniz-Instituts für ökologische Raumentwicklung.",
+  "description": "Raumbezogene Forschungsdaten, Flächennutzungsindikatoren, 3D-Modelle und Werkzeuge für Forschung, Verwaltung und Zivilgesellschaft.",
   "image": "/assets/images/portale/ioer-fdz/image.webp",
   "imageAlt": "Startseite des IÖR-Forschungsdatenzentrums (© IÖR-FDZ / Leibniz-Institut für ökologische Raumentwicklung e. V.)",
   "tags": ["Geodaten", "Stadtplanung", "Umweltdaten", "3D", "Portale"],
@@ -22,7 +22,7 @@
   "sections": [
     {
       "heading": "Überblick",
-      "text": "Das RatSWD-akkreditierte IÖR-FDZ am Leibniz-Institut für ökologische Raumentwicklung in Dresden stellt hochaufgelöste raumbezogene Datensätze und Indikatoren für Forschung, Verwaltung, Medien und Zivilgesellschaft bereit. Dazu gehören die Kerndaten Flächennutzungsstruktur, das Nationale Materialkataster, 3D-Baummodelle sowie thematische Portale wie der IÖR-Monitor.",
+      "text": "Das RatSWD-akkreditierte Forschungsdatenzentrum in Dresden stellt hochaufgelöste raumbezogene Datensätze und Indikatoren für Forschung, Verwaltung, Medien und Zivilgesellschaft bereit. Dazu gehören die Kerndaten Flächennutzungsstruktur, das Nationale Materialkataster, 3D-Baummodelle sowie thematische Portale wie der IÖR-Monitor.",
       "items": []
     },
     {

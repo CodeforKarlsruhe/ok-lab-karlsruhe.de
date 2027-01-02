@@ -1,9 +1,9 @@
 ---
-title: mobi.mapr (BWIM)
+title: mobi.mapr
 date: '2026-06-05'
 teaser: >-
-  Interaktives Mobilitätsanalyse-Tool des BWIM an der Hochschule Karlsruhe zur
-  Alltagserreichbarkeit nach Verkehrsmittel, Region und Personengruppe.
+  Interaktives Mobilitätsanalyse-Tool zur Alltagserreichbarkeit nach
+  Verkehrsmittel, Region und Personengruppe.
 image: /assets/images/projects/mobi-mapr/image.webp
 imageAlt: >-
   Screenshot des Dashboards mobi.mapr (Alltagsmobilität 2026) mit
@@ -40,14 +40,13 @@ press: []
 featured: false
 ---
 
-**mobi.mapr** ist ein interaktives Analysetool des **Baden-Württemberg Instituts für Nachhaltige Mobilität (BWIM)** an der Hochschule Karlsruhe. Es zeigt auf Karten, wie gut alltägliche Ziele zu Fuß, per Rad, mit dem Auto oder dem ÖPNV erreichbar sind.
+**mobi.mapr** macht auf interaktiven Karten sichtbar, wie gut alltägliche Ziele wie Einkaufen, Arbeit oder Besuche zu Fuß, per Rad, mit dem Auto oder mit dem ÖPNV erreichbar sind.
 
 ### Funktionen & Auswertung
 
-- **Vier Maßstabsebenen:** Auswertungen lassen sich vom Bundesland über Landkreis und Gemeinde bis auf feine Hexagon-Raster erkunden (im öffentlichen Datensatz _Alltagsmobilität 2026_ führt etwa Karlsruhe als Stadt im Kreisranking mit der Note `A+`).
-- **Vergleich & Bewertung:** Erreichbarkeiten können nach Mobilitätszeit oder auf einer A–F-Qualitätsskala zwischen Verkehrsmitteln verglichen werden, inklusive Aufschlüsselung nach Alltagsaktivitäten wie Einkaufen oder Besuchen.
+- **Vier Maßstabsebenen:** Vom Bundesland über Landkreis und Gemeinde bis auf feine Hexagon-Raster. Im öffentlichen Datensatz _Alltagsmobilität 2026_ liegt Karlsruhe (Stadt) im Kreisranking auf Platz 1 mit der Note `A+`.
+- **Vergleich & Bewertung:** Verkehrsmittel lassen sich nach Reisezeit oder auf einer A–F-Qualitätsskala gegenüberstellen, aufgeschlüsselt nach Alltagsaktivitäten und Personengruppen.
 
-### Technik & Lizenzen
+### Lizenzen & Offenheit
 
-- **Frontend-Quellcode:** Offen unter `AGPL-3.0` auf openCode (Spiegel auf GitHub); basiert u. a. auf OpenStreetMap, MOTIS, Valhalla, VersaTiles und MapLibre.
-- **Projektdaten & Einschränkung:** Die veröffentlichten Projektdaten stehen unter `CC BY 4.0` und sind über eine dokumentierte API abrufbar. Das Backend ist derzeit noch nicht als Open Source veröffentlicht.
+Das Frontend steht unter **AGPL-3.0**, die veröffentlichten Projektdaten unter **CC BY 4.0** samt offener API. Das Backend ist derzeit noch nicht als Open Source verfügbar.

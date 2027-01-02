@@ -2,8 +2,8 @@
 title: Leipzig gießt (Gieß dein Viertel)
 date: '2021-04-25'
 teaser: >-
-  Interaktive Stadtkarte von Code for Leipzig und Stiftung „Ecken wecken“ zur
-  koordinierten Bewässerung von über 170.000 Stadtbäumen.
+  Interaktive Stadtkarte zur koordinierten Bewässerung von über 170.000
+  Stadtbäumen in trockenen Monaten.
 image: /assets/images/projects/leipzig-giesst/image.webp
 imageAlt: >-
   Screenshot der interaktiven Baumkarte LEIPZIG GIESST (© Code for Leipzig /
@@ -35,13 +35,13 @@ press: []
 featured: false
 ---
 
-**LEIPZIG GIESST** (gestartet im April 2021 vom Team _„Wir im Quartier“_) wird von **Code for Leipzig** und der **Stiftung „Ecken wecken“** betrieben. Die Web-App hilft Anwohnenden dabei, das Gießen von Stadtbäumen in trockenen Monaten nachbarschaftlich zu koordinieren.
+**LEIPZIG GIESST** (gestartet im April 2021 vom Team _„Wir im Quartier“_) unterstützt Anwohnende dabei, Stadtbäume in heißen und trockenen Sommern nachbarschaftlich zu gießen.
 
 ### Funktionen & Inhalt
 
-- **Baum- und Pumpenkarte:** Verzeichnet mehr als 170.000 Leipziger Stadtbäume sowie öffentliche Wasserquellen und Handschwengelpumpen auf einer Karte auf Basis von VersaTiles, MapLibre und OpenStreetMap.
-- **Nachbarschafts-Koordination:** Über Bereiche wie _Teams_, _Treffen_, _Wasser_, _Stats_ und _Erfolge_ lassen sich Gießaktionen absprechen und dokumentieren. Filter und Adresssuche erleichtern den Einstieg vor der eigenen Haustür.
+- **Baum- und Pumpenkarte:** Verzeichnet mehr als 170.000 Leipziger Stadtbäume sowie öffentliche Wasserquellen und Handschwengelpumpen auf Basis von OpenStreetMap-Karten.
+- **Koordination vor Ort:** Über _Teams_, _Treffen_, _Wasser_, _Stats_ und _Erfolge_ lassen sich Gießaktionen absprechen und festhalten; Adresssuche und Filter erleichtern den Einstieg im eigenen Viertel.
 
-### Technik & Einordnung
+### Einordnung & Lizenz
 
-Der Frontend-Quellcode wird unter `MIT`-Lizenz auf GitLab gepflegt (das frühere GitHub-Repository ist entsprechend archiviert). Konzeptionell knüpft die Anwendung an das Berliner Vorbild _Gieß den Kiez_ der Technologiestiftung Berlin an.
+Konzeptionell knüpft die Anwendung an das Berliner Vorbild _Gieß den Kiez_ an. Der Frontend-Quellcode ist unter **MIT**-Lizenz veröffentlicht.

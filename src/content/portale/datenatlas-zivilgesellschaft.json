@@ -1,7 +1,7 @@
 {
   "title": "Datenatlas Zivilgesellschaft",
   "url": "https://datenatlas-zivilgesellschaft.de/de/start",
-  "description": "DCAT-AP-basiertes Metadatenportal der Bertelsmann Stiftung für offene Datensätze aus zivilgesellschaftlichen Organisationen in Deutschland.",
+  "description": "DCAT-AP-basiertes Metadatenportal für offene Datensätze aus zivilgesellschaftlichen Organisationen in Deutschland.",
   "image": "/assets/images/portale/datenatlas-zivilgesellschaft/image.webp",
   "imageAlt": "Startseite des Datenatlas Zivilgesellschaft (© Bertelsmann Stiftung)",
   "tags": ["Gesellschaft", "DCAT-AP", "Transparenz", "Portale"],

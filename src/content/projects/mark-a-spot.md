@@ -2,12 +2,12 @@
 title: Mark-a-Spot (Open311 Mängelmelder)
 date: '2026-12-08'
 teaser: >-
-  Freie, selbst hostbare Open311-Plattform auf Basis von Drupal 11 und Vue 3 /
-  Nuxt für kommunale Mängelmelder (GPL-2.0).
+  Offene Plattform für kommunale Mängelmelder: Anliegen mit Foto und
+  Kartenpunkt melden, Status verfolgen und strukturiert bearbeiten.
 image: /assets/images/projects/mark-a-spot/image.webp
 imageAlt: >-
-  GitHub-Repository civicpatches/mark-a-spot der Open311-Plattform Mark-a-Spot
-  (© civicpatches / Mark-a-Spot)
+  Screenshot des kommunalen Mängelmelders Bonn auf Basis von Mark-a-Spot (©
+  Mark-a-Spot / civicpatches; Kartendaten basemap.de / BKG)
 scope: external
 status: active
 category: 'Politik'
@@ -17,26 +17,28 @@ tags:
   - Bürgerbeteiligung
   - Karte
   - PWA
+projectUrl: https://www.mark-a-spot.com/
 repoUrl: https://github.com/civicpatches/mark-a-spot
 personIds: []
 organizationIds: []
 datasetIds: []
 relatedProjectIds:
   - ris-hub-karlsruhe
-externalLinks:
-  - name: Projektwebsite mark-a-spot.com
-    url: https://www.mark-a-spot.com/
+externalLinks: []
 press: []
 featured: false
 ---
 
-## Offener Mängelmelder nach Open311-Standard
+## Offener Mängelmelder für Kommunen
 
-**[Mark-a-Spot](https://github.com/civicpatches/mark-a-spot)** (Release `11.9.2`) ist eine freie Open-Source-Plattform für kommunale Anliegen- und Mängelmeldungen. Bürgerinnen und Bürger können Schäden oder Hinweise mit Foto, Beschreibung und Kartenposition einreichen; Verwaltungen steuern Bearbeitung, Routing, Statusverfolgung und Auswertung im eigenen Backend.
+**Mark-a-Spot** ist eine freie Plattform für kommunale Anliegen- und Mängelmeldungen. Sie bündelt Hinweise, die sonst verstreut per E-Mail, Telefon oder Social Media eingehen, an einer Stelle und macht den Bearbeitungsstand für alle Beteiligten nachvollziehbar.
 
-### Schnittstellen & Architektur
+### Anwendungsfälle & Funktionen
 
-- **Standards:** **Open311 GeoReport v2 API** sowie Drupal **JSON:API**.
-- **Backend:** **Drupal 11** (PHP 8.3+/8.4, MySQL 8 oder MariaDB 10.6+, Search API, Drush).
-- **Frontend:** entkoppelte PWA mit **Vue 3 / Nuxt.js**, TypeScript, Tailwind CSS, Pinia und **MapLibre**.
-- **Betrieb & Lizenz:** selbst hostbar per Docker Compose / Nginx, mehrsprachig und unter der **GPL-2.0-Lizenz** veröffentlicht.
+- **Meldungen aus dem Alltag:** Bürgerinnen und Bürger melden Schäden oder Probleme im Stadtbild (z. B. Schlaglöcher, defekte Beleuchtung oder wilden Müll) mit Foto, Beschreibung und Kartenposition; eine optionale KI-Unterstützung schlägt passende Kategorien vor.
+- **Bearbeitung & Auswertung:** Verwaltungen verteilen eingehende Meldungen strukturiert an zuständige Fachstellen, pflegen öffentliche Status-Updates und werten Häufungen in Dashboards und Karten aus.
+- **Offener Standard & Praxis:** Basiert auf **Open311 GeoReport v2**, ist mehrsprachig und unter anderem in Städten wie Bonn, Kamp-Lintfort und Amsterdam im Einsatz.
+
+### Betrieb & Lizenz
+
+Die Software lässt sich selbst hosten oder als SaaS betreiben und steht unter der **GPL-2.0**-Lizenz.

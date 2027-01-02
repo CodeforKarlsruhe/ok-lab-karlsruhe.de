@@ -1,5 +1,5 @@
 {
-  "title": "Open Data Zürich (Stadt Zürich)",
+  "title": "Open Data Zürich",
   "url": "https://data.stadt-zuerich.ch/",
   "description": "CKAN-basierter Open-Data-Katalog der Stadt Zürich mit über 730 Datensätzen, API, Parquet/CSV/JSON-Downloads und Showcases.",
   "image": "/assets/images/portale/open-data-zuerich/image.webp",
@@ -18,7 +18,7 @@
   "sections": [
     {
       "heading": "Überblick",
-      "text": "Der Open Data Katalog der Stadt Zürich veröffentlicht aktuell 737 kommunale Datensätze, darunter Schwerpunkte wie Bevölkerung, Bauen und Wohnen, Umwelt, Verwaltung, Mobilität und Basiskarten. Ergänzend gibt es eine Sammlung kommunaler Anwendungen und Werkzeuge.",
+      "text": "Der Katalog veröffentlicht aktuell 737 kommunale Datensätze, darunter Schwerpunkte wie Bevölkerung, Bauen und Wohnen, Umwelt, Verwaltung, Mobilität und Basiskarten. Ergänzend gibt es eine Sammlung kommunaler Anwendungen und Werkzeuge.",
       "items": []
     },
     {

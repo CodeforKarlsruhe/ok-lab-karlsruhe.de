@@ -1,7 +1,7 @@
 {
-  "title": "Umweltbundesamt (UBA) – Daten zur Umwelt",
+  "title": "Daten zur Umwelt (UBA)",
   "url": "https://www.umweltbundesamt.de/daten",
-  "description": "Bundesweites Datenangebot des Umweltbundesamtes mit über 2.000 Einträgen, Indikatoren, Luftdaten und Kartendiensten zu zwölf Umweltthemen.",
+  "description": "Bundesweites Datenangebot mit über 2.000 Einträgen, Indikatoren, Luftdaten und Kartendiensten zu zwölf Umweltthemen.",
   "image": "/assets/images/portale/umweltbundesamt-daten/image.webp",
   "imageAlt": "Übersichtsseite Daten zur Umwelt beim Umweltbundesamt (© Umweltbundesamt, Website CC BY-NC-ND 4.0, Daten § 12a EGovG)",
   "tags": ["Umwelt", "Umweltdaten", "Klima", "Portale"],
@@ -22,7 +22,7 @@
   "sections": [
     {
       "heading": "Überblick",
-      "text": "Das Umweltbundesamt bündelt unter „Daten zur Umwelt“ Messreihen, Diagramme, Karten, Infografiken und Indikatoren in zwölf Themenfeldern, darunter Klima, Energie, Luft, Wasser, Boden, Ressourcen und Verkehr. Die Datensuche umfasst rund 2.080 Treffer (u. a. XLSX, CSV, PDF, PNG).",
+      "text": "Das Portal bündelt Messreihen, Diagramme, Karten, Infografiken und Indikatoren in zwölf Themenfeldern, darunter Klima, Energie, Luft, Wasser, Boden, Ressourcen und Verkehr. Die Datensuche umfasst rund 2.080 Treffer (u. a. XLSX, CSV, PDF, PNG).",
       "items": []
     },
     {
