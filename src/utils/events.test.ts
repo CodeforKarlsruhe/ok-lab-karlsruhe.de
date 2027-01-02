@@ -125,6 +125,35 @@ describe('events utils', () => {
       expect(decoded).toContain('DTEND:20260314T210000');
       expect(decoded).toContain('END:VCALENDAR');
     });
+
+    it('appends the detail URL to DESCRIPTION and emits URL when provided', () => {
+      const icsUri = createIcsDownload(
+        'Open Lab',
+        'Offenes Treffen',
+        'Impact Hub',
+        '2027-01-12',
+        '19:00',
+        '21:00',
+        'https://ok-lab-karlsruhe.de/events/open-lab'
+      );
+      const decoded = decodeURIComponent(icsUri.replace('data:text/calendar;charset=utf-8,', ''));
+      expect(decoded).toContain(
+        'DESCRIPTION:Offenes Treffen\\n\\nMehr Infos: https://ok-lab-karlsruhe.de/events/open-lab'
+      );
+      expect(decoded).toContain('URL:https://ok-lab-karlsruhe.de/events/open-lab');
+
+      const parsed = parseEventDatesList({
+        id: 'open-lab',
+        title: 'Open Lab',
+        dates: ['2027-01-12'],
+        startTime: '19:00',
+      });
+      const parsedDecoded = decodeURIComponent(
+        parsed[0].icsUrl.replace('data:text/calendar;charset=utf-8,', '')
+      );
+      expect(parsedDecoded).toContain('Mehr Infos: https://ok-lab-karlsruhe.de/events/open-lab');
+      expect(parsedDecoded).toContain('URL:https://ok-lab-karlsruhe.de/events/open-lab');
+    });
   });
 
   describe('getSeriesInfo', () => {
@@ -624,14 +653,16 @@ describe('events utils', () => {
       expect(unfolded).toContain('URL:https://ok-lab-karlsruhe.de/events/open-lab');
       expect(unfolded).toContain('URL:https://ok-lab-karlsruhe.de/events/odd27');
       expect(unfolded).toContain(
-        'DESCRIPTION:Treffen\\, Austausch\\; Orga \\\\ Planung Mehr Infos'
+        'DESCRIPTION:Treffen\\, Austausch\\; Orga \\\\ Planung Mehr Infos\\n\\nMehr Infos: https://ok-lab-karlsruhe.de/events/open-lab'
       );
       expect(unfolded).toContain('LOCATION:Impact Hub\\, Kaiserstraße 97');
       expect(unfolded).not.toContain('no-date');
-      // Events without teaser/location omit empty DESCRIPTION/LOCATION lines.
+      // Events without teaser still include the detail link in DESCRIPTION and omit empty LOCATION.
       const oddBlock = unfolded.split('BEGIN:VEVENT').find((b) => b.includes('odd27-2027-03-06'));
       expect(oddBlock).toBeDefined();
-      expect(oddBlock).not.toContain('DESCRIPTION:');
+      expect(oddBlock).toContain(
+        'DESCRIPTION:Mehr Infos: https://ok-lab-karlsruhe.de/events/odd27'
+      );
       expect(oddBlock).not.toContain('LOCATION:');
     });
 

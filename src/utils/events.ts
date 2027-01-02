@@ -651,6 +651,14 @@ function escapeIcsText(str: string): string {
     .replace(/\r?\n/g, ' ');
 }
 
+function buildIcsDescription(text: string, url?: string): string {
+  const cleanText = escapeIcsText(text.trim());
+  const cleanUrl = (url || '').trim();
+  if (!cleanUrl) return cleanText;
+  const linkLine = `Mehr Infos: ${escapeIcsText(cleanUrl)}`;
+  return cleanText ? `${cleanText}\\n\\n${linkLine}` : linkLine;
+}
+
 export interface ParsedTimePoint {
   h: number;
   m: number;
@@ -708,7 +716,8 @@ export function createIcsDownload(
   location: string,
   dateStr: string,
   startTime = '19:00',
-  endTime?: string | null
+  endTime?: string | null,
+  url?: string
 ): string {
   const cleanDate = dateStr.replace(/[^0-9]/g, '').slice(0, 8);
   const { start, end } = parseEventTimeRange(startTime, endTime);
@@ -755,8 +764,9 @@ export function createIcsDownload(
     `DTSTART:${dtStart}`,
     `DTEND:${dtEnd}`,
     `SUMMARY:${escapeIcsText(title)}`,
-    `DESCRIPTION:${escapeIcsText(desc)}`,
+    `DESCRIPTION:${buildIcsDescription(desc, url)}`,
     `LOCATION:${escapeIcsText(location)}`,
+    ...(url?.trim() ? [`URL:${url.trim()}`] : []),
     'STATUS:CONFIRMED',
     'END:VEVENT',
     'END:VCALENDAR',
@@ -860,7 +870,7 @@ export function buildEventsIcsFeed(
         dtStartLine,
         dtEndLine,
         `SUMMARY:${escapeIcsText(title)}`,
-        ...(teaser ? [`DESCRIPTION:${escapeIcsText(teaser)}`] : []),
+        `DESCRIPTION:${buildIcsDescription(teaser, eventUrl)}`,
         ...(location ? [`LOCATION:${escapeIcsText(location)}`] : []),
         `URL:${eventUrl}`,
         'STATUS:CONFIRMED',
@@ -936,8 +946,13 @@ export function buildEventsIcsFeed(
 /**
  * Parses upcoming & past dates with calendar links for recurring event cards or detail pages.
  */
-export function parseEventDatesList(ev: EventLike | null | undefined): ParsedEventDate[] {
+export function parseEventDatesList(
+  ev: EventLike | null | undefined,
+  siteUrl = 'https://ok-lab-karlsruhe.de'
+): ParsedEventDate[] {
   if (!ev) return [];
+  const id = getEventId(ev);
+  const eventUrl = id ? `${siteUrl.replace(/\/$/, '')}/events/${id}` : undefined;
   const data = unwrapEventData(ev);
   const flat = ev as EventDataLike;
   const rawList: EventDateValue[] =
@@ -985,7 +1000,15 @@ export function parseEventDatesList(ev: EventLike | null | undefined): ParsedEve
       formatted,
       time,
       isUpcoming: timestamp >= todayMidnight,
-      icsUrl: createIcsDownload(title, desc, location, dStr, startTime ?? undefined, endTime),
+      icsUrl: createIcsDownload(
+        title,
+        desc,
+        location,
+        dStr,
+        startTime ?? undefined,
+        endTime,
+        eventUrl
+      ),
     };
   });
 }
