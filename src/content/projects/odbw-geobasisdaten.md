@@ -25,7 +25,6 @@ organizationIds:
   - lubw
 datasetIds: []
 relatedProjectIds:
-  - opendata-seminar
   - opendata-karlsruhe
   - odportals
 externalLinks:
