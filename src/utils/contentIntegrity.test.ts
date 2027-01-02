@@ -162,16 +162,16 @@ describe('content integrity', () => {
   it('stores all Keystatic images on disk and under each collection entry slug directory', async () => {
     const [projects, datasets, persons, events, blog, portale, home, about, presse] =
       await Promise.all([
-      reader.collections.projects.all(),
-      reader.collections.datasets.all(),
-      reader.collections.persons.all(),
-      reader.collections.events.all(),
-      reader.collections.blog.all(),
-      reader.collections.portale.all(),
-      reader.singletons.home.read(),
-      reader.singletons.about.read(),
-      reader.singletons.presse.read(),
-    ]);
+        reader.collections.projects.all(),
+        reader.collections.datasets.all(),
+        reader.collections.persons.all(),
+        reader.collections.events.all(),
+        reader.collections.blog.all(),
+        reader.collections.portale.all(),
+        reader.singletons.home.read(),
+        reader.singletons.about.read(),
+        reader.singletons.presse.read(),
+      ]);
 
     const invalid: string[] = [];
     const checkImage = (from: string, value: string | null | undefined, expectedPrefix: string) => {
