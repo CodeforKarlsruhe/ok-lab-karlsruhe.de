@@ -27,8 +27,6 @@ interface Props {
   organizationIds?: string[];
   image?: string | null;
   imageAlt?: string;
-  isRepresentative?: boolean;
-  moreCount?: number;
   slim?: boolean;
   class?: string;
   [key: string]: unknown;
@@ -52,8 +50,6 @@ const {
   organizationIds: propOrganizationIds,
   image: propImage,
   imageAlt: propImageAlt,
-  isRepresentative = true,
-  moreCount: _moreCount,
   slim = false,
   class: className = '',
   ...rest
@@ -125,10 +121,9 @@ const displayTime = time && time.trim() ? time.trim() : 'TBA';
   location={location}
   tags={tags}
   actionText="Details ansehen"
-  class={`event-card ${!isRepresentative ? 'series-follower' : ''} ${className}`}
+  class={`event-card ${className}`}
   data-id={id}
   data-series={series || ''}
-  data-is-representative={isRepresentative ? 'true' : 'false'}
   data-category={category || ''}
   data-organizers={(organizationIds || []).join(',')}
   data-date={date || ''}
