@@ -1,8 +1,14 @@
 import type { CalendarEvent } from '../utils/events';
 
 export interface FullCalendarEventClickInfo {
+  el: HTMLElement;
   event: {
     url?: string;
+    start?: Date | null;
+    extendedProps?: {
+      eventId?: string;
+      viewScope?: 'month-list' | 'week';
+    };
   };
   jsEvent: MouseEvent;
 }

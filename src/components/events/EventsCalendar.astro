@@ -1,5 +1,4 @@
 ---
-import Button from '../ui/Button.astro';
 import type { CalendarEvent } from '../../utils/events';
 
 interface Props {
@@ -10,48 +9,54 @@ const { calendarEvents } = Astro.props;
 ---
 
 <div class="events-calendar-panel" id="view-calendar" hidden>
-  <div class="calendar-card">
-    <header>
-      <div>
-        <h3>Kalenderübersicht</h3>
-        <p>Alle Workshops, Meetups und Plenumstermine des OK Lab Karlsruhe.</p>
-      </div>
-      <div class="ics-subscribe">
-        <Button
-          variant="secondary"
-          size="sm"
-          href="https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export"
-          external={true}
-        >
-          <svg
-            slot="icon-left"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>ICS-Kalender abonnieren</span>
-          <span class="link-arrow"></span>
-        </Button>
-      </div>
-    </header>
-
-    <div id="calendar-next-bar" class="calendar-next-bar" hidden>
-      <button type="button" id="calendar-next-btn" class="calendar-next-btn">
-        <span id="calendar-next-label"></span>
+  <div id="calendar-next-bar" class="calendar-next-bar" hidden>
+    <button type="button" id="calendar-next-btn" class="calendar-next-btn" hidden>
+      <span id="calendar-next-label"></span>
+    </button>
+    <div id="calendar-empty-notice" class="calendar-empty-notice" hidden>
+      <span>Keine passenden Termine</span>
+      <button type="button" id="calendar-reset-btn" class="calendar-reset-btn">
+        Filter zurücksetzen
       </button>
     </div>
+  </div>
 
-    <div id="calendar-root"></div>
+  <div id="calendar-root"></div>
+
+  <div id="calendar-event-overlay" class="calendar-event-overlay" hidden>
+    <div class="calendar-event-backdrop" id="calendar-event-backdrop"></div>
+    <div
+      id="calendar-event-dialog"
+      class="calendar-event-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Termindetails"
+      tabindex="-1"
+    >
+      <div class="calendar-drawer-handle" aria-hidden="true"></div>
+      <button
+        type="button"
+        id="calendar-event-close"
+        class="calendar-event-close"
+        aria-label="Schließen"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="calendar-event-card-slot" class="calendar-event-card-slot"></div>
+    </div>
   </div>
 </div>
 
@@ -67,6 +72,7 @@ const { calendarEvents } = Astro.props;
   } from '../../types/globals';
   import {
     computeWeekTimeBounds,
+    dimCalendarEventsByIds,
     filterCalendarEventsByIds,
     findNextUpcomingCalendarEvent,
     hasCalendarEventsInRange,
@@ -86,22 +92,42 @@ const { calendarEvents } = Astro.props;
 
   let calendarInstance: FullCalendarInstance | null = null;
   let initPromise: Promise<void> | null = null;
-  let nextBarBound = false;
+  let uiBound = false;
+  let resizeObserver: ResizeObserver | null = null;
+  let resizeRaf = 0;
+
   let allEvents: CalendarEvent[] = [];
-  let filteredAllEvents: CalendarEvent[] = [];
-  let filteredMonthListEvents: CalendarEvent[] = [];
-  let filteredWeekEvents: CalendarEvent[] = [];
+  let allWeekEvents: CalendarEvent[] = [];
+  let dimmedMonthListEvents: CalendarEvent[] = [];
+  let dimmedWeekEvents: CalendarEvent[] = [];
+  let matchingAllEvents: CalendarEvent[] = [];
+  let matchingMonthListEvents: CalendarEvent[] = [];
+  let matchingWeekEvents: CalendarEvent[] = [];
   let currentNextEvent: ReturnType<typeof findNextUpcomingCalendarEvent> = null;
-  let activeEventMode: 'week' | 'other' = 'other';
+
+  let activeEventMode: 'month' | 'week' | 'year' = 'month';
   let lastSlotMin = '';
   let lastSlotMax = '';
   let lastContentHeight: number | 'auto' | undefined = undefined;
   let lastFilterKey: string | null = null;
+  let lastTriggerEl: HTMLElement | null = null;
 
   function readTargetView(): FullCalendarViewType {
     const raw = document.getElementById('view-calendar')?.dataset.calendarView;
     if (raw === 'timeGridWeek' || raw === 'listYear') return raw;
     return 'dayGridMonth';
+  }
+
+  function viewTypeToMode(viewType: string): 'month' | 'week' | 'year' {
+    if (viewType === 'timeGridWeek') return 'week';
+    if (viewType === 'listYear') return 'year';
+    return 'month';
+  }
+
+  function eventsForMode(mode: 'month' | 'week' | 'year'): CalendarEvent[] {
+    if (mode === 'week') return dimmedWeekEvents;
+    if (mode === 'year') return matchingMonthListEvents;
+    return dimmedMonthListEvents;
   }
 
   function computeFilteredSets(): boolean {
@@ -111,14 +137,19 @@ const { calendarEvents } = Astro.props;
     lastFilterKey = filterKey;
 
     const idSet = Array.isArray(visibleIds) ? new Set(visibleIds) : null;
-    filteredAllEvents = filterCalendarEventsByIds(allEvents, idSet);
-    filteredMonthListEvents = filteredAllEvents.filter(
+    matchingAllEvents = filterCalendarEventsByIds(allEvents, idSet);
+    matchingMonthListEvents = matchingAllEvents.filter(
       (ev) => ev.extendedProps?.viewScope !== 'week'
     );
-    filteredWeekEvents = filteredAllEvents.filter(
+    matchingWeekEvents = matchingAllEvents.filter(
       (ev) => ev.extendedProps?.viewScope !== 'month-list'
     );
-    currentNextEvent = findNextUpcomingCalendarEvent(filteredAllEvents);
+
+    const dimmedAll = dimCalendarEventsByIds(allEvents, idSet);
+    dimmedMonthListEvents = dimmedAll.filter((ev) => ev.extendedProps?.viewScope !== 'week');
+    dimmedWeekEvents = dimmedAll.filter((ev) => ev.extendedProps?.viewScope !== 'month-list');
+
+    currentNextEvent = findNextUpcomingCalendarEvent(matchingAllEvents);
 
     const nextBtn = document.getElementById('calendar-next-btn');
     const nextLabel = document.getElementById('calendar-next-label');
@@ -142,19 +173,19 @@ const { calendarEvents } = Astro.props;
     forceEventRefresh: boolean
   ) {
     if (!calendarInstance) return;
-    const nextMode: 'week' | 'other' = viewType === 'timeGridWeek' ? 'week' : 'other';
+    const nextMode = viewTypeToMode(viewType);
 
     if (nextMode !== activeEventMode || forceEventRefresh) {
       activeEventMode = nextMode;
-      calendarInstance.setOption(
-        'events',
-        nextMode === 'week' ? filteredWeekEvents : filteredMonthListEvents
-      );
+      calendarInstance.setOption('events', eventsForMode(nextMode));
     }
 
     if (viewType === 'timeGridWeek') {
+      const boundsSource = hasCalendarEventsInRange(matchingWeekEvents, rangeStart, rangeEnd)
+        ? matchingWeekEvents
+        : allWeekEvents;
       const { slotMinTime, slotMaxTime } = computeWeekTimeBounds(
-        filteredWeekEvents,
+        boundsSource,
         rangeStart,
         rangeEnd
       );
@@ -176,14 +207,186 @@ const { calendarEvents } = Astro.props;
     }
 
     const nextBar = document.getElementById('calendar-next-bar');
-    if (nextBar) {
-      const visibleEvents =
-        viewType === 'timeGridWeek' ? filteredWeekEvents : filteredMonthListEvents;
-      const showNext =
-        Boolean(currentNextEvent) &&
-        (viewType === 'dayGridMonth' || viewType === 'timeGridWeek') &&
-        !hasCalendarEventsInRange(visibleEvents, rangeStart, rangeEnd);
-      nextBar.hidden = !showNext;
+    const nextBtn = document.getElementById('calendar-next-btn');
+    const emptyNotice = document.getElementById('calendar-empty-notice');
+    if (nextBar && nextBtn && emptyNotice) {
+      if (viewType !== 'dayGridMonth' && viewType !== 'timeGridWeek') {
+        nextBar.hidden = true;
+        return;
+      }
+
+      if (matchingAllEvents.length === 0) {
+        nextBtn.hidden = true;
+        emptyNotice.hidden = false;
+        nextBar.hidden = false;
+      } else {
+        const matchingVisibleEvents =
+          viewType === 'timeGridWeek' ? matchingWeekEvents : matchingMonthListEvents;
+        const showNext =
+          Boolean(currentNextEvent) &&
+          !hasCalendarEventsInRange(matchingVisibleEvents, rangeStart, rangeEnd);
+        emptyNotice.hidden = true;
+        nextBtn.hidden = !showNext;
+        nextBar.hidden = !showNext;
+      }
+    }
+  }
+
+  function closeEventOverlay(restoreFocus = true) {
+    const overlay = document.getElementById('calendar-event-overlay');
+    const dialog = document.getElementById('calendar-event-dialog');
+    if (!overlay || overlay.hidden) return;
+
+    overlay.classList.remove('is-open', 'is-drawer');
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    if (dialog) {
+      dialog.style.top = '';
+      dialog.style.left = '';
+    }
+    if (restoreFocus && lastTriggerEl?.isConnected) {
+      lastTriggerEl.focus();
+    }
+    lastTriggerEl = null;
+  }
+
+  function openEventOverlay(info: FullCalendarEventClickInfo) {
+    const overlay = document.getElementById('calendar-event-overlay');
+    const dialog = document.getElementById('calendar-event-dialog');
+    const slot = document.getElementById('calendar-event-card-slot');
+    const closeBtn = document.getElementById('calendar-event-close');
+    if (!overlay || !dialog || !slot) return;
+
+    const rawUrl = info.event.url || '';
+    const eventId =
+      info.event.extendedProps?.eventId || rawUrl.replace(/^\/events\//, '').replace(/\/$/, '');
+    const sourceCard = eventId
+      ? document.querySelector<HTMLElement>(
+          `#events-cards-view .event-card[data-id="${CSS.escape(eventId)}"]`
+        )
+      : null;
+
+    if (!sourceCard) {
+      if (rawUrl) window.location.href = rawUrl;
+      return;
+    }
+
+    const clone = sourceCard.cloneNode(true) as HTMLElement;
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    clone.style.display = 'flex';
+
+    if (info.event.start instanceof Date && !Number.isNaN(info.event.start.getTime())) {
+      const startDate = info.event.start;
+      const dayEl = clone.querySelector('.entity-card-date .date-day');
+      const monthEl = clone.querySelector('.entity-card-date .date-month');
+      const yearEl = clone.querySelector<HTMLElement>('.entity-card-date .date-year');
+      if (dayEl) dayEl.textContent = String(startDate.getDate()).padStart(2, '0');
+      if (monthEl) {
+        monthEl.textContent = startDate
+          .toLocaleString('de-DE', { month: 'short' })
+          .replace('.', '')
+          .toUpperCase();
+      }
+      if (yearEl) {
+        const y = startDate.getFullYear();
+        const isCurrentYear = y === new Date().getFullYear();
+        yearEl.textContent = isCurrentYear ? '' : String(y);
+        yearEl.hidden = isCurrentYear;
+      }
+    }
+
+    slot.innerHTML = '';
+    slot.appendChild(clone);
+    lastTriggerEl = info.el;
+
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    overlay.classList.remove('is-open');
+    overlay.classList.toggle('is-drawer', isMobile);
+    overlay.hidden = false;
+
+    if (isMobile) {
+      dialog.style.top = '';
+      dialog.style.left = '';
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => overlay.classList.add('is-open'));
+    } else {
+      document.body.style.overflow = '';
+      const anchor = info.el.getBoundingClientRect();
+      const margin = 12;
+      const gap = 10;
+      const width = dialog.offsetWidth || 340;
+      const height = dialog.offsetHeight || 380;
+
+      let left: number;
+      if (anchor.right + gap + width <= window.innerWidth - margin) {
+        left = anchor.right + gap;
+      } else if (anchor.left - gap - width >= margin) {
+        left = anchor.left - gap - width;
+      } else {
+        left = anchor.left + anchor.width / 2 - width / 2;
+      }
+      left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
+
+      const top = Math.max(margin, Math.min(anchor.top, window.innerHeight - height - margin));
+      dialog.style.left = `${Math.round(left)}px`;
+      dialog.style.top = `${Math.round(top)}px`;
+      requestAnimationFrame(() => overlay.classList.add('is-open'));
+    }
+
+    (closeBtn || dialog).focus({ preventScroll: true });
+  }
+
+  function bindCalendarUiOnce() {
+    if (uiBound) return;
+    uiBound = true;
+
+    document.getElementById('calendar-next-btn')?.addEventListener('click', () => {
+      if (currentNextEvent) {
+        calendarInstance?.gotoDate(currentNextEvent.date);
+      }
+    });
+
+    document.getElementById('calendar-reset-btn')?.addEventListener('click', () => {
+      document.getElementById('btn-reset-events')?.click();
+    });
+
+    document.getElementById('calendar-event-backdrop')?.addEventListener('click', () => {
+      closeEventOverlay();
+    });
+
+    document.getElementById('calendar-event-close')?.addEventListener('click', () => {
+      closeEventOverlay();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeEventOverlay();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      const overlay = document.getElementById('calendar-event-overlay');
+      if (overlay && !overlay.hidden && !overlay.classList.contains('is-drawer')) {
+        closeEventOverlay(false);
+      }
+    });
+
+    const viewCalendar = document.getElementById('view-calendar');
+    if (viewCalendar && typeof ResizeObserver !== 'undefined') {
+      let lastWidth = 0;
+      resizeObserver = new ResizeObserver((entries) => {
+        if (!calendarInstance || viewCalendar.hidden) return;
+        const width = Math.round(entries[0]?.contentRect.width || 0);
+        if (width <= 0 || width === lastWidth) return;
+        lastWidth = width;
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => {
+          calendarInstance?.updateSize();
+          resizeRaf = 0;
+        });
+      });
+      resizeObserver.observe(viewCalendar);
     }
   }
 
@@ -212,20 +415,12 @@ const { calendarEvents } = Astro.props;
       }
 
       allEvents = window.__CALENDAR_EVENTS || [];
+      allWeekEvents = allEvents.filter((ev) => ev.extendedProps?.viewScope !== 'month-list');
       lastFilterKey = null;
       computeFilteredSets();
+      bindCalendarUiOnce();
 
-      const nextBtn = document.getElementById('calendar-next-btn');
-      if (nextBtn && !nextBarBound) {
-        nextBarBound = true;
-        nextBtn.addEventListener('click', () => {
-          if (currentNextEvent) {
-            calendarInstance?.gotoDate(currentNextEvent.date);
-          }
-        });
-      }
-
-      activeEventMode = initialView === 'timeGridWeek' ? 'week' : 'other';
+      activeEventMode = viewTypeToMode(initialView);
       lastSlotMin = '';
       lastSlotMax = '';
       lastContentHeight = undefined;
@@ -234,9 +429,9 @@ const { calendarEvents } = Astro.props;
         initialView,
         locale: 'de',
         headerToolbar: {
-          left: 'prev,next today',
-          center: 'title',
-          right: '',
+          left: 'title',
+          center: '',
+          right: 'today prev,next',
         },
         buttonText: {
           today: 'Heute',
@@ -246,15 +441,13 @@ const { calendarEvents } = Astro.props;
           list: 'Jahr',
         },
         eventDisplay: 'block',
-        events: activeEventMode === 'week' ? filteredWeekEvents : filteredMonthListEvents,
+        events: eventsForMode(activeEventMode),
         eventColor:
           getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() ||
           '#e8581c',
         eventClick: function (info: FullCalendarEventClickInfo) {
-          if (info.event.url) {
-            info.jsEvent.preventDefault();
-            window.location.href = info.event.url;
-          }
+          info.jsEvent.preventDefault();
+          openEventOverlay(info);
         },
         datesSet: function (info: FullCalendarDatesSetInfo) {
           applyCalendarViewAndChrome(info.view.type, info.start, info.end, false);
@@ -269,7 +462,10 @@ const { calendarEvents } = Astro.props;
 
   async function syncCalendar() {
     const viewCalendar = document.getElementById('view-calendar');
-    if (!viewCalendar || viewCalendar.hidden) return;
+    if (!viewCalendar || viewCalendar.hidden) {
+      closeEventOverlay(false);
+      return;
+    }
 
     const targetView = readTargetView();
     await initCalendarIfNeeded(targetView);
@@ -278,6 +474,7 @@ const { calendarEvents } = Astro.props;
     const latestView = readTargetView();
     const filterChanged = computeFilteredSets();
     if (calendarInstance.view.type !== latestView) {
+      closeEventOverlay(false);
       calendarInstance.changeView(latestView);
     }
     applyCalendarViewAndChrome(
@@ -306,41 +503,15 @@ const { calendarEvents } = Astro.props;
     display: none;
   }
 
-  .calendar-card {
-    background: var(--color-surface);
-    border-radius: 12px;
-    border: 1px solid var(--color-border);
-    padding: 2rem;
-    box-shadow: var(--shadow-card);
+  .events-calendar-panel {
     color: var(--color-text);
-  }
-
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-  }
-
-  h3 {
-    margin: 0 0 0.25rem;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--color-text);
-  }
-
-  p {
-    margin: 0;
-    color: var(--color-text-secondary);
-    font-size: 0.9rem;
   }
 
   .calendar-next-bar {
     display: flex;
     justify-content: flex-end;
-    margin: -0.75rem 0 1rem;
+    align-items: center;
+    margin: 0 0 0.75rem;
   }
 
   .calendar-next-bar[hidden] {
@@ -354,7 +525,7 @@ const { calendarEvents } = Astro.props;
     padding: 0.35rem 0.75rem;
     border-radius: 999px;
     border: 1px solid var(--color-border);
-    background: var(--color-surface-sunken);
+    background: var(--color-surface);
     color: var(--color-primary);
     font-family: inherit;
     font-size: 0.82rem;
@@ -363,6 +534,10 @@ const { calendarEvents } = Astro.props;
     transition:
       border-color 150ms ease,
       background-color 150ms ease;
+  }
+
+  .calendar-next-btn[hidden] {
+    display: none;
   }
 
   .calendar-next-btn:hover {
@@ -375,12 +550,48 @@ const { calendarEvents } = Astro.props;
     outline-offset: 2px;
   }
 
-  /* FullCalendar dark mode and design system adaptation */
-  .calendar-card :global(.fc) {
+  .calendar-empty-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.3rem 0.35rem 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: 0.82rem;
+  }
+
+  .calendar-empty-notice[hidden] {
+    display: none;
+  }
+
+  .calendar-reset-btn {
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-sunken);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .calendar-reset-btn:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-hover);
+  }
+
+  /* FullCalendar design system adaptation */
+  .events-calendar-panel :global(.fc) {
     --fc-page-bg-color: transparent;
     --fc-neutral-bg-color: var(--color-surface-sunken);
     --fc-neutral-text-color: var(--color-text-secondary);
-    --fc-border-color: var(--color-border);
+    --fc-border-color: color-mix(in srgb, var(--color-border) 65%, transparent);
     --fc-button-text-color: var(--color-text);
     --fc-button-bg-color: var(--color-surface);
     --fc-button-border-color: var(--color-border);
@@ -391,82 +602,197 @@ const { calendarEvents } = Astro.props;
     --fc-event-bg-color: var(--color-primary);
     --fc-event-border-color: var(--color-primary);
     --fc-event-text-color: #ffffff;
-    --fc-today-bg-color: var(--color-primary-light);
+    --fc-today-bg-color: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
     color: var(--color-text);
     font-family: inherit;
   }
 
-  .calendar-card :global(.fc .fc-toolbar-title) {
-    color: var(--color-text);
-    font-size: 1.25rem;
-    font-weight: 600;
+  .events-calendar-panel :global(.fc .fc-header-toolbar) {
+    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    align-items: center;
   }
 
-  .calendar-card :global(.fc .fc-button) {
+  .events-calendar-panel :global(.fc .fc-toolbar-title) {
+    color: var(--color-text);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .events-calendar-panel :global(.fc .fc-toolbar-chunk:empty) {
+    display: none;
+  }
+
+  .events-calendar-panel :global(.fc .fc-toolbar-chunk:last-child) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .events-calendar-panel :global(.fc .fc-toolbar-chunk:last-child .fc-button-group) {
+    gap: 0.35rem;
+  }
+
+  .events-calendar-panel :global(.fc .fc-toolbar-chunk:last-child .fc-button-group > .fc-button) {
+    margin-left: 0;
+    border-radius: var(--radius-md, 6px);
+  }
+
+  .events-calendar-panel :global(.fc .fc-button) {
+    height: 32px;
+    padding: 0 0.7rem;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     color: var(--color-text);
     font-family: inherit;
-    font-size: 0.85rem;
-    border-radius: 6px;
-    box-shadow: var(--shadow-xs);
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: var(--radius-md, 6px);
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition:
       background-color 150ms ease,
       border-color 150ms ease,
       color 150ms ease;
   }
 
-  .calendar-card :global(.fc .fc-button:hover) {
+  .events-calendar-panel :global(.fc .fc-button .fc-icon) {
+    font-size: 1rem;
+  }
+
+  .events-calendar-panel :global(.fc .fc-button:hover) {
     background: var(--color-surface-hover);
     border-color: var(--color-border-strong);
     color: var(--color-text);
   }
 
-  .calendar-card :global(.fc .fc-button-primary:not(:disabled).fc-button-active),
-  .calendar-card :global(.fc .fc-button-primary:not(:disabled):active) {
+  .events-calendar-panel :global(.fc .fc-button-primary:not(:disabled).fc-button-active),
+  .events-calendar-panel :global(.fc .fc-button-primary:not(:disabled):active) {
     background: var(--color-primary);
     border-color: var(--color-primary);
     color: #ffffff;
   }
 
-  .calendar-card :global(.fc .fc-button-primary:disabled) {
+  .events-calendar-panel :global(.fc .fc-button-primary:disabled) {
     background: var(--color-surface-sunken);
     border-color: var(--color-border);
     color: var(--color-text-muted);
+    opacity: 0.65;
   }
 
-  .calendar-card :global(.fc .fc-toolbar-chunk:empty) {
-    display: none;
+  /* Modernized calendar container */
+  .events-calendar-panel :global(.fc .fc-scrollgrid),
+  .events-calendar-panel :global(.fc .fc-list) {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-xs);
   }
 
-  .calendar-card :global(.fc-theme-standard td),
-  .calendar-card :global(.fc-theme-standard th) {
-    border-color: var(--color-border);
+  .events-calendar-panel :global(.fc .fc-scrollgrid-section > td),
+  .events-calendar-panel :global(.fc .fc-scrollgrid-section > th) {
+    border-right: 0;
   }
 
-  .calendar-card :global(.fc .fc-col-header-cell-cushion),
-  .calendar-card :global(.fc .fc-daygrid-day-number) {
+  .events-calendar-panel :global(.fc .fc-scrollgrid-section:last-child > td) {
+    border-bottom: 0;
+  }
+
+  .events-calendar-panel :global(.fc .fc-scrollgrid-sync-table) {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .events-calendar-panel :global(.fc-theme-standard td),
+  .events-calendar-panel :global(.fc-theme-standard th) {
+    border-color: var(--fc-border-color);
+  }
+
+  .events-calendar-panel :global(.fc th.fc-col-header-cell) {
+    background: color-mix(in srgb, var(--color-surface-sunken) 55%, var(--color-surface));
+    padding: 0.5rem 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .events-calendar-panel :global(.fc .fc-col-header-cell-cushion) {
+    color: var(--color-text-secondary);
+    padding: 0;
+  }
+
+  .events-calendar-panel :global(.fc .fc-daygrid-day-number) {
     color: var(--color-text);
+    padding: 0.35rem 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
 
-  .calendar-card :global(.fc .fc-day-other .fc-daygrid-day-number) {
+  .events-calendar-panel :global(.fc .fc-day-other .fc-daygrid-day-number) {
     color: var(--color-text-muted);
+    opacity: 0.55;
   }
 
-  .calendar-card :global(.fc .fc-day-today) {
-    background: var(--color-primary-light) !important;
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-day-sat),
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-day-sun) {
+    background: color-mix(in srgb, var(--color-surface-sunken) 35%, transparent);
+  }
+
+  .events-calendar-panel :global(.fc .fc-day-today) {
+    background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface)) !important;
+  }
+
+  .events-calendar-panel :global(.fc .fc-day-today .fc-daygrid-day-number) {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-radius: 999px;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.35rem;
+    margin: 0.25rem 0.35rem 0.1rem;
+    font-weight: 600;
   }
 
   /* Week view: prevent "Ganztägig" axis label from clipping */
-  .calendar-card :global(.fc .fc-timegrid-axis-cushion) {
+  .events-calendar-panel :global(.fc .fc-timegrid-axis-cushion) {
     max-width: none;
     white-space: nowrap;
   }
 
+  .events-calendar-panel :global(.fc .fc-event) {
+    cursor: pointer;
+  }
+
+  /* Filtered-out dimmed events in Month & Week views */
+  .events-calendar-panel :global(.fc-event-filtered-out) {
+    background-color: var(--color-surface-sunken) !important;
+    border-color: var(--color-border) !important;
+    color: var(--color-text-muted) !important;
+    opacity: 0.5;
+  }
+
+  .events-calendar-panel :global(.fc-event-filtered-out .fc-event-main),
+  .events-calendar-panel :global(.fc-event-filtered-out .fc-event-title),
+  .events-calendar-panel :global(.fc-event-filtered-out .fc-event-time) {
+    color: var(--color-text-muted) !important;
+  }
+
+  .events-calendar-panel :global(.fc-event-filtered-out:hover) {
+    opacity: 0.82;
+  }
+
   /* Month view: spanning multi-day bars match single-day block tiles */
-  .calendar-card
+  .events-calendar-panel
     :global(.fc-dayGridMonth-view .fc-daygrid-event-harness-abs .fc-daygrid-block-event),
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(
@@ -474,13 +800,13 @@ const { calendarEvents } = Astro.props;
         )
         .fc-daygrid-block-event
     ) {
-    border-radius: 5px;
-    padding: 0.15rem 0.4rem;
+    border-radius: 6px;
+    padding: 0.15rem 0.45rem;
     font-size: 0.78rem;
     font-weight: 600;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(
@@ -494,7 +820,7 @@ const { calendarEvents } = Astro.props;
     min-width: 0;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(
@@ -506,7 +832,7 @@ const { calendarEvents } = Astro.props;
     white-space: nowrap;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(
@@ -518,7 +844,7 @@ const { calendarEvents } = Astro.props;
     flex: 1 1 auto;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(
@@ -533,25 +859,31 @@ const { calendarEvents } = Astro.props;
   }
 
   /* Year list view design-system adaptation */
-  .calendar-card :global(.fc .fc-list-day-cushion) {
-    background: var(--color-surface-sunken);
+  .events-calendar-panel :global(.fc .fc-list-day-cushion) {
+    background: color-mix(in srgb, var(--color-surface-sunken) 65%, var(--color-surface));
     color: var(--color-text);
+    padding: 0.65rem 1rem;
   }
 
-  .calendar-card :global(.fc .fc-list-event:hover td) {
+  .events-calendar-panel :global(.fc .fc-list-event td) {
+    padding: 0.65rem 1rem;
+  }
+
+  .events-calendar-panel :global(.fc .fc-list-event:hover td) {
     background: var(--color-surface-hover);
   }
 
   /* Month view: single-day events fill 1/1, 1/2, or 1/3 of the day tile; 4+ stay compact */
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day) {
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-day) {
     height: 1px;
   }
 
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-body tbody tr .fc-daygrid-day-frame) {
+  .events-calendar-panel
+    :global(.fc-dayGridMonth-view .fc-daygrid-body tbody tr .fc-daygrid-day-frame) {
     min-height: 120px;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-body
@@ -562,7 +894,7 @@ const { calendarEvents } = Astro.props;
     min-height: 60px;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-body
@@ -573,25 +905,25 @@ const { calendarEvents } = Astro.props;
     min-height: 0;
   }
 
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-frame) {
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-day-frame) {
     display: flex;
     flex-direction: column;
     height: 100%;
   }
 
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-top) {
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-day-top) {
     flex: 0 0 auto;
   }
 
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-frame::before),
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-frame::after),
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-events::before),
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-day-events::after) {
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-day-frame::before),
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-day-frame::after),
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-day-events::before),
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-day-events::after) {
     content: none !important;
     display: none !important;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -611,11 +943,11 @@ const { calendarEvents } = Astro.props;
     flex-direction: column;
     gap: 3px;
     margin: 0;
-    padding: 2px 3px 3px;
+    padding: 2px 4px 4px;
     min-height: 0;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -633,7 +965,7 @@ const { calendarEvents } = Astro.props;
     display: none;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -655,7 +987,7 @@ const { calendarEvents } = Astro.props;
     margin-top: 0;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -674,13 +1006,13 @@ const { calendarEvents } = Astro.props;
     display: flex;
     height: 100%;
     margin: 0;
-    border-radius: 5px;
+    border-radius: 7px;
     box-sizing: border-box;
     overflow: hidden;
-    padding: 0.25rem 0.4rem;
+    padding: 0.3rem 0.45rem;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -701,7 +1033,7 @@ const { calendarEvents } = Astro.props;
     height: 100%;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -725,7 +1057,7 @@ const { calendarEvents } = Astro.props;
     overflow: hidden;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -749,7 +1081,7 @@ const { calendarEvents } = Astro.props;
     white-space: nowrap;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -768,7 +1100,7 @@ const { calendarEvents } = Astro.props;
     overflow: hidden;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -796,7 +1128,7 @@ const { calendarEvents } = Astro.props;
   }
 
   /* 2 events: slightly tighter halves */
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness):not(
@@ -807,9 +1139,10 @@ const { calendarEvents } = Astro.props;
         .fc-daygrid-event
     ) {
     padding: 0.18rem 0.35rem;
+    border-radius: 6px;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness):not(
@@ -822,7 +1155,7 @@ const { calendarEvents } = Astro.props;
     justify-content: center;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(> .fc-daygrid-event-harness ~ .fc-daygrid-event-harness):not(
@@ -840,7 +1173,7 @@ const { calendarEvents } = Astro.props;
   }
 
   /* 3 events: compact single-row thirds */
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(
@@ -858,9 +1191,10 @@ const { calendarEvents } = Astro.props;
         .fc-daygrid-event
     ) {
     padding: 0.1rem 0.35rem;
+    border-radius: 6px;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(
@@ -882,7 +1216,7 @@ const { calendarEvents } = Astro.props;
     gap: 0.25rem;
   }
 
-  .calendar-card
+  .events-calendar-panel
     :global(
       .fc-dayGridMonth-view
         .fc-daygrid-day-events:has(
@@ -904,30 +1238,164 @@ const { calendarEvents } = Astro.props;
     text-overflow: ellipsis;
   }
 
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-block-event) {
-    transition: filter 150ms ease;
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-block-event) {
+    transition:
+      filter 150ms ease,
+      opacity 150ms ease;
   }
 
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-block-event:hover) {
-    filter: brightness(0.92);
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-block-event:hover) {
+    filter: brightness(0.93);
   }
 
-  .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-block-event:focus-visible) {
+  .events-calendar-panel :global(.fc-dayGridMonth-view .fc-daygrid-block-event:focus-visible) {
     outline: 2px solid var(--color-text);
     outline-offset: 1px;
   }
 
+  /* Event Preview Popover (Desktop) & Bottom Drawer (Mobile) */
+  .calendar-event-overlay[hidden] {
+    display: none;
+  }
+
+  .calendar-event-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+  }
+
+  .calendar-event-backdrop {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+  }
+
+  .calendar-event-dialog {
+    position: fixed;
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    border-radius: var(--radius-xl, 12px);
+    box-shadow: var(--shadow-popover);
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+    transition:
+      opacity 140ms ease,
+      transform 140ms ease;
+    outline: none;
+  }
+
+  .calendar-event-overlay.is-open .calendar-event-dialog {
+    opacity: 1;
+    transform: none;
+  }
+
+  .calendar-drawer-handle {
+    display: none;
+  }
+
+  .calendar-event-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 10;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.72);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background-color 150ms ease;
+  }
+
+  .calendar-event-close:hover {
+    background: rgba(15, 23, 42, 0.9);
+  }
+
+  .calendar-event-close:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .calendar-event-card-slot :global(.entity-card) {
+    height: auto;
+  }
+
+  .calendar-event-overlay:not(.is-drawer)
+    .calendar-event-card-slot
+    :global(.entity-card-top-right) {
+    right: 2.75rem;
+  }
+
+  /* Mobile Drawer Mode */
+  .calendar-event-overlay.is-drawer .calendar-event-backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  .calendar-event-overlay.is-drawer .calendar-event-dialog {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    border-radius: 16px 16px 0 0;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: 0.65rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    transform: translateY(100%);
+    opacity: 1;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-sizing: border-box;
+  }
+
+  .calendar-event-overlay.is-drawer.is-open .calendar-event-dialog {
+    transform: translateY(0);
+  }
+
+  .calendar-event-overlay.is-drawer .calendar-drawer-handle {
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-border-strong);
+    margin: 0 auto 0.75rem;
+  }
+
+  .calendar-event-overlay.is-drawer .calendar-event-close {
+    top: 0.7rem;
+    right: 0.85rem;
+    background: var(--color-surface-sunken);
+    color: var(--color-text);
+    border-color: var(--color-border);
+    backdrop-filter: none;
+  }
+
+  .calendar-event-overlay.is-drawer .calendar-event-card-slot {
+    margin-top: 0.85rem;
+  }
+
   @media (max-width: 640px) {
-    .calendar-card :global(.fc .fc-header-toolbar) {
+    .events-calendar-panel :global(.fc .fc-header-toolbar) {
       flex-wrap: wrap;
       gap: 0.5rem;
     }
 
-    .calendar-card :global(.fc-dayGridMonth-view .fc-daygrid-body tbody tr .fc-daygrid-day-frame) {
+    .events-calendar-panel
+      :global(.fc-dayGridMonth-view .fc-daygrid-body tbody tr .fc-daygrid-day-frame) {
       min-height: 90px;
     }
 
-    .calendar-card
+    .events-calendar-panel
       :global(
         .fc-dayGridMonth-view
           .fc-daygrid-body
@@ -938,7 +1406,7 @@ const { calendarEvents } = Astro.props;
       min-height: 45px;
     }
 
-    .calendar-card
+    .events-calendar-panel
       :global(
         .fc-dayGridMonth-view
           .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -956,7 +1424,7 @@ const { calendarEvents } = Astro.props;
       padding: 0.15rem 0.2rem;
     }
 
-    .calendar-card
+    .events-calendar-panel
       :global(
         .fc-dayGridMonth-view
           .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(
@@ -974,7 +1442,7 @@ const { calendarEvents } = Astro.props;
       font-size: 0.62rem;
     }
 
-    .calendar-card
+    .events-calendar-panel
       :global(
         .fc-dayGridMonth-view
           .fc-daygrid-day-events:has(> .fc-daygrid-event-harness):not(

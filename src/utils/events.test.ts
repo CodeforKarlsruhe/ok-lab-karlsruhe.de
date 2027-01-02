@@ -22,6 +22,7 @@ import {
   resolveEventsPageView,
   toFullCalendarView,
   filterCalendarEventsByIds,
+  dimCalendarEventsByIds,
 } from './events';
 
 describe('events utils', () => {
@@ -517,6 +518,33 @@ describe('events utils', () => {
         '/events/open-lab',
       ]);
       expect(filterCalendarEventsByIds(events, new Set())).toEqual([]);
+    });
+
+    it('dims non-matching calendar events without removing them', () => {
+      const events = buildCalendarEvents([
+        {
+          id: 'bfn',
+          title: 'BfN-Tagung',
+          dates: ['2026-11-02'],
+          startTime: '09:00',
+          endTime: '18:00',
+        },
+        {
+          id: 'open-lab',
+          title: 'Open Lab',
+          dates: ['2026-11-10'],
+          startTime: '19:00',
+          endTime: '21:00',
+        },
+      ]);
+      events[0].classNames = ['existing'];
+
+      expect(dimCalendarEventsByIds(events, null)).toBe(events);
+
+      const dimmed = dimCalendarEventsByIds(events, new Set(['open-lab']));
+      expect(dimmed).toHaveLength(2);
+      expect(dimmed[0].classNames).toEqual(['existing', 'fc-event-filtered-out']);
+      expect(dimmed[1].classNames).toBeUndefined();
     });
   });
 });

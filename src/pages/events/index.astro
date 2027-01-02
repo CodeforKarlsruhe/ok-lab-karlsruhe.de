@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/layout/PageHeader.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
 import FilterableGrid from '../../components/ui/FilterableGrid.astro';
 import FilterDropdown from '../../components/ui/FilterDropdown.astro';
 import EventCard from '../../components/cards/EventCard.astro';
@@ -76,7 +78,20 @@ const calendarEvents = buildCalendarEvents(EVENTS);
     <PageHeader
       title="Termine"
       description="Treffen, Workshops und Veranstaltungen rund um Open Data in Karlsruhe."
-    />
+    >
+      <div class="header-actions">
+        <Button
+          variant="outline"
+          size="sm"
+          href="https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export"
+          external
+        >
+          <Icon slot="icon-left" name="calendar" size={14} strokeWidth={2} />
+          <span>ICS-Kalender abonnieren</span>
+          <span class="link-arrow"></span>
+        </Button>
+      </div>
+    </PageHeader>
 
     <div class="main-container">
       <FilterableGrid
@@ -186,8 +201,16 @@ const calendarEvents = buildCalendarEvents(EVENTS);
     border-top: 1px solid var(--color-border);
   }
 
+  .header-actions {
+    margin-top: 1.25rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
   .events-page :global(.filter-row-right) {
     flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .events-view-group {
@@ -263,17 +286,18 @@ const calendarEvents = buildCalendarEvents(EVENTS);
     const btnReset = document.getElementById('btn-reset-events');
 
     function syncActiveViewDisplay() {
+      const isDimmedCalendarView = currentView === 'month' || currentView === 'week';
       const hasMatches = lastVisibleIds.length > 0;
       if (cardsView) cardsView.hidden = currentView !== 'all' || !hasMatches;
       if (calendarView) {
-        calendarView.hidden = currentView === 'all' || !hasMatches;
+        calendarView.hidden = currentView === 'all' || (!hasMatches && !isDimmedCalendarView);
         if (currentView !== 'all') {
           calendarView.dataset.calendarView = toFullCalendarView(currentView);
         }
       }
-      if (noResults) noResults.classList.toggle('hidden', hasMatches);
+      if (noResults) noResults.classList.toggle('hidden', hasMatches || isDimmedCalendarView);
 
-      if (currentView !== 'all' && hasMatches) {
+      if (currentView !== 'all' && (hasMatches || isDimmedCalendarView)) {
         document.dispatchEvent(new CustomEvent('events:calendar-sync'));
       }
     }

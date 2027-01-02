@@ -40,6 +40,7 @@ export interface CalendarEvent {
   end?: string;
   allDay?: boolean;
   url: string;
+  classNames?: string[];
   extendedProps?: {
     eventId?: string;
     viewScope?: 'month-list' | 'week';
@@ -81,6 +82,22 @@ export function filterCalendarEventsByIds(
   return events.filter((ev) => {
     const id = ev.extendedProps?.eventId;
     return typeof id === 'string' && visibleIds.has(id);
+  });
+}
+
+/** Keeps all calendar events visible and marks non-matching ones as filtered out. */
+export function dimCalendarEventsByIds(
+  events: CalendarEvent[],
+  visibleIds: ReadonlySet<string> | null
+): CalendarEvent[] {
+  if (visibleIds === null) return events;
+  return events.map((ev) => {
+    const id = ev.extendedProps?.eventId;
+    if (typeof id === 'string' && visibleIds.has(id)) return ev;
+    return {
+      ...ev,
+      classNames: [...(ev.classNames || []), 'fc-event-filtered-out'],
+    };
   });
 }
 
