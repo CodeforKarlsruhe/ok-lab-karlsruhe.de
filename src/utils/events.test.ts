@@ -13,6 +13,7 @@ import {
   selectHomeMeetupEvents,
   parseEventDatesList,
   formatEventTime,
+  getDisplayEventTime,
   parseEventTimeRange,
   addDaysToIsoDate,
   groupConsecutiveDateStrings,
@@ -211,6 +212,17 @@ describe('events utils', () => {
         end: { h: 17, m: 30, hhmm: '17:30' },
       });
       expect(parseEventTimeRange('TBA', undefined)).toEqual({ start: undefined, end: undefined });
+    });
+
+    it('hides placeholder TBA times only for past events', () => {
+      expect(getDisplayEventTime('TBA', false)).toBeUndefined();
+      expect(getDisplayEventTime('', false)).toBeUndefined();
+      expect(getDisplayEventTime('Uhrzeit folgt', false)).toBeUndefined();
+      expect(getDisplayEventTime('19:00 – 21:00', false)).toBe('19:00 – 21:00');
+      expect(getDisplayEventTime('TBA', true)).toBe('TBA');
+      expect(getDisplayEventTime('', true)).toBe('TBA');
+      expect(getDisplayEventTime('Uhrzeit folgt', true)).toBe('Uhrzeit folgt');
+      expect(getDisplayEventTime('19:00 Uhr', true)).toBe('19:00 Uhr');
     });
   });
 

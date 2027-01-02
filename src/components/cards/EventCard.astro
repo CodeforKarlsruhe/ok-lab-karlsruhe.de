@@ -2,8 +2,10 @@
 import type { CollectionEntry } from 'astro:content';
 import {
   formatEventTime,
+  getDisplayEventTime,
   getEffectiveEventDate,
   getEventDayMonth,
+  isEventUpcoming,
   parseDateSafe,
   type NormalizedEvent,
 } from '../../utils/events';
@@ -104,7 +106,14 @@ const isGuest =
   organizationIds.length > 0 &&
   !organizationIds.includes('ok-lab-karlsruhe');
 const displayCategory = isGuest ? `${category} · Zu Gast` : category;
-const displayTime = time && time.trim() ? time.trim() : 'TBA';
+const todayMidnight = new Date();
+todayMidnight.setHours(0, 0, 0, 0);
+const upcoming = event
+  ? isEventUpcoming(event)
+  : dateObj && !isNaN(dateObj.getTime())
+    ? dateObj.getTime() >= todayMidnight.getTime()
+    : true;
+const displayTime = getDisplayEventTime(time, upcoming);
 ---
 
 <EntityCard
