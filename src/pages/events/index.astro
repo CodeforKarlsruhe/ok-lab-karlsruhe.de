@@ -57,6 +57,13 @@ function serializeDates(ev: (typeof EVENTS)[number]): string {
   );
 }
 
+const ICS_CALENDAR_URL =
+  'https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export';
+const WEBCAL_CALENDAR_URL =
+  'webcal://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export';
+const NEXTCLOUD_WEB_CALENDAR_URL =
+  'https://cloud.ok-lab-karlsruhe.de/apps/calendar/p/xGEf5ogpZXaRnZso';
+
 // Prepare events data for FullCalendar (groups multi-day runs into spanning blocks)
 const calendarEvents = buildCalendarEvents(EVENTS);
 ---
@@ -76,20 +83,94 @@ const calendarEvents = buildCalendarEvents(EVENTS);
 >
   <main class="events-page">
     <PageHeader
+      class="events-page-header"
       title="Termine"
       description="Treffen, Workshops und Veranstaltungen rund um Open Data in Karlsruhe."
     >
       <div class="header-actions">
-        <Button
-          variant="outline"
-          size="sm"
-          href="https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export"
-          external
-        >
-          <Icon slot="icon-left" name="calendar" size={14} strokeWidth={2} />
-          <span>ICS-Kalender abonnieren</span>
-          <span class="link-arrow"></span>
-        </Button>
+        <div class="ics-popover" id="ics-popover">
+          <Button
+            variant="outline"
+            size="sm"
+            type="button"
+            id="ics-subscribe-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="ics-popover-menu"
+          >
+            <Icon slot="icon-left" name="calendar" size={14} strokeWidth={2} />
+            <span>ICS-Kalender abonnieren</span>
+            <svg
+              slot="icon-right"
+              class="ics-chevron"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </Button>
+          <div class="ics-popover-menu" id="ics-popover-menu" role="menu" hidden>
+            <button
+              type="button"
+              class="ics-popover-item"
+              id="ics-copy-btn"
+              role="menuitem"
+              data-copy-url={ICS_CALENDAR_URL}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span id="ics-copy-label">Abo-Link kopieren</span>
+            </button>
+            <a class="ics-popover-item" href={WEBCAL_CALENDAR_URL} role="menuitem">
+              <Icon name="calendar" size={14} strokeWidth={2} />
+              <span>In Kalender-App öffnen</span>
+            </a>
+            <a
+              class="ics-popover-item"
+              href={NEXTCLOUD_WEB_CALENDAR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M2 12h20"></path>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span>Im Web öffnen</span>
+              <span class="link-arrow"></span>
+            </a>
+          </div>
+        </div>
       </div>
     </PageHeader>
 
@@ -201,11 +282,80 @@ const calendarEvents = buildCalendarEvents(EVENTS);
     border-top: 1px solid var(--color-border);
   }
 
+  .events-page :global(header.events-page-header) {
+    overflow: visible;
+    z-index: 30;
+  }
+
   .header-actions {
     margin-top: 1.25rem;
     display: flex;
     gap: 0.75rem;
     flex-wrap: wrap;
+  }
+
+  .ics-popover {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ics-chevron {
+    transition: transform 180ms ease;
+    opacity: 0.75;
+  }
+
+  .ics-popover.is-open .ics-chevron {
+    transform: rotate(180deg);
+  }
+
+  .ics-popover-menu[hidden] {
+    display: none;
+  }
+
+  .ics-popover-menu {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 0;
+    z-index: 40;
+    min-width: 230px;
+    max-width: calc(100vw - 2rem);
+    padding: 0.35rem;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-popover);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .ics-popover-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.65rem;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .ics-popover-item:hover,
+  .ics-popover-item:focus-visible {
+    background: var(--color-surface-hover);
+    outline: none;
   }
 
   .events-page :global(.filter-row-right) {
@@ -478,6 +628,84 @@ const calendarEvents = buildCalendarEvents(EVENTS);
       lastVisibleIds = visibleIds;
       window.__EVENTS_VISIBLE_IDS = visibleIds;
       syncActiveViewDisplay();
+    }
+
+    // ICS subscribe popover
+    const icsPopover = document.getElementById('ics-popover');
+    const icsBtn = document.getElementById('ics-subscribe-btn');
+    const icsMenu = document.getElementById('ics-popover-menu');
+    const icsCopyBtn = document.getElementById('ics-copy-btn');
+    const icsCopyLabel = document.getElementById('ics-copy-label');
+    let icsCopyTimer = 0;
+
+    function setIcsMenuOpen(open: boolean) {
+      if (!icsPopover || !icsBtn || !icsMenu) return;
+      icsPopover.classList.toggle('is-open', open);
+      icsBtn.setAttribute('aria-expanded', String(open));
+      icsMenu.hidden = !open;
+    }
+
+    if (icsBtn && icsMenu) {
+      icsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setIcsMenuOpen(Boolean(icsMenu.hidden));
+      });
+
+      icsMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setIcsMenuOpen(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!(e.target as Element | null)?.closest('#ics-popover')) {
+          setIcsMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !icsMenu.hidden) {
+          setIcsMenuOpen(false);
+          icsBtn.focus();
+        }
+      });
+    }
+
+    if (icsCopyBtn && icsCopyLabel) {
+      icsCopyBtn.addEventListener('click', async () => {
+        const url = icsCopyBtn.dataset.copyUrl || '';
+        if (!url) return;
+        let copied = false;
+        if (navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(url);
+            copied = true;
+          } catch {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          const textarea = document.createElement('textarea');
+          textarea.value = url;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch {
+            copied = false;
+          }
+          textarea.remove();
+        }
+        if (copied) {
+          icsCopyLabel.textContent = 'Link kopiert ✓';
+          if (icsCopyTimer) window.clearTimeout(icsCopyTimer);
+          icsCopyTimer = window.setTimeout(() => {
+            icsCopyLabel.textContent = 'Abo-Link kopieren';
+            icsCopyTimer = 0;
+          }, 2000);
+        }
+      });
     }
 
     syncEventGroups();
