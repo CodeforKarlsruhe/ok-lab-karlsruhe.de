@@ -32,10 +32,7 @@ personIds:
 organizationIds:
   - kit
   - ok-lab-karlsruhe
-projectIds:
-  - odbw-geobasisdaten
-  - opendata-karlsruhe
-  - odportals
+projectIds: []
 datasetIds: []
 externalLinks:
   - name: FORUM-Archivseite (SoSe 2025)

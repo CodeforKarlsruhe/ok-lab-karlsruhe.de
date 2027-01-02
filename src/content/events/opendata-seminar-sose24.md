@@ -32,10 +32,7 @@ personIds:
 organizationIds:
   - kit
   - ok-lab-karlsruhe
-projectIds:
-  - odbw-geobasisdaten
-  - opendata-karlsruhe
-  - odportals
+projectIds: []
 datasetIds: []
 externalLinks:
   - name: KIT-Vorlesungsverzeichnis (SoSe 2024)

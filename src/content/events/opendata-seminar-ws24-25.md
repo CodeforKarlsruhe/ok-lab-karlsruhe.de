@@ -31,10 +31,7 @@ personIds:
 organizationIds:
   - kit
   - ok-lab-karlsruhe
-projectIds:
-  - odbw-geobasisdaten
-  - opendata-karlsruhe
-  - odportals
+projectIds: []
 datasetIds: []
 externalLinks:
   - name: FORUM-Archivseite (WS 2024/25)

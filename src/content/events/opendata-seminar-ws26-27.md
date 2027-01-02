@@ -40,13 +40,9 @@ organizationIds:
   - kit
   - ok-lab-karlsruhe
 projectIds:
-  - odbw-geobasisdaten
-  - opendata-karlsruhe
-  - odportals
-datasetIds:
-  - metadaten-tpka-govdata
-  - ka-umweltdaten
-  - ka-mobilitaet
+  - sensorcity-dashboard
+  - sensorcity
+datasetIds: []
 externalLinks:
   - name: FORUM-Kursseite (WS 2026/27)
     url: https://www.forum.kit.edu/dali_20833.php
