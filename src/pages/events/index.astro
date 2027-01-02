@@ -57,10 +57,9 @@ function serializeDates(ev: (typeof EVENTS)[number]): string {
   );
 }
 
-const ICS_CALENDAR_URL =
-  'https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export';
-const WEBCAL_CALENDAR_URL =
-  'webcal://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export';
+const siteOrigin = (Astro.site?.toString() || 'https://ok-lab-karlsruhe.de').replace(/\/$/, '');
+const ICS_CALENDAR_URL = `${siteOrigin}/events/calendar.ics`;
+const WEBCAL_CALENDAR_URL = ICS_CALENDAR_URL.replace(/^https?:\/\//, 'webcal://');
 const NEXTCLOUD_WEB_CALENDAR_URL =
   'https://cloud.ok-lab-karlsruhe.de/apps/calendar/p/xGEf5ogpZXaRnZso';
 
@@ -117,6 +116,10 @@ const calendarEvents = buildCalendarEvents(EVENTS);
             </svg>
           </Button>
           <div class="ics-popover-menu" id="ics-popover-menu" role="menu" hidden>
+            <a class="ics-popover-item" href={WEBCAL_CALENDAR_URL} role="menuitem">
+              <Icon name="calendar" size={14} strokeWidth={2} />
+              <span>In Kalender-App öffnen</span>
+            </a>
             <button
               type="button"
               class="ics-popover-item"
@@ -140,10 +143,7 @@ const calendarEvents = buildCalendarEvents(EVENTS);
               </svg>
               <span id="ics-copy-label">Abo-Link kopieren</span>
             </button>
-            <a class="ics-popover-item" href={WEBCAL_CALENDAR_URL} role="menuitem">
-              <Icon name="calendar" size={14} strokeWidth={2} />
-              <span>In Kalender-App öffnen</span>
-            </a>
+            <div class="ics-popover-divider" role="separator"></div>
             <a
               class="ics-popover-item"
               href={NEXTCLOUD_WEB_CALENDAR_URL}
@@ -166,7 +166,7 @@ const calendarEvents = buildCalendarEvents(EVENTS);
                 <path d="M2 12h20"></path>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
               </svg>
-              <span>Im Web öffnen</span>
+              <span>Nextcloud-Kalender</span>
               <span class="link-arrow"></span>
             </a>
           </div>
@@ -356,6 +356,12 @@ const calendarEvents = buildCalendarEvents(EVENTS);
   .ics-popover-item:focus-visible {
     background: var(--color-surface-hover);
     outline: none;
+  }
+
+  .ics-popover-divider {
+    height: 1px;
+    margin: 0.25rem 0.35rem;
+    background: var(--color-border);
   }
 
   .events-page :global(.filter-row-right) {

@@ -12,9 +12,7 @@ const regularMeetings = allEvents.filter((e) => e.data.isRegularMeeting);
 const openLabEvent = regularMeetings.find((e) => e.id === 'open-lab');
 const hacktEvent = regularMeetings.find((e) => e.id === 'okl-hackt');
 
-const calendarFeedUrl =
-  openLabEvent?.data.externalLinks?.find((l) => l.name?.toLowerCase().includes('ical'))?.url ||
-  'https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export';
+const calendarFeedUrl = '/events/calendar.ics';
 
 const aboutEntry = await getEntry('pages', 'about');
 const about = aboutEntry?.data;

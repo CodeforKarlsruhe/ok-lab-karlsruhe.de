@@ -765,6 +765,174 @@ export function createIcsDownload(
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
 }
 
+const ICS_TEXT_ENCODER = new TextEncoder();
+
+const EUROPE_BERLIN_VTIMEZONE = [
+  'BEGIN:VTIMEZONE',
+  'TZID:Europe/Berlin',
+  'X-LIC-LOCATION:Europe/Berlin',
+  'BEGIN:DAYLIGHT',
+  'TZOFFSETFROM:+0100',
+  'TZOFFSETTO:+0200',
+  'TZNAME:CEST',
+  'DTSTART:19700329T020000',
+  'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
+  'END:DAYLIGHT',
+  'BEGIN:STANDARD',
+  'TZOFFSETFROM:+0200',
+  'TZOFFSETTO:+0100',
+  'TZNAME:CET',
+  'DTSTART:19701025T030000',
+  'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
+  'END:STANDARD',
+  'END:VTIMEZONE',
+];
+
+// Folds lines at 75 UTF-8 octets per RFC 5545 §3.1 without splitting multi-byte chars.
+function foldIcsLine(line: string): string {
+  if (ICS_TEXT_ENCODER.encode(line).length <= 75) return line;
+  const parts: string[] = [];
+  let current = '';
+  let bytes = 0;
+  for (const char of line) {
+    const charBytes = ICS_TEXT_ENCODER.encode(char).length;
+    const limit = parts.length === 0 ? 75 : 74;
+    if (bytes + charBytes > limit && current) {
+      parts.push(current);
+      current = char;
+      bytes = charBytes;
+    } else {
+      current += char;
+      bytes += charBytes;
+    }
+  }
+  if (current) parts.push(current);
+  return parts.join('\r\n ');
+}
+
+function formatIcsUtcTimestamp(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return (
+    `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}` +
+    `T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`
+  );
+}
+
+/**
+ * Generates an RFC 5545 iCalendar feed for subscribing to all website events.
+ */
+export function buildEventsIcsFeed(
+  events: EventLike[],
+  siteUrl = 'https://ok-lab-karlsruhe.de',
+  now: Date = new Date()
+): string {
+  const origin = siteUrl.replace(/\/$/, '');
+  const dtstamp = formatIcsUtcTimestamp(now);
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const toYmd = (iso: string) => iso.replace(/-/g, '');
+  const entries: Array<{ sortKey: string; uid: string; lines: string[] }> = [];
+
+  for (const ev of events) {
+    const id = getEventId(ev);
+    const data = unwrapEventData(ev);
+    if (!id || !data) continue;
+
+    const rawDates =
+      Array.isArray(data.dates) && data.dates.length > 0
+        ? data.dates
+        : data.date
+          ? [data.date]
+          : [];
+    const runs = groupConsecutiveDateStrings(rawDates.map(toIsoDateString));
+    if (runs.length === 0) continue;
+
+    const title = (data.title || id).trim();
+    const teaser = (data.teaser || '').trim();
+    const location = (data.location || '').trim();
+    const { start: tStart, end: tEnd } = parseEventTimeRange(data.startTime, data.endTime);
+    const eventUrl = `${origin}/events/${id}`;
+
+    const pushEntry = (sortKey: string, uid: string, dtStartLine: string, dtEndLine: string) => {
+      const lines = [
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${dtstamp}`,
+        dtStartLine,
+        dtEndLine,
+        `SUMMARY:${escapeIcsText(title)}`,
+        ...(teaser ? [`DESCRIPTION:${escapeIcsText(teaser)}`] : []),
+        ...(location ? [`LOCATION:${escapeIcsText(location)}`] : []),
+        `URL:${eventUrl}`,
+        'STATUS:CONFIRMED',
+        'END:VEVENT',
+      ];
+      entries.push({ sortKey, uid, lines });
+    };
+
+    for (const run of runs) {
+      if (!tStart) {
+        const first = run[0];
+        const endExcl = addDaysToIsoDate(run[run.length - 1], 1);
+        pushEntry(
+          `${first}T000000`,
+          `${id}-${first}@ok-lab-karlsruhe.de`,
+          `DTSTART;VALUE=DATE:${toYmd(first)}`,
+          `DTEND;VALUE=DATE:${toYmd(endExcl)}`
+        );
+        continue;
+      }
+
+      const startMinutes = tStart.h * 60 + tStart.m;
+      const startHhmm = `${pad2(tStart.h)}${pad2(tStart.m)}`;
+
+      for (const isoDate of run) {
+        let endIsoDate = isoDate;
+        let endHhmm: string;
+        if (tEnd) {
+          if (tEnd.h * 60 + tEnd.m <= startMinutes) {
+            endIsoDate = addDaysToIsoDate(isoDate, 1);
+          }
+          endHhmm = `${pad2(tEnd.h)}${pad2(tEnd.m)}`;
+        } else {
+          const totalEnd = startMinutes + 120;
+          if (totalEnd >= 1440) {
+            endIsoDate = addDaysToIsoDate(isoDate, 1);
+          }
+          const wrapped = totalEnd % 1440;
+          endHhmm = `${pad2(Math.floor(wrapped / 60))}${pad2(wrapped % 60)}`;
+        }
+
+        pushEntry(
+          `${isoDate}T${startHhmm}00`,
+          `${id}-${isoDate}@ok-lab-karlsruhe.de`,
+          `DTSTART;TZID=Europe/Berlin:${toYmd(isoDate)}T${startHhmm}00`,
+          `DTEND;TZID=Europe/Berlin:${toYmd(endIsoDate)}T${endHhmm}00`
+        );
+      }
+    }
+  }
+
+  entries.sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.uid.localeCompare(b.uid));
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//OK Lab Karlsruhe//Events//DE',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'NAME:OK Lab Karlsruhe',
+    'X-WR-CALNAME:OK Lab Karlsruhe',
+    'X-WR-TIMEZONE:Europe/Berlin',
+    'REFRESH-INTERVAL;VALUE=DURATION:PT12H',
+    'X-PUBLISHED-TTL:PT12H',
+    ...EUROPE_BERLIN_VTIMEZONE,
+    ...entries.flatMap((e) => e.lines),
+    'END:VCALENDAR',
+  ];
+
+  return `${lines.map(foldIcsLine).join('\r\n')}\r\n`;
+}
+
 /**
  * Parses upcoming & past dates with calendar links for recurring event cards or detail pages.
  */
