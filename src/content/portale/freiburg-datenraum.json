@@ -8,7 +8,12 @@
   "organizationIds": [],
   "relatedProjectIds": ["sensorcity", "klimadashboard"],
   "region": "badenWuerttemberg",
-  "subItems": [],
+  "subItems": [
+    {
+      "title": "Piveau Open-Data-Katalog (ca. 1.700 Datensätze)",
+      "url": "https://ui.piveau.datenraum.freiburg.de/?locale=de"
+    }
+  ],
   "press": [],
   "sections": [
     {

@@ -1,0 +1,34 @@
+{
+  "title": "IÖR-Forschungsdatenzentrum (IÖR-FDZ)",
+  "url": "https://data.fdz.ioer.de/",
+  "description": "Raumbezogene Forschungsdaten, Flächennutzungsindikatoren, 3D-Modelle und Werkzeuge des Leibniz-Instituts für ökologische Raumentwicklung.",
+  "image": "/assets/images/portale/ioer-fdz/image.webp",
+  "imageAlt": "Startseite des IÖR-Forschungsdatenzentrums (© IÖR-FDZ / Leibniz-Institut für ökologische Raumentwicklung e. V.)",
+  "tags": ["Geodaten", "Stadtplanung", "Umweltdaten", "3D", "Portale"],
+  "organizationIds": ["ioer"],
+  "relatedProjectIds": [],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "Datenangebot",
+      "url": "https://data.fdz.ioer.de/datenangebot"
+    },
+    {
+      "title": "Digitale Werkzeuge (u. a. GOAT, meinGrün)",
+      "url": "https://data.fdz.ioer.de/digitale-werkzeuge"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das RatSWD-akkreditierte IÖR-FDZ am Leibniz-Institut für ökologische Raumentwicklung in Dresden stellt hochaufgelöste raumbezogene Datensätze und Indikatoren für Forschung, Verwaltung, Medien und Zivilgesellschaft bereit. Dazu gehören die Kerndaten Flächennutzungsstruktur, das Nationale Materialkataster, 3D-Baummodelle sowie thematische Portale wie der IÖR-Monitor.",
+      "items": []
+    },
+    {
+      "heading": "Zugang & Lizenzen",
+      "text": "Tabellen, Trendgrafiken und WMS-Ansichtsdienste sind ohne Registrierung nutzbar. Für WFS-/WCS-Geodienste über die Monitor-API sowie Downloads im Repository ioerDATA sind eine Anmeldung bzw. ein Nutzungsvertrag erforderlich. Stichproben-Datensätze wie die Flächennutzungsstruktur stehen unter CC BY 4.0.",
+      "items": []
+    }
+  ]
+}

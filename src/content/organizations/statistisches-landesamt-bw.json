@@ -1,0 +1,7 @@
+{
+  "name": "Statistisches Landesamt Baden-Württemberg",
+  "url": "https://www.statistik-bw.de/",
+  "description": "Amtlicher Informationsdienstleister für statistische Daten und Analysen des Landes Baden-Württemberg.",
+  "region": "badenWuerttemberg",
+  "isOpenDataProvider": true
+}

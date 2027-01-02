@@ -1,0 +1,7 @@
+{
+  "name": "OpenDEM",
+  "url": "https://www.opendem.info/",
+  "description": "Von Martin Over betriebenes Portal zur Aufbereitung und Bereitstellung freier digitaler Geländemodelle (u. a. OpenDTM-DE).",
+  "region": "deutschland",
+  "isOpenDataProvider": true
+}

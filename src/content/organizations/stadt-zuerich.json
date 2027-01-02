@@ -1,0 +1,7 @@
+{
+  "name": "Stadt Zürich",
+  "url": "https://data.stadt-zuerich.ch/",
+  "description": "Veröffentlicht kommunale offene Verwaltungsdaten über den CKAN-basierten Open Data Katalog der Stadt Zürich.",
+  "region": "international",
+  "isOpenDataProvider": true
+}

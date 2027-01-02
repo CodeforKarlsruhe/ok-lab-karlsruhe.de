@@ -1,0 +1,34 @@
+{
+  "title": "Dashboard Deutschland",
+  "url": "https://www.dashboard-deutschland.de/",
+  "description": "Interaktive Datenportale von Destatis (im Auftrag des BMI) zu Konjunktur und Integration mit Indikatoren aus Wirtschaft, Arbeitsmarkt und Energie.",
+  "image": "/assets/images/portale/dashboard-deutschland/image.webp",
+  "imageAlt": "Startseite von Dashboard Deutschland (© Statistisches Bundesamt / Destatis)",
+  "tags": ["Statistik", "Wirtschaft", "Visualisierung", "Portale"],
+  "organizationIds": ["destatis"],
+  "relatedProjectIds": [],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "Dashboard Konjunktur",
+      "url": "https://www.dashboard-konjunktur.de/konjunktur"
+    },
+    {
+      "title": "Dashboard Integration",
+      "url": "https://www.dashboard-integration.de/integration"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Dashboard Deutschland dient als Einstiegsseite des Statistischen Bundesamts (Destatis, im Auftrag des BMI) zu zwei thematischen Dashboards: Das Dashboard Konjunktur bündelt Indikatoren in zehn Bereichen (u. a. Gesamtwirtschaft, Preise, Arbeitsmarkt, Industrie und Energie). Das Dashboard Integration umfasst rund 60 Indikatoren, entwickelt gemeinsam mit dem DeZIM.",
+      "items": []
+    },
+    {
+      "heading": "Nutzung & Lizenz",
+      "text": "Die Kacheln bieten interaktive Diagramme mit umschaltbaren Datenreihen und Metadaten zu Datenstand, Qualität und Quellen. Eigene Inhalte und Daten von Destatis dürfen laut Impressum kommerziell und nicht-kommerziell mit Quellenangabe weiterverwendet werden; Veränderungen müssen gekennzeichnet sein.",
+      "items": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Statistisches Bundesamt (Destatis)",
+  "url": "https://www.destatis.de/",
+  "description": "Zentrale Bundesbehörde für amtliche Statistiken in Deutschland, u. a. Betreiber von GENESIS-Online, Zensusdatenbank und Dashboard Deutschland.",
+  "region": "deutschland",
+  "isOpenDataProvider": true
+}

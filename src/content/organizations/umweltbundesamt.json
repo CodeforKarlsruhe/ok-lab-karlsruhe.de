@@ -1,0 +1,7 @@
+{
+  "name": "Umweltbundesamt (UBA)",
+  "url": "https://www.umweltbundesamt.de/",
+  "description": "Zentrale Umweltbehörde Deutschlands; stellt Umweltdaten, Indikatoren und Kartendienste zu Klima, Luft, Wasser, Boden und Ressourcen bereit.",
+  "region": "deutschland",
+  "isOpenDataProvider": true
+}

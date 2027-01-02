@@ -1,0 +1,30 @@
+{
+  "title": "data.gv.at (Offene Daten Österreich)",
+  "url": "https://www.data.gv.at/",
+  "description": "Zentrales Open-Government-Data-Metaportal Österreichs mit über 77.000 Datensätzen und rund 920 dokumentierten Anwendungen.",
+  "image": "/assets/images/portale/data-gv-at/image.webp",
+  "imageAlt": "Startseite des österreichischen Open-Data-Portals data.gv.at (© Bundeskanzleramt Österreich / data.gv.at)",
+  "tags": ["Open Government", "International", "DCAT-AP", "API", "Portale"],
+  "organizationIds": ["bundeskanzleramt-oesterreich"],
+  "relatedProjectIds": [],
+  "region": "international",
+  "subItems": [
+    {
+      "title": "Cooperation OGD Österreich",
+      "url": "https://www.data.gv.at/info/cooperation-ogd-oesterreich"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das nationale Metaportal data.gv.at geht auf die 2011 gegründete Cooperation OGD Österreich zurück. Herausgeber ist das Bundeskanzleramt gemeinsam mit der Stadt Wien (Redaktion) und dem Bundesrechenzentrum (Technik). Der Piveau-basierte Katalog verzeichnet aktuell 77.534 Datensätze, 922 Anwendungen und 2.369 veröffentlichende Stellen in 13 Themenbereichen.",
+      "items": []
+    },
+    {
+      "heading": "Standards & Lizenz",
+      "text": "Die Datensätze bieten strukturierte Metadaten, Linked-Data-Ansichten und Schnittstellen (u. a. CSV, JSON, RDF, XML). Standardlizenz seit März 2019 ist Creative Commons Namensnennung 4.0 (CC BY 4.0); ältere Einträge nutzen teils CC BY 3.0 AT.",
+      "items": []
+    }
+  ]
+}

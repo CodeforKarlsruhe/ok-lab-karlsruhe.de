@@ -1,0 +1,37 @@
+{
+  "title": "Wegweiser Kommune",
+  "url": "https://www.wegweiser-kommune.de/",
+  "description": "Kommunales Vergleichs- und Indikatorenportal der Bertelsmann Stiftung für über 3.400 Kommunen inkl. Karlsruhe, REST-API und CC0-Daten.",
+  "image": "/assets/images/portale/wegweiser-kommune/image.webp",
+  "imageAlt": "Startseite des Portals Wegweiser Kommune (© Bertelsmann Stiftung, Daten CC0 1.0)",
+  "tags": ["Kommunalpolitik", "Demografie", "Statistik", "API", "Portale"],
+  "organizationIds": ["bertelsmann-stiftung"],
+  "relatedProjectIds": ["bertelsmann-parkdaten-mobidata"],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "Open Data & REST-API (CC0)",
+      "url": "https://www.wegweiser-kommune.de/open-data"
+    },
+    {
+      "title": "CorrelAid-Einführung zum Wegweiser Kommune",
+      "url": "https://correlaid.org/blog/wegweiser_kommune"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Seit 2006 stellt die Bertelsmann Stiftung im Wegweiser Kommune Daten, Analysen und Vorausberechnungen für über 3.400 Städte, Gemeinden und Landkreise bereit (über 400 Indikatoren und 30 Millionen Datenpunkte in 25 Themenfeldern). Auch die Stadt Karlsruhe und der Landkreis Karlsruhe sowie angrenzende Gemeinden lassen sich direkt abrufen und vergleichen.",
+      "items": []
+    },
+    {
+      "heading": "Exporte, API & Lizenz",
+      "text": "Alle Portaldaten stehen laut Anbieter unentgeltlich unter CC0 1.0 (Creative Commons Zero) bereit:",
+      "items": [
+        "Direktexport als CSV, XLSX, JSON, PDF sowie Grafikformate (SVG, PNG, JPEG, GIF)",
+        "Offene REST-API mit OpenAPI-Spezifikation (YAML/JSON) für automatisierte Abrufe"
+      ]
+    }
+  ]
+}
