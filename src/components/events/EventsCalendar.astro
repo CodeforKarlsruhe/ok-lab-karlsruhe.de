@@ -210,6 +210,7 @@ const { calendarEvents } = Astro.props;
     const nextBtn = document.getElementById('calendar-next-btn');
     const emptyNotice = document.getElementById('calendar-empty-notice');
     if (nextBar && nextBtn && emptyNotice) {
+      mountNextBarInToolbar();
       if (viewType !== 'dayGridMonth' && viewType !== 'timeGridWeek') {
         nextBar.hidden = true;
         return;
@@ -229,6 +230,17 @@ const { calendarEvents } = Astro.props;
         nextBtn.hidden = !showNext;
         nextBar.hidden = !showNext;
       }
+    }
+  }
+
+  function mountNextBarInToolbar() {
+    const nextBar = document.getElementById('calendar-next-bar');
+    const todayBtn = document.querySelector<HTMLElement>(
+      '#calendar-root .fc-header-toolbar .fc-today-button'
+    );
+    if (!nextBar || !todayBtn || !todayBtn.parentElement) return;
+    if (nextBar.nextElementSibling !== todayBtn) {
+      todayBtn.parentElement.insertBefore(nextBar, todayBtn);
     }
   }
 
@@ -455,6 +467,7 @@ const { calendarEvents } = Astro.props;
       });
 
       calendarInstance.render();
+      mountNextBarInToolbar();
     })();
 
     return initPromise;
@@ -508,10 +521,9 @@ const { calendarEvents } = Astro.props;
   }
 
   .calendar-next-bar {
-    display: flex;
-    justify-content: flex-end;
+    display: inline-flex;
     align-items: center;
-    margin: 0 0 0.75rem;
+    margin: 0;
   }
 
   .calendar-next-bar[hidden] {
@@ -522,7 +534,10 @@ const { calendarEvents } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.35rem 0.75rem;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.75rem;
+    white-space: nowrap;
     border-radius: 999px;
     border: 1px solid var(--color-border);
     background: var(--color-surface);
@@ -554,7 +569,10 @@ const { calendarEvents } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.3rem 0.35rem 0.3rem 0.8rem;
+    min-height: 32px;
+    box-sizing: border-box;
+    padding: 0 0.35rem 0 0.75rem;
+    white-space: nowrap;
     border-radius: 999px;
     border: 1px solid var(--color-border);
     background: var(--color-surface);
@@ -627,6 +645,8 @@ const { calendarEvents } = Astro.props;
   .events-calendar-panel :global(.fc .fc-toolbar-chunk:last-child) {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 0.5rem;
   }
 
