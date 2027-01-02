@@ -25,6 +25,7 @@ organizationIds:
   - lubw
 datasetIds: []
 relatedProjectIds:
+  - geodaten-hub-karlsruhe
   - opendata-karlsruhe
   - odportals
 externalLinks:
