@@ -1,0 +1,34 @@
+{
+  "title": "Daten zur Umwelt (UBA)",
+  "url": "https://www.umweltbundesamt.de/daten",
+  "description": "Bundesweites Datenangebot mit über 2.000 Einträgen, Indikatoren, Luftdaten und Kartendiensten zu zwölf Umweltthemen.",
+  "image": "/assets/images/portale/umweltbundesamt-daten/image.webp",
+  "imageAlt": "Übersichtsseite Daten zur Umwelt beim Umweltbundesamt (© Umweltbundesamt, Website CC BY-NC-ND 4.0, Daten § 12a EGovG)",
+  "tags": ["Umwelt", "Umweltdaten", "Klima", "Portale"],
+  "organizationIds": ["umweltbundesamt"],
+  "relatedProjectIds": [],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "Datensuche (UBA)",
+      "url": "https://www.umweltbundesamt.de/datensuche"
+    },
+    {
+      "title": "Umweltzustand und Trends",
+      "url": "https://www.umweltbundesamt.de/daten/umweltzustand-trends"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das Portal bündelt Messreihen, Diagramme, Karten, Infografiken und Indikatoren in zwölf Themenfeldern, darunter Klima, Energie, Luft, Wasser, Boden, Ressourcen und Verkehr. Die Datensuche umfasst rund 2.080 Treffer (u. a. XLSX, CSV, PDF, PNG).",
+      "items": []
+    },
+    {
+      "heading": "Nutzungsbedingungen",
+      "text": "Daten und Metadaten dürfen nach § 12a EGovG kommerziell und nicht-kommerziell mit Quellenangabe weiterverwendet werden (Geodaten nach GeoZG/GeoNutzV). Redaktionelle Texte und Grafiken auf der Website stehen in der Regel unter CC BY-NC-ND 4.0.",
+      "items": []
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 title: Leitfaden für gute Civic-Tech-Projekte
 description: Praktischer Leitfaden, wie aus einer Idee in Karlsruhe ein nachhaltiges, offenes und gut dokumentiertes Civic-Tech-Projekt entsteht.
-lastUpdated: Dezember 2026
+lastUpdated: Januar 2027
 ---
 
 Du hast eine Idee für Karlsruhe, möchtest offene Daten verständlich machen oder ein bestehendes Werkzeug verbessern? Dieser Leitfaden fasst zusammen, was sich in unseren Treffen und Projekten bewährt hat — egal ob du gerade anfängst oder schon ein laufendes Repository mitbringst.
@@ -27,7 +27,7 @@ Ohne verlässliche Datenquelle ist ein Projekt schwer zu pflegen.
 
 Damit andere mithelfen, das Projekt nachnutzen oder später übernehmen können, helfen ein paar einfache Grundregeln:
 
-- **Freie Lizenz wählen:** Veröffentliche den Quellcode unter einer anerkannten Open-Source-Lizenz (etwa `MIT`, `Apache-2.0` oder `GPL-3.0`) und Inhalte möglichst unter `CC BY 4.0`.
+- **Freie Lizenz wählen:** Veröffentliche den Quellcode unter einer anerkannten Open-Source-Lizenz (etwa `MIT`, `Apache-2.0`, `EUPL-1.2` oder `GPL-3.0`) und Inhalte möglichst unter `CC BY 4.0`. Der Standard [REUSE](https://reuse.software/) hilft dabei, Lizenz- und Urheberrechtsangaben direkt pro Datei maschinenlesbar zu hinterlegen. Für öffentlich finanzierte Software formuliert die Kampagne [Public Money? Public Code!](https://publiccode.eu/de/) das zugrundeliegende Prinzip.
 - **Verständliches README:** Erkläre in wenigen Absätzen, was das Projekt tut, welche Daten es nutzt, wie man es lokal startet und wen man bei Fragen erreicht. Ein aktueller Screenshot erleichtert den Einstieg sofort.
 - **Datenschutz & kein Tracking:** Baue datensparsam. Verzichte möglichst auf Cookies, Analyse-Skripte, Login-Zwang und unnötige externe Einbettungen. Schriftarten und Medien lassen sich meist problemlos lokal ausliefern.
 - **Barrierefreiheit mitdenken:** Aussagekräftige Alternativtexte für Bilder, guter Kontrast, Tastaturbedienbarkeit und verständliche Sprache helfen allen Besuchenden.
@@ -42,7 +42,24 @@ Civic Tech lebt vom Austausch vor Ort und von klaren Erwartungen beim Betrieb.
 - **Übergabe erleichtern:** Hinterlege den Quellcode an einem auffindbaren Ort (z. B. GitHub oder Codeberg) und trenne nach Möglichkeit Zugänge von Einzelpersonen.
 - **Verantwortung transparent machen:** Kennzeichne klar, wer das Projekt pflegt und unter welcher Stelle Fragen oder Fehler gemeldet werden können.
 
-## 5. Dein Projekt ins regionale Verzeichnis aufnehmen
+## 5. Einstiegswissen & freie Werkzeuge
+
+Wer sich tiefer einarbeiten oder Daten direkt praktisch ausprobieren möchte, findet hier bewährte offene Anlaufstellen und Werkzeuge:
+
+### Einstiegs- & Verwaltungswissen
+
+- **[OKFN Open Data Knowledge Hub](https://opendata.okfn.de/)** und **[GitHub-Organisation der OKF Deutschland](https://github.com/okfde):** Grundlagen, Projekte und Quellcode der Open Knowledge Foundation Deutschland.
+- **[The Open Data Handbook](https://opendatahandbook.org/):** Internationales Einführungswerk der Open Knowledge Foundation zu Konzept, Recht und Praxis offener Daten.
+- **[ABC der Offenheit (PDF, 2019, CC BY-SA 4.0)](https://upload.wikimedia.org/wikipedia/commons/a/a9/ABC_der_Offenheit_-_Brosch%C3%BCre_%282019%29.pdf):** Kompakte Broschüre von Wikimedia Deutschland und OKF Deutschland zu Begriffen rund um Open Data, Open Source und freies Wissen.
+- **[CorrelAid Bildungsressourcen](https://correlaid.org/bildung):** Praxisnahe Lernmaterialien zu Datenanalyse, R, Python und gemeinwohlorientierten Datenprojekten.
+- **Verwaltung & Standards:** [BVA / CCOD Wissensbibliothek Open Data](https://www.bva.bund.de/DE/Services/Behoerden/Beratung/OpenData/Wissensbibliothek/vorlagen-hilfsmittel_node.html) (Vorlagen und Hilfsmittel), das [openCode Open-Data-Forum](https://discourse.opencode.de/c/opendata/755) und der Metadatenstandard [DCAT-AP.de](https://www.dcat-ap.de/).
+
+### Freie Daten- & Geodaten-Werkzeuge
+
+- **Geodaten & Karten:** [uMap](https://umap.openstreetmap.de/) für interaktive Webkarten ohne Programmierung, [Overpass Turbo](https://overpass-turbo.eu/) für gezielte OpenStreetMap-Abfragen, [OSM Apps](https://osm-apps.org/) als Übersicht sowie QGIS, QField und PostGIS.
+- **Prüfung, Analyse & Visualisierung:** [Open Data Editor](https://opendataeditor.okfn.org/documentation/welcome) zum Prüfen tabellarischer Daten, [Orange Data Mining](https://orangedatamining.com/), [KNIME](https://www.knime.com/platform) und das [Data Viz Project](https://100.datavizproject.com/) als Nachschlagewerk für Diagrammtypen.
+
+## 6. Dein Projekt ins regionale Verzeichnis aufnehmen
 
 Du betreust ein offenes Civic-Tech-Projekt rund um Karlsruhe (oder kennst eines, das noch fehlt)? Wir sammeln sowohl eigene Projekte aus dem Lab als auch empfehlenswerte externe Projekte unter [/projekte](/projekte#verwandte).
 
