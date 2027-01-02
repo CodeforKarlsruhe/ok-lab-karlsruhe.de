@@ -48,16 +48,10 @@ externalLinks:
     url: https://www.forum.kit.edu/dali_20833.php
   - name: KIT-Vorlesungsverzeichnis (LVNr. 1130671)
     url: https://campus.studium.kit.edu/events/catalog.php#!campus/all/event.asp?gguid=0x5CFA37C1C17B4960A9ED0A75CB991E2C
-  - name: Anmeldung über KIT SignMeUp
-    url: https://plus.campus.kit.edu/signmeup/procedures/6998
   - name: Studium-Generale-Zertifikat Data Literacy (FORUM)
     url: https://www.forum.kit.edu/dali.php
   - name: Dozentenprofil Dr. Martin Weis (FORUM)
     url: https://www.forum.kit.edu/kollegium_17445.php
-  - name: Offene Begleitmaterialien (Codeberg)
-    url: https://codeberg.org/MarWe/opendata-seminar
-  - name: Infos für Gasthörende am KIT
-    url: https://www.forum.kit.edu/informationen_gasthoerende.php
 galleryImages:
   - image: /assets/images/events/opendata-seminar-ws26-27/materials-repo.webp
     imageAlt: >-
@@ -95,15 +89,8 @@ Das Blockseminar **„Mit Open Data zur Datenkompetenz. Mit frei zugänglichen D
 
 Für künftige Semester ist eine Teilnahme für Externe über die [Gasthörenden-Regelung des KIT](https://www.forum.kit.edu/informationen_gasthoerende.php) möglich, sofern Plätze frei sind (75 € pro Semester; Antragsfrist Ende Oktober fürs Wintersemester bzw. Ende April fürs Sommersemester).
 
-Wer unabhängig vom KIT mit offenen Daten arbeiten möchte, kann jederzeit die unten verlinkten Begleitmaterialien nutzen oder bei unseren offenen Treffen vorbeikommen: beim monatlichen [Open Lab](/events/open-lab) oder beim Coding-Workshop [OK Lab HACKT@Entropia](/events/okl-hackt).
+Wer unabhängig vom KIT mit offenen Daten arbeiten möchte, kann jederzeit die Begleitmaterialien nutzen oder bei unseren offenen Treffen vorbeikommen: beim monatlichen [Open Lab](/events/open-lab) oder beim Coding-Workshop [OK Lab HACKT@Entropia](/events/okl-hackt).
 
 ### Freie Begleitmaterialien auf Codeberg
 
-Die früher als eigenes Projekt geführte Sammlung **[MarWe/opendata-seminar](https://codeberg.org/MarWe/opendata-seminar)** bündelt die Begleitunterlagen zum Seminar:
-
-- `links_open-data.md`: kommentierte Sammlung relevanter Datenportale und Quellen, darunter regionale Angebote wie SensorCity.
-- `material_open-data_literacy.md`: Lern- und Hintergrundmaterialien zu Datenkompetenz mit Verweisen auf Initiativen wie `umwelt.info`.
-- `freie_software.md` samt Literaturverzeichnis (`.bib` / CSL): Hinweise zu freier Software und weiterführender Fachliteratur.
-- PDF-Erstellung: kurze Anleitung, wie sich die Markdown-Handouts per `pandoc` und `xelatex` (`scrartcl`) in druckbare Seminarunterlagen überführen lassen.
-
-Die Dateien folgen dem [REUSE](https://reuse.software/)-Standard (`REUSE.toml`). Texte und Bilder stehen unter `CC-BY-4.0` (`SPDX-FileCopyrightText: OK Lab Karlsruhe`), die Literaturdatenbank (`.bib`) unter `CC0`. Ergänzungen und Korrekturen lassen sich über Issues oder Pull-Requests auf Codeberg einbringen.
+Die offenen Seminarunterlagen (Linksammlungen zu Datenportalen, Lernmaterial und Hinweise zu freier Software) stehen unter CC BY 4.0 im Repository [MarWe/opendata-seminar](https://codeberg.org/MarWe/opendata-seminar) auf Codeberg. Ergänzungen sind dort per Issue oder Pull Request willkommen.

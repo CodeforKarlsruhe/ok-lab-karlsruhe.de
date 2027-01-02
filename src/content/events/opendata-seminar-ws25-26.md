@@ -36,8 +36,6 @@ datasetIds: []
 externalLinks:
   - name: KIT-Vorlesungsverzeichnis (WS 2025/26)
     url: https://campus.studium.kit.edu/events/catalog.php#!campus/all/event.asp?gguid=0x0FB2187CD4014DA2B00E08DC54F7626A
-  - name: Offene Begleitmaterialien (Codeberg)
-    url: https://codeberg.org/MarWe/opendata-seminar
 galleryImages: []
 facts:
   - key: Zielgruppe

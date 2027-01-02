@@ -37,8 +37,6 @@ datasetIds: []
 externalLinks:
   - name: FORUM-Archivseite (SoSe 2026)
     url: https://www.forum.kit.edu/dali_19827.php
-  - name: Offene Begleitmaterialien (Codeberg)
-    url: https://codeberg.org/MarWe/opendata-seminar
 galleryImages: []
 facts:
   - key: Zielgruppe
