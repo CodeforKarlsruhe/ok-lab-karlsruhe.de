@@ -2,9 +2,8 @@
 title: Mit Open Data zur Datenkompetenz (WS 2026/27)
 series: opendata-seminar
 teaser: >-
-  KIT-Blockseminar im Studium Generale (FORUM) zum Arbeiten mit offenen Daten
-  und eigenen Datenstorys. Primär für KIT-Studierende; Gasthörende nur mit
-  Gasthörendenschein.
+  KIT-Blockseminar im Studium Generale (FORUM) rund um offene Daten und eigene
+  Datenstorys.
 category: Workshop
 tags:
   - Bildung
@@ -31,11 +30,9 @@ pinned: false
 registrationOpen: true
 registrationTitle: Anmeldung am KIT (primär für Studierende)
 registrationText: >-
-  Lehrveranstaltung des KIT-FORUM (max. 20 Plätze, Anmeldefrist 22.01.2027,
-  12:00 Uhr). Externe können nur als zugelassene Gasthörende teilnehmen (Frist
-  fürs WS abgelaufen). Die Begleitmaterialien auf Codeberg sind für alle frei
-  nutzbar.
-registrationButton: Zur Anmeldung (KIT SignMeUp)
+  Anmeldefrist bis 22.01.2027 (12:00 Uhr) über KIT SignMeUp. Externe können nur
+  mit vorherigem Gasthörendenschein teilnehmen (Frist fürs WS abgelaufen).
+registrationButton: Zur Anmeldung
 registrationUrl: https://plus.campus.kit.edu/signmeup/procedures/6998
 personIds:
   - martin-weis
@@ -76,12 +73,6 @@ facts:
     value: KIT-Studierende (Gasthörende mit Schein)
   - key: Semester
     value: WS 2026/27
-  - key: LV-Nummer
-    value: 1130671 (2 SWS, Präsenz)
-  - key: Leistungspunkte
-    value: 2–3 LP
-  - key: Teilnehmer
-    value: max. 20 Plätze
   - key: Voraussetzungen
     value: Eigenes Notebook, keine Vorkenntnisse nötig
 schedule:
@@ -102,29 +93,21 @@ schedule:
       und Diskussion der Datenstorys.
 ---
 
-Das Blockseminar **„Mit Open Data zur Datenkompetenz. Mit frei zugänglichen Daten einen Mehrwert schaffen“** findet im Rahmen des Studium Generale am Forum Wissenschaft und Gesellschaft (FORUM) des Karlsruher Instituts für Technologie (KIT) statt. Dr. Martin Weis vom OK Lab Karlsruhe leitet die Veranstaltung (LVNr. `1130671`, 2 SWS, Präsenz, 2–3 LP). Das Seminar zählt zum Studium-Generale-Zertifikat Data Literacy.
+Das Blockseminar **„Mit Open Data zur Datenkompetenz. Mit frei zugänglichen Daten einen Mehrwert schaffen“** läuft im Studium Generale am Forum Wissenschaft und Gesellschaft (FORUM) des KIT. Nach einer Einführung in Grundbegriffe wie Daten, Information und Wissen arbeiten die Teilnehmenden allein oder in Zweiergruppen an eigenen Projekten mit offenen Daten, zum Beispiel aus dem Transparenzportal der Stadt Karlsruhe, regionalen Geodaten, Satellitenbildern oder Mobilitätsdaten. Programmierkenntnisse sind hilfreich, aber nicht erforderlich. Am Ende stellt jede Gruppe eine eigene „Datenstory“ vor.
 
-### Wer kann teilnehmen?
+### Ohne Einschreibung am KIT?
 
-Die Veranstaltung ist eine reguläre KIT-Lehrveranstaltung und richtet sich primär an Studierende und Promovierende am KIT. Die Vergabe der 20 Plätze erfolgt nach Eingangszeitpunkt über [KIT SignMeUp](https://plus.campus.kit.edu/signmeup/procedures/6998) (Anmeldezeitraum: 15.10.2026, 12:00 Uhr bis 22.01.2027, 12:00 Uhr). Für Studiengänge außerhalb der explizit gelisteten Gruppen gilt eine Beschränkung auf drei Plätze pro Semester.
+Für künftige Semester ist eine Teilnahme für Externe über die [Gasthörenden-Regelung des KIT](https://www.forum.kit.edu/informationen_gasthoerende.php) möglich, sofern Plätze frei sind (75 € pro Semester; Antragsfrist Ende Oktober fürs Wintersemester bzw. Ende April fürs Sommersemester).
 
-Externe Interessierte ohne Einschreibung können am FORUM grundsätzlich als zugelassene Gasthörende teilnehmen, sofern freie Plätze vorhanden sind (in SignMeUp gibt es dafür einen Login für „Externe Nutzer“ und das Feld für den Vermerk „Gast“). Voraussetzung ist ein Gasthörendenschein beim KIT-Studierendenservice (75 € pro Semester). Die Antragsfrist endet jeweils Ende Oktober fürs Wintersemester bzw. Ende April fürs Sommersemester und ist für das Wintersemester 2026/27 bereits abgelaufen. Einzelheiten stehen auf der [Infoseite für Gasthörende des FORUM](https://www.forum.kit.edu/informationen_gasthoerende.php).
-
-Wer unabhängig vom KIT mit offenen Daten arbeiten möchte, kann die unten verlinkten Begleitmaterialien frei nutzen oder bei unseren offenen Treffen vorbeikommen: beim monatlichen [Open Lab](/events/open-lab) oder beim Coding-Workshop [OK Lab HACKT@Entropia](/events/okl-hackt).
-
-### Ablauf & Inhalte
-
-Zum Auftakt am Donnerstag (28.01.2027, 09:00–13:00 Uhr) gibt es eine Einführung in Grundbegriffe wie Daten, Information und Wissen sowie einen Überblick über offene Datenquellen, etwa das Transparenzportal der Stadt Karlsruhe, regionale Geodaten, Satellitenbilder oder Mobilitätsdaten.
-
-Am Samstag und Sonntag (30. und 31.01.2027, jeweils 10:00–18:00 Uhr) bearbeiten die Teilnehmenden eigene Fragestellungen allein oder in Zweiergruppen. Programmierkenntnisse sind hilfreich, aber keine Voraussetzung. Auf iterative Recherche-, Auswertungs- und Darstellungsphasen folgt am Sonntag die Präsentation einer eigenen „Datenstory“. Mitzubringen ist ein eigenes Notebook.
+Wer unabhängig vom KIT mit offenen Daten arbeiten möchte, kann jederzeit die unten verlinkten Begleitmaterialien nutzen oder bei unseren offenen Treffen vorbeikommen: beim monatlichen [Open Lab](/events/open-lab) oder beim Coding-Workshop [OK Lab HACKT@Entropia](/events/okl-hackt).
 
 ### Freie Begleitmaterialien auf Codeberg
 
-Die früher als eigenes Projekt geführte Sammlung **[MarWe/opendata-seminar](https://codeberg.org/MarWe/opendata-seminar)** auf Codeberg bündelt die Begleitunterlagen zum Seminar und steht allen Interessierten frei zur Verfügung:
+Die früher als eigenes Projekt geführte Sammlung **[MarWe/opendata-seminar](https://codeberg.org/MarWe/opendata-seminar)** bündelt die Begleitunterlagen zum Seminar:
 
 - `links_open-data.md`: kommentierte Sammlung relevanter Datenportale und Quellen, darunter regionale Angebote wie SensorCity.
 - `material_open-data_literacy.md`: Lern- und Hintergrundmaterialien zu Datenkompetenz mit Verweisen auf Initiativen wie `umwelt.info`.
 - `freie_software.md` samt Literaturverzeichnis (`.bib` / CSL): Hinweise zu freier Software und weiterführender Fachliteratur.
 - PDF-Erstellung: kurze Anleitung, wie sich die Markdown-Handouts per `pandoc` und `xelatex` (`scrartcl`) in druckbare Seminarunterlagen überführen lassen.
 
-Die Dateien folgen dem [REUSE](https://reuse.software/)-Standard (`REUSE.toml`). Die Markdown-Texte und Bilder stehen unter `CC-BY-4.0` (`SPDX-FileCopyrightText: OK Lab Karlsruhe`), die Literaturdatenbank (`.bib`) unter `CC0`. Ergänzungen und Korrekturen lassen sich über Issues oder Pull-Requests auf Codeberg einbringen.
+Die Dateien folgen dem [REUSE](https://reuse.software/)-Standard (`REUSE.toml`). Texte und Bilder stehen unter `CC-BY-4.0` (`SPDX-FileCopyrightText: OK Lab Karlsruhe`), die Literaturdatenbank (`.bib`) unter `CC0`. Ergänzungen und Korrekturen lassen sich über Issues oder Pull-Requests auf Codeberg einbringen.

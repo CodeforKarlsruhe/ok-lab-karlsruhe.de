@@ -47,8 +47,6 @@ facts:
     value: KIT-Studierende (Gasthörende mit Schein)
   - key: Semester
     value: WS 2025/26
-  - key: LV-Nummer
-    value: 1130671 (2 SWS)
 schedule:
   - time: Do 14:00–20:00
     title: Auftakt & Einführung (29.01.2026, Seminarraum 5)

@@ -44,8 +44,6 @@ facts:
     value: KIT-Studierende (Gasthörende mit Schein)
   - key: Semester
     value: WS 2023/24
-  - key: LV-Nummer
-    value: '1130671'
 schedule:
   - time: Do 14:00–18:30
     title: Auftakt & Einführung (08.02.2024)

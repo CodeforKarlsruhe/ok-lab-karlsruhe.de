@@ -48,8 +48,6 @@ facts:
     value: KIT-Studierende (Gasthörende mit Schein)
   - key: Semester
     value: SoSe 2025
-  - key: LV-Nummer
-    value: 1130671 (2 SWS)
 schedule:
   - time: Do 15:45–20:00
     title: Auftakt & Einführung (17.07.2025)

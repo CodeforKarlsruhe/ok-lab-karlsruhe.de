@@ -48,8 +48,6 @@ facts:
     value: KIT-Studierende (Gasthörende mit Schein)
   - key: Semester
     value: SoSe 2026
-  - key: LV-Nummer
-    value: 1130671 (2 SWS)
 schedule:
   - time: Fr 14:00–18:00
     title: Auftakt & Einführung (19.06.2026)

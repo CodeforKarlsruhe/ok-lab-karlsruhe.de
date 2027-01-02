@@ -39,8 +39,6 @@ facts:
     value: KIT-Studierende
   - key: Semester
     value: WS 2020/21
-  - key: Leistungspunkte
-    value: 2–3 LP
 schedule: []
 ---
 
