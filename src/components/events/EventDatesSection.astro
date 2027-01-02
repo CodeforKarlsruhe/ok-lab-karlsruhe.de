@@ -34,7 +34,7 @@ const { event, upcomingDates, pastDates } = Astro.props;
           <div class="date-card-actions">
             {event.registrationOpen && event.registrationUrl && (
               <Button variant="primary" size="sm" href={event.registrationUrl} external={true}>
-                <span>Pretix Anmeldung</span>
+                <span>{event.registrationButton || 'Jetzt anmelden'}</span>
                 <span class="link-arrow"></span>
               </Button>
             )}

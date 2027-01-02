@@ -39,8 +39,9 @@ Nichts halluzinieren und nichts ungeprüft aus alten Notizen abschreiben:
 ## 3. Frontmatter & Wissensgraph (Keystatic-konform)
 
 - Pflichtfelder exakt passend zu `src/content.config.ts` und `keystatic.config.ts`: `title`, `date`, `teaser`, `image`, `imageAlt`, `scope`, `status`, `category`, `tags`.
-- **`externalLinks` nur für echte externe URLs (`https://...`):** Die Detail-Sidebar rendert dort automatisch `target="_blank"` und einen `↗`-Pfeil. Interne Links zu anderen Projekten gehören in `relatedProjectIds` und in den Fließtext, nicht in `externalLinks`.
+- **`externalLinks` nur für echte, nicht redundante externe URLs (`https://...`):** Die Detail-Sidebar rendert dort automatisch `target="_blank"` und einen `↗`-Pfeil. Interne Links zu anderen Projekten gehören in `relatedProjectIds` und in den Fließtext, nicht in `externalLinks`. URLs, die bereits in eigenen Feldern (`projectUrl`, `registrationUrl`, `locationUrl`) oder direkt im Fließtext verlinkt sind, nicht zusätzlich in `externalLinks` doppeln.
 - **Verknüpfungen nur mit realen IDs:** `personIds`, `organizationIds`, `datasetIds` und `relatedProjectIds` vorab gegen die Dateien in `src/content/` abgleichen (`contentIntegrity.test.ts` bricht bei toten IDs ab). Keine neuen Organisationen erfinden oder ungefragt anlegen.
+- **Belege für Verknüpfungen (`relatedProjectIds`, `projectIds`, `datasetIds`):** Nur verknüpfen, wenn der Bezug über Primärquellen belegt ist (z. B. ausdrückliche Nennung oder Verlinkung auf Projektseite, im Repo oder in offiziellen Unterlagen) — nicht bloß thematisch raten oder ungeprüft aus alten Einträgen übernehmen. Bei unklaren oder vermuteten Zusammenhängen mindestens beim Nutzer nachfragen, statt auf Verdacht IDs zu setzen.
 - **Bidirektional denken:** Bei neu angelegten Gegenstücken (z. B. Dashboard ↔ Explorer, Hub ↔ Einzelprojekt) beide Seiten verlinken.
 
 ## 4. Textqualität (Humanizer-Stil auf Deutsch)
@@ -48,6 +49,7 @@ Nichts halluzinieren und nichts ungeprüft aus alten Notizen abschreiben:
 - **Einstieg ohne Umwege:** Erster Absatz sagt direkt, was das Projekt ist, von wem es stammt und welches konkrete Problem es löst.
 - **Konkret statt allgemein:** Zielwert ca. **100–250 Wörter** (bei Hubs/Funktionskatalogen gerne mehr). Gliederung mit `##`/`###`-Zwischenüberschriften und knappen Listen für Funktionen, Datenquellen/Lizenzen, Technik/Einschränkungen und Einordnung.
 - **Kein Werbesprech & keine KI-Floskeln:** Keine Sätze wie *„bietet eine innovative Lösung“*, *„nahtlose Integration“*, *„umfassendes Ökosystem“* oder übermäßige Gedankenstriche (`—`). Lieber echte Datenquellen, Lizenzen, Grenzen und Beispiele nennen.
+- **Keine Redundanz zu Metadaten & Fokus auf die Zielgruppe:** Fakten aus Frontmatter-Feldern (`facts`, `dates`, `location`, `registrationText`, `schedule`, `status`) nicht im Fließtext wiederholen (und umgekehrt). Rein interne Details ohne Mehrwert für externe Besuchende (z. B. hochschulinterne Leistungspunkte oder Platzkontingente) weglassen; Begleit-Repositories knapp verweisen statt Dateistrukturen nachzuerzählen.
 - **Konsistenter Projektname:** Den offiziellen Projektnamen verwenden und ggf. im Teaser klar machen, ob es sich um ein OK-Lab-Projekt, eine externe Empfehlung oder ein archiviertes Vorbild handelt.
 
 ## 5. Pflicht-Prüfung vor dem Draft-PR

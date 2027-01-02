@@ -694,6 +694,18 @@ export function formatEventTime(startTime?: string | null, endTime?: string | nu
   return start.includes('Uhr') ? start : `${start} Uhr`;
 }
 
+/** Hides placeholder "TBA" / "Uhrzeit folgt" times for past events. */
+export function getDisplayEventTime(
+  time: string | null | undefined,
+  isUpcoming: boolean
+): string | undefined {
+  const trimmed = (time || '').trim();
+  if (!trimmed || /^(tba|uhrzeit folgt)$/i.test(trimmed)) {
+    return isUpcoming ? trimmed || 'TBA' : undefined;
+  }
+  return trimmed;
+}
+
 /**
  * Extracts structured start and end times from `startTime` and `endTime`.
  */
