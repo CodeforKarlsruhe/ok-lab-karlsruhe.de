@@ -14,11 +14,11 @@
   },
   "logos": {
     "heading": "Logos",
-    "intro": "Bestandsübersicht der aktuellen und historisch verwendeten Logovarianten als Vektorgrafik (SVG): OK-Lab-Karlsruhe-Logos sowie die Netzwerk-Logos von Code for Karlsruhe und Code for Germany.",
+    "intro": "Bestandsübersicht der aktuellen und historisch verwendeten Logovarianten als Vektorgrafik (SVG): OK-Lab-Karlsruhe-Logos, Logos der bisherigen Website ok-lab-karlsruhe.de (inkl. OKF Deutschland) sowie die Netzwerk-Logos von Code for Karlsruhe und Code for Germany.",
     "lightCaption": "Auf hellem Hintergrund (#ffffff)",
     "darkCaption": "Auf dunklem Hintergrund (#12100e)",
     "downloadLabel": "SVG herunterladen",
-    "usageNote": "Bitte ausreichend Freiraum um die Logos lassen, Proportionen nicht verzerren und Formen oder Farben nicht verändern. Die beiden OK-Lab-Karlsruhe-Logos sowie die 2022er Hammer-Variante besitzen eine dunkle Sechseckfläche (#0c0c0b) mit weißer Kontur und bleiben dadurch auf hellen wie dunklen Hintergründen lesbar. Das Code-for-Karlsruhe-Hexagon und das Code-for-Germany-Logo stammen direkt von codefor.de.",
+    "usageNote": "Bitte ausreichend Freiraum um die Logos lassen, Proportionen nicht verzerren und Formen oder Farben nicht verändern. Die beiden OK-Lab-Karlsruhe-Logos sowie die 2022er Hammer-Variante besitzen eine dunkle Sechseckfläche (#0c0c0b) mit weißer Kontur und bleiben dadurch auf hellen wie dunklen Hintergründen lesbar. Die horizontale Wort-Bildmarke CFG_Karlsruhe.svg und das OKF-Deutschland-Logo okf-deutschland.svg nutzen schwarzen Schriftzug (#000000) und sind für helle Hintergründe gedacht. Das Code-for-Karlsruhe-Hexagon und das Code-for-Germany-Logo stammen direkt von codefor.de.",
     "items": [
       {
         "name": "Sechseck (Hauptlogo)",
@@ -58,12 +58,42 @@
         "src": "/assets/images/presse/codefor-karlsruhe-hammer.svg",
         "downloadName": "code-for-karlsruhe-hammer-logo.svg",
         "alt": "CODE for Karlsruhe Hammer-Logo (2022)",
-        "note": "Ältere Variante mit „CODE for Karlsruhe“-Aufschrift (2022), u. a. auf den Projektflyern 2024 und dem Pop-up-Banner 2025 verwendet.",
+        "note": "Ältere Variante mit „CODE for Karlsruhe“-Aufschrift (2022), u. a. auf den Projektflyern 2024, dem Pop-up-Banner 2025 und als Hero-Logo (/img/CfKA Hexagon 3d.svg, identische Datei) auf der bisherigen Website ok-lab-karlsruhe.de verwendet.",
         "downloads": [
           {
             "label": "SVG herunterladen",
             "url": "/assets/images/presse/codefor-karlsruhe-hammer.svg",
             "filename": "code-for-karlsruhe-hammer-logo.svg"
+          }
+        ]
+      },
+      {
+        "name": "Code for Karlsruhe (Wort-Bildmarke, bisherige Website)",
+        "src": "/assets/images/presse/cfg-karlsruhe.svg",
+        "downloadName": "cfg-karlsruhe-logo.svg",
+        "alt": "Code for Karlsruhe Wort-Bildmarke (bisherige Website)",
+        "previewBackground": "light",
+        "note": "Horizontale Wort-Bildmarke aus der Navigation der bisherigen Website ok-lab-karlsruhe.de (/img/CFG_Karlsruhe.svg). Schwarzer Schriftzug (#000000) mit farbigem Code-for-Polygon — für helle Hintergründe.",
+        "downloads": [
+          {
+            "label": "SVG herunterladen",
+            "url": "/assets/images/presse/cfg-karlsruhe.svg",
+            "filename": "cfg-karlsruhe-logo.svg"
+          }
+        ]
+      },
+      {
+        "name": "Open Knowledge Foundation Deutschland (bisherige Website)",
+        "src": "/assets/images/presse/okf-deutschland.svg",
+        "downloadName": "okf-deutschland-logo.svg",
+        "alt": "Open Knowledge Foundation Deutschland Logo",
+        "previewBackground": "light",
+        "note": "Dachorganisation von Code for Germany (Open Knowledge Foundation Deutschland e.V.) aus der bisherigen Website ok-lab-karlsruhe.de (/img/okf.svg). Schwarze Bild- und Wortmarke mit weißem „DE“ im Zentrum — für helle Hintergründe.",
+        "downloads": [
+          {
+            "label": "SVG herunterladen",
+            "url": "/assets/images/presse/okf-deutschland.svg",
+            "filename": "okf-deutschland-logo.svg"
           }
         ]
       },
@@ -114,7 +144,7 @@
   "colors": {
     "heading": "Farben",
     "intro": "Vollständige Bestandsaufnahme aller aktuell verwendeten Farbwerte — getrennt nach Website, Drucksachen, Präsentationen, Event-Bannern und Dachmarke.",
-    "notice": "Die eingesetzten Farben weichen je nach Medium derzeit deutlich voneinander ab: Die Website nutzt Orange (#e8581c) auf warmem Off-White, die Folienvorlage (oklslides) definiert #d81e05 als Standard-Akzent bzw. #007a53 im README-Beispiel, Visitenkarte und Pop-up-Banner (2025) teilen sich eine eigene 4er-Palette (#0f9ed5, #e97132, #4ea72e, #a02b93), und die Open-Data-HackDays-Banner setzen auf Schwarz/Gelb/Cyan/Violett. Bei den Projektflyern (2024) sind 10 von 16 Hintergrundtönen oben dargestellt; die übrigen 6 Pastelltöne lauten #fffed3 (Baumkataster), #ffe9d0 (Barrierefreie Haltestellen), #fdffab (Sensor.Community), #ffb996 (GovData), #ffcf81 (Transparenzportal) und #ffb142 (Rad-Qualitätsindex). Eine Vereinheitlichung steht noch aus.",
+    "notice": "Die eingesetzten Farben weichen je nach Medium derzeit deutlich voneinander ab: Die neue Website nutzt Orange (#e8581c) auf warmem Off-White, die bisherige Website ok-lab-karlsruhe.de (Hugo Fresh) setzt auf Cyan/Korallrot/Türkis/Schieferblau (#01aefd, #ff6460, #01a8a8, #444f60), die Folienvorlage (oklslides) definiert #d81e05 als Standard-Akzent bzw. #007a53 im README-Beispiel, Visitenkarte und Pop-up-Banner (2025) teilen sich eine eigene 4er-Palette (#0f9ed5, #e97132, #4ea72e, #a02b93), und die Open-Data-HackDays-Banner setzen auf Schwarz/Gelb/Cyan/Violett. Bei den Projektflyern (2024) sind 10 von 16 Hintergrundtönen oben dargestellt; die übrigen 6 Pastelltöne lauten #fffed3 (Baumkataster), #ffe9d0 (Barrierefreie Haltestellen), #fdffab (Sensor.Community), #ffb996 (GovData), #ffcf81 (Transparenzportal) und #ffb142 (Rad-Qualitätsindex). Eine Vereinheitlichung steht noch aus.",
     "groups": [
       {
         "heading": "Website — Markenfarbe (Light Mode)",
@@ -241,6 +271,47 @@
             "token": "--color-text-secondary",
             "hex": "#c8bfb6",
             "usage": "Teaser, Beschreibungen, Metatexte"
+          }
+        ]
+      },
+      {
+        "heading": "Bisherige Website — ok-lab-karlsruhe.de (Hugo Fresh)",
+        "swatches": [
+          {
+            "name": "Cyan (Akzent / Navigation)",
+            "token": "style.min.css .divider / .secondary-btn",
+            "hex": "#01aefd",
+            "usage": "Navigation-Hover, Trennlinien, Sekundär-Buttons und Back-to-Top"
+          },
+          {
+            "name": "Korallrot (Primär-Button)",
+            "token": "style.min.css .button.primary-btn",
+            "hex": "#ff6460",
+            "usage": "Primäre Aktions-Buttons"
+          },
+          {
+            "name": "Türkis (Akzent-Button)",
+            "token": "style.min.css .button.accent-btn",
+            "hex": "#01a8a8",
+            "usage": "Akzent-Buttons"
+          },
+          {
+            "name": "Schieferblau (Footer & Titel)",
+            "token": "style.min.css footer.footer-dark",
+            "hex": "#444f60",
+            "usage": "Footer-Hintergrund, Kartentitel und Icon-Box-Überschriften"
+          },
+          {
+            "name": "Hellgraublau (Sektion)",
+            "token": "style.min.css .section-light-grey",
+            "hex": "#eff4f7",
+            "usage": "Abwechselnde Sektionsflächen"
+          },
+          {
+            "name": "Blaugrau (Footer-Links)",
+            "token": "style.min.css footer .link-list a",
+            "hex": "#98a9c3",
+            "usage": "Links im dunklen Footer"
           }
         ]
       },
@@ -441,7 +512,7 @@
   },
   "typography": {
     "heading": "Typografie",
-    "intro": "Die beiden Website-Schriftarten (Inter, Arimo) liegen lokal auf unserem Server, ohne externe Font-CDNs. Im übrigen Bestand kommen derzeit außerdem Liberation Sans & Roboto (oklslides-Folien, z. B. 11-OZG, 12-Ehrenamts Campus), Aptos (Projektflyer 2024 & Visitenkarte 2025 in PowerPoint) sowie Computer Modern Sans (\\sffamily, LaTeX-Visitenkarte 2023) zum Einsatz.",
+    "intro": "Die beiden Website-Schriftarten (Inter, Arimo) liegen lokal auf unserem Server, ohne externe Font-CDNs. Im übrigen Bestand kommen derzeit außerdem Open Sans (Schnitte 400 & 600, bisherige Website ok-lab-karlsruhe.de), Liberation Sans & Roboto (oklslides-Folien, z. B. 11-OZG, 12-Ehrenamts Campus), Aptos (Projektflyer 2024 & Visitenkarte 2025 in PowerPoint) sowie Computer Modern Sans (\\sffamily, LaTeX-Visitenkarte 2023) zum Einsatz.",
     "badgePrefix": "Schnitte",
     "fonts": [
       {

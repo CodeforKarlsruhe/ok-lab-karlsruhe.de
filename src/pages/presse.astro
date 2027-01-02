@@ -115,19 +115,23 @@ const channels = [
                 {logo.note && <p class="card-description">{logo.note}</p>}
 
                 <div class="meetups-grid">
-                  <figure class="logo-figure">
-                    <div class="logo-preview logo-preview--light">
-                      <img src={logo.src} alt={`${logo.alt} auf hellem Hintergrund`} />
-                    </div>
-                    <figcaption>{logos.lightCaption}</figcaption>
-                  </figure>
+                  {logo.previewBackground !== 'dark' && (
+                    <figure class="logo-figure">
+                      <div class="logo-preview logo-preview--light">
+                        <img src={logo.src} alt={`${logo.alt} auf hellem Hintergrund`} />
+                      </div>
+                      <figcaption>{logos.lightCaption}</figcaption>
+                    </figure>
+                  )}
 
-                  <figure class="logo-figure">
-                    <div class="logo-preview logo-preview--dark">
-                      <img src={logo.src} alt={`${logo.alt} auf dunklem Hintergrund`} />
-                    </div>
-                    <figcaption>{logos.darkCaption}</figcaption>
-                  </figure>
+                  {logo.previewBackground !== 'light' && (
+                    <figure class="logo-figure">
+                      <div class="logo-preview logo-preview--dark">
+                        <img src={logo.src} alt={`${logo.alt} auf dunklem Hintergrund`} />
+                      </div>
+                      <figcaption>{logos.darkCaption}</figcaption>
+                    </figure>
+                  )}
                 </div>
 
                 <div class="action-row">
@@ -459,6 +463,8 @@ const channels = [
   .logo-preview img {
     height: 120px;
     width: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
 
   /* Intentional fixed light/dark literals so logo contrast demos ignore active theme */

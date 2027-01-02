@@ -374,6 +374,7 @@ export const collections = {
             downloadName: z.string(),
             alt: z.string(),
             note: z.string().optional(),
+            previewBackground: z.enum(['both', 'light', 'dark']).default('both'),
             downloads: z
               .array(
                 z.object({

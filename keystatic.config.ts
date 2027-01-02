@@ -510,6 +510,15 @@ export default config({
                 }),
                 alt: fields.text({ label: 'Alternativtext', validation: { isRequired: true } }),
                 note: fields.text({ label: 'Kurzhinweis (optional)', multiline: true }),
+                previewBackground: fields.select({
+                  label: 'Vorschau-Hintergrund',
+                  options: [
+                    { label: 'Hell & Dunkel', value: 'both' },
+                    { label: 'Nur Hell (#ffffff)', value: 'light' },
+                    { label: 'Nur Dunkel (#12100e)', value: 'dark' },
+                  ],
+                  defaultValue: 'both',
+                }),
                 downloads: fields.array(
                   fields.object({
                     label: fields.text({ label: 'Label', validation: { isRequired: true } }),
