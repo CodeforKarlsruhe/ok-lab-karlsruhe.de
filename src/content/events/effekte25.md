@@ -5,8 +5,7 @@ teaser: Daten im Alltag verstehen und nutzen beim Effekte Festival.
 category: Festival
 tags:
   - Effekte
-  - Open Data
-  - Festival
+  - Datenkompetenz
 dates:
   - '2025-05-18'
 startTime: '11:00'

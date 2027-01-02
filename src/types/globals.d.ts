@@ -1,8 +1,14 @@
 import type { CalendarEvent } from '../utils/events';
 
 export interface FullCalendarEventClickInfo {
+  el: HTMLElement;
   event: {
     url?: string;
+    start?: Date | null;
+    extendedProps?: {
+      eventId?: string;
+      viewScope?: 'month-list' | 'week';
+    };
   };
   jsEvent: MouseEvent;
 }
@@ -46,6 +52,13 @@ export interface FullCalendarInstance {
   render: () => void;
   setOption: (name: string, value: unknown) => void;
   gotoDate: (date: string | Date) => void;
+  changeView: (viewName: string) => void;
+  updateSize: () => void;
+  view: {
+    type: string;
+    activeStart: Date;
+    activeEnd: Date;
+  };
 }
 
 declare global {
@@ -57,6 +70,7 @@ declare global {
 
   interface Window {
     __CALENDAR_EVENTS?: CalendarEvent[];
+    __EVENTS_VISIBLE_IDS?: string[] | null;
     openSpotlight?: () => void;
     closeSpotlight?: () => void;
     __filterDropdownDocListeners?: boolean;

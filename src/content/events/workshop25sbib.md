@@ -6,7 +6,6 @@ teaser: >-
   Lücken.
 category: Workshop
 tags:
-  - Workshop
   - Coding
   - Visualisierung
 dates:
@@ -32,7 +31,7 @@ externalLinks: []
 facts:
   - key: Kosten
     value: Kostenfrei
-  - key: Teilnehmer
+  - key: Zielgruppe
     value: Ab 15 Jahren
 ---
 

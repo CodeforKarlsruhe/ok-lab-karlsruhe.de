@@ -14,7 +14,6 @@ tags:
   - Feinstaub
   - Citizen Science
   - IoT
-  - Open Data
   - Umwelt
 projectUrl: https://maps.sensor.community/
 repoUrl: https://github.com/opendata-stuttgart/sensor.community

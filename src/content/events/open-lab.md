@@ -35,16 +35,9 @@ organizationIds:
   - ok-lab-karlsruhe
 projectIds: []
 datasetIds: []
-externalLinks:
-  - name: Termin-Kalender (Nextcloud)
-    url: https://cloud.ok-lab-karlsruhe.de/apps/calendar/p/xGEf5ogpZXaRnZso
-  - name: Kalender iCal Download
-    url: >-
-      https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export
+externalLinks: []
 galleryImages: []
 facts:
-  - key: Thema
-    value: Organisation & Austausch
   - key: Teilnehmer
     value: ~10 pro Abend
 schedule: []

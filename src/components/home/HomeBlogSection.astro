@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BlogPostCard from '../blog/BlogPostCard.astro';
-import Button from '../ui/Button.astro';
+import ArrowRight from '../ui/ArrowRight.astro';
 import { loadBlogContext, resolveBlogMeta } from '../../utils/blog';
 import { parseDateSafe } from '../../utils/events';
 
@@ -13,10 +13,14 @@ const recentPosts = [...rawPosts]
 ---
 
 {recentPosts.length > 0 && (
-  <section class="page-section" id="blog">
+  <section class="page-section home-blog-section" id="blog">
     <div class="section-container">
       <div class="section-header">
         <h2>Aktuelles aus dem Blog</h2>
+        <a href="/blog" class="link-action">
+          <span>Alle Beiträge</span>
+          <ArrowRight />
+        </a>
       </div>
 
       <div class="blog-home-grid">
@@ -31,17 +35,27 @@ const recentPosts = [...rawPosts]
               linkedDatasets={meta.linkedDatasets}
               formattedDate={meta.formattedDate}
               discussionUrl={meta.discussionUrl}
-              mode="feed"
+              mode="preview"
             />
           );
         })}
       </div>
-
-      <div class="center-actions">
-        <Button href="/blog" variant="outline" size="md">
-          Alle Blogeinträge anzeigen
-        </Button>
-      </div>
     </div>
   </section>
 )}
+
+<style>
+  @media (max-width: 767px) {
+    .home-blog-section {
+      padding: 2rem 1rem 2.25rem;
+    }
+
+    .home-blog-section .section-header {
+      margin-bottom: 1rem;
+    }
+
+    .home-blog-section .section-header h2 {
+      font-size: 1.45rem;
+    }
+  }
+</style>

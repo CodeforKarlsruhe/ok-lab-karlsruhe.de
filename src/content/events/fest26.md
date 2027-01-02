@@ -6,9 +6,8 @@ teaser: >-
   DAS FEST 2026.
 category: Festival
 tags:
-  - Festival
-  - Open Data
   - Sensoren
+  - Klimaschutz
 dates:
   - '2026-07-26'
 startTime: '10:00'

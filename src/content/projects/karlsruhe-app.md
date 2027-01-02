@@ -10,10 +10,9 @@ imageAlt: >-
   WagnerWagner)
 scope: external
 status: active
-category: Civic Tech
+category: 'Politik'
 tags:
   - Smart City
-  - Karlsruhe
   - Digitales Rathaus
   - Events
   - Open Government

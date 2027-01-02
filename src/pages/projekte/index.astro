@@ -24,11 +24,11 @@ const ideaProjects = sortedProjects.filter((p) => p.data.scope === 'idea');
 const categories = [
   'Alle',
   'Urban Data',
-  'Barrierefreiheit',
-  'Politik',
   'Umwelt & Klima',
-  'Open Data',
-  'Civic Tech',
+  'Politik',
+  'Daten & Tools',
+  'Kultur & Stadt',
+  'Barrierefreiheit',
 ];
 
 const tabs = [
@@ -40,6 +40,7 @@ const tabs = [
 
 <Layout
   title="Unsere Projekte"
+  ogImage="/og/projekte.png"
   description="Eigene Open-Source-Projekte aus dem Lab, ein regionales Verzeichnis für Civic Tech rund um Karlsruhe und offene Ideen zum Mitmachen."
   activeNav="projekte"
   jsonLd={buildBreadcrumbJsonLd(
@@ -166,8 +167,20 @@ const tabs = [
       if (normalized.includes('klima') || normalized.includes('umwelt')) return 'Umwelt & Klima';
       if (normalized.includes('barriere')) return 'Barrierefreiheit';
       if (normalized.includes('urban')) return 'Urban Data';
-      if (normalized.includes('open')) return 'Open Data';
-      if (normalized.includes('civic')) return 'Civic Tech';
+      if (
+        normalized.includes('infra') ||
+        normalized.includes('werkzeug') ||
+        normalized.includes('tool') ||
+        normalized.includes('open')
+      )
+        return 'Daten & Tools';
+      if (
+        normalized.includes('kultur') ||
+        normalized.includes('stadt') ||
+        normalized.includes('gesellschaft') ||
+        normalized.includes('civic')
+      )
+        return 'Kultur & Stadt';
 
       return null;
     }

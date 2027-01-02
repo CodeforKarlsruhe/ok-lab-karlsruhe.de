@@ -5,7 +5,7 @@
   "description": "Open-Data-Plattform für Mobilitätsdaten in Baden-Württemberg mit 141 Datensätzen und offenen APIs (GTFS, GBFS, GraphQL, ParkAPI).",
   "image": "/assets/images/portale/mobidata-bw/image.webp",
   "imageAlt": "Datensatzkatalog von MobiData BW mit Filtern und offenen Mobilitätsdaten (© MobiData BW / NVBW)",
-  "tags": ["Mobilität", "ÖPNV", "GTFS", "Open Data", "CKAN", "Baden-Württemberg"],
+  "tags": ["Mobilität", "ÖPNV", "GTFS", "CKAN", "Baden-Württemberg"],
   "organizationIds": ["mobidata-bw"],
   "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "bike-parking", "opendata-karlsruhe"],
   "subItems": [

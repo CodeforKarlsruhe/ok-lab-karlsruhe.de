@@ -2,8 +2,10 @@
 import type { CollectionEntry } from 'astro:content';
 import {
   formatEventTime,
+  getDisplayEventTime,
   getEffectiveEventDate,
   getEventDayMonth,
+  isEventUpcoming,
   parseDateSafe,
   type NormalizedEvent,
 } from '../../utils/events';
@@ -27,8 +29,6 @@ interface Props {
   organizationIds?: string[];
   image?: string | null;
   imageAlt?: string;
-  isRepresentative?: boolean;
-  moreCount?: number;
   slim?: boolean;
   class?: string;
   [key: string]: unknown;
@@ -52,8 +52,6 @@ const {
   organizationIds: propOrganizationIds,
   image: propImage,
   imageAlt: propImageAlt,
-  isRepresentative = true,
-  moreCount: _moreCount,
   slim = false,
   class: className = '',
   ...rest
@@ -108,7 +106,14 @@ const isGuest =
   organizationIds.length > 0 &&
   !organizationIds.includes('ok-lab-karlsruhe');
 const displayCategory = isGuest ? `${category} · Zu Gast` : category;
-const displayTime = time && time.trim() ? time.trim() : 'TBA';
+const todayMidnight = new Date();
+todayMidnight.setHours(0, 0, 0, 0);
+const upcoming = event
+  ? isEventUpcoming(event)
+  : dateObj && !isNaN(dateObj.getTime())
+    ? dateObj.getTime() >= todayMidnight.getTime()
+    : true;
+const displayTime = getDisplayEventTime(time, upcoming);
 ---
 
 <EntityCard
@@ -125,10 +130,9 @@ const displayTime = time && time.trim() ? time.trim() : 'TBA';
   location={location}
   tags={tags}
   actionText="Details ansehen"
-  class={`event-card ${!isRepresentative ? 'series-follower' : ''} ${className}`}
+  class={`event-card ${className}`}
   data-id={id}
   data-series={series || ''}
-  data-is-representative={isRepresentative ? 'true' : 'false'}
   data-category={category || ''}
   data-organizers={(organizationIds || []).join(',')}
   data-date={date || ''}

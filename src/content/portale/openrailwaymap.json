@@ -5,7 +5,7 @@
   "description": "Weltweite Fachkarte für Eisenbahn-Infrastruktur, Höchstgeschwindigkeiten, Signale, Elektrifizierung und Spurweiten aus OSM.",
   "image": "/assets/images/portale/openrailwaymap/image.webp",
   "imageAlt": "OpenRailwayMap-Ansicht des Bahnnetzes rund um Karlsruhe (© OpenRailwayMap / OpenStreetMap-Mitwirkende, ODbL)",
-  "tags": ["OpenStreetMap", "ÖPNV", "Verkehr", "Karte", "Open Data"],
+  "tags": ["OpenStreetMap", "ÖPNV", "Verkehr", "Karte"],
   "organizationIds": ["openstreetmap"],
   "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "osm-live-edit"],
   "subItems": [

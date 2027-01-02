@@ -5,11 +5,11 @@ import { formatEventTime } from './utils/events';
 
 export const CANONICAL_CATEGORIES = [
   'Urban Data',
-  'Barrierefreiheit',
-  'Politik',
   'Umwelt & Klima',
-  'Open Data',
-  'Civic Tech',
+  'Politik',
+  'Daten & Tools',
+  'Kultur & Stadt',
+  'Barrierefreiheit',
 ] as const;
 
 export function getFocusThemeForCategory(category: string): string {
@@ -20,8 +20,8 @@ export function getFocusThemeForCategory(category: string): string {
       return 'Mobilität & Barrierefreiheit';
     case 'Politik':
     case 'Urban Data':
-    case 'Open Data':
-    case 'Civic Tech':
+    case 'Daten & Tools':
+    case 'Kultur & Stadt':
     default:
       return 'Civic Data & Politik';
   }
@@ -325,6 +325,25 @@ export const collections = {
               badge: z.string().optional(),
             })
           )
+          .optional(),
+        storyHighlights: z
+          .object({
+            enabled: z.boolean().default(true),
+            circles: z.array(
+              z.object({
+                id: z.string(),
+                label: z.string(),
+                mode: z.enum(['auto-recent', 'curated', 'tag', 'collection', 'evergreen-daily']),
+                limit: z.number().optional(),
+                items: z.array(z.string()).optional(),
+                tags: z.array(z.string()).optional(),
+                collections: z
+                  .array(z.enum(['projects', 'events', 'blog', 'portale', 'datasets']))
+                  .optional(),
+                minAgeDays: z.number().optional(),
+              })
+            ),
+          })
           .optional(),
         sectionTexts: z
           .object({

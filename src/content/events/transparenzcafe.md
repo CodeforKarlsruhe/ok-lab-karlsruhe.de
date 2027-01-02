@@ -4,7 +4,6 @@ series: transparenzcafe
 teaser: Offene Daten und das Transparenzportal in zwangloser Café-Atmosphäre erkunden.
 category: Workshop
 tags:
-  - Open Data
   - Transparenz
   - Bürgerbeteiligung
   - ZKM
@@ -31,7 +30,7 @@ personIds:
 organizationIds:
   - ok-lab-karlsruhe
   - zkm
-  - stadt-karlsruhe
+  - stadt-karlsruhe-it
 projectIds: []
 datasetIds: []
 externalLinks:

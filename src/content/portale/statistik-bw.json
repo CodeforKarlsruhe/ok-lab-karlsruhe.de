@@ -1,0 +1,30 @@
+{
+  "title": "Statistisches Landesamt Baden-Württemberg",
+  "url": "https://www.statistik-bw.de/",
+  "description": "Amtliches Statistikportal des Landes Baden-Württemberg mit Daten zu Bevölkerung, Wirtschaft, Umwelt und Verkehr bis auf Gemeindeebene.",
+  "image": "/assets/images/portale/statistik-bw/image.webp",
+  "imageAlt": "Startseite des Statistischen Landesamts Baden-Württemberg (© Statistisches Landesamt Baden-Württemberg)",
+  "tags": ["Statistik", "Demografie", "Wirtschaft", "BW", "Portale"],
+  "organizationIds": ["statistisches-landesamt-bw"],
+  "relatedProjectIds": [],
+  "region": "badenWuerttemberg",
+  "subItems": [
+    {
+      "title": "Datenbanken (inkl. Statistikdatenbank BW)",
+      "url": "https://www.statistik-bw.de/service/datenbanken/"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Das Portal bündelt amtliche Landesstatistiken zu Leben und Arbeiten, Staat und Gesellschaft, Wirtschaft sowie Umwelt und Verkehr. Über die GENESIS-basierte Statistikdatenbank BW lassen sich Tabellen ohne Registrierung abrufen (teilweise bis auf Gemeindeebene; die Datenbank befindet sich laut Anbieter noch im Aufbau).",
+      "items": []
+    },
+    {
+      "heading": "Nutzung & Lizenz",
+      "text": "Es ist keine offene Standardlizenz wie dl-de/by-2-0 oder CC0 ausgewiesen. Veröffentlichungen dürfen laut Nutzungsbedingungen mit Quellenangabe weitergegeben werden; kostenpflichtige Produkte und veränderte thematische Karten erfordern eine Zustimmung.",
+      "items": []
+    }
+  ]
+}

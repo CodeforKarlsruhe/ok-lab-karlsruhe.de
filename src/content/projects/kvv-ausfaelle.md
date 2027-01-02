@@ -17,8 +17,6 @@ tags:
   - Auswertung
   - Dashboard
   - KVV
-  - Karlsruhe
-  - Open Data
 projectUrl: https://maxliesegang.github.io/kvv-ausfaelle-viewer/
 repoUrl: https://github.com/maxliesegang/kvv-ausfaelle-viewer
 personIds:

@@ -61,5 +61,6 @@ export default defineConfig({
     '/en': '/',
     '/datenschutz': '/impressum#datenschutz',
     '/blog/2026-02-13-anmeldung-odd25': '/blog/2026-02-13-anmeldung-odd26',
+    '/projekte/opendata-seminar': '/events/opendata-seminar-ws26-27',
   },
 });

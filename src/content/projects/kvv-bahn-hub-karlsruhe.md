@@ -17,7 +17,6 @@ tags:
   - GTFS
   - KVV
   - Echtzeitdaten
-  - Open Data
   - Hub
 personIds: []
 organizationIds:
@@ -34,6 +33,8 @@ relatedProjectIds:
   - ka-laufweite
   - ka-accessmap
   - rollirad24
+  - mobi-mapr
+  - bahn-guru
 externalLinks: []
 press: []
 featured: false
@@ -239,7 +240,7 @@ Wer ÖPNV mit Leihrädern oder Carsharing verknüpfen will, findet über MobiDat
 
 ## Bestehende Projekte & Demos
 
-Rund um Karlsruhe und die Region gibt es bereits neun im Projektverzeichnis dokumentierte Anwendungen, von Live-Abfahrtstafeln über Ausfall-Analysen bis zu Barrierefreiheit und Datenkunst:
+Rund um Karlsruhe und die Region gibt es bereits zahlreiche im Projektverzeichnis dokumentierte Anwendungen, von Live-Abfahrtstafeln über Erreichbarkeitsanalysen bis zu Barrierefreiheit und Datenkunst:
 
 {% table %}
 
@@ -300,6 +301,18 @@ Rund um Karlsruhe und die Region gibt es bereits neun im Projektverzeichnis doku
 - [RolliRad](/projekte/rollirad24)
 - Leichter Open-Source-Rollstuhlantrieb zum Selbstbau
 - Ergänzendes Hardware-Projekt rund um selbstbestimmte Mobilität
+
+---
+
+- [mobi.mapr](/projekte/mobi-mapr)
+- Alltagsmobilität und Erreichbarkeitsbewertung bis auf Hexagon-Ebene (Karlsruhe Stadt mit Note `A+`)
+- Externes Projekt (BWIM / Hochschule Karlsruhe)
+
+---
+
+- [bahn.guru](/projekte/bahn-guru)
+- Sparpreiskalender für den DB-Fernverkehr, derzeit pausiert wegen API-Umstellung; Schwesterkarte `direkt.bahn.guru`
+- Archiviertes Open-Source-Projekt
 
 {% /table %}
 

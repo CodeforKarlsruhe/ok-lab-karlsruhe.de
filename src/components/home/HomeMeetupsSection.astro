@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import EventCard from '../cards/EventCard.astro';
-import Button from '../ui/Button.astro';
+import ArrowRight from '../ui/ArrowRight.astro';
 import { formatEventTime, isEventUpcoming, selectHomeMeetupEvents } from '../../utils/events';
 
 interface Props {
@@ -47,10 +47,14 @@ function serializeDates(ev: CollectionEntry<'events'>): string {
 }
 ---
 
-<section class="page-section" id="termine">
+<section class="page-section home-meetups-section" id="termine">
   <div class="section-container">
     <div class="section-header">
       <h2>{title}</h2>
+      <a href="/events" class="link-action">
+        <span>Alle Termine</span>
+        <ArrowRight />
+      </a>
     </div>
 
     <div class="meetups-grid" data-home-meetups-grid>
@@ -74,18 +78,115 @@ function serializeDates(ev: CollectionEntry<'events'>): string {
         );
       })}
     </div>
-
-    <div class="center-actions">
-      <Button href="/events" variant="outline" size="md">
-        Alle Termine im Kalender anzeigen
-      </Button>
-    </div>
   </div>
 </section>
 
 <style>
   .card-wrapper[hidden] {
     display: none;
+  }
+
+  @media (min-width: 768px) {
+    .home-meetups-section {
+      padding-top: 2.75rem;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .home-meetups-section .meetups-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .home-meetups-section {
+      padding: 1.75rem 1rem 2.25rem;
+    }
+
+    .home-meetups-section .section-header {
+      margin-bottom: 1rem;
+    }
+
+    .home-meetups-section .section-header h2 {
+      font-size: 1.45rem;
+    }
+
+    .home-meetups-section .meetups-grid {
+      gap: 0.75rem;
+    }
+
+    .home-meetups-section :global(.entity-card-header) {
+      height: 108px;
+    }
+
+    .home-meetups-section :global(.entity-card-top-right) {
+      display: none;
+    }
+
+    .home-meetups-section :global(.entity-card-date) {
+      top: 0.45rem;
+      left: 0.45rem;
+      min-width: 36px;
+      padding: 0.2rem 0.35rem;
+    }
+
+    .home-meetups-section :global(.entity-card-date .date-month) {
+      font-size: 0.58rem;
+    }
+
+    .home-meetups-section :global(.entity-card-date .date-day) {
+      font-size: 0.92rem;
+    }
+
+    .home-meetups-section :global(.entity-card-date .date-year) {
+      font-size: 0.56rem;
+    }
+
+    .home-meetups-section :global(.image-meta-btn) {
+      width: 22px;
+      height: 22px;
+    }
+
+    .home-meetups-section :global(.card-body) {
+      padding: 0.75rem;
+      gap: 0.25rem;
+    }
+
+    .home-meetups-section :global(.category-label),
+    .home-meetups-section :global(.entity-card-location),
+    .home-meetups-section :global(.tags-wrapper),
+    .home-meetups-section :global(.card-bottom) {
+      display: none;
+    }
+
+    .home-meetups-section :global(.card-title) {
+      font-size: 0.94rem;
+      line-height: 1.24;
+      margin-bottom: 0;
+    }
+
+    .home-meetups-section :global(.card-title a::after) {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .home-meetups-section :global(.card-description) {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      margin: 0.15rem 0 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  @media (max-width: 349px) {
+    .home-meetups-section .meetups-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>
 

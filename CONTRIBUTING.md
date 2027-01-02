@@ -48,6 +48,18 @@ Alle Rasterbilder unter `public/assets/images/` (außer `.svg` und Favicons) sol
 - **Barrierefreiheit & Bildrechte:** Jedes `image` braucht ein beschreibendes `imageAlt` mit Quellen-/Urheberhinweis (ohne Erfinden fremder Urheberrechte).
 - **Wissensgraph & Tags:** 3–6 präzise Tags, reale IDs in `organizationIds`/`datasetIds`/`personIds`/`relatedProjectIds` (keine Klartext-Passwörter in Inhalten).
 
+## Tags & Kategorien
+
+Jeder Eintrag behält genau **eine** kanonische `category` (Projekte: `Urban Data`, `Umwelt & Klima`, `Politik`, `Daten & Tools`, `Kultur & Stadt`, `Barrierefreiheit`). Tags ergänzen den Eintrag um konkrete Themen (empfohlen: 2–5 spezifische Tags):
+
+- **Nicht als Tag vergeben (Stopp-Tags):** den Ortsnamen `Karlsruhe`, zu generische Begriffe wie `Daten`, `Projekte`, `Open Data` oder `Civic Tech` (beschreiben die Mission der gesamten Website statt eines einzelnen Eintrags), den redundanten Tag `Gastauftritt` (wird über externe `organizationIds` abgebildet) sowie die eigene `category` desselben Eintrags.
+- **Empfohlene Tag-Dimensionen:**
+  - **Datensätze & Portale:** Fachdomäne (`Geodaten`, `Mobilität`, `Umwelt & Klima`, `Politik`, `Haushalt`, `Statistik`, `Energie`, `Kultur`) plus Technik/Standard (`OGC`, `CKAN`, `DCAT-AP`, `GTFS`, `API`).
+  - **Blog:** Beitragstyp (`Ankündigung`, `Rückblick`, `Impuls`, `Projekt-Update`) plus konkretes Thema (`Sensoren`, `Hackathon`, `RIS`, `Transparenz`, `Open Government`, `Datenkompetenz`, `Dateninfrastruktur`).
+- **Einheitliche Schreibweisen nutzen:** `Karte` (statt `Map`), `Workshop` (statt `Workshops`), `ÖPNV` (statt `Nahverkehr`), `Bürgerbeteiligung` (statt `Beteiligung`), `Datenkompetenz` (statt `Data Literacy`).
+- **Keine Dubletten:** Groß-/Kleinschreibung und Doppelungen werden automatisch in `src/utils/contentIntegrity.test.ts` geprüft.
+- **Termin-Fakten (`facts`):** Bei Events ausschließlich für praktische Teilnahme-Infos nutzen (z. B. `Ausrüstung`, `Verpflegung`, `Kosten`, `Zielgruppe`, `Teilnehmer`, `Format`) — keine Doppelungen zu Strukturfeldern wie `Veranstalter`, `Ort`, `Datum`, `Uhrzeit`, `Dauer`, `Anmeldung`, `Tickets`, `Thema`, `Session` oder `Slot`.
+
 ## Lizenzierung von Beiträgen
 
 Mit dem Einreichen eines Pull Requests erklärst du dich einverstanden, dass:

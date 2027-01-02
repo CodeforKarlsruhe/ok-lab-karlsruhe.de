@@ -11,7 +11,6 @@ scope: internal
 status: completed
 category: Urban Data
 tags:
-  - Urban Data
   - Umwelt
 projectUrl: https://codeforkarlsruhe.github.io/baumkataster/
 repoUrl: https://github.com/CodeforKarlsruhe/baumkataster

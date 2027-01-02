@@ -257,8 +257,11 @@ export default config({
                 { label: 'Barrierefreiheit', value: 'Barrierefreiheit' },
                 { label: 'Politik', value: 'Politik' },
                 { label: 'Urban Data', value: 'Urban Data' },
-                { label: 'Open Data', value: 'Open Data' },
-                { label: 'Civic Tech', value: 'Civic Tech' },
+                {
+                  label: 'Daten & Tools',
+                  value: 'Daten & Tools',
+                },
+                { label: 'Kultur & Stadt', value: 'Kultur & Stadt' },
               ],
               defaultValue: 'Politik',
             }),
@@ -286,6 +289,76 @@ export default config({
           {
             label: '3 Schwerpunktbereiche',
             itemLabel: (props) => props.fields.title.value,
+          }
+        ),
+        storyHighlights: fields.object(
+          {
+            enabled: fields.checkbox({
+              label: 'Story-Highlights auf der Startseite anzeigen',
+              defaultValue: true,
+            }),
+            circles: fields.array(
+              fields.object({
+                id: fields.text({
+                  label: 'ID (URL-Slug, z. B. festivals)',
+                  validation: { isRequired: true },
+                }),
+                label: fields.text({
+                  label: 'Beschriftung (1–2 Wörter)',
+                  validation: { isRequired: true },
+                }),
+                mode: fields.select({
+                  label: 'Füllmodus',
+                  options: [
+                    { label: 'Automatisch: Neueste', value: 'auto-recent' },
+                    { label: 'Kuratierte Auswahl', value: 'curated' },
+                    { label: 'Nach Tags / Festivals', value: 'tag' },
+                    { label: 'Nach Sammlung', value: 'collection' },
+                    { label: 'Archiv (tägliche Rotation)', value: 'evergreen-daily' },
+                  ],
+                  defaultValue: 'auto-recent',
+                }),
+                limit: fields.integer({
+                  label: 'Max. Einträge',
+                  defaultValue: 8,
+                }),
+                items: fields.array(
+                  fields.text({
+                    label: 'Eintrag (z. B. project:ris-ki, event:odd26)',
+                  }),
+                  {
+                    label: 'Kuratierte Einträge (nur bei „Kuratierte Auswahl“)',
+                    itemLabel: (props) => props.value || 'Eintrag',
+                  }
+                ),
+                tags: fields.array(fields.text({ label: 'Tag / Kategorie' }), {
+                  label: 'Filter-Tags (nur bei „Nach Tags / Festivals“)',
+                  itemLabel: (props) => props.value || 'Tag',
+                }),
+                collections: fields.multiselect({
+                  label: 'Sammlungen (nur bei „Nach Sammlung“)',
+                  options: [
+                    { label: 'Projekte', value: 'projects' },
+                    { label: 'Termine', value: 'events' },
+                    { label: 'Blog', value: 'blog' },
+                    { label: 'Datenportale', value: 'portale' },
+                    { label: 'Datensätze', value: 'datasets' },
+                  ],
+                }),
+                minAgeDays: fields.integer({
+                  label: 'Mindestalter in Tagen (nur bei „Archiv“)',
+                  defaultValue: 180,
+                }),
+              }),
+              {
+                label: 'Story-Kreise',
+                itemLabel: (props) => props.fields.label.value || props.fields.id.value || 'Kreis',
+              }
+            ),
+          },
+          {
+            label: 'Story-Highlights (Startseite)',
+            description: 'Runde Highlight-Kreise direkt unter dem Hero.',
           }
         ),
         sectionTexts: fields.object(
@@ -759,11 +832,14 @@ export default config({
           label: 'Kategorie',
           options: [
             { label: 'Urban Data', value: 'Urban Data' },
-            { label: 'Barrierefreiheit', value: 'Barrierefreiheit' },
-            { label: 'Politik', value: 'Politik' },
             { label: 'Umwelt & Klima', value: 'Umwelt & Klima' },
-            { label: 'Open Data', value: 'Open Data' },
-            { label: 'Civic Tech', value: 'Civic Tech' },
+            { label: 'Politik', value: 'Politik' },
+            {
+              label: 'Daten & Tools',
+              value: 'Daten & Tools',
+            },
+            { label: 'Kultur & Stadt', value: 'Kultur & Stadt' },
+            { label: 'Barrierefreiheit', value: 'Barrierefreiheit' },
           ],
           defaultValue: 'Urban Data',
         }),
@@ -1283,7 +1359,8 @@ export default config({
         facts: fields.array(
           fields.object({
             key: fields.text({
-              label: 'Attribut (z. B. Thema, Teilnehmer, Verpflegung, Tickets)',
+              label:
+                'Attribut (z. B. Ausrüstung, Verpflegung, Kosten, Zielgruppe, Teilnehmende, Format)',
               validation: { isRequired: true },
             }),
             value: fields.text({
@@ -1293,6 +1370,8 @@ export default config({
           }),
           {
             label: 'Termin-Fakten (Infobox)',
+            description:
+              'Nur praktische Teilnahme-Infos (keine Doppelungen zu Veranstalter, Ort, Datum, Uhrzeit, Dauer, Anmeldung, Tickets oder Thema).',
             itemLabel: (props) => `${props.fields.key.value}: ${props.fields.value.value}`,
           }
         ),

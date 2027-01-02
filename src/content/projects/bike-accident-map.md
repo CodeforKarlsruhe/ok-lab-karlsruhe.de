@@ -14,8 +14,6 @@ tags:
   - Unfallatlas
   - Verkehrssicherheit
   - Karte
-  - Karlsruhe
-  - Open Data
 projectUrl: https://maxliesegang.github.io/ppka-bike-accident-map/
 repoUrl: https://github.com/maxliesegang/ppka-bike-accident-map
 personIds:

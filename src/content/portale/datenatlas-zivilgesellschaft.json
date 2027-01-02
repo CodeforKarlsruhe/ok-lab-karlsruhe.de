@@ -1,0 +1,34 @@
+{
+  "title": "Datenatlas Zivilgesellschaft",
+  "url": "https://datenatlas-zivilgesellschaft.de/de/start",
+  "description": "DCAT-AP-basiertes Metadatenportal für offene Datensätze aus zivilgesellschaftlichen Organisationen in Deutschland.",
+  "image": "/assets/images/portale/datenatlas-zivilgesellschaft/image.webp",
+  "imageAlt": "Startseite des Datenatlas Zivilgesellschaft (© Bertelsmann Stiftung)",
+  "tags": ["Gesellschaft", "DCAT-AP", "Transparenz", "Portale"],
+  "organizationIds": ["bertelsmann-stiftung"],
+  "relatedProjectIds": [],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "Datenkatalog (CIVORA / DCAT-AP)",
+      "url": "https://datenkatalog.datenatlas-zivilgesellschaft.de/app/data-catalog"
+    },
+    {
+      "title": "Über den Datenatlas",
+      "url": "https://datenatlas-zivilgesellschaft.de/de/ueber-uns/wer-wir-sind"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Der Datenatlas Zivilgesellschaft bündelt offene Datensätze aus Vereinen, Stiftungen und Initiativen, ergänzt um Datengeschichten, Sprechstunden und Workshops. Der zugehörige Datenkatalog listet aktuell 119 Datensätze aus 17 Katalogen und von 20 Datenbereitstellern (darunter Greenpeace, CompGen, Bertelsmann Stiftung, OKF Deutschland, CorrelAid und Civic Data Lab).",
+      "items": []
+    },
+    {
+      "heading": "Standards & Lizenzen",
+      "text": "Die Metadaten orientieren sich am europäischen Standard DCAT-AP. Typische Datenformate im Katalog sind CSV, XLSX, JSON, PDF, GeoJSON und Parquet. Die jeweiligen Datensätze behalten die Lizenz ihres Anbieters (häufig CC0, CC BY 4.0, CC BY-SA 4.0 oder dl-de/by-2-0; vereinzelt nicht-kommerzielle oder geschlossene Lizenzen).",
+      "items": []
+    }
+  ]
+}

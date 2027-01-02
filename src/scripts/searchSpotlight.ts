@@ -297,7 +297,11 @@ export function setupSearchSpotlight(): void {
         return;
       }
 
-      if (target.matches('#spotlight-backdrop') || target.closest('#spotlight-backdrop')) {
+      if (
+        target.matches('#spotlight-backdrop') ||
+        target.closest('#spotlight-backdrop') ||
+        target.closest('#spotlight-close')
+      ) {
         closeSpotlight();
         return;
       }

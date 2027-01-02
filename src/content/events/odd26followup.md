@@ -6,7 +6,6 @@ category: Workshop
 tags:
   - Hackathon
   - Follow-up
-  - Projekte
 dates:
   - '2026-04-11'
 startTime: '14:00'

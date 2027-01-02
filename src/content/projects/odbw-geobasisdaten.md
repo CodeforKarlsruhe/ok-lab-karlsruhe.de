@@ -10,12 +10,11 @@ imageAlt: >-
   Projekten, Dienstdefinitionen und Dokumentation (© LTZ Augustenberg)
 scope: external
 status: active
-category: Open Data
+category: 'Daten & Tools'
 tags:
   - Geodaten
   - QGIS
   - ALKIS
-  - Open Data
   - BW
   - OGC API
 repoUrl: https://codeberg.org/LTZ-Digitalisierung/odbw
@@ -26,7 +25,6 @@ organizationIds:
   - lubw
 datasetIds: []
 relatedProjectIds:
-  - opendata-seminar
   - opendata-karlsruhe
   - odportals
 externalLinks:

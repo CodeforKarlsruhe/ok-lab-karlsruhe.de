@@ -23,6 +23,7 @@
     "format:check": "prettier --check .",
     "images:check": "node scripts/check-images.mjs",
     "images:fix": "node scripts/check-images.mjs --fix",
+    "check:external-requests": "node scripts/check-external-requests.mjs",
     "test": "vitest run",
     "prepare": "husky"
   },
@@ -51,6 +52,8 @@
   },
   "devDependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
+    "@fontsource/inter": "^6.0.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -61,6 +64,8 @@
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "satori": "^0.67.2",
+    "sharp": "^0.35.6",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
   }

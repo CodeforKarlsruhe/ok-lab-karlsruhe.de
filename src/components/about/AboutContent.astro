@@ -24,12 +24,11 @@ interface Props {
   about?: AboutPageData;
   openLabEvent?: CollectionEntry<'events'>;
   hacktEvent?: CollectionEntry<'events'>;
-  calendarFeedUrl: string;
   contactMail: string;
   teamMembers: PersonGridItem[];
 }
 
-const { about, openLabEvent, hacktEvent, calendarFeedUrl, contactMail, teamMembers } = Astro.props;
+const { about, openLabEvent, hacktEvent, contactMail, teamMembers } = Astro.props;
 ---
 
 <AboutVisionSection vision={about?.vision} whoWeAre={about?.whoWeAre} />
@@ -40,7 +39,6 @@ const { about, openLabEvent, hacktEvent, calendarFeedUrl, contactMail, teamMembe
   participation={about?.participation}
   openLabEvent={openLabEvent}
   hacktEvent={hacktEvent}
-  calendarFeedUrl={calendarFeedUrl}
   contactMail={contactMail}
 />
 

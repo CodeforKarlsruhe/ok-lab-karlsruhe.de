@@ -9,11 +9,10 @@ image: /assets/images/projects/lokal-app/image.webp
 imageAlt: Screenshot der Event-Übersicht von LOKAL für Karlsruhe (lokalapp.co)
 scope: external
 status: active
-category: Civic Tech
+category: 'Kultur & Stadt'
 tags:
   - Kalender
   - Events
-  - Karlsruhe
   - App
   - MCP
   - Kultur

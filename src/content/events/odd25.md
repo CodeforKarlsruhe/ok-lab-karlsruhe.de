@@ -4,9 +4,8 @@ series: odd
 teaser: 'HackDays: Open Data to Tackle the Polycrisis.'
 category: Hackathon
 tags:
-  - Hackathon
-  - Open Data
   - Umwelt
+  - Aktionstag
 isRegularMeeting: false
 dates:
   - 2025-03-14
@@ -79,8 +78,6 @@ galleryImages:
   - image: /assets/images/events/odd25/galleryImages/2/image.webp
   - image: /assets/images/events/odd25/galleryImages/3/image.webp
 facts:
-  - key: Thema
-    value: Open Data to Tackle the Polycrisis
   - key: Verpflegung
     value: Getränke, Obst und Snacks. Samstag zusätzlich Frühstück und Mittagessen.
   - key: Ausrüstung

@@ -2,6 +2,7 @@
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import SearchSpotlight from '../components/search/SearchSpotlight.astro';
+import BookmarksDrawer from '../components/bookmarks/BookmarksDrawer.astro';
 import '../styles/main.css';
 import {
   DEFAULT_DESCRIPTION,
@@ -19,6 +20,7 @@ interface Props {
   description?: string;
   activeNav?: string;
   image?: string | null;
+  ogImage?: string | null;
   imageAlt?: string;
   ogType?: 'website' | 'article';
   publishedTime?: string;
@@ -51,6 +53,7 @@ const {
   description = DEFAULT_DESCRIPTION,
   activeNav = computedNav,
   image,
+  ogImage,
   imageAlt,
   ogType = 'website',
   publishedTime,
@@ -58,7 +61,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const resolvedImage = image || DEFAULT_OG_IMAGE;
+const resolvedImage = ogImage || image || DEFAULT_OG_IMAGE;
 const metaDescription = toMetaDescription(description);
 const canonicalUrl = buildCanonicalUrl(pathname, Astro.site);
 const ogImageUrl = toAbsoluteUrl(resolvedImage, Astro.site);
@@ -163,5 +166,7 @@ const jsonLdItems = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).fi
     <Footer />
 
     <SearchSpotlight />
+
+    <BookmarksDrawer />
   </body>
 </html>

@@ -4,7 +4,7 @@
   "description": "Das re@di-OpenDataPortal (https://opendata.readi.de/) ist die zentrale Anlaufstelle für offene Daten und Dokumente 8 großer Kreisstädte und 1 Stadtkreis rund um Karlsruhe (Baden-Baden, Bretten, Bruchsal, Bühl, Ettlingen, Gaggenau, Rastatt, Rheinstetten und Stutensee). Zu den Datensätzen gehören unter anderem Trinkwasseranalysen, Wetter und Sensorikdaten, Wahlergebnisse, der Haushaltsplan, Bevölkerungsstatistiken und ein Mietspiegel.",
   "publisherIds": ["stadt-ettlingen"],
   "url": "https://opendata.readi.de/",
-  "tags": ["Open Data", "Verwaltung"],
+  "tags": ["Open Government", "Dateninfrastruktur", "CKAN", "Verwaltung"],
   "formats": ["sonstige", "csv", "pdf", "xlsx", "geojson"],
   "portalId": "re-di-opendataportal",
   "size": "133 Datensätze",

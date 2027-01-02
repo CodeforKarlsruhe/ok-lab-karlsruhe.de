@@ -31,6 +31,7 @@ Nichts halluzinieren und nichts ungeprüft aus alten Notizen abschreiben:
 1. **Live-URL im Browser prüfen:** Website, Repository, API/Demo und ggf. verlinkte PDFs direkt öffnen (Statuscode, Titel, tatsächlicher Inhalt, Funktionsstand, Sprache). Tote oder zertifikatsfehlerhafte URLs nie als `projectUrl` setzen — auf eine funktionierende Alternative oder das Repo ausweichen und den Befund im PR vermerken.
 2. **Exakte Fakten erfassen:** Betreiber/Autor:in, Lizenz (`CC0-1.0`, `CC BY 4.0`, `dl-de/by-2-0`, `MIT`, `GPL-3.0`, `ODbL` usw.), echte Funktionen/Reiter/Kennzahlen, technische Basis (soweit belegt), Einschränkungen (z. B. fehlender CSV-Export, Pilot beendet, Beta).
 3. **Aussagekräftiger Screenshot:**
+   - Immer die **laufende Anwendung** zeigen, nie die GitHub-/GitLab-Repo-Ansicht. Bei pausierten oder archivierten Projekten auf dokumentierte Anwendungs-Screenshots (z. B. Code for Germany, offizielle Projektseite) mit sauberem Copyright-Hinweis ausweichen.
    - Saubere Desktop-Ansicht im Querformat (z. B. `1280×800` oder `1440×900`, Cookies/Banner wegklicken, warten bis Karten/Charts geladen sind).
    - EXIF-frei als WebP unter `public/assets/images/projects/<slug>/image.webp`, max. `1920×1080 px` (z. B. `ffmpeg -y -i <src> -map_metadata -1 -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease" -c:v libwebp -quality 82 <dest>`).
    - Bild visuell über `read_file` gegenprüfen (scharf, keine abgeschnittenen Überschriften, keine Login-Wand, keine weiße Fläche).
@@ -39,15 +40,18 @@ Nichts halluzinieren und nichts ungeprüft aus alten Notizen abschreiben:
 ## 3. Frontmatter & Wissensgraph (Keystatic-konform)
 
 - Pflichtfelder exakt passend zu `src/content.config.ts` und `keystatic.config.ts`: `title`, `date`, `teaser`, `image`, `imageAlt`, `scope`, `status`, `category`, `tags`.
-- **`externalLinks` nur für echte externe URLs (`https://...`):** Die Detail-Sidebar rendert dort automatisch `target="_blank"` und einen `↗`-Pfeil. Interne Links zu anderen Projekten gehören in `relatedProjectIds` und in den Fließtext, nicht in `externalLinks`.
+- **`externalLinks` nur für echte, nicht redundante externe URLs (`https://...`):** Die Detail-Sidebar rendert dort automatisch `target="_blank"` und einen `↗`-Pfeil. Interne Links zu anderen Projekten gehören in `relatedProjectIds` und in den Fließtext, nicht in `externalLinks`. URLs, die bereits in eigenen Feldern (`projectUrl`, `registrationUrl`, `locationUrl`) oder direkt im Fließtext verlinkt sind, nicht zusätzlich in `externalLinks` doppeln.
 - **Verknüpfungen nur mit realen IDs:** `personIds`, `organizationIds`, `datasetIds` und `relatedProjectIds` vorab gegen die Dateien in `src/content/` abgleichen (`contentIntegrity.test.ts` bricht bei toten IDs ab). Keine neuen Organisationen erfinden oder ungefragt anlegen.
+- **Belege für Verknüpfungen (`relatedProjectIds`, `projectIds`, `datasetIds`):** Nur verknüpfen, wenn der Bezug über Primärquellen belegt ist (z. B. ausdrückliche Nennung oder Verlinkung auf Projektseite, im Repo oder in offiziellen Unterlagen) — nicht bloß thematisch raten oder ungeprüft aus alten Einträgen übernehmen. Bei unklaren oder vermuteten Zusammenhängen mindestens beim Nutzer nachfragen, statt auf Verdacht IDs zu setzen.
 - **Bidirektional denken:** Bei neu angelegten Gegenstücken (z. B. Dashboard ↔ Explorer, Hub ↔ Einzelprojekt) beide Seiten verlinken.
 
 ## 4. Textqualität (Humanizer-Stil auf Deutsch)
 
-- **Einstieg ohne Umwege:** Erster Absatz sagt direkt, was das Projekt ist, von wem es stammt und welches konkrete Problem es löst.
-- **Konkret statt allgemein:** Zielwert ca. **100–250 Wörter** (bei Hubs/Funktionskatalogen gerne mehr). Gliederung mit `##`/`###`-Zwischenüberschriften und knappen Listen für Funktionen, Datenquellen/Lizenzen, Technik/Einschränkungen und Einordnung.
+- **Einstieg ohne Umwege:** Erster Absatz sagt direkt, was das Projekt ist und welches konkrete Problem es löst.
+- **Anwendung & Nutzen vor Tech-Stack:** Fokus auf Inhalte, Use Cases und praktischen Mehrwert statt langer Bibliotheks-/Framework-Aufzählungen oder schnell veraltender Versionsnummern (z. B. Release `11.9.2`). Lizenz und wesentliche technische Grenzen kurz bündeln.
+- **Konkret statt allgemein:** Zielwert ca. **100–250 Wörter** (bei Hubs/Funktionskatalogen gerne mehr). Gliederung mit `##`/`###`-Zwischenüberschriften und knappen Listen für Funktionen, Datenquellen/Lizenzen, Einschränkungen und Einordnung.
 - **Kein Werbesprech & keine KI-Floskeln:** Keine Sätze wie *„bietet eine innovative Lösung“*, *„nahtlose Integration“*, *„umfassendes Ökosystem“* oder übermäßige Gedankenstriche (`—`). Lieber echte Datenquellen, Lizenzen, Grenzen und Beispiele nennen.
+- **Keine Redundanz zu Metadaten & Fokus auf die Zielgruppe:** Fakten aus Frontmatter-Feldern (`personIds`, `organizationIds`, `facts`, `dates`, `location`, `registrationText`, `schedule`, `status`) nicht unnötig in Titel, Teaser oder Fließtext wiederholen (und umgekehrt). Rein interne Details ohne Mehrwert für externe Besuchende (z. B. hochschulinterne Leistungspunkte oder Platzkontingente) weglassen; Begleit-Repositories knapp verweisen statt Dateistrukturen nachzuerzählen.
 - **Konsistenter Projektname:** Den offiziellen Projektnamen verwenden und ggf. im Teaser klar machen, ob es sich um ein OK-Lab-Projekt, eine externe Empfehlung oder ein archiviertes Vorbild handelt.
 
 ## 5. Pflicht-Prüfung vor dem Draft-PR

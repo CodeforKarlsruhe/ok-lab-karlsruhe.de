@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import BookmarkButton from '../../components/ui/BookmarkButton.astro';
 import EntityCard from '../../components/cards/EntityCard.astro';
 import BlogPostCard from '../../components/blog/BlogPostCard.astro';
 import { loadBlogContext, resolveBlogMeta } from '../../utils/blog';
@@ -45,6 +46,7 @@ const relatedDocs = [
   title={pageTitle}
   description={post.body || pageTitle}
   image={bImg}
+  ogImage={`/og/blog/${post.id}.png`}
   imageAlt={post.data.imageAlt || pageTitle}
   ogType="article"
   publishedTime={
@@ -65,7 +67,9 @@ const relatedDocs = [
 >
   <main class="blog-detail-page">
     <div class="detail-container">
-      <Breadcrumb href="/blog" label="Zurück zum Blog" />
+      <Breadcrumb href="/blog" label="Zurück zum Blog">
+        <BookmarkButton itemKey={`blog:${post.id}`} />
+      </Breadcrumb>
 
       <div class="detail-content">
         <BlogPostCard

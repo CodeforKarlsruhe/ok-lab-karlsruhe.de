@@ -9,13 +9,12 @@ image: /assets/images/projects/karlsunruh/image.webp
 imageAlt: Screenshot des Veranstaltungskalenders KarlsUNRUH (karlsunruh.org)
 scope: external
 status: active
-category: Civic Tech
+category: 'Kultur & Stadt'
 tags:
   - Kalender
   - Events
   - Subkultur
   - Open Source
-  - Karlsruhe
 projectUrl: https://karlsunruh.org/
 personIds: []
 organizationIds: []

@@ -12,10 +12,6 @@ const regularMeetings = allEvents.filter((e) => e.data.isRegularMeeting);
 const openLabEvent = regularMeetings.find((e) => e.id === 'open-lab');
 const hacktEvent = regularMeetings.find((e) => e.id === 'okl-hackt');
 
-const calendarFeedUrl =
-  openLabEvent?.data.externalLinks?.find((l) => l.name?.toLowerCase().includes('ical'))?.url ||
-  'https://cloud.ok-lab-karlsruhe.de/remote.php/dav/public-calendars/xGEf5ogpZXaRnZso?export';
-
 const aboutEntry = await getEntry('pages', 'about');
 const about = aboutEntry?.data;
 const contactMail = about?.contactMail || '';
@@ -36,6 +32,7 @@ const teamMembers = coreMembers.length > 0 ? coreMembers : allPersons.map(toMemb
   title="Über uns"
   description={about?.hero?.lead}
   image={about?.hero?.image}
+  ogImage="/og/about.png"
   imageAlt={about?.hero?.imageAlt}
   activeNav="about"
   jsonLd={[
@@ -70,7 +67,6 @@ const teamMembers = coreMembers.length > 0 ? coreMembers : allPersons.map(toMemb
       about={about as AboutPageData | undefined}
       openLabEvent={openLabEvent}
       hacktEvent={hacktEvent}
-      calendarFeedUrl={calendarFeedUrl}
       contactMail={contactMail}
       teamMembers={teamMembers}
     />

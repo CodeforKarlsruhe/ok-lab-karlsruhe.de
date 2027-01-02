@@ -7,9 +7,7 @@ category: Workshop
 tags:
   - RIS
   - Ratsinformationssystem
-  - Workshop
   - Kommunalpolitik
-  - Gastauftritt
 dates:
   - '2026-12-05'
 location: Engagement-Campus Karlsruhe, Zähringerstraße 61
@@ -26,7 +24,7 @@ personIds:
   - jasmin-kunchiwala
   - ruby-morgan-voigt
 organizationIds:
-  - stadt-karlsruhe
+  - stadt-karlsruhe-bbe
 projectIds:
   - ris-ki
   - desinformationssystem

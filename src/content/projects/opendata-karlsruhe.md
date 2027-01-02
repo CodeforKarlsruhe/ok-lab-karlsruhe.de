@@ -8,11 +8,9 @@ image: /assets/images/projects/opendata-karlsruhe/image.webp
 imageAlt: GitHub-Repository „Open Data Ressourcen für Karlsruhe“
 scope: internal
 status: archived
-category: Open Data
+category: 'Daten & Tools'
 tags:
-  - Open Data
   - Portale
-  - Karlsruhe
   - Datensätze
   - Verzeichnis
 projectUrl: https://ok-lab-karlsruhe.de/daten

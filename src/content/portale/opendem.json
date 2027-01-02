@@ -1,0 +1,30 @@
+{
+  "title": "OpenDEM (OpenDTM-DE)",
+  "url": "https://www.opendem.info/opendtm_de.html",
+  "description": "Frei zugängliches Geländemodell für Deutschland (1-m-GeoTIFF und 10-m-Höhenlinien) aus den offenen Landesdaten aller Bundesländer.",
+  "image": "/assets/images/portale/opendem/image.webp",
+  "imageAlt": "Übersichtsseite OpenDTM-DE auf opendem.info (© OpenDEM / Martin Over, CC BY 3.0 DE)",
+  "tags": ["Geodaten", "GIS", "3D", "Portale"],
+  "organizationIds": ["opendem"],
+  "relatedProjectIds": [],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "Interaktive Download-Karte (OpenDTM-DE)",
+      "url": "https://www.opendem.info/opendtm_de_download.html"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "OpenDEM bereitet die offenen, hochauflösenden digitalen Geländemodelle (DGM) der 16 deutschen Bundesländer zu einem einheitlichen Datensatz auf. Die 40-km-Kacheln stehen in ETRS89 / UTM32 (EPSG:25832) mit Höhenbezug DHHN2016 (EPSG:7837) als 1-m-GeoTIFF und als Shapefile-Höhenlinien im 10-m-Intervall bereit.",
+      "items": []
+    },
+    {
+      "heading": "Lizenzen & Hinweis",
+      "text": "Es gibt keine einheitliche Gesamtlizenz für OpenDTM-DE: Die Ausgangsdaten der Länder unterliegen unterschiedlichen freien Lizenzen (überwiegend dl-de/by-2-0 oder CC BY 4.0, in NRW dl-zero-de). Auf der Seite wird ausdrücklich auf mögliche Lizenz-Inkompatibilitäten beim Kombinieren hingewiesen. Website-Texte stehen unter CC BY 3.0 DE.",
+      "items": []
+    }
+  ]
+}

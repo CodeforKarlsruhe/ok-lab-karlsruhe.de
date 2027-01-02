@@ -5,7 +5,7 @@
   "description": "Amtliche Basiskarten der Länder für Deutschland als Vektor-Tiles, Rasterdienste (WMS/WMTS), 3D-Gebäude und Basis-DLM-Downloads.",
   "image": "/assets/images/portale/basemap-de/image.webp",
   "imageAlt": "Startseite von basemap.de mit Übersicht der amtlichen Webkartenprodukte (© AdV / basemap.de)",
-  "tags": ["Geodaten", "Karte", "3D", "Open Data", "GIS"],
+  "tags": ["Geodaten", "Karte", "3D", "GIS"],
   "organizationIds": [],
   "relatedProjectIds": ["karlsruhe-3d", "open-unseal"],
   "subItems": [

@@ -4,11 +4,16 @@
   "description": "Smart-City-Anwendungsfallkatalog der Stadt Freiburg mit 21 kommunalen Datenprojekten von Stadtklima bis Verkehrssensorik.",
   "image": "/assets/images/portale/freiburg-datenraum/image.webp",
   "imageAlt": "Übersichtsseite der 21 Anwendungsfälle im DATEN:RAUM:FREIBURG (© Stadt Freiburg im Breisgau)",
-  "tags": ["Smart City", "Urban Data", "BW", "Open Data", "Portale"],
+  "tags": ["Smart City", "Urban Data", "BW", "Portale"],
   "organizationIds": [],
   "relatedProjectIds": ["sensorcity", "klimadashboard"],
   "region": "badenWuerttemberg",
-  "subItems": [],
+  "subItems": [
+    {
+      "title": "Piveau Open-Data-Katalog (ca. 1.700 Datensätze)",
+      "url": "https://ui.piveau.datenraum.freiburg.de/?locale=de"
+    }
+  ],
   "press": [],
   "sections": [
     {

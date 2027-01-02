@@ -5,7 +5,7 @@ import { getEffectiveEventDate, parseDateSafe, parseEventTimeRange } from './eve
 import { stripMarkdown } from './qrcode';
 
 export const SITE_URL = 'https://ok-lab-karlsruhe.de';
-export const DEFAULT_OG_IMAGE = '/assets/images/home/hero/image.webp';
+export const DEFAULT_OG_IMAGE = '/og/default.png';
 export const DEFAULT_DESCRIPTION =
   'OK Lab Karlsruhe – Offene Daten, Civic Tech und quelloffene Werkzeuge für Karlsruhe (Code for Germany).';
 export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/codeforka/';
@@ -166,6 +166,9 @@ export function getLocalImageMeta(imagePath?: string | null): LocalImageMeta | n
   if (!imagePath || /^https?:\/\//i.test(imagePath)) return null;
   const cleanRel = imagePath.split(/[?#]/, 1)[0].replace(/^\/+/, '');
   if (!cleanRel) return null;
+  if (/^og\/.+\.png$/i.test(cleanRel)) {
+    return { width: 1200, height: 630, type: 'image/png' };
+  }
   if (imageMetaCache.has(cleanRel)) return imageMetaCache.get(cleanRel) ?? null;
 
   const type = MIME_BY_EXT[path.posix.extname(cleanRel).toLowerCase()];

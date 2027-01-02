@@ -1,9 +1,10 @@
 ---
 import LightboxImage from '../ui/LightboxImage.astro';
-import type { NormalizedEvent } from '../../utils/events';
+import { getDisplayEventTime, isEventUpcoming, type NormalizedEvent } from '../../utils/events';
 
 interface Props {
   event: NormalizedEvent;
+  isUpcoming?: boolean;
   dayStr?: string;
   monthStr?: string;
   yearStr?: string;
@@ -12,8 +13,17 @@ interface Props {
   showViewSelector: boolean;
 }
 
-const { event, dayStr, monthStr, yearStr, formattedEventDate, availableViews, showViewSelector } =
-  Astro.props;
+const {
+  event,
+  isUpcoming = isEventUpcoming(event),
+  dayStr,
+  monthStr,
+  yearStr,
+  formattedEventDate,
+  availableViews,
+  showViewSelector,
+} = Astro.props;
+const displayTime = getDisplayEventTime(event.time, isUpcoming);
 ---
 
 {event.image && (
@@ -82,7 +92,7 @@ const { event, dayStr, monthStr, yearStr, formattedEventDate, availableViews, sh
             <span>{formattedEventDate}</span>
           </div>
         )}
-        {event.time && (
+        {displayTime && (
           <div class="meta-item">
             <svg
               width="14"
@@ -98,7 +108,7 @@ const { event, dayStr, monthStr, yearStr, formattedEventDate, availableViews, sh
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 16 14"></polyline>
             </svg>
-            <span>{event.time}</span>
+            <span>{displayTime}</span>
           </div>
         )}
       </>

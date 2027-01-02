@@ -161,6 +161,8 @@ describe('generateProjectList', () => {
       mockProject('p-umwelt', { category: 'Umwelt & Klima' }),
       mockProject('p-politik', { category: 'Politik' }),
       mockProject('p-barrier', { category: 'Barrierefreiheit' }),
+      mockProject('p-infra', { category: 'Daten & Tools' }),
+      mockProject('p-kultur', { category: 'Kultur & Stadt' }),
     ];
 
     const payload = generateProjectList({
@@ -175,6 +177,8 @@ describe('generateProjectList', () => {
     expect(byId('p-umwelt')).toEqual(['environment']);
     expect(byId('p-politik')).toEqual(['politics']);
     expect(byId('p-barrier')).toEqual(['society', 'mobility']);
+    expect(byId('p-infra')).toEqual(['politics', 'society']);
+    expect(byId('p-kultur')).toEqual(['society']);
   });
 
   it('formats image fallbacks and truncates long teasers', () => {

@@ -4,7 +4,7 @@
   "description": "Offene, OGC-konforme Wetter-, Warn- und Klimakarten des Deutschen Wetterdienstes (WMS 1.3 / WFS 2.0, CC BY 4.0).",
   "image": "/assets/images/portale/dwd-geodatendienste/image.webp",
   "imageAlt": "Übersichtsseite der Geodienste (WMS/WFS) des Deutschen Wetterdienstes (© DWD)",
-  "tags": ["Geodaten", "Umweltdaten", "Klima", "OGC API", "Open Data", "Portale"],
+  "tags": ["Geodaten", "Umweltdaten", "Klima", "OGC API", "Portale"],
   "organizationIds": [],
   "relatedProjectIds": ["sensorcity", "platachat", "stadtplan-heisse-tage"],
   "region": "deutschland",

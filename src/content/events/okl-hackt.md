@@ -53,15 +53,11 @@ externalLinks:
     url: >-
       https://www.openstreetmap.org/?mlat=49.0065&mlon=8.40717&zoom=15#map=18/49.006897/8.406687&layers=T
 galleryImages: []
-facts:
-  - key: Thema
-    value: Community Coding & Hacken
-  - key: Dauer
-    value: ca. 2–3 Stunden
+facts: []
 schedule: []
 ---
 
-Gemeinsamer Coding-Workshop in den Räumen von Entropia. Bring gerne deinen Laptop, Fragen oder eigene Projektideen mit.
+Gemeinsamer Coding-Workshop (ca. 2–3 Stunden) in den Räumen von Entropia. Bring gerne deinen Laptop, Fragen oder eigene Projektideen mit.
 
 Unser offener Programmier- und Hacking-Abend zum gemeinsamen Entwickeln von Civic-Tech- und Open-Data-Projekten.
 

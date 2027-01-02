@@ -17,7 +17,6 @@ tags:
   - QGIS
   - Geodaten
   - Mobilität
-  - Karlsruhe
 personIds:
   - martin-weis
 organizationIds:

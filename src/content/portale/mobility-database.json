@@ -5,7 +5,7 @@
   "description": "Weltweiter Katalog von MobilityData für über 6.000 GTFS-, GTFS-Realtime- und GBFS-Feeds aus mehr als 100 Ländern.",
   "image": "/assets/images/portale/mobility-database/image.webp",
   "imageAlt": "Startseite der Mobility Database mit globaler Feed-Übersicht (© MobilityData / OpenStreetMap-Mitwirkende)",
-  "tags": ["GTFS", "ÖPNV", "Mobilität", "Echtzeitdaten", "Open Data"],
+  "tags": ["GTFS", "ÖPNV", "Mobilität", "Echtzeitdaten"],
   "organizationIds": [],
   "relatedProjectIds": ["kvv-bahn-hub-karlsruhe", "travic"],
   "subItems": [

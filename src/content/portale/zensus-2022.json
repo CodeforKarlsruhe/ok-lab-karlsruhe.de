@@ -1,0 +1,38 @@
+{
+  "title": "Zensus 2022 Datenbank",
+  "url": "https://ergebnisse.zensus2022.de/datenbank/online/",
+  "description": "Amtliche Ergebnisse des Zensus 2022 (und Vergleichsdaten 2011) zu Bevölkerung, Gebäuden, Wohnungen, Haushalten und Familien mit REST-API (dl-de/by-2-0).",
+  "image": "/assets/images/portale/zensus-2022/image.webp",
+  "imageAlt": "Startseite der Zensusdatenbank 2022 (© Statistische Ämter des Bundes und der Länder / Destatis, dl-de/by-2-0)",
+  "tags": ["Statistik", "Demografie", "API", "Portale"],
+  "organizationIds": ["destatis"],
+  "relatedProjectIds": ["heigit-climate-action-dashboard"],
+  "region": "deutschland",
+  "subItems": [
+    {
+      "title": "Themeneinstieg in der Datenbank",
+      "url": "https://ergebnisse.zensus2022.de/datenbank/online/themes"
+    },
+    {
+      "title": "Zensus 2022 Hintergrund (Destatis)",
+      "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_inhalt.html"
+    }
+  ],
+  "press": [],
+  "sections": [
+    {
+      "heading": "Überblick",
+      "text": "Die gemeinsame Zensusdatenbank der Statistischen Ämter des Bundes und der Länder liefert Ergebnisse zum Stichtag 15. Mai 2022 für rund 11.000 Gemeinden (sowie Vergleichstabellen zum Zensus 2011). Die Themen reichen von Bevölkerung (kompakt sowie Bildung und Erwerb) über Gebäude und Wohnungen bis zu Haushalten und Familien.",
+      "items": []
+    },
+    {
+      "heading": "Exporte, API & Lizenz",
+      "text": "Tabellen lassen sich direkt im Browser anpassen, transponieren und herunterladen:",
+      "items": [
+        "Download-Formate: XLSX, CSV und CSV (Flat), optional mit Qualitätskennzeichen",
+        "Kostenfreie RESTful/JSON-API (POST-Methoden nach Registrierung, GET-Endpunkte bis auf whoami abgeschaltet)",
+        "Lizenz: Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)"
+      ]
+    }
+  ]
+}

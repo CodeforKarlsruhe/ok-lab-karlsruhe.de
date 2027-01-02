@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import BookmarkButton from '../../components/ui/BookmarkButton.astro';
 import DatasetCard from '../../components/cards/DatasetCard.astro';
 import EventCard from '../../components/cards/EventCard.astro';
 import ProjectCard from '../../components/cards/ProjectCard.astro';
@@ -139,7 +140,7 @@ if (linkedDatasets && linkedDatasets.length > 0) {
 }
 const showViewSelector = availableViews.length > 1;
 
-const parsedDates = parseEventDatesList(event);
+const parsedDates = parseEventDatesList(event, Astro.site?.toString());
 const upcomingDates = parsedDates
   .filter((d: ParsedEventDate) => d.isUpcoming)
   .sort((a: ParsedEventDate, b: ParsedEventDate) => a.timestamp - b.timestamp);
@@ -172,6 +173,7 @@ const eventTimeText =
   title={event.title}
   description={event.teaser || event.description}
   image={eImg}
+  ogImage={`/og/events/${event.id}.png`}
   imageAlt={event.imageAlt || event.title}
   activeNav="events"
   jsonLd={[
@@ -187,10 +189,13 @@ const eventTimeText =
   ]}
 >
   <div class="container event-detail-page">
-    <Breadcrumb href="/events" label="Zurück zur Terminübersicht" />
+    <Breadcrumb href="/events" label="Zurück zur Terminübersicht">
+      <BookmarkButton itemKey={`event:${event.id}`} />
+    </Breadcrumb>
 
     <EventDetailHeader
       event={event}
+      isUpcoming={isUpcoming}
       dayStr={dayStr}
       monthStr={monthStr}
       yearStr={yearStr}

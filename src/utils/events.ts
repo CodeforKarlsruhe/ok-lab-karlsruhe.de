@@ -40,9 +40,65 @@ export interface CalendarEvent {
   end?: string;
   allDay?: boolean;
   url: string;
+  classNames?: string[];
   extendedProps?: {
+    eventId?: string;
     viewScope?: 'month-list' | 'week';
   };
+}
+
+export type EventsPageView = 'all' | 'month' | 'week' | 'year';
+export type FullCalendarViewType = 'dayGridMonth' | 'timeGridWeek' | 'listYear';
+
+/** Resolves the /events view mode from query params (?view=...) or legacy hash (#kalender). */
+export function resolveEventsPageView(
+  viewParam?: string | null,
+  hash?: string | null
+): EventsPageView {
+  const view = (viewParam || '').trim().toLowerCase();
+  if (view === 'month' || view === 'calendar') return 'month';
+  if (view === 'week') return 'week';
+  if (view === 'year') return 'year';
+  if (view === 'all' || view === 'cards' || view === 'overview') return 'all';
+
+  const h = (hash || '').trim().toLowerCase();
+  if (h === '#kalender' || h === '#calendar') return 'month';
+  return 'all';
+}
+
+/** Maps a calendar page view mode to its FullCalendar view identifier. */
+export function toFullCalendarView(view: Exclude<EventsPageView, 'all'>): FullCalendarViewType {
+  if (view === 'week') return 'timeGridWeek';
+  if (view === 'year') return 'listYear';
+  return 'dayGridMonth';
+}
+
+/** Filters expanded calendar events to those matching the allowed source event IDs. */
+export function filterCalendarEventsByIds(
+  events: CalendarEvent[],
+  visibleIds: ReadonlySet<string> | null
+): CalendarEvent[] {
+  if (visibleIds === null) return events;
+  return events.filter((ev) => {
+    const id = ev.extendedProps?.eventId;
+    return typeof id === 'string' && visibleIds.has(id);
+  });
+}
+
+/** Keeps all calendar events visible and marks non-matching ones as filtered out. */
+export function dimCalendarEventsByIds(
+  events: CalendarEvent[],
+  visibleIds: ReadonlySet<string> | null
+): CalendarEvent[] {
+  if (visibleIds === null) return events;
+  return events.map((ev) => {
+    const id = ev.extendedProps?.eventId;
+    if (typeof id === 'string' && visibleIds.has(id)) return ev;
+    return {
+      ...ev,
+      classNames: [...(ev.classNames || []), 'fc-event-filtered-out'],
+    };
+  });
 }
 
 export interface CalendarSourceEvent {
@@ -114,7 +170,10 @@ function buildTimedCalendarEvent(
     start,
     ...(end ? { end } : {}),
     url: `/events/${ev.id}`,
-    ...(viewScope ? { extendedProps: { viewScope } } : {}),
+    extendedProps: {
+      eventId: ev.id,
+      ...(viewScope ? { viewScope } : {}),
+    },
   };
 }
 
@@ -145,6 +204,7 @@ export function buildCalendarEvents(events: CalendarSourceEvent[]): CalendarEven
             start: dStr,
             allDay: true,
             url: `/events/${ev.id}`,
+            extendedProps: { eventId: ev.id },
           });
         }
         continue;
@@ -161,6 +221,7 @@ export function buildCalendarEvents(events: CalendarSourceEvent[]): CalendarEven
           end: endExcl,
           allDay: true,
           url: `/events/${ev.id}`,
+          extendedProps: { eventId: ev.id },
         });
       } else {
         calendarEvents.push({
@@ -170,7 +231,7 @@ export function buildCalendarEvents(events: CalendarSourceEvent[]): CalendarEven
           end: endExcl,
           allDay: true,
           url: `/events/${ev.id}`,
-          extendedProps: { viewScope: 'month-list' },
+          extendedProps: { eventId: ev.id, viewScope: 'month-list' },
         });
         for (const dStr of run) {
           calendarEvents.push(buildTimedCalendarEvent(ev, dStr, tStart, tEnd, 'week'));
@@ -590,6 +651,14 @@ function escapeIcsText(str: string): string {
     .replace(/\r?\n/g, ' ');
 }
 
+function buildIcsDescription(text: string, url?: string): string {
+  const cleanText = escapeIcsText(text.trim());
+  const cleanUrl = (url || '').trim();
+  if (!cleanUrl) return cleanText;
+  const linkLine = `Mehr Infos: ${escapeIcsText(cleanUrl)}`;
+  return cleanText ? `${cleanText}\\n\\n${linkLine}` : linkLine;
+}
+
 export interface ParsedTimePoint {
   h: number;
   m: number;
@@ -625,6 +694,18 @@ export function formatEventTime(startTime?: string | null, endTime?: string | nu
   return start.includes('Uhr') ? start : `${start} Uhr`;
 }
 
+/** Hides placeholder "TBA" / "Uhrzeit folgt" times for past events. */
+export function getDisplayEventTime(
+  time: string | null | undefined,
+  isUpcoming: boolean
+): string | undefined {
+  const trimmed = (time || '').trim();
+  if (!trimmed || /^(tba|uhrzeit folgt)$/i.test(trimmed)) {
+    return isUpcoming ? trimmed || 'TBA' : undefined;
+  }
+  return trimmed;
+}
+
 /**
  * Extracts structured start and end times from `startTime` and `endTime`.
  */
@@ -647,7 +728,8 @@ export function createIcsDownload(
   location: string,
   dateStr: string,
   startTime = '19:00',
-  endTime?: string | null
+  endTime?: string | null,
+  url?: string
 ): string {
   const cleanDate = dateStr.replace(/[^0-9]/g, '').slice(0, 8);
   const { start, end } = parseEventTimeRange(startTime, endTime);
@@ -694,8 +776,9 @@ export function createIcsDownload(
     `DTSTART:${dtStart}`,
     `DTEND:${dtEnd}`,
     `SUMMARY:${escapeIcsText(title)}`,
-    `DESCRIPTION:${escapeIcsText(desc)}`,
+    `DESCRIPTION:${buildIcsDescription(desc, url)}`,
     `LOCATION:${escapeIcsText(location)}`,
+    ...(url?.trim() ? [`URL:${url.trim()}`] : []),
     'STATUS:CONFIRMED',
     'END:VEVENT',
     'END:VCALENDAR',
@@ -704,11 +787,184 @@ export function createIcsDownload(
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
 }
 
+const ICS_TEXT_ENCODER = new TextEncoder();
+
+const EUROPE_BERLIN_VTIMEZONE = [
+  'BEGIN:VTIMEZONE',
+  'TZID:Europe/Berlin',
+  'X-LIC-LOCATION:Europe/Berlin',
+  'BEGIN:DAYLIGHT',
+  'TZOFFSETFROM:+0100',
+  'TZOFFSETTO:+0200',
+  'TZNAME:CEST',
+  'DTSTART:19700329T020000',
+  'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
+  'END:DAYLIGHT',
+  'BEGIN:STANDARD',
+  'TZOFFSETFROM:+0200',
+  'TZOFFSETTO:+0100',
+  'TZNAME:CET',
+  'DTSTART:19701025T030000',
+  'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
+  'END:STANDARD',
+  'END:VTIMEZONE',
+];
+
+// Folds lines at 75 UTF-8 octets per RFC 5545 §3.1 without splitting multi-byte chars.
+function foldIcsLine(line: string): string {
+  if (ICS_TEXT_ENCODER.encode(line).length <= 75) return line;
+  const parts: string[] = [];
+  let current = '';
+  let bytes = 0;
+  for (const char of line) {
+    const charBytes = ICS_TEXT_ENCODER.encode(char).length;
+    const limit = parts.length === 0 ? 75 : 74;
+    if (bytes + charBytes > limit && current) {
+      parts.push(current);
+      current = char;
+      bytes = charBytes;
+    } else {
+      current += char;
+      bytes += charBytes;
+    }
+  }
+  if (current) parts.push(current);
+  return parts.join('\r\n ');
+}
+
+function formatIcsUtcTimestamp(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return (
+    `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}` +
+    `T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`
+  );
+}
+
+/**
+ * Generates an RFC 5545 iCalendar feed for subscribing to all website events.
+ */
+export function buildEventsIcsFeed(
+  events: EventLike[],
+  siteUrl = 'https://ok-lab-karlsruhe.de',
+  now: Date = new Date()
+): string {
+  const origin = siteUrl.replace(/\/$/, '');
+  const dtstamp = formatIcsUtcTimestamp(now);
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const toYmd = (iso: string) => iso.replace(/-/g, '');
+  const entries: Array<{ sortKey: string; uid: string; lines: string[] }> = [];
+
+  for (const ev of events) {
+    const id = getEventId(ev);
+    const data = unwrapEventData(ev);
+    if (!id || !data) continue;
+
+    const rawDates =
+      Array.isArray(data.dates) && data.dates.length > 0
+        ? data.dates
+        : data.date
+          ? [data.date]
+          : [];
+    const runs = groupConsecutiveDateStrings(rawDates.map(toIsoDateString));
+    if (runs.length === 0) continue;
+
+    const title = (data.title || id).trim();
+    const teaser = (data.teaser || '').trim();
+    const location = (data.location || '').trim();
+    const { start: tStart, end: tEnd } = parseEventTimeRange(data.startTime, data.endTime);
+    const eventUrl = `${origin}/events/${id}`;
+
+    const pushEntry = (sortKey: string, uid: string, dtStartLine: string, dtEndLine: string) => {
+      const lines = [
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${dtstamp}`,
+        dtStartLine,
+        dtEndLine,
+        `SUMMARY:${escapeIcsText(title)}`,
+        `DESCRIPTION:${buildIcsDescription(teaser, eventUrl)}`,
+        ...(location ? [`LOCATION:${escapeIcsText(location)}`] : []),
+        `URL:${eventUrl}`,
+        'STATUS:CONFIRMED',
+        'END:VEVENT',
+      ];
+      entries.push({ sortKey, uid, lines });
+    };
+
+    for (const run of runs) {
+      if (!tStart) {
+        const first = run[0];
+        const endExcl = addDaysToIsoDate(run[run.length - 1], 1);
+        pushEntry(
+          `${first}T000000`,
+          `${id}-${first}@ok-lab-karlsruhe.de`,
+          `DTSTART;VALUE=DATE:${toYmd(first)}`,
+          `DTEND;VALUE=DATE:${toYmd(endExcl)}`
+        );
+        continue;
+      }
+
+      const startMinutes = tStart.h * 60 + tStart.m;
+      const startHhmm = `${pad2(tStart.h)}${pad2(tStart.m)}`;
+
+      for (const isoDate of run) {
+        let endIsoDate = isoDate;
+        let endHhmm: string;
+        if (tEnd) {
+          if (tEnd.h * 60 + tEnd.m <= startMinutes) {
+            endIsoDate = addDaysToIsoDate(isoDate, 1);
+          }
+          endHhmm = `${pad2(tEnd.h)}${pad2(tEnd.m)}`;
+        } else {
+          const totalEnd = startMinutes + 120;
+          if (totalEnd >= 1440) {
+            endIsoDate = addDaysToIsoDate(isoDate, 1);
+          }
+          const wrapped = totalEnd % 1440;
+          endHhmm = `${pad2(Math.floor(wrapped / 60))}${pad2(wrapped % 60)}`;
+        }
+
+        pushEntry(
+          `${isoDate}T${startHhmm}00`,
+          `${id}-${isoDate}@ok-lab-karlsruhe.de`,
+          `DTSTART;TZID=Europe/Berlin:${toYmd(isoDate)}T${startHhmm}00`,
+          `DTEND;TZID=Europe/Berlin:${toYmd(endIsoDate)}T${endHhmm}00`
+        );
+      }
+    }
+  }
+
+  entries.sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.uid.localeCompare(b.uid));
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//OK Lab Karlsruhe//Events//DE',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'NAME:OK Lab Karlsruhe',
+    'X-WR-CALNAME:OK Lab Karlsruhe',
+    'X-WR-TIMEZONE:Europe/Berlin',
+    'REFRESH-INTERVAL;VALUE=DURATION:PT12H',
+    'X-PUBLISHED-TTL:PT12H',
+    ...EUROPE_BERLIN_VTIMEZONE,
+    ...entries.flatMap((e) => e.lines),
+    'END:VCALENDAR',
+  ];
+
+  return `${lines.map(foldIcsLine).join('\r\n')}\r\n`;
+}
+
 /**
  * Parses upcoming & past dates with calendar links for recurring event cards or detail pages.
  */
-export function parseEventDatesList(ev: EventLike | null | undefined): ParsedEventDate[] {
+export function parseEventDatesList(
+  ev: EventLike | null | undefined,
+  siteUrl = 'https://ok-lab-karlsruhe.de'
+): ParsedEventDate[] {
   if (!ev) return [];
+  const id = getEventId(ev);
+  const eventUrl = id ? `${siteUrl.replace(/\/$/, '')}/events/${id}` : undefined;
   const data = unwrapEventData(ev);
   const flat = ev as EventDataLike;
   const rawList: EventDateValue[] =
@@ -756,7 +1012,15 @@ export function parseEventDatesList(ev: EventLike | null | undefined): ParsedEve
       formatted,
       time,
       isUpcoming: timestamp >= todayMidnight,
-      icsUrl: createIcsDownload(title, desc, location, dStr, startTime ?? undefined, endTime),
+      icsUrl: createIcsDownload(
+        title,
+        desc,
+        location,
+        dStr,
+        startTime ?? undefined,
+        endTime,
+        eventUrl
+      ),
     };
   });
 }
@@ -806,65 +1070,4 @@ export function getSeriesInfo(eventId: string, allEvents: EventLike[]): SeriesIn
       };
     }),
   };
-}
-
-/**
- * Calculates series grouping metadata to pick a representative event
- * (nearest upcoming event, or latest past event) for series display.
- */
-export function computeSeriesGrouped(
-  allEvents: EventLike[]
-): Map<string, { id: string; moreCount: number }> {
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  const grouped = new Map<string, EventLike[]>();
-
-  allEvents.forEach((e) => {
-    const s = unwrapEventData(e)?.series;
-    if (s) {
-      if (!grouped.has(s)) {
-        grouped.set(s, []);
-      }
-      grouped.get(s)!.push(e);
-    }
-  });
-
-  const representativeMap = new Map<string, { id: string; moreCount: number }>();
-
-  grouped.forEach((seriesEvents, seriesKey) => {
-    if (seriesEvents.length === 1) {
-      representativeMap.set(seriesKey, { id: getEventId(seriesEvents[0]), moreCount: 0 });
-      return;
-    }
-
-    const upcoming = seriesEvents.filter((e) => {
-      const eff = getEffectiveEventDate(e);
-      const d = eff ? parseDateSafe(eff) : new Date(0);
-      return d.getTime() >= now.getTime();
-    });
-
-    let selected: EventLike | null = null;
-    if (upcoming.length > 0) {
-      upcoming.sort(
-        (a, b) =>
-          parseDateSafe(getEffectiveEventDate(a) || 0).getTime() -
-          parseDateSafe(getEffectiveEventDate(b) || 0).getTime()
-      );
-      selected = upcoming[0];
-    } else {
-      seriesEvents.sort(
-        (a, b) =>
-          parseDateSafe(getEffectiveEventDate(b) || 0).getTime() -
-          parseDateSafe(getEffectiveEventDate(a) || 0).getTime()
-      );
-      selected = seriesEvents[0];
-    }
-
-    representativeMap.set(seriesKey, {
-      id: getEventId(selected),
-      moreCount: seriesEvents.length - 1,
-    });
-  });
-
-  return representativeMap;
 }

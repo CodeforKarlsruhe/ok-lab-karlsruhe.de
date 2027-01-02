@@ -5,7 +5,7 @@
   "description": "Überblick zu offenen Bahndaten der Deutschen Bahn: offene Datensätze auf Mobilithek/GovData sowie Timetables-, StaDa- und FaSta-APIs.",
   "image": "/assets/images/portale/db-open-data/image.webp",
   "imageAlt": "Infoseite DB Open Data der Deutschen Bahn (© Deutsche Bahn AG)",
-  "tags": ["Mobilität", "ÖPNV", "Echtzeitdaten", "Open Data"],
+  "tags": ["Mobilität", "ÖPNV", "Echtzeitdaten", "API"],
   "organizationIds": [],
   "relatedProjectIds": ["kvv-bahn-hub-karlsruhe"],
   "subItems": [
