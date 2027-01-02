@@ -25,6 +25,7 @@ personIds: []
 organizationIds:
   - stadt-karlsruhe-liegenschaftsamt
   - lgl-bw
+  - heigit
   - open-street-maps-karlsruhe-meetup
 datasetIds:
   - ka-3d-model
@@ -76,9 +77,15 @@ Offene Geodaten für Karlsruhe und Umgebung verteilen sich auf kommunale Angebot
 
 ---
 
-- Cloud-optimierte Formate ([COG](https://cogeo.org/), [GeoParquet](https://geoparquet.org/), [PMTiles](https://docs.protomaps.com/pmtiles/))
-- Große Raster-, Tabellen- und Vektorkacheldaten direkt im Browser oder per HTTP-Range-Request ausliefern
+- Cloud-optimierte Formate ([COG](https://cogeo.org/), [GeoParquet](https://geoparquet.org/), [FlatGeobuf](https://flatgeobuf.org/), [PMTiles](https://docs.protomaps.com/pmtiles/)) & [STAC](https://stacspec.org/)
+- Große Raster-, Vektor- und Kacheldaten direkt im Browser oder per HTTP-Range-Request ausliefern; Metadaten über STAC-Kataloge auffindbar machen
 - Sparen einen eigenen Karten- oder Geodatenserver bei statisch gehosteten Projekten
+
+---
+
+- INSPIRE-Gitterdaten (100 m / 1 km) & `XPlanung`
+- Flächendeckende Statistikraster (z. B. Bevölkerung, Gebäude, Mieten und Heizung im Zensus 2022) sowie standardisierte Bebauungs- und Regionalpläne
+- Meist unter `dl-de/by-2-0` frei verfügbar; große 100-m-Raster direkt im GIS verarbeiten statt in Tabellenkalkulationen
 
 ---
 
@@ -122,9 +129,33 @@ Offene Geodaten für Karlsruhe und Umgebung verteilen sich auf kommunale Angebot
 
 ---
 
+- [Geofabrik Download-Server (Reg.-Bez. Karlsruhe)](https://download.geofabrik.de/europe/germany/baden-wuerttemberg/karlsruhe-regbez.html)
+- Karlsruhe / Region
+- Tagesaktuelle OSM-Extrakte (`.osm.pbf`, Shapefiles) für den Regierungsbezirk Karlsruhe und Baden-Württemberg
+
+---
+
+- [Geoportal Baden-Württemberg](https://www.geoportal-bw.de/)
+- Baden-Württemberg
+- Zentrales Landesportal und Metadatenkatalog der GDI-BW
+
+---
+
 - [LGL BW: Open GeoData Portal](/daten/portale/lgl-bw-open-data-angebot-des-landesvermessungsamts)
 - Baden-Württemberg
 - Amtliche Geobasisdaten (`ALKIS`, `DOP 20`, `DGM1`, `LoD1`/`LoD2`, `OGC API`)
+
+---
+
+- [LGRBgeoportal](https://geoportal.lgrb-bw.de/)
+- Baden-Württemberg
+- Geologie (`GK50`), Bodenkarten (`BK50`), Hydrogeologie, Geothermie und Geotope (`WMS`/`WFS`, `dl-de/by-2-0`)
+
+---
+
+- [Geoportal Raumordnung BW](https://www.geoportal-raumordnung-bw.de/)
+- Baden-Württemberg
+- Regionalpläne und `XPlanung`-Dienste (`WMS`/`WFS`), u. a. für den Regionalverband Mittlerer Oberrhein
 
 ---
 
@@ -179,6 +210,18 @@ Offene Geodaten für Karlsruhe und Umgebung verteilen sich auf kommunale Angebot
 - [IÖR-Forschungsdatenzentrum](/daten/portale/ioer-fdz)
 - Deutschland
 - Flächennutzungsindikatoren, 3D-Baummodelle und Raumdaten
+
+---
+
+- [Zensus 2022 Datenbank (100-m-Gitterdaten)](/daten/portale/zensus-2022)
+- Deutschland
+- Hochaufgelöste Bevölkerungs-, Gebäude-, Miet- und Heizungsdaten im INSPIRE-Raster (`dl-de/by-2-0`)
+
+---
+
+- [CODE-DE](https://code-de.org/) & [Copernicus Data Space](https://dataspace.copernicus.eu/)
+- Deutschland / Europa
+- Kostenfreie Sentinel-Satellitendaten (optisch & Radar) sowie abgeleitete Landbedeckungsprodukte
 
 {% /table %}
 
@@ -273,11 +316,12 @@ Offene Geodaten für Karlsruhe und Umgebung verteilen sich auf kommunale Angebot
 ## Freie GIS- & Webkarten-Werkzeuge
 
 - **Desktop & Feldarbeit:** [QGIS](https://qgis.org/) für Analyse, Stilgestaltung und Kartografie; [QField](https://qfield.org/) für mobile Erhebungen unterwegs.
-- **Verarbeitung & Datenbank:** [GDAL](https://gdal.org/) für Konvertierung, Zuschnitt und Umprojektion; [PostGIS](https://postgis.net/) für räumliche SQL-Analysen.
+- **Verarbeitung & Datenbank:** [GDAL](https://gdal.org/) für Konvertierung, Zuschnitt und Umprojektion; [PostGIS](https://postgis.net/) und [DuckDB Spatial](https://duckdb.org/docs/stable/core_extensions/spatial/overview) für räumliche SQL-Analysen.
+- **Routing & OSM-Analyse:** [openrouteservice](https://openrouteservice.org/) für Routing und Isochronen (inkl. QGIS-Plugin, `AGPL-3.0`) sowie [ohsome](https://ohsome.org/) für zeitliche OpenStreetMap-Auswertungen.
 - **Schnelle Webkarten ohne GIS-Server:** [uMap](https://umap.openstreetmap.de/) für interaktive Themenkarten, [Overpass Turbo](https://overpass-turbo.eu/) für gezielte OSM-Abfragen.
 - **Eigene Frontends & Kacheln:** [MapLibre](https://maplibre.org/) kombiniert mit freien Vektorkacheln von [VersaTiles](https://versatiles.org/) oder selbst gehosteten [PMTiles](https://docs.protomaps.com/pmtiles/).
-- **Lokale OSM-Community:** Konventionen, Hinweise und Treffen stehen im [OpenStreetMap Karlsruhe Wiki](https://wiki.openstreetmap.org/wiki/Karlsruhe).
+- **Einstieg, Community & Standards:** [QGIS-Übungshandbuch (DE)](https://docs.qgis.org/latest/de/docs/training_manual/), [FOSSGIS e.V.](https://www.fossgis.de/), [GDI-DE](https://www.gdi-de.org/) und das [OpenStreetMap Karlsruhe Wiki](https://wiki.openstreetmap.org/wiki/Karlsruhe).
 
 ## Offene Ideen & Mitmachen
 
-Für kommende Hackdays bieten sich unter anderem Verschneidungen aus `DGM1`/3D-Gebäuden mit Hitze- und Baumdaten, schlanke `GeoParquet`- und `PMTiles`-Pipelines für städtische Datensätze sowie gemeinsame OSM-Mapping-Aktionen an (etwa zu Radwegen, Trinkbrunnen oder Barrierefreiheit). Eigene Kartenprojekte oder Ideen kannst du jederzeit an [info@ok-lab-karlsruhe.de](mailto:info@ok-lab-karlsruhe.de) schicken oder bei unseren nächsten [OK Lab Treffen](/events) vorstellen.
+Für kommende Hackdays bieten sich unter anderem Verschneidungen aus `DGM1`/3D-Gebäuden mit Hitze- und Baumdaten, Auswertungen aus Sentinel-Satellitendaten (`CODE-DE` / `Copernicus`) mit Zensus-2022-100-m-Gitterdaten, schlanke `GeoParquet`- und `PMTiles`-Pipelines für städtische Datensätze sowie gemeinsame OSM-Mapping-Aktionen an (etwa zu Radwegen, Trinkbrunnen oder Barrierefreiheit). Eigene Kartenprojekte oder Ideen kannst du jederzeit an [info@ok-lab-karlsruhe.de](mailto:info@ok-lab-karlsruhe.de) schicken oder bei unseren nächsten [OK Lab Treffen](/events) vorstellen.
